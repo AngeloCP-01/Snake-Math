@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-11-28T09:23:17" hostname="localhost">
+  <testsuite name="com.acp.snakemath.core.ui.components.EntryControlsTest" tests="1" failures="1" errors="0" skipped="0" time="20.254" timestamp="2026-11-28T09:23:17" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="keyboardFocusIsVisibleInsideStableBounds" classname="com.acp.snakemath.core.ui.components.EntryControlsTest" time="20.254">
+      <failure>java.lang.AssertionError: Keyboard focus must visibly change the rendered button; changed=0
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.core.ui.components.EntryControlsTest.keyboardFocusIsVisibleInsideStableBounds(EntryControlsTest.kt:54)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

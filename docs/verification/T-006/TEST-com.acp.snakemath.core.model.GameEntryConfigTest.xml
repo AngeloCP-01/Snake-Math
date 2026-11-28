@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.acp.snakemath.core.model.GameEntryConfigTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-28T09:26:08.548Z" hostname="ANGELO" time="0.03">
+  <properties/>
+  <testcase name="mdasCarriesEachExactLevel" classname="com.acp.snakemath.core.model.GameEntryConfigTest" time="0.004"/>
+  <testcase name="invalidConfigurationsCannotBeConstructed" classname="com.acp.snakemath.core.model.GameEntryConfigTest" time="0.003"/>
+  <testcase name="classicHasNoDifficulty" classname="com.acp.snakemath.core.model.GameEntryConfigTest" time="0.0"/>
+  <testcase name="invalidRoutesAreRejectedWithoutDefaults" classname="com.acp.snakemath.core.model.GameEntryConfigTest" time="0.023"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

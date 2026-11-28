@@ -1,4 +1,10 @@
 <resources>
+    <string name="classic_action">CLASSIC</string>
+    <string name="mdas_action">MDAS</string>
+    <string name="difficulty">Difficulty</string>
+    <string name="about_classic">About Classic Apple</string>
+    <string name="about_mdas">About MDAS Learning</string>
+    <string name="close">CLOSE</string>
     <string name="choose_mode">CHOOSE YOUR MODE</string>
     <string name="classic_mode">CLASSIC APPLE</string>
     <string name="mdas_mode">MDAS LEARNING</string>

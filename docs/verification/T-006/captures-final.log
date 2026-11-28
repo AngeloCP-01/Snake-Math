@@ -1,0 +1,33 @@
+Capturing 390x844-font-1
+Tap PLAY: [340,936][513,1058]
+Tap About Classic Apple: [460,493][556,589]
+Tap CLOSE: [333,920][448,984]
+Tap About MDAS Learning: [451,1194][547,1290]
+Tap CLOSE: [333,920][448,984]
+Tap MDAS: [337,1322][443,1386]
+Tap Hard: [235,467][311,522]
+Tap Medium: [235,355][360,410]
+Capturing 320x568-font-2
+Tap PLAY: [266,453][439,575]
+Tap About Classic Apple: [469,368][565,464]
+Tap CLOSE: [223,702][417,811]
+Tap About MDAS Learning: [454,799][550,895]
+Tap CLOSE: [223,740][417,849]
+Tap MDAS: [231,905][410,1014]
+Tap Hard: [179,404][307,497]
+Tap Medium: [179,300][390,393]
+python.exe : Traceback (most recent call last):
+At line:2 char:1
++ & 'C:/Users/ThinkPad/.pyenv/pyenv-win/versions/3.12.7/python.exe' doc ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-006\capture_native.py", line 83, in <module>
+    capture(f'{name}-difficulty-medium', 'Ages 8\u20139 \u00b7 Addition, subtraction, multiplication and exact
+division')
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-006\capture_native.py", line 49, in capture
+    node_for(label)
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-006\capture_native.py", line 38, in node_for
+    raise RuntimeError(f'Content not ready: {label}')
+RuntimeError: Content not ready: Ages 8�9 � Addition, subtraction, multiplication and exact division

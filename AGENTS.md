@@ -22,6 +22,11 @@
 - Native movement supersedes the browser's collision rules: both modes wrap across borders; Classic ends on self-collision only; MDAS passes through its body and loses lives only on incorrect answers.
 - Inspect the working tree and build files at session start. Update progress in the tracker; keep this section as project context and pointers. Record actual checks rather than claiming browser evidence validates Android.
 
+## Emulator workflow
+- Launch and restart emulators through Android Studio so Dev can see them in the **Running Devices** tool window (Dev, 2026-11-28).
+- If Studio's UI cannot be controlled by available tools, ask Dev to launch the device from **Running Devices → +** or Device Manager, then use ADB to install and run the app on that device.
+- Confirm the emulator is visible in Studio before reporting that workflow complete; an ADB connection or captured device screenshot alone does not prove Studio visibility.
+
 ## Architecture Rules (ENFORCED)
 1. **MVVM with separate engines:** Compose UI → ViewModel → pure Kotlin game/math logic; ViewModels use repositories for preferences. Keep abstractions proportional to the feature.
 2. **Core logic:** `core/model/`, `core/game/` and `core/math/` contain immutable models, movement, collisions, spawning, scores, lives and arithmetic. No Android, Compose, resources or persistence dependencies.

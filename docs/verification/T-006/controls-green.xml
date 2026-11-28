@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-28T06:16:31" hostname="localhost">
+  <testsuite name="com.acp.snakemath.core.ui.components.EntryControlsTest" tests="2" failures="0" errors="0" skipped="0" time="11.534" timestamp="2026-11-28T06:16:31" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="fixedBoundsAndReadableLabelsAcrossProfiles" classname="com.acp.snakemath.core.ui.components.EntryControlsTest" time="8.632" />
+    <testcase name="backIsNamed48dpAndDispatchesOnce" classname="com.acp.snakemath.core.ui.components.EntryControlsTest" time="2.902" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-11-28T06:24:58" hostname="localhost">
+  <testsuite name="com.acp.snakemath.feature.modes.ModesLayoutTest" tests="1" failures="1" errors="0" skipped="0" time="22.402" timestamp="2026-11-28T06:24:58" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="boundedModesFitAllNineProfiles" classname="com.acp.snakemath.feature.modes.ModesLayoutTest" time="22.402">
+      <failure>java.lang.AssertionError: Modes 320x568 font=1.5 scores=ModesUiState(classicBest=null, mdasBest=null, selectedDifficulty=EASY): Text overflows its actual allocation: Solve the question. Find its apple. Five lives to keep learning.; allocated=280 x 65, paragraphHeight=94.0, text=Solve the question. Find its apple. Five lives to keep learning.
+Modes 320x568 font=1.5 scores=ModesUiState(classicBest=120, mdasBest=340, selectedDifficulty=EASY): Text overflows its actual allocation: Solve the question. Find its apple. Five lives to keep learning.; allocated=280 x 65, paragraphHeight=94.0, text=Solve the question. Find its apple. Five lives to keep learning.
+Modes 320x568 font=2.0 scores=ModesUiState(classicBest=null, mdasBest=null, selectedDifficulty=EASY): Text overflows its actual allocation: Wrap around the edges. Avoid your own body.; allocated=280 x 39, paragraphHeight=115.0, text=Wrap around the edges. Avoid your own body.
+Modes 320x568 font=2.0 scores=ModesUiState(classicBest=null, mdasBest=null, selectedDifficulty=EASY): Text overflows its actual allocation: Solve the question. Find its apple. Five lives to keep learning.; allocated=280 x 40, paragraphHeight=153.0, text=Solve the question. Find its apple. Five lives to keep learning.
+Modes 320x568 font=2.0 scores=ModesUiState(classicBest=120, mdasBest=340, selectedDifficulty=EASY): Text overflows its actual allocation: Wrap around the edges. Avoid your own body.; allocated=280 x 39, paragraphHeight=115.0, text=Wrap around the edges. Avoid your own body.
+Modes 320x568 font=2.0 scores=ModesUiState(classicBest=120, mdasBest=340, selectedDifficulty=EASY): Text overflows its actual allocation: Solve the question. Find its apple. Five lives to keep learning.; allocated=280 x 40, paragraphHeight=153.0, text=Solve the question. Find its apple. Five lives to keep learning.
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.feature.modes.ModesLayoutTest.boundedModesFitAllNineProfiles(ModesLayoutTest.kt:58)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

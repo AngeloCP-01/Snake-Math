@@ -24,12 +24,93 @@ import org.junit.Test
 
 class ModesLayoutTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
-    @Test fun smallPhone() = fits(320, 568, 1f)
-    @Test fun smallPhoneLargeText() = fits(320, 568, 1.5f)
-    @Test fun phone() = fits(390, 844, 1f)
-    @Test fun phoneLargeText() = fits(390, 844, 1.5f)
-    @Test fun tablet() = fits(1024, 768, 1f)
-    @Test fun tabletLargeText() = fits(1024, 768, 1.5f)
+    @Test fun boundedModesFitAllNineProfiles() {
+        val failures = mutableListOf<String>()
+        for ((width, height) in listOf(320 to 568, 390 to 844, 1024 to 768)) {
+            for (scale in listOf(1f, 1.5f, 2f)) for (scores in listOf(ModesUiState(), ModesUiState(120, 340))) {
+                rule.activity.setContent {
+                    CompositionLocalProvider(LocalDensity provides Density(1f, scale)) {
+                        Box(Modifier.requiredSize(width.dp, (height - 64).dp).testTag("bounded_viewport")
+                            .consumeWindowInsets(WindowInsets.safeDrawing)) {
+                            SnakeMathTheme { ModesScreen(scores, {}, {}, {}) }
+                        }
+                    }
+                }
+                val viewport = rule.onNodeWithTag("bounded_viewport").getUnclippedBoundsInRoot()
+                rule.onAllNodes(SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsActions.ScrollBy)).assertCountEquals(0)
+                for (label in listOf("CLASSIC", "MDAS")) {
+                    val node = rule.onNodeWithText(label)
+                    node.assertWidthIsEqualTo(224.dp).assertHeightIsEqualTo(56.dp)
+                    assertFullyContained(node, viewport)
+                }
+                for (name in listOf("Back to Home", "About Classic Apple", "About MDAS Learning")) {
+                    val icon = rule.onNodeWithContentDescription(name)
+                    icon.assertWidthIsEqualTo(48.dp).assertHeightIsEqualTo(48.dp)
+                    assertFullyContained(icon, viewport)
+                }
+                if (width < 840) assertSeparatedAbove(rule.onNodeWithText("CLASSIC").getUnclippedBoundsInRoot(),
+                    rule.onNodeWithText("MDAS LEARNING").getUnclippedBoundsInRoot())
+                val classic = rule.onNodeWithText("CLASSIC").getUnclippedBoundsInRoot()
+                val mdas = rule.onNodeWithText("MDAS").getUnclippedBoundsInRoot()
+                assertDisjoint(classic, mdas)
+                for ((title, label, action, info, score) in listOf(
+                    CardFixture("CLASSIC APPLE", "Classic best", "CLASSIC", "About Classic Apple", scores.classicBest),
+                    CardFixture("MDAS LEARNING", "MDAS best", "MDAS", "About MDAS Learning", scores.mdasBest))) {
+                    val scoreNode = rule.onNodeWithContentDescription("$label, ${score ?: "unavailable"}")
+                    val scoreBounds = scoreNode.getUnclippedBoundsInRoot()
+                    val infoBounds = rule.onNodeWithContentDescription(info).getUnclippedBoundsInRoot()
+                    val titleBounds = rule.onNodeWithText(title).getUnclippedBoundsInRoot()
+                    val actionBounds = rule.onNodeWithText(action).getUnclippedBoundsInRoot()
+                    assertDisjoint(scoreBounds, infoBounds)
+                    assertSeparatedAbove(titleBounds, scoreBounds)
+                    assertSeparatedAbove(titleBounds, infoBounds)
+                    assertSeparatedAbove(scoreBounds, actionBounds)
+                    assertSeparatedAbove(infoBounds, actionBounds)
+                }
+                val texts = rule.onAllNodes(SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
+                repeat(texts.fetchSemanticsNodes().size) {
+                    try { assertFullyContained(texts[it], viewport); assertTextFits(texts[it]) }
+                    catch (failure: AssertionError) {
+                        val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+                        texts[it].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult) { it(layouts) }
+                        failures += "Modes ${width}x$height font=$scale scores=$scores: ${failure.message}; " +
+                            layouts.joinToString { "allocated=${it.size}, paragraphHeight=${it.multiParagraph.height}, text=${it.layoutInput.text}" }
+                    }
+                }
+            }
+        }
+        org.junit.Assert.assertTrue(failures.joinToString("\n"), failures.isEmpty())
+    }
+
+    private fun assertDisjoint(a: androidx.compose.ui.unit.DpRect, b: androidx.compose.ui.unit.DpRect) {
+        org.junit.Assert.assertTrue("Sibling bounds overlap: $a / $b",
+            a.right <= b.left + .5.dp || b.right <= a.left + .5.dp ||
+                a.bottom <= b.top + .5.dp || b.bottom <= a.top + .5.dp)
+    }
+
+    private data class CardFixture(val title: String, val label: String, val action: String,
+        val info: String, val score: Int?)
+    @Test fun informationContentFitsEveryProfileWithoutScrolling() {
+        for ((width, height) in listOf(320 to 568, 390 to 844, 1024 to 768)) {
+            for (scale in listOf(1f, 1.5f, 2f)) for (mdas in listOf(false, true)) {
+                rule.activity.setContent {
+                    CompositionLocalProvider(LocalDensity provides Density(1f, scale)) {
+                        Box(Modifier.requiredSize(width.dp, (height - 64).dp).testTag("dialog_viewport")
+                            .consumeWindowInsets(WindowInsets.safeDrawing).padding(16.dp)) {
+                            SnakeMathTheme { ModeInformationContent(mdas, {}, Modifier.widthIn(max = 480.dp).fillMaxWidth()) }
+                        }
+                    }
+                }
+                val viewport = rule.onNodeWithTag("dialog_viewport").getUnclippedBoundsInRoot()
+                rule.onAllNodes(SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsActions.ScrollBy)).assertCountEquals(0)
+                rule.onNodeWithText("CLOSE").assertWidthIsEqualTo(224.dp).assertHeightIsEqualTo(56.dp)
+                val texts = rule.onAllNodes(SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
+                repeat(texts.fetchSemanticsNodes().size) {
+                    assertFullyContained(texts[it], viewport); assertTextFits(texts[it])
+                }
+            }
+        }
+    }
 
     @Test fun placeholdersFitAllSizeAndFontProfiles() {
         for ((width, height) in listOf(320 to 568, 390 to 844, 1024 to 768)) {
@@ -57,29 +138,4 @@ class ModesLayoutTest {
         }
     }
 
-    private fun fits(width: Int, height: Int, scale: Float) {
-        rule.activity.setContent {
-            CompositionLocalProvider(LocalDensity provides Density(1f, scale)) {
-                // Subtract the same 64dp safe-area allowance once, as T-004 does.
-                Box(Modifier.requiredSize(width.dp, (height - 64).dp).testTag("modes_viewport")
-                    .consumeWindowInsets(WindowInsets.safeDrawing)) {
-                    SnakeMathTheme { ModesScreen(ModesUiState(120, 340), {}, {}, {}, {}) }
-                }
-            }
-        }
-        val viewport = rule.onNodeWithTag("modes_viewport").getUnclippedBoundsInRoot()
-        for (label in listOf("PLAY CLASSIC", "Easy", "Medium", "Hard", "PLAY MDAS", "Back to Home")) {
-            val node = rule.onNodeWithText(label).performScrollTo()
-            assertFullyContained(node, viewport)
-            node.assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
-        }
-        val texts = rule.onAllNodes(hasText("", substring = true), useUnmergedTree = true)
-        repeat(texts.fetchSemanticsNodes().size) { assertTextFits(texts[it]) }
-        assertSeparatedAbove(rule.onNodeWithText("Easy").getUnclippedBoundsInRoot(),
-            rule.onNodeWithText("Medium").getUnclippedBoundsInRoot())
-        assertSeparatedAbove(rule.onNodeWithText("Medium").getUnclippedBoundsInRoot(),
-            rule.onNodeWithText("Hard").getUnclippedBoundsInRoot())
-        assertSeparatedAbove(rule.onNodeWithText("Hard").getUnclippedBoundsInRoot(),
-            rule.onNodeWithText("PLAY MDAS").getUnclippedBoundsInRoot())
-    }
 }

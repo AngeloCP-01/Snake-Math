@@ -6,6 +6,11 @@ import androidx.compose.ui.unit.dp
 
 @Immutable
 data class SnakeMathDimens(
+    val entryPrimaryWidth: Dp = 224.dp,
+    val entryPrimaryHeight: Dp = 56.dp,
+    val entryChoiceWidth: Dp = 224.dp,
+    val entryChoiceHeight: Dp = 48.dp,
+    val entryBackSize: Dp = 48.dp,
     val gutter: Dp = 16.dp,
     val gap: Dp = 16.dp,
     val smallGap: Dp = 8.dp,

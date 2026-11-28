@@ -1,0 +1,30 @@
+[
+    {
+        "case":  "difficulty-hard",
+        "oldPid":  "16871",
+        "newPid":  "17721",
+        "task":  "261",
+        "launch":  "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.acp.snakemath/.app.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.acp.snakemath/.app.MainActivity\nTotalTime: 3603\nWaitTime: 3608\nComplete"
+    },
+    {
+        "case":  "modes-hard",
+        "oldPid":  "17721",
+        "newPid":  "18250",
+        "task":  "261",
+        "launch":  "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.acp.snakemath/.app.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.acp.snakemath/.app.MainActivity\nTotalTime: 3202\nWaitTime: 3207\nComplete"
+    },
+    {
+        "case":  "classic-from-hard",
+        "oldPid":  "18250",
+        "newPid":  "18847",
+        "task":  "261",
+        "launch":  "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.acp.snakemath/.app.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.acp.snakemath/.app.MainActivity\nTotalTime: 3464\nWaitTime: 3468\nComplete"
+    },
+    {
+        "case":  "mdas-hard",
+        "oldPid":  "18847",
+        "newPid":  "19452",
+        "task":  "261",
+        "launch":  "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.acp.snakemath/.app.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.acp.snakemath/.app.MainActivity\nTotalTime: 3545\nWaitTime: 3556\nComplete"
+    }
+]
