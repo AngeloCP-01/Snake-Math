@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="52" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-28T10:10:58" hostname="localhost">
+  <testsuite name="com.acp.snakemath.app.MainActivityTest" tests="1" failures="0" errors="0" skipped="0" time="4.693" timestamp="2026-11-28T10:10:58" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="launcherDisplaysHome" classname="com.acp.snakemath.app.MainActivityTest" time="4.693" />
+  </testsuite>
+  <testsuite name="com.acp.snakemath.app.navigation.ModeEntryNavigationTest" tests="10" failures="0" errors="0" skipped="0" time="38.726" timestamp="2026-11-28T10:10:58" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="departedEntryCallbacksCannotAffectNewerScreens" classname="com.acp.snakemath.app.navigation.ModeEntryNavigationTest" time="4.835" />
+    <testcase name="repeatedMixedReturnsKeepFirstTargetAndOriginalHome" classname="com.acp.snakemath.app.navigation.ModeEntryNavigationTest" time="4.375" />
+    <testcase name="classicAndEveryMdasLevelCarryExactConfiguration" classname="com.acp.snakemath.app.navigation.ModeEntryNavigationTest" time="6.643" />
+    <testcase name="classicReturnRetainsHardAndHomeDiscardsIt" classname="com.acp.snakemath.app.navigation.ModeEntryNavigationTest" time="5.563" />
+    <testcase name="injectedValidGameWithoutDifficultyUsesActualHistory" classname="com.acp.snakemath.app.navigation.ModeEntryNavigationTest" time="3.231" />
+    <testcase name="invalidTypedRoutesReturnToOneModesEntry" classname="com.acp.snakemath.app.navigation.ModeEntryNavigationTest" time="2.950" />
+    <testcase name="sameTurnSelectionAndMixedStartsUseFirstActionAndLatestLevel" classname="com.acp.snakemath.app.navigation.ModeEntryNavigationTest" time="2.642" />
+    <testcase name="oldDifficultyCallbacksCannotChangeRestoredVisit" classname="com.acp.snakemath.app.navigation.ModeEntryNavigationTest" time="3.005" />
+    <testcase name="orphanDifficultyRecoversOneModesAboveOriginalHome" classname="com.acp.snakemath.app.navigation.ModeEntryNavigationTest" time="2.470" />
+    <testcase name="systemBackTraversesBothFlowsAndRetainsLevel" classname="com.acp.snakemath.app.navigation.ModeEntryNavigationTest" time="3.012" />
+  </testsuite>
+  <testsuite name="com.acp.snakemath.app.navigation.NavigationRecreationTest" tests="5" failures="0" errors="0" skipped="0" time="14.754" timestamp="2026-11-28T10:10:58" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="difficultyHardSurvivesRecreation" classname="com.acp.snakemath.app.navigation.NavigationRecreationTest" time="2.855" />
+    <testcase name="modesHardSurvivesRecreation" classname="com.acp.snakemath.app.navigation.NavigationRecreationTest" time="2.891" />
+    <testcase name="classicAndUnderlyingHardSurviveRecreation" classname="com.acp.snakemath.app.navigation.NavigationRecreationTest" time="3.489" />
+    <testcase name="mdasHardAndUnderlyingSelectionSurviveRecreation" classname="com.acp.snakemath.app.navigation.NavigationRecreationTest" time="2.913" />
+    <testcase name="settingsSurvivesRecreation" classname="com.acp.snakemath.app.navigation.NavigationRecreationTest" time="2.606" />
+  </testsuite>
+  <testsuite name="com.acp.snakemath.app.navigation.SnakeMathNavigationTest" tests="8" failures="0" errors="0" skipped="0" time="20.563" timestamp="2026-11-28T10:10:58" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="staleSettingsActionCannotStackAfterModes" classname="com.acp.snakemath.app.navigation.SnakeMathNavigationTest" time="2.237" />
+    <testcase name="playOpensModesAndBackReturnsHome" classname="com.acp.snakemath.app.navigation.SnakeMathNavigationTest" time="2.652" />
+    <testcase name="homeIsStartAndRapidActionsKeepOneTarget" classname="com.acp.snakemath.app.navigation.SnakeMathNavigationTest" time="3.343" />
+    <testcase name="repeatedModesBackRetainsHome" classname="com.acp.snakemath.app.navigation.SnakeMathNavigationTest" time="2.486" />
+    <testcase name="staleModesBackCannotPopSettings" classname="com.acp.snakemath.app.navigation.SnakeMathNavigationTest" time="2.907" />
+    <testcase name="settingsOpensSettingsAndSystemBackReturnsHome" classname="com.acp.snakemath.app.navigation.SnakeMathNavigationTest" time="2.380" />
+    <testcase name="stalePlayActionCannotStackAfterSettings" classname="com.acp.snakemath.app.navigation.SnakeMathNavigationTest" time="2.041" />
+    <testcase name="repeatedSettingsBackRetainsHome" classname="com.acp.snakemath.app.navigation.SnakeMathNavigationTest" time="2.517" />
+  </testsuite>
+  <testsuite name="com.acp.snakemath.core.ui.components.EntryControlsTest" tests="3" failures="0" errors="0" skipped="0" time="8.579" timestamp="2026-11-28T10:10:58" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="fixedBoundsAndReadableLabelsAcrossProfiles" classname="com.acp.snakemath.core.ui.components.EntryControlsTest" time="4.166" />
+    <testcase name="backIsNamed48dpAndDispatchesOnce" classname="com.acp.snakemath.core.ui.components.EntryControlsTest" time="1.993" />
+    <testcase name="keyboardFocusIsVisibleInsideStableBounds" classname="com.acp.snakemath.core.ui.components.EntryControlsTest" time="2.420" />
+  </testsuite>
+  <testsuite name="com.acp.snakemath.core.ui.components.HomeComponentsTest" tests="3" failures="0" errors="0" skipped="0" time="6.124" timestamp="2026-11-28T10:10:58" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="scorePanelKeepsTrophyBesideBothModeValues" classname="com.acp.snakemath.core.ui.components.HomeComponentsTest" time="2.007" />
+    <testcase name="settingsHasMinimumWidthAndVisibleCreamIcon" classname="com.acp.snakemath.core.ui.components.HomeComponentsTest" time="2.086" />
+    <testcase name="playHasVisibleTopGloss" classname="com.acp.snakemath.core.ui.components.HomeComponentsTest" time="2.031" />
+  </testsuite>
+  <testsuite name="com.acp.snakemath.core.ui.components.HomeLogoTest" tests="1" failures="0" errors="0" skipped="0" time="1.959" timestamp="2026-11-28T10:10:58" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="titleRowsHaveCompactBaselineSpacing" classname="com.acp.snakemath.core.ui.components.HomeLogoTest" time="1.959" />
+  </testsuite>
+  <testsuite name="com.acp.snakemath.feature.difficulty.DifficultyLayoutTest" tests="1" failures="0" errors="0" skipped="0" time="21.854" timestamp="2026-11-28T10:10:58" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="allLevelsFitAllNineProfilesWithoutScrolling" classname="com.acp.snakemath.feature.difficulty.DifficultyLayoutTest" time="21.854" />
+  </testsuite>
+  <testsuite name="com.acp.snakemath.feature.difficulty.DifficultyScreenTest" tests="1" failures="0" errors="0" skipped="0" time="2.264" timestamp="2026-11-28T10:10:58" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="selectionIsExclusiveAndDoesNotStart" classname="com.acp.snakemath.feature.difficulty.DifficultyScreenTest" time="2.264" />
+  </testsuite>
+  <testsuite name="com.acp.snakemath.feature.home.HomeFitAssertionsTest" tests="3" failures="0" errors="0" skipped="0" time="6.648" timestamp="2026-11-28T10:10:58" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="separationRejectsOverlappingSiblings" classname="com.acp.snakemath.feature.home.HomeFitAssertionsTest" time="2.274" />
+    <testcase name="containmentRejectsChildHiddenByClipping" classname="com.acp.snakemath.feature.home.HomeFitAssertionsTest" time="2.164" />
+    <testcase name="textCheckRejectsInternalOverflow" classname="com.acp.snakemath.feature.home.HomeFitAssertionsTest" time="2.210" />
+  </testsuite>
+  <testsuite name="com.acp.snakemath.feature.home.HomeScreenTest" tests="9" failures="0" errors="0" skipped="0" time="22.208" timestamp="2026-11-28T10:10:58" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="homeFitsReferencePhoneWithoutScrolling" classname="com.acp.snakemath.feature.home.HomeScreenTest" time="2.552" />
+    <testcase name="actionsDispatchSeparateCallbacks" classname="com.acp.snakemath.feature.home.HomeScreenTest" time="2.052" />
+    <testcase name="homeFitsSmallPhoneWithoutScrolling" classname="com.acp.snakemath.feature.home.HomeScreenTest" time="2.899" />
+    <testcase name="missingScoresAreUnavailable" classname="com.acp.snakemath.feature.home.HomeScreenTest" time="2.169" />
+    <testcase name="homeFitsSmallPhoneWithLargeTextWithoutScrolling" classname="com.acp.snakemath.feature.home.HomeScreenTest" time="2.575" />
+    <testcase name="homeFitsTabletWithLargeTextWithoutScrolling" classname="com.acp.snakemath.feature.home.HomeScreenTest" time="2.958" />
+    <testcase name="scoresRetainModeAssociation" classname="com.acp.snakemath.feature.home.HomeScreenTest" time="2.020" />
+    <testcase name="homeFitsTabletWithoutScrolling" classname="com.acp.snakemath.feature.home.HomeScreenTest" time="2.433" />
+    <testcase name="homeFitsReferencePhoneWithLargeTextWithoutScrolling" classname="com.acp.snakemath.feature.home.HomeScreenTest" time="2.550" />
+  </testsuite>
+  <testsuite name="com.acp.snakemath.feature.modes.ModesLayoutTest" tests="3" failures="0" errors="0" skipped="0" time="26.654" timestamp="2026-11-28T10:10:58" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="placeholdersFitAllSizeAndFontProfiles" classname="com.acp.snakemath.feature.modes.ModesLayoutTest" time="5.118" />
+    <testcase name="boundedModesFitAllNineProfiles" classname="com.acp.snakemath.feature.modes.ModesLayoutTest" time="15.919" />
+    <testcase name="informationContentFitsEveryProfileWithoutScrolling" classname="com.acp.snakemath.feature.modes.ModesLayoutTest" time="5.617" />
+  </testsuite>
+  <testsuite name="com.acp.snakemath.feature.modes.ModesScreenTest" tests="4" failures="0" errors="0" skipped="0" time="14.679" timestamp="2026-11-28T10:10:58" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="unavailableScoresAndIndependentActions" classname="com.acp.snakemath.feature.modes.ModesScreenTest" time="2.411" />
+    <testcase name="keyboardInformationReturnsInputFocusAfterBothDismissals" classname="com.acp.snakemath.feature.modes.ModesScreenTest" time="3.723" />
+    <testcase name="touchInformationKeepsFullCopyWithoutStarting" classname="com.acp.snakemath.feature.modes.ModesScreenTest" time="5.768" />
+    <testcase name="displaysIndependentScoresAndModeActions" classname="com.acp.snakemath.feature.modes.ModesScreenTest" time="2.777" />
+  </testsuite>
+</testsuites>

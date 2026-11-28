@@ -1,6 +1,6 @@
 # DD-010 MDAS entry difficulty selection
 
-**Decided by:** Dev, agreeing P-005 · **Date:** 2026-11-24 · **Status:** accepted
+**Decided by:** Dev, agreeing P-005 · **Date:** 2026-11-24 · **Status:** accepted; inline placement and Modes scrolling permission superseded by [DD-012](DD-012-bounded-entry-screen-direction.md) on 2026-11-28. Default/retention/age guidance remain accepted.
 **Satisfies:** [P-005 D2](../requirements/P-005-play-mode-gameplay-flow.md#d2-how-should-mdas-difficulty-fit-the-mode-selection-screen), planned [T-005](../requirements/T-005-play-mode-gameplay-flow.md) (separately approved by Dev on 2026-11-24; implementation remains Session B)
 
 ## Question

@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="6" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-11-28T06:46:34" hostname="localhost">
+  <testsuite name="com.acp.snakemath.feature.modes.ModesLayoutTest" tests="3" failures="0" errors="0" skipped="0" time="79.606" timestamp="2026-11-28T06:46:34" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="placeholdersFitAllSizeAndFontProfiles" classname="com.acp.snakemath.feature.modes.ModesLayoutTest" time="26.528" />
+    <testcase name="boundedModesFitAllNineProfiles" classname="com.acp.snakemath.feature.modes.ModesLayoutTest" time="30.114" />
+    <testcase name="informationContentFitsEveryProfileWithoutScrolling" classname="com.acp.snakemath.feature.modes.ModesLayoutTest" time="22.964" />
+  </testsuite>
+  <testsuite name="com.acp.snakemath.feature.modes.ModesScreenTest" tests="3" failures="1" errors="0" skipped="0" time="53.736" timestamp="2026-11-28T06:46:34" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="unavailableScoresAndIndependentActions" classname="com.acp.snakemath.feature.modes.ModesScreenTest" time="14.628" />
+    <testcase name="informationKeepsFullCopyWithoutStartingAndRestoresFocus" classname="com.acp.snakemath.feature.modes.ModesScreenTest" time="27.954">
+      <failure>java.lang.AssertionError: Failed to assert the following: (Focused = 'true')
+Semantics of the node:
+Node #289 at (l=839.0, t=910.0, r=1007.0, b=1078.0)px
+ContentDescription = '[About Classic Apple]'
+Focused = 'false'
+Role = 'Button'
+Actions = [OnClick, RequestFocus]
+MergeDescendants = 'true'
+Has 3 siblings
+Selector used: (ContentDescription = 'About Classic Apple' (ignoreCase: false))
+
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:264)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:254)
+	at androidx.compose.ui.test.AssertionsKt.assertIsFocused(Assertions.kt:117)
+	at com.acp.snakemath.feature.modes.ModesScreenTest.informationKeepsFullCopyWithoutStartingAndRestoresFocus(ModesScreenTest.kt:56)
+</failure>
+    </testcase>
+    <testcase name="displaysIndependentScoresAndModeActions" classname="com.acp.snakemath.feature.modes.ModesScreenTest" time="11.154" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="2" errors="0" skipped="0" time="0.000" timestamp="2026-11-28T06:10:58" hostname="localhost">
+  <testsuite name="com.acp.snakemath.core.ui.components.EntryControlsTest" tests="2" failures="2" errors="0" skipped="0" time="12.710" timestamp="2026-11-28T06:10:58" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="fixedBoundsAndReadableLabelsAcrossProfiles" classname="com.acp.snakemath.core.ui.components.EntryControlsTest" time="9.156">
+      <failure>java.lang.AssertionError: Actual width is 296.0.dp, expected 224.0.dp (tolerance: 0.5.dp)
+	at androidx.compose.ui.test.BoundsAssertionsKt.assertIsEqualTo-cWfXhoU(BoundsAssertions.kt:322)
+	at androidx.compose.ui.test.BoundsAssertionsKt.assertIsEqualTo-cWfXhoU$default(BoundsAssertions.kt:319)
+	at androidx.compose.ui.test.BoundsAssertionsKt.assertWidthIsEqualTo_3ABfNKs$lambda$0(BoundsAssertions.kt:45)
+	at androidx.compose.ui.test.BoundsAssertionsKt$$ExternalSyntheticLambda11.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.ui.test.BoundsAssertionsKt.withUnclippedBoundsInRoot(BoundsAssertions.kt:266)
+	at androidx.compose.ui.test.BoundsAssertionsKt.assertWidthIsEqualTo-3ABfNKs(BoundsAssertions.kt:45)
+	at com.acp.snakemath.core.ui.components.EntryControlsTest.fixedBoundsAndReadableLabelsAcrossProfiles(EntryControlsTest.kt:33)
+</failure>
+    </testcase>
+    <testcase name="backIsNamed48dpAndDispatchesOnce" classname="com.acp.snakemath.core.ui.components.EntryControlsTest" time="3.554">
+      <failure>java.lang.AssertionError: Failed to retrieve bounds of the node.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Back to Home' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.BoundsAssertionsKt.withUnclippedBoundsInRoot(BoundsAssertions.kt:259)
+	at androidx.compose.ui.test.BoundsAssertionsKt.assertWidthIsEqualTo-3ABfNKs(BoundsAssertions.kt:45)
+	at com.acp.snakemath.core.ui.components.EntryControlsTest.backIsNamed48dpAndDispatchesOnce(EntryControlsTest.kt:48)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

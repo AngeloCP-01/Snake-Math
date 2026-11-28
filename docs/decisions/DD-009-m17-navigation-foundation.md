@@ -1,6 +1,6 @@
 # DD-009 M1.7 navigation foundation boundary
 
-**Decided by:** Dev, agreeing P-005 · **Date:** 2026-11-24 · **Status:** accepted
+**Decided by:** Dev, agreeing P-005 · **Date:** 2026-11-24 · **Status:** accepted; normal MDAS system Back now returns through Difficulty under [DD-013](DD-013-mdas-difficulty-back-path.md). Other boundary rules remain accepted.
 **Satisfies:** [P-005 D1](../requirements/P-005-play-mode-gameplay-flow.md#d1-what-counts-as-m17-before-gameplay-engines-exist), planned [T-005](../requirements/T-005-play-mode-gameplay-flow.md) (separately approved by Dev on 2026-11-24; implementation remains Session B)
 
 ## Question

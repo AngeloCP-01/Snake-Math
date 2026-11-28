@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="24" failures="4" errors="0" skipped="0" time="0.000" timestamp="2026-11-28T06:18:45" hostname="localhost">
+  <testsuite name="com.acp.snakemath.feature.difficulty.DifficultyLayoutTest" tests="1" failures="1" errors="0" skipped="0" time="5.217" timestamp="2026-11-28T06:18:45" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="allLevelsFitAllNineProfilesWithoutScrolling" classname="com.acp.snakemath.feature.difficulty.DifficultyLayoutTest" time="5.217">
+      <failure>java.lang.AssertionError: Failed to retrieve bounds of the node.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Easy' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.BoundsAssertionsKt.withUnclippedBoundsInRoot(BoundsAssertions.kt:259)
+	at androidx.compose.ui.test.BoundsAssertionsKt.assertWidthIsEqualTo-3ABfNKs(BoundsAssertions.kt:45)
+	at com.acp.snakemath.feature.difficulty.DifficultyLayoutTest.allLevelsFitAllNineProfilesWithoutScrolling(DifficultyLayoutTest.kt:39)
+</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.acp.snakemath.feature.difficulty.DifficultyScreenTest" tests="1" failures="1" errors="0" skipped="0" time="3.285" timestamp="2026-11-28T06:18:45" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="selectionIsExclusiveAndDoesNotStart" classname="com.acp.snakemath.feature.difficulty.DifficultyScreenTest" time="3.285">
+      <failure>java.lang.AssertionError: Failed to assert the following: (Selected = 'true')
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Easy' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:262)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:254)
+	at androidx.compose.ui.test.AssertionsKt.assertIsSelected(Assertions.kt:88)
+	at com.acp.snakemath.feature.difficulty.DifficultyScreenTest.selectionIsExclusiveAndDoesNotStart(DifficultyScreenTest.kt:24)
+</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.acp.snakemath.feature.home.HomeFitAssertionsTest" tests="3" failures="0" errors="0" skipped="0" time="9.413" timestamp="2026-11-28T06:18:45" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="separationRejectsOverlappingSiblings" classname="com.acp.snakemath.feature.home.HomeFitAssertionsTest" time="2.543" />
+    <testcase name="containmentRejectsChildHiddenByClipping" classname="com.acp.snakemath.feature.home.HomeFitAssertionsTest" time="3.475" />
+    <testcase name="textCheckRejectsInternalOverflow" classname="com.acp.snakemath.feature.home.HomeFitAssertionsTest" time="3.395" />
+  </testsuite>
+  <testsuite name="com.acp.snakemath.feature.home.HomeScreenTest" tests="9" failures="0" errors="0" skipped="0" time="23.474" timestamp="2026-11-28T06:18:45" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="homeFitsReferencePhoneWithoutScrolling" classname="com.acp.snakemath.feature.home.HomeScreenTest" time="3.667" />
+    <testcase name="actionsDispatchSeparateCallbacks" classname="com.acp.snakemath.feature.home.HomeScreenTest" time="2.455" />
+    <testcase name="homeFitsSmallPhoneWithoutScrolling" classname="com.acp.snakemath.feature.home.HomeScreenTest" time="2.655" />
+    <testcase name="missingScoresAreUnavailable" classname="com.acp.snakemath.feature.home.HomeScreenTest" time="1.802" />
+    <testcase name="homeFitsSmallPhoneWithLargeTextWithoutScrolling" classname="com.acp.snakemath.feature.home.HomeScreenTest" time="2.763" />
+    <testcase name="homeFitsTabletWithLargeTextWithoutScrolling" classname="com.acp.snakemath.feature.home.HomeScreenTest" time="2.696" />
+    <testcase name="scoresRetainModeAssociation" classname="com.acp.snakemath.feature.home.HomeScreenTest" time="2.036" />
+    <testcase name="homeFitsTabletWithoutScrolling" classname="com.acp.snakemath.feature.home.HomeScreenTest" time="2.568" />
+    <testcase name="homeFitsReferencePhoneWithLargeTextWithoutScrolling" classname="com.acp.snakemath.feature.home.HomeScreenTest" time="2.832" />
+  </testsuite>
+  <testsuite name="com.acp.snakemath.feature.modes.ModesLayoutTest" tests="8" failures="1" errors="0" skipped="0" time="27.375" timestamp="2026-11-28T06:18:45" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="smallPhoneLargeText" classname="com.acp.snakemath.feature.modes.ModesLayoutTest" time="3.453" />
+    <testcase name="placeholdersFitAllSizeAndFontProfiles" classname="com.acp.snakemath.feature.modes.ModesLayoutTest" time="4.906" />
+    <testcase name="tablet" classname="com.acp.snakemath.feature.modes.ModesLayoutTest" time="3.057" />
+    <testcase name="tabletLargeText" classname="com.acp.snakemath.feature.modes.ModesLayoutTest" time="3.170" />
+    <testcase name="boundedModesFitAllNineProfiles" classname="com.acp.snakemath.feature.modes.ModesLayoutTest" time="2.104">
+      <failure>java.lang.AssertionError: Failed to assert count of nodes.
+Reason: Did not expect any node but found '1' node that satisfies: (ScrollBy is defined)
+Node found:
+Node #1132 at (l=0.0, t=0.0, r=320.0, b=504.0)px
+IsTraversalGroup = 'true'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=790.0, reverseScrolling=false)'
+Actions = [ScrollBy, ScrollByOffset]
+Has 5 children, 1 sibling
+
+	at androidx.compose.ui.test.AssertionsKt.assertCountEquals(Assertions.kt:282)
+	at com.acp.snakemath.feature.modes.ModesLayoutTest.boundedModesFitAllNineProfiles(ModesLayoutTest.kt:39)
+</failure>
+    </testcase>
+    <testcase name="phone" classname="com.acp.snakemath.feature.modes.ModesLayoutTest" time="3.541" />
+    <testcase name="phoneLargeText" classname="com.acp.snakemath.feature.modes.ModesLayoutTest" time="3.505" />
+    <testcase name="smallPhone" classname="com.acp.snakemath.feature.modes.ModesLayoutTest" time="3.639" />
+  </testsuite>
+  <testsuite name="com.acp.snakemath.feature.modes.ModesScreenTest" tests="2" failures="1" errors="0" skipped="0" time="4.827" timestamp="2026-11-28T06:18:45" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="unavailableScoresAndSelectionDoNotStartGame" classname="com.acp.snakemath.feature.modes.ModesScreenTest" time="2.626" />
+    <testcase name="displaysIndependentScoresAndModeActions" classname="com.acp.snakemath.feature.modes.ModesScreenTest" time="2.201">
+      <failure>java.lang.AssertionError: Failed to assert the following: (OnClick is defined)
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'CLASSIC' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:262)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:254)
+	at androidx.compose.ui.test.AssertionsKt.assertHasClickAction(Assertions.kt:235)
+	at com.acp.snakemath.feature.modes.ModesScreenTest.displaysIndependentScoresAndModeActions(ModesScreenTest.kt:23)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

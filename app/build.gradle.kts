@@ -31,6 +31,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.lifecycle.runtime.compose)
     testImplementation(libs.junit)
     implementation(libs.navigation.compose)
     implementation(libs.serialization.json)

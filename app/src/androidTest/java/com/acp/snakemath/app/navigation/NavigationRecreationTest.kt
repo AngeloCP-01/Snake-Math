@@ -9,27 +9,44 @@ import org.junit.Test
 
 class NavigationRecreationTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
-    private fun click(label: String) { rule.onNodeWithText(label).performScrollTo().performClick() }
+    private fun node(label: String) = rule.onNode(hasText(label) or hasContentDescription(label))
+    private fun click(label: String) { val n = node(label); if (!n.isDisplayed()) n.performScrollTo(); n.performClick() }
+    private fun action(label: String) = node(label).fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
+    private fun back() = rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
 
-    private fun recreateFrom(start: String?) {
-        rule.onNodeWithText("PLAY").performClick(); click("Hard")
-        val staleBack = rule.onNodeWithText("Back to Home").performScrollTo().fetchSemanticsNode()
-            .config[SemanticsActions.OnClick].action!!
-        if (start != null) click(start)
+    private fun recreateFrom(destination: String) {
+        click("PLAY")
+        val staleModesBack = action("Back to Home")
+        click("MDAS"); click("Hard")
+        val staleHard = action("Easy")
+        val stalePlay = action("PLAY")
+        val staleDiffBack = action("Back to modes")
+        when (destination) {
+            "Modes" -> click("Back to modes")
+            "Classic" -> { click("Back to modes"); click("CLASSIC") }
+            "MDAS" -> click("PLAY")
+        }
         rule.activityRule.scenario.recreate()
         rule.waitForIdle()
-        rule.runOnIdle { staleBack() }
-        if (start != null) {
-            rule.onNodeWithText("Gameplay is not available yet.").assertIsDisplayed()
-            rule.onNodeWithText(if (start == "PLAY CLASSIC") "CLASSIC APPLE" else "MDAS LEARNING").assertExists()
-            if (start == "PLAY MDAS") rule.onNodeWithText("Hard").assertExists()
-            click("Back to modes")
+        rule.runOnIdle { staleModesBack(); staleHard(); stalePlay(); staleDiffBack() }
+        when (destination) {
+            "Classic" -> {
+                rule.onNodeWithText("CLASSIC APPLE").assertExists()
+                click("Back to modes"); click("MDAS")
+            }
+            "MDAS" -> {
+                rule.onNodeWithText("Gameplay is not available yet.").assertIsDisplayed()
+                rule.onNodeWithText("Hard").assertExists()
+                back()
+            }
+            "Modes" -> { rule.onNodeWithText("Modes").assertIsDisplayed(); click("MDAS") }
         }
         rule.onNodeWithText("Hard").assertIsSelected()
     }
-    @Test fun modesHardSurvivesRecreation() = recreateFrom(null)
-    @Test fun classicAndUnderlyingHardSurviveRecreation() = recreateFrom("PLAY CLASSIC")
-    @Test fun mdasHardAndUnderlyingSelectionSurviveRecreation() = recreateFrom("PLAY MDAS")
+    @Test fun modesHardSurvivesRecreation() = recreateFrom("Modes")
+    @Test fun difficultyHardSurvivesRecreation() = recreateFrom("Difficulty")
+    @Test fun classicAndUnderlyingHardSurviveRecreation() = recreateFrom("Classic")
+    @Test fun mdasHardAndUnderlyingSelectionSurviveRecreation() = recreateFrom("MDAS")
     @Test fun settingsSurvivesRecreation() {
         rule.onNodeWithText("Settings").performClick()
         rule.activityRule.scenario.recreate()

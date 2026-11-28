@@ -1,16 +1,18 @@
 # Snake & Math
 
-T-005 adds Home → PLAY → Modes with inline MDAS difficulty and an explicitly
-non-playable destination. Gameplay engines and persisted best scores are still future
-work. See the [T-005 verification record](docs/verification/T-005/README.md) and
-[worklog](docs/worklog/T-005-2026-11-24.md) for actual native coverage and remaining checks.
+T-006 replaces the entry layout with bounded Modes and a separate MDAS Difficulty
+screen. CLASSIC opens its non-playable destination directly; MDAS opens difficulty
+selection before PLAY. Both mode actions use the same fixed dimensions on phone and
+tablet. Full mode explanations open in information dialogs. See the
+[T-006 verification record](docs/verification/T-006/README.md) for actual coverage;
+API 34 automation passed; broader/manual acceptance remains partial. Gameplay and persisted bests remain future work.
 
 Native Android Snake game project using Kotlin and Jetpack Compose. The T-004
 foundation hosts a responsive, non-scrolling Home with bundled fonts/artwork,
 separate Classic/MDAS best-score labels and a tighter two-line title. PLAY and
 Settings open temporary destinations with Back to Home. Production scores show
-unavailable values until persistence is implemented. Engines, gameplay, mode
-selection and operational settings remain later work.
+unavailable values until persistence is implemented. Engines, gameplay and
+operational settings remain later work.
 
 Progress and verification evidence live in [the task tracker](docs/task-tracker.md)
 and [T-004](docs/requirements/T-004-theme-navigation-home.md). See its
@@ -19,7 +21,9 @@ outstanding device/Studio coverage.
 
 [P-005](docs/requirements/P-005-play-mode-gameplay-flow.md) was agreed by Dev on
 2026-11-24 for the M1.7 navigation foundation. [T-005](docs/requirements/T-005-play-mode-gameplay-flow.md)
-was separately approved on 2026-11-24 for `sol-medium`; implementation remains a later Session B.
+was separately approved on 2026-11-24 for `sol-medium` and merged in PR #4.
+[T-006](docs/requirements/T-006-bounded-mode-difficulty-flow.md) was approved on
+2026-11-28, with its information-dialog fit revision approved during implementation.
 
 For contributor placement and ownership, see the canonical [package map](docs/architecture.md#4-package-structure-and-construction).
 Planned directories appear when approved work adds their first useful source file.

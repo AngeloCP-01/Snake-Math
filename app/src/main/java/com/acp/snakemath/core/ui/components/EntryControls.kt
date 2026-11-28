@@ -1,0 +1,81 @@
+package com.acp.snakemath.core.ui.components
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.unit.dp
+import com.acp.snakemath.core.ui.theme.SnakeMathTheme
+
+@Composable
+fun EntryPrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = SnakeMathTheme.colors
+    val dims = SnakeMathTheme.dimens
+    val interactions = remember { MutableInteractionSource() }
+    val pressed by interactions.collectIsPressedAsState()
+    val focused by interactions.collectIsFocusedAsState()
+    Box(modifier.size(dims.entryPrimaryWidth, dims.entryPrimaryHeight)
+        .background(colors.lip, CircleShape)
+        .clickable(interactions, indication = null, role = Role.Button, onClick = onClick)
+        .then(if (focused) Modifier.border(dims.border, colors.cream, CircleShape) else Modifier),
+        contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxSize().padding(top = if (pressed) 4.dp else 0.dp,
+            bottom = if (pressed) 2.dp else 6.dp)
+            .background(Brush.verticalGradient(listOf(colors.primaryTop, colors.primaryMiddle, colors.primaryBottom)), CircleShape))
+        // The raised face is decoration; the label uses the full stable hit bounds.
+        BasicText(text, style = SnakeMathTheme.typography.entryAction.copy(color = colors.onPrimary))
+    }
+}
+
+@Composable
+fun EntryBackButton(contentDescription: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = SnakeMathTheme.colors
+    Box(modifier.size(SnakeMathTheme.dimens.entryBackSize)
+        .background(colors.panel, CircleShape).border(2.dp, colors.border, CircleShape)
+        .semantics { this.contentDescription = contentDescription }
+        .clickable(role = Role.Button, onClick = onClick), contentAlignment = Alignment.Center) {
+        Canvas(Modifier.size(24.dp)) {
+            val arrow = Path().apply {
+                moveTo(size.width * .8f, size.height * .43f)
+                lineTo(size.width * .35f, size.height * .43f)
+                lineTo(size.width * .58f, size.height * .2f)
+                lineTo(size.width * .48f, size.height * .1f)
+                lineTo(size.width * .08f, size.height * .5f)
+                lineTo(size.width * .48f, size.height * .9f)
+                lineTo(size.width * .58f, size.height * .8f)
+                lineTo(size.width * .35f, size.height * .57f)
+                lineTo(size.width * .8f, size.height * .57f)
+                close()
+            }
+            drawPath(arrow, colors.cream)
+        }
+    }
+}
+
+@Composable
+fun EntryInfoButton(contentDescription: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = SnakeMathTheme.colors
+    Box(modifier.size(SnakeMathTheme.dimens.entryBackSize)
+        .semantics { this.contentDescription = contentDescription }
+        .clickable(role = Role.Button, onClick = onClick), contentAlignment = Alignment.Center) {
+        Canvas(Modifier.size(24.dp)) {
+            drawCircle(colors.cream, style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx()))
+            drawCircle(colors.cream, radius = 1.5.dp.toPx(), center = Offset(size.width / 2, size.height * .3f))
+            drawLine(colors.cream, Offset(size.width / 2, size.height * .45f),
+                Offset(size.width / 2, size.height * .75f), strokeWidth = 2.dp.toPx())
+        }
+    }
+}

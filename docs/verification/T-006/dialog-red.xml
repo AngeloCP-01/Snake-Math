@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="3" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-11-28T06:32:08" hostname="localhost">
+  <testsuite name="com.acp.snakemath.feature.modes.ModesScreenTest" tests="3" failures="1" errors="0" skipped="0" time="25.042" timestamp="2026-11-28T06:32:08" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="unavailableScoresAndIndependentActions" classname="com.acp.snakemath.feature.modes.ModesScreenTest" time="13.724" />
+    <testcase name="informationKeepsFullCopyWithoutStartingAndRestoresFocus" classname="com.acp.snakemath.feature.modes.ModesScreenTest" time="6.479">
+      <failure>java.lang.AssertionError: Failed: assertDoesNotExist.
+Reason: Did not expect any node but found '1' node that satisfies: (Text + InputText + EditableText contains 'Wrap around the edges. Avoid your own body.' (ignoreCase: false))
+Node found:
+Node #108 at (l=85.0, t=899.0, r=1356.0, b=980.0)px
+Text = '[Wrap around the edges. Avoid your own body.]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Has 3 siblings
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertDoesNotExist(SemanticsNodeInteraction.kt:101)
+	at com.acp.snakemath.feature.modes.ModesScreenTest.informationKeepsFullCopyWithoutStartingAndRestoresFocus(ModesScreenTest.kt:51)
+</failure>
+    </testcase>
+    <testcase name="displaysIndependentScoresAndModeActions" classname="com.acp.snakemath.feature.modes.ModesScreenTest" time="4.839" />
+  </testsuite>
+</testsuites>

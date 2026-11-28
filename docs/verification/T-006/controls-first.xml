@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-11-28T06:13:12" hostname="localhost">
+  <testsuite name="com.acp.snakemath.core.ui.components.EntryControlsTest" tests="2" failures="1" errors="0" skipped="0" time="9.531" timestamp="2026-11-28T06:13:12" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="fixedBoundsAndReadableLabelsAcrossProfiles" classname="com.acp.snakemath.core.ui.components.EntryControlsTest" time="6.881">
+      <failure>java.lang.AssertionError: Text overflows its actual allocation: CLASSIC
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at com.acp.snakemath.feature.home.HomeFitAssertionsKt.assertTextFits(HomeFitAssertions.kt:39)
+	at com.acp.snakemath.core.ui.components.EntryControlsTest.fixedBoundsAndReadableLabelsAcrossProfiles(EntryControlsTest.kt:34)
+</failure>
+    </testcase>
+    <testcase name="backIsNamed48dpAndDispatchesOnce" classname="com.acp.snakemath.core.ui.components.EntryControlsTest" time="2.650" />
+  </testsuite>
+</testsuites>

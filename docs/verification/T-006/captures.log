@@ -1,0 +1,16 @@
+Capturing 390x844-font-1
+python.exe : Traceback (most recent call last):
+At line:2 char:129
++ ... -debug.apk; & 'C:/Users/ThinkPad/.pyenv/pyenv-win/versions/3.12.7/pyt ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-006\capture_native.py", line 80, in <module>
+    capture(f'{name}-difficulty-medium', 'Ages 8\u20139 \u00b7 Addition, subtraction, multiplication and exact
+division')
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-006\capture_native.py", line 48, in capture
+    node_for(label)
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-006\capture_native.py", line 38, in node_for
+    raise RuntimeError(f'Content not ready: {label}')
+RuntimeError: Content not ready: Ages 8�9 � Addition, subtraction, multiplication and exact division

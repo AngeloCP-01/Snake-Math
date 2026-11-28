@@ -21,6 +21,7 @@ private fun displayStyle(size: Int, height: Int) = TextStyle(
 
 @Immutable
 data class SnakeMathTypography(
+    val entryAction: TextStyle = displayStyle(20, 24),
     val logo: TextStyle = displayStyle(64, 60),
     val button: TextStyle = displayStyle(38, 40),
     val number: TextStyle = displayStyle(34, 36),
