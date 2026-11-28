@@ -9,7 +9,8 @@ distinguishes native evidence from unperformed device/Studio/TalkBack checks.
 ## Final result
 
 **Publication verification (2026-11-28):** Dev approved the native appearance and
-authorized commit, push and a PR against `main`. An isolated export of the staged PR
+authorized commit, push and a PR against `main`. Implementation [6c074ed](https://github.com/AngeloCP-01/Snake-Math/commit/6c074ed17b9f30ee454d77a723a2d98049a46fd4)
+is pushed in [PR #5](https://github.com/AngeloCP-01/Snake-Math/pull/5); merge remains with Dev. An isolated export of the staged PR
 tree, excluding the unrelated local toolchain files, passed app/test assembly,
 **6 JVM tests, all 52 native tests and lint (0 errors / 19 warnings)**. See the
 [fresh build log](pr-verification/build.log), [native results](pr-verification/native-suite.xml)

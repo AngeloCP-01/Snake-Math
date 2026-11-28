@@ -1,6 +1,6 @@
 # ISS-008 Entry actions lack visible keyboard focus
 
-**Found by:** Final read-only T-006 reviewer · **Date:** 2026-11-28 · **Status:** corrected in the uncommitted T-006 working tree; native pixel/geometry regression and final 52-test suite passed
+**Found by:** Final read-only T-006 reviewer · **Date:** 2026-11-28 · **Status:** fixed in [6c074ed](https://github.com/AngeloCP-01/Snake-Math/commit/6c074ed17b9f30ee454d77a723a2d98049a46fd4), [PR #5](https://github.com/AngeloCP-01/Snake-Math/pull/5); native pixel/geometry regression and final 52-test suite passed
 
 ## Symptom
 
