@@ -49,6 +49,9 @@ gesture or lifecycle acceptance is claimed. Inherited ISS-006/ISS-009 remain ope
 
 ## Publication status
 
-Final review and verification are complete. Commit/push/PR are authorized by
-Dev's request and follow this verification; the tracker/worklog record the
-actual publication result when available. No merge is performed.
+Final review and verification are complete. Implementation commit
+[`fba991e`](https://github.com/AngeloCP-01/Snake-Math/commit/fba991e) is pushed on
+`feature/m2-classic-engine`. [PR #6](https://github.com/AngeloCP-01/Snake-Math/pull/6)
+is open against `main`, following Dev's authorization. This publication-status
+update changes records only; the verified engine/test source remains unchanged.
+Merge remains with Dev.
