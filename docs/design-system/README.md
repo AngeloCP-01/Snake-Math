@@ -199,7 +199,7 @@ Use [smooth-joins-v3.md](../assets/game/path-snake/smooth-joins-v3.md) as the re
   - "+10 · Correct answer!"
   - "Not quite · the answer was N"
   - "You bumped into your tail." (Classic game over; MDAS body crossings need no collision feedback)
-  - "A fresh patch for your next apples." (a Classic-only fairness pose reset; MDAS never resets because of body coverage)
+  - The historical "A fresh patch for your next apples." pose-reset message is retired for native gameplay under [DD-015](../decisions/DD-015-classic-spawning-without-relocation.md); spawning keeps the snake in place.
 
 ### Background
 - A radial glow (`forest-800` center → `forest-900` → `forest-950` edges).
@@ -224,8 +224,8 @@ The [historical browser behavior notes](../assets/game/grid-gameplay-prototype.m
   - Wrap at every border and pass through the body without a penalty, pause, reset or question change from overlap alone.
   - Only incorrect answers reduce lives to zero and end the round. There's no question timer.
 - **Questions:** use the selected Easy/Medium/Hard skill profile, integer operands, exact division, standard precedence and equal-precedence left-to-right evaluation. Produce one correct answer and two distinct distractors, shuffled. Numeric bounds remain to be agreed; the historical ±1–9 distractor offset is not an approved native range.
-- **Fairness:**
-  - Classic uses wrap-aware reachable unoccupied cells and its vacating-tail exception; fairness pose reset, where needed, is Classic-only.
+- **Placement:**
+  - Classic selects randomly from all unoccupied cells, with no reachability filtering or automatic relocation; the player navigates to the apple. Its vacating-tail collision exception is unchanged. [DD-015](../decisions/DD-015-classic-spawning-without-relocation.md).
   - MDAS keeps three distinct apples away from the head, preferring body-free positions but allowing body overlap when needed. Labels render above the body; coverage never resets or ends MDAS.
 - **Lifecycle:** one logical coroutine loop per real session; backgrounding pauses and return requires explicit resume, with no catch-up burst. Interpolation is visual only. Separate mode bests will use DataStore when that later integration is approved; no persistence exists in the current shell.
 

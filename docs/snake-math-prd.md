@@ -88,7 +88,7 @@ Traditional Snake gameplay.
 
 1. The snake moves continuously on a grid.
 2. The player changes direction using swipe gestures.
-3. An apple appears at a random unoccupied position.
+3. An apple appears at a random unoccupied position, regardless of whether the current body blocks a path to it. It stays there until collected or the round ends. Spawning keeps the snake in place; the player must navigate to the apple. [DD-015](decisions/DD-015-classic-spawning-without-relocation.md) rejects automatic relocation or pose resets.
 4. The player guides the snake toward the apple.
 5. When the snake eats an apple:
    - Score increases.
@@ -509,7 +509,7 @@ The engine should handle:
 - Apple collection.
 - Answer apple collection.
 
-Use wrapped coordinates before checking Classic body occupancy or collecting an apple: `x = (x + columns) % columns`, `y = (y + rows) % rows` for a one-cell movement. Reachability also uses wrapped neighbors; the board edges are connected.
+Use wrapped coordinates before checking Classic body occupancy or collecting an apple: `x = (x + columns) % columns`, `y = (y + rows) % rows` for a one-cell movement. The board edges are connected. Classic spawning selects from all unoccupied cells without reachability filtering or automatic snake relocation; the player navigates around the body. A full board completes the round before a replacement apple is spawned. [DD-015](decisions/DD-015-classic-spawning-without-relocation.md).
 
 Important Classic edge case:
 
@@ -576,6 +576,7 @@ The selected difficulty configures arithmetic generation before a round. The pur
 - Classic self-collision, including a wrapped destination occupied by the body.
 - Classic tail-cell collision edge case.
 - Apple spawning.
+- Classic spawning includes all unoccupied cells, even behind a currently blocked path; it preserves the snake's committed pose, length, heading and turn queue without automatic rescue.
 - Score calculation.
 - Pause and resume.
 - Full-board completion.
