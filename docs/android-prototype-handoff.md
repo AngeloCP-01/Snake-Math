@@ -56,7 +56,7 @@ Native edge cases and historical differences:
 
 - In Classic, entering the current tail cell is legal only when that tail vacates on a non-growing tick. Check occupancy after wrapping the destination. MDAS allows all body crossings.
 - A filled Classic board completes the game.
-- The browser resets the pose if too few reachable spaces remain. Keep this fallback only for Classic and use wrap-aware reachability. Native MDAS never resets because of body coverage: prefer clear apple cells, then allow body-overlapping positions if needed, with three distinct apples away from the head and labels visible above the body.
+- The browser resets the pose if too few reachable spaces remain. **Native update, 2026-11-28:** [DD-015](decisions/DD-015-classic-spawning-without-relocation.md) rejects this fallback for Classic too: spawn on any unoccupied cell, keep the snake in place and leave navigation to the player. There is no reachability filter or automatic relocation/shortening; full-board completion remains unchanged. Native MDAS never resets because of body coverage: prefer clear apple cells, then allow body-overlapping positions if needed, with three distinct apples away from the head and labels visible above the body.
 - Current browser distractors can be negative integers. Native answer/distractor ranges must follow the child-focused profiles and bounds agreed under PRD Section 2.2; do not copy negative distractors into every level by default. Automatic difficulty progression remains future work.
 
 ## Rendering and assets

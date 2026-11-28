@@ -1,0 +1,69 @@
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:compileDebugKotlin
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testDebugUnitTest FAILED
+
+ClassicEngineTest > firstValidInputPlansWithoutCommitting FAILED
+    java.lang.AssertionError at ClassicEngineTest.kt:55
+
+ClassicEngineTest > consumesOnlyOneTurnAtEachBoundary FAILED
+    java.lang.AssertionError at ClassicEngineTest.kt:96
+
+ClassicEngineTest > cornerAdjacentTurnsUseWrappedHeadOnBothProfiles FAILED
+    java.lang.AssertionError at ClassicEngineTest.kt:154
+
+ClassicEngineTest > queueRejectsRepeatedReverseAndOverflowInput FAILED
+    java.lang.AssertionError at ClassicEngineTest.kt:86
+
+ClassicEngineTest > ordinaryMovesWrapAllFourBordersOnBothProfiles FAILED
+    java.lang.AssertionError at ClassicEngineTest.kt:127
+
+ClassicEngineTest > lateTurnLeavesActivePlanUnchanged FAILED
+    java.lang.AssertionError at ClassicEngineTest.kt:72
+.\gradlew.bat :
+At line:2 char:1
++ .\gradlew.bat :app:testDebugUnitTest --tests '*ClassicEngineTest' --m ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+9 tests completed, 6 failed
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testDebugUnitTest'.
+> There were failing tests. See the report at:
+file:///C:/Users/ThinkPad/StudioProjects/Snake-Math/app/build/reports/tests/testDebugUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 5s
+24 actionable tasks: 5 executed, 19 up-to-date

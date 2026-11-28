@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.acp.snakemath.core.game.ClassicEngineTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-11-28T14:27:55.091Z" hostname="ANGELO" time="0.067">
+  <properties/>
+  <testcase name="collectionKeepsGrowthAndPlansOneQueuedTurn" classname="com.acp.snakemath.core.game.ClassicEngineTest" time="0.024"/>
+  <testcase name="wrappedBodyCollisionOnBothProfiles" classname="com.acp.snakemath.core.game.ClassicEngineTest" time="0.001"/>
+  <testcase name="wrappedAppleCollectionGrowsOnEveryBorderOnBothProfiles" classname="com.acp.snakemath.core.game.ClassicEngineTest" time="0.005"/>
+  <testcase name="firstValidInputPlansWithoutCommitting" classname="com.acp.snakemath.core.game.ClassicEngineTest" time="0.002"/>
+  <testcase name="bodyCollisionEndsOnlyAtCommitAndFreezesValidPose" classname="com.acp.snakemath.core.game.ClassicEngineTest" time="0.001"/>
+  <testcase name="consumesOnlyOneTurnAtEachBoundary" classname="com.acp.snakemath.core.game.ClassicEngineTest" time="0.002"/>
+  <testcase name="cornerAdjacentTurnsUseWrappedHeadOnBothProfiles" classname="com.acp.snakemath.core.game.ClassicEngineTest" time="0.003"/>
+  <testcase name="queueRejectsRepeatedReverseAndOverflowInput" classname="com.acp.snakemath.core.game.ClassicEngineTest" time="0.003"/>
+  <testcase name="lastAppleCompletesWithoutAnotherChoice" classname="com.acp.snakemath.core.game.ClassicEngineTest" time="0.002"/>
+  <testcase name="ordinaryMovesWrapAllFourBordersOnBothProfiles" classname="com.acp.snakemath.core.game.ClassicEngineTest" time="0.002"/>
+  <testcase name="scriptedRoundsPreserveInvariantsThroughGrowthWrapAndTerminal" classname="com.acp.snakemath.core.game.ClassicEngineTest" time="0.005"/>
+  <testcase name="createStartsReadyWithOneApple" classname="com.acp.snakemath.core.game.ClassicEngineTest" time="0.002"/>
+  <testcase name="callerListsCannotRewriteCreatedRoundOrSnapshot" classname="com.acp.snakemath.core.game.ClassicEngineTest" time="0.004"/>
+  <testcase name="nonGrowingTailEntryIsLegalButGrowingTailIsBlocked" classname="com.acp.snakemath.core.game.ClassicEngineTest" time="0.002"/>
+  <testcase name="lateTurnLeavesActivePlanUnchanged" classname="com.acp.snakemath.core.game.ClassicEngineTest" time="0.002"/>
+  <testcase name="readyTickAndFirstReversalAreNoOps" classname="com.acp.snakemath.core.game.ClassicEngineTest" time="0.002"/>
+  <testcase name="trappedHeadLosesOnlyOnCollisionCommit" classname="com.acp.snakemath.core.game.ClassicEngineTest" time="0.001"/>
+  <testcase name="wrappedTailEntryIsLegalOnSyntheticAndBothProductionBoards" classname="com.acp.snakemath.core.game.ClassicEngineTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

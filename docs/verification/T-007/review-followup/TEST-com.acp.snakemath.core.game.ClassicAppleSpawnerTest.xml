@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.acp.snakemath.core.game.ClassicAppleSpawnerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-28T14:44:53.627Z" hostname="ANGELO" time="0.039">
+  <properties/>
+  <testcase name="everyFreeCellHasOneRowMajorIndex" classname="com.acp.snakemath.core.game.ClassicAppleSpawnerTest" time="0.029"/>
+  <testcase name="exactlyOneFreeCellIsSelectedOnce" classname="com.acp.snakemath.core.game.ClassicAppleSpawnerTest" time="0.001"/>
+  <testcase name="fullBoardDoesNotCallChooser" classname="com.acp.snakemath.core.game.ClassicAppleSpawnerTest" time="0.0"/>
+  <testcase name="spawnIncludesCellsBlockedOffFromHead" classname="com.acp.snakemath.core.game.ClassicAppleSpawnerTest" time="0.001"/>
+  <testcase name="rejectsOutOfRangeChoice" classname="com.acp.snakemath.core.game.ClassicAppleSpawnerTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
