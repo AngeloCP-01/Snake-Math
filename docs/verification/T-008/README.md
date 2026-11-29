@@ -17,6 +17,7 @@ Baseline assembly/JVM/lint passed in 1m 50s: 38 JVM tests (task up-to-date), lin
 | Complete JVM suite |69 tests, zero failures/errors: [post-cache build](post-cache-build.log), [latest build](final-build.log), XML under `reports/final-build/`; unchanged later checks may be up-to-date |
 | Debug/test assembly and lint |Latest build passes; lint 0 errors/26 warnings (20 baseline + 6 optional KTX suggestions). Resource invalidation warnings fixed |
 | Publication preflight |Fresh debug/test assembly, full JVM task and lint pass in 23s: [log](publication-build.log), XML under `reports/publication-build/`; unchanged test outputs are up-to-date. The initial sandbox failure at `C:\.android` is retained in [environment receipt](publication-sandbox.log) |
+| Merged main verification |Debug/test assembly, full JVM task and lint pass in 1m16s: [log](publication-main.log), XML under `reports/publication-main/`; 69 tests remain up-to-date, lint 0 errors/24 warnings ([full lint report](publication-main-lint.txt)) |
 | Full API34 phone regression |Final62/62 passes: [final-complete.log](final-complete.log), XML under `reports/final-complete-native/`; complete build succeeds in 5m 59s |
 | API34 phone at 200% |Final unchanged confirmation10/10 in 35.337s: [log](final-phone-200-confirm.log), [metadata](final-phone-200-confirm.json) |
 | API36 tablet at 200% |Final10/10 in52.532s, including cache rendering, resize and repeated resume/Play/recreation: [log](final-tablet-200-scroll.log), [metadata](final-tablet-200-scroll.json) |
@@ -72,3 +73,9 @@ Details are lossless, unscaled `System.Drawing.Bitmap.Clone` crops of curve scre
 - API23/API34 tablet, physical/release performance and inherited M1 acceptance remain unverified. ISS-006/ISS-009/ISS-010 are not closed incidentally.
 
 [Worklog](../../worklog/T-008-2026-11-29.md) carries whole-work-unit accounting and handoff. No M4 playable integration is included.
+
+## Publication
+
+Dev authorized commit, push and merge on 2026-11-29. Implementation commit [`fb64e3d`](https://github.com/AngeloCP-01/Snake-Math/commit/fb64e3d6938e754edc345754bc020f77542de452) was pushed to `feature/m3-snake-renderer`, fast-forwarded into `main`, verified there, then pushed to `origin/main`. `git ls-remote` confirmed both remote heads at that exact implementation commit before this receipt update. No force push or conflict resolution was needed. Historical implementation lint receipts reported 26 warnings; the fresh merged-main analysis reports 24, including the same six optional KTX suggestions. Counts are retained per run; no production source changed during publication. This integration does not close the recorded device/performance gaps.
+
+Publication whitespace checks included newly staged receipts. Windows console output had duplicated carriage returns and trailing blank lines in 24 UTF-8 evidence files; those formatting artifacts were normalized while preserving their data and binary/UTF-16 logs. The complete staged diff then passed `git diff --cached --check`.
