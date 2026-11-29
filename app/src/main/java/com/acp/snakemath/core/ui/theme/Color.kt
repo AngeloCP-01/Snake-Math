@@ -27,4 +27,8 @@ data class SnakeMathColors(
     val trophyHighlight: Color = Color(0xFFFFE45C),
     val trophyGold: Color = Color(0xFFFCCD20),
     val trophyShade: Color = Color(0xFFF5B10A),
+    val boardField: Color = Color(0xFF01411E),
+    val boardGrid: Color = Color(0xFF0D5426),
+    val boardFrame: Color = Color(0xFF58B437),
+    val boardHighlight: Color = Color(0xFF6CBE3B),
 )

@@ -1,0 +1,169 @@
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.core.ui.drawing.PreparedSnakeHeadTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.acp.snakemath.core.ui.drawing.PreparedSnakeHeadTest:
+INSTRUMENTATION_STATUS: test=fullyTransparentCropReturnsTransparentImageWithoutMutatingInput
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.core.ui.drawing.PreparedSnakeHeadTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=fullyTransparentCropReturnsTransparentImageWithoutMutatingInput
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.core.ui.drawing.PreparedSnakeHeadTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=approvedCropPreservesSourceAndFaceWhileFeatheringOnlyRear
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.core.ui.drawing.PreparedSnakeHeadTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=approvedCropPreservesSourceAndFaceWhileFeatheringOnlyRear
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.core.ui.drawing.GameBoardTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.acp.snakemath.core.ui.drawing.GameBoardTest:
+INSTRUMENTATION_STATUS: test=twoDigitFixtureLabelKeepsSeparateGlyphAdvances
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.core.ui.drawing.GameBoardTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=twoDigitFixtureLabelKeepsSeparateGlyphAdvances
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.core.ui.drawing.GameBoardTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=translatedHeadAndTailCoverBothSidesWithoutMiddleShortcut
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.core.ui.drawing.GameBoardTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=translatedHeadAndTailCoverBothSidesWithoutMiddleShortcut
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.core.ui.drawing.GameBoardTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=applesCompositeAboveBodyAndHeadAboveApples
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.core.ui.drawing.GameBoardTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=applesCompositeAboveBodyAndHeadAboveApples
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.core.ui.drawing.GameBoardTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=allFourCornerApplesRemainInsideFullRectangularClip
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.core.ui.drawing.GameBoardTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Corner apple 11,0: Color(0.0, 0.0, 0.0, 1.0, sRGB IEC61966-2.1)
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.core.ui.drawing.GameBoardTest.allFourCornerApplesRemainInsideFullRectangularClip(GameBoardTest.kt:40)
+
+INSTRUMENTATION_STATUS: stream=
+Error in allFourCornerApplesRemainInsideFullRectangularClip(com.acp.snakemath.core.ui.drawing.GameBoardTest):
+java.lang.AssertionError: Corner apple 11,0: Color(0.0, 0.0, 0.0, 1.0, sRGB IEC61966-2.1)
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.core.ui.drawing.GameBoardTest.allFourCornerApplesRemainInsideFullRectangularClip(GameBoardTest.kt:40)
+
+INSTRUMENTATION_STATUS: test=allFourCornerApplesRemainInsideFullRectangularClip
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.debug.renderer.RendererInspectionTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.acp.snakemath.debug.renderer.RendererInspectionTest:
+INSTRUMENTATION_STATUS: test=exactPhaseResetAndReverseSeekAreReproducible
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.debug.renderer.RendererInspectionTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=exactPhaseResetAndReverseSeekAreReproducible
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.debug.renderer.RendererInspectionTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=selectedSyntheticProfileSurvivesActivityRecreationAndControlsStayReachable
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.debug.renderer.RendererInspectionTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=selectedSyntheticProfileSurvivesActivityRecreationAndControlsStayReachable
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.debug.renderer.RendererInspectionTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=resizingKeepsGridAndControlsRemainReachableAt200PercentText
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.debug.renderer.RendererInspectionTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=resizingKeepsGridAndControlsRemainReachableAt200PercentText
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.debug.renderer.RendererInspectionTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=backgroundAndRecreationRequireExplicitPlaybackWithoutCatchUp
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.debug.renderer.RendererInspectionTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=backgroundAndRecreationRequireExplicitPlaybackWithoutCatchUp
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 16,608.84
+There was 1 failure:
+1) allFourCornerApplesRemainInsideFullRectangularClip(com.acp.snakemath.core.ui.drawing.GameBoardTest)
+java.lang.AssertionError: Corner apple 11,0: Color(0.0, 0.0, 0.0, 1.0, sRGB IEC61966-2.1)
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.core.ui.drawing.GameBoardTest.allFourCornerApplesRemainInsideFullRectangularClip(GameBoardTest.kt:40)
+
+FAILURES!!!
+Tests run: 10,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

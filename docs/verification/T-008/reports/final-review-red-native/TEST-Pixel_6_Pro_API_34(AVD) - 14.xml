@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="4" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-11-29T05:19:26" hostname="localhost">
+  <testsuite name="com.acp.snakemath.core.ui.drawing.GameBoardTest" tests="4" failures="1" errors="0" skipped="0" time="16.167" timestamp="2026-11-29T05:19:26" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="twoDigitFixtureLabelKeepsSeparateGlyphAdvances" classname="com.acp.snakemath.core.ui.drawing.GameBoardTest" time="6.613">
+      <failure>java.lang.AssertionError: Label fill must stay inside the apple: 45px / 70.0
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.core.ui.drawing.GameBoardTest.twoDigitFixtureLabelKeepsSeparateGlyphAdvances(GameBoardTest.kt:93)
+</failure>
+    </testcase>
+    <testcase name="translatedHeadAndTailCoverBothSidesWithoutMiddleShortcut" classname="com.acp.snakemath.core.ui.drawing.GameBoardTest" time="3.544" />
+    <testcase name="applesCompositeAboveBodyAndHeadAboveApples" classname="com.acp.snakemath.core.ui.drawing.GameBoardTest" time="2.743" />
+    <testcase name="allFourCornerApplesRemainInsideFullRectangularClip" classname="com.acp.snakemath.core.ui.drawing.GameBoardTest" time="3.267" />
+  </testsuite>
+</testsuites>

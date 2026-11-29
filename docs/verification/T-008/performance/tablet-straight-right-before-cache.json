@@ -1,0 +1,13 @@
+{
+  "serial": "emulator-5556",
+  "profile": "tablet",
+  "scene": "straight-right",
+  "api": "36",
+  "build": "debug emulator",
+  "interval_ms": 960,
+  "warmup_seconds": 3,
+  "elapsed_seconds": 30.42199999996228,
+  "method": "adb dumpsys gfxinfo framestats",
+  "resets_during_measurement": 0,
+  "allocation_metrics": "unavailable"
+}

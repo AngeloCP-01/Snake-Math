@@ -1,0 +1,11 @@
+{
+  "serial": "emulator-5556",
+  "api": "36",
+  "font_scale": "2.0",
+  "method": "adb am instrument -w -r; existing built debug and test APKs",
+  "classes": [
+    "com.acp.snakemath.core.ui.drawing.PreparedSnakeHeadTest",
+    "com.acp.snakemath.core.ui.drawing.GameBoardTest",
+    "com.acp.snakemath.debug.renderer.RendererInspectionTest"
+  ]
+}

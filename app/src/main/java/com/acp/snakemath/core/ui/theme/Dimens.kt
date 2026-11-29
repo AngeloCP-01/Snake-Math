@@ -20,4 +20,9 @@ data class SnakeMathDimens(
     val panelWidth: Dp = 270.dp,
     val panelRadius: Dp = 16.dp,
     val border: Dp = 2.dp,
+    val boardFrame: Dp = 6.dp,
+    val boardFieldRadius: Dp = 18.dp,
+    val boardFrameRadius: Dp = 24.dp,
+    val boardClearance: Dp = 8.dp,
+    val boardGridStroke: Dp = 1.dp,
 )

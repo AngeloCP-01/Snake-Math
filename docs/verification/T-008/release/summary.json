@@ -1,0 +1,10 @@
+{
+  "apk": "app\\build\\outputs\\apk\\release\\app-release-unsigned.apk",
+  "sha256": "1ccd77dadf6e608062343cd81581a5ee890e06118e22b47f14f95ee4beba1ed2",
+  "defined_classes": 12298,
+  "inspection_activity_absent": true,
+  "renderer_debug_classes_absent": true,
+  "inspection_strings_absent": true,
+  "inspection_fixture_assets_absent": true,
+  "method": "SDK AAPT2 compiled manifest/resources plus defined DEX class enumeration"
+}

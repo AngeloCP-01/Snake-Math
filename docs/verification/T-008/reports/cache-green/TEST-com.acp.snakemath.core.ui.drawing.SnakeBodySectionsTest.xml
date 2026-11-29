@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.acp.snakemath.core.ui.drawing.SnakeBodySectionsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-29T05:34:37.182Z" hostname="ANGELO" time="0.14">
+  <properties/>
+  <testcase name="interiorIsPreparedOnceWhileHeadAndTailStayOnTheSharedRoute" classname="com.acp.snakemath.core.ui.drawing.SnakeBodySectionsTest" time="0.062"/>
+  <testcase name="repeatedCornersKeepCacheCoordinatesAlignedAcrossAllPhases" classname="com.acp.snakemath.core.ui.drawing.SnakeBodySectionsTest" time="0.062"/>
+  <testcase name="shortSnakeFallsBackToOneContinuousTaperAndGrowthKeepsTail" classname="com.acp.snakemath.core.ui.drawing.SnakeBodySectionsTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

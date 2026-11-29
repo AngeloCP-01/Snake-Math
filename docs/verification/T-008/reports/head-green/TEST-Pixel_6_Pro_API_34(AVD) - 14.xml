@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-11-29T01:32:43" hostname="localhost">
+  <testsuite name="com.acp.snakemath.core.ui.drawing.PreparedSnakeHeadTest" tests="2" failures="0" errors="0" skipped="0" time="10.356" timestamp="2026-11-29T01:32:43" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="fullyTransparentCropReturnsTransparentImageWithoutMutatingInput" classname="com.acp.snakemath.core.ui.drawing.PreparedSnakeHeadTest" time="0.007" />
+    <testcase name="approvedCropPreservesSourceAndFaceWhileFeatheringOnlyRear" classname="com.acp.snakemath.core.ui.drawing.PreparedSnakeHeadTest" time="10.349" />
+  </testsuite>
+</testsuites>

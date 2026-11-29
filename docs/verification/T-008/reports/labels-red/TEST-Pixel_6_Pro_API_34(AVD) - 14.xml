@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="4" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-11-29T05:01:21" hostname="localhost">
+  <testsuite name="com.acp.snakemath.core.ui.drawing.GameBoardTest" tests="4" failures="1" errors="0" skipped="0" time="13.688" timestamp="2026-11-29T05:01:21" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="twoDigitFixtureLabelKeepsSeparateGlyphAdvances" classname="com.acp.snakemath.core.ui.drawing.GameBoardTest" time="5.786">
+      <failure>java.lang.AssertionError: Two digits must span separate advances: 13px / 70.0
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.core.ui.drawing.GameBoardTest.twoDigitFixtureLabelKeepsSeparateGlyphAdvances(GameBoardTest.kt:91)
+</failure>
+    </testcase>
+    <testcase name="translatedHeadAndTailCoverBothSidesWithoutMiddleShortcut" classname="com.acp.snakemath.core.ui.drawing.GameBoardTest" time="2.816" />
+    <testcase name="applesCompositeAboveBodyAndHeadAboveApples" classname="com.acp.snakemath.core.ui.drawing.GameBoardTest" time="2.401" />
+    <testcase name="allFourCornerApplesRemainInsideFullRectangularClip" classname="com.acp.snakemath.core.ui.drawing.GameBoardTest" time="2.685" />
+  </testsuite>
+</testsuites>

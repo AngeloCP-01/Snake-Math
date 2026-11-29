@@ -1,0 +1,15 @@
+{
+  "serial": "emulator-5554",
+  "profile": "phone",
+  "scene": "repeated",
+  "scene_visits": 257,
+  "interval_count": 80,
+  "api": "34",
+  "build": "debug emulator",
+  "interval_ms": 960,
+  "warmup_seconds": 3,
+  "elapsed_seconds": 30.54700000002049,
+  "method": "adb dumpsys gfxinfo framestats",
+  "resets_during_measurement": 0,
+  "allocation_metrics": "unavailable"
+}
