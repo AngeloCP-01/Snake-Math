@@ -21,6 +21,12 @@ or additional profiling is implied.
   originals, generated APKs, caches, signing keys and local configuration. Largest
   new file is below 12 MiB; no new file reaches 50 MiB. Existing original receipts
   are retained unchanged rather than regenerated for publication.
+- The initial index normalized 732 hashed text artifacts under `core.autocrlf`.
+  A scoped `.gitattributes` disables text conversion throughout this evidence
+  directory; renormalization restores their original bytes without editing the
+  working copies. [Index integrity](index-integrity.json) compares the actual
+  staged Git blobs with all 1,338 original hashes before publication. This also
+  preserves the collector/test source hashes used by the replay receipt.
 - `origin/main` was fetched and matched local pre-publication HEAD
   `da46b2b17e457b8176c36effea35a84ade659570` (zero ahead/behind). Push uses the
   normal fast-forward path; no force push or workspace cleanup.

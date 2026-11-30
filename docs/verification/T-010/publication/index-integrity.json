@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "original_artifacts_verified": 1338,
+  "collector_and_test_source_hashes_verified": true,
+  "mismatches": [],
+  "initial_normalized_artifacts": 732,
+  "rule": "docs/verification/T-010/.gitattributes: * -text",
+  "parent_commit": "5f41117248577aa6a1f70bf0d6407fbeffa51d18",
+  "note": "Compared actual staged Git blobs with the original-byte manifest and current validated source hashes."
+}
