@@ -1,0 +1,24 @@
+{
+  "raw_buffer_samples": 112,
+  "metrics": {
+    "app_draw_ms": {
+      "p50": 106.22,
+      "p90": 241.75,
+      "p95": 266.2,
+      "p99": 364.49
+    },
+    "render_issue_ms": {
+      "p50": 212.98,
+      "p90": 378.37,
+      "p95": 481.73,
+      "p99": 672.77
+    },
+    "end_to_end_ms": {
+      "p50": 727.32,
+      "p90": 1208.5,
+      "p95": 1434.45,
+      "p99": 1803.7
+    }
+  },
+  "limitation": "Raw framestats is a bounded recent buffer; gfxinfo histogram/counters cover the reset window."
+}

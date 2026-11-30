@@ -1,0 +1,18 @@
+﻿[
+    {
+        "original":  "docs/verification/T-009/diagnostics/phone-measurement-logcat.txt",
+        "archive":  "docs/verification/T-009/diagnostics/phone-measurement-logcat.txt.gz",
+        "originalBytes":  60611098,
+        "archiveBytes":  8377713,
+        "sha256":  "0558170F70A0232EF5F013D84F5F6182414B75A70EE3ECAC1AB6DAC94A065447",
+        "decompressedSha256":  "0558170F70A0232EF5F013D84F5F6182414B75A70EE3ECAC1AB6DAC94A065447"
+    },
+    {
+        "original":  "docs/verification/T-009/diagnostics/measurement-thread-diagnostic.txt",
+        "archive":  "docs/verification/T-009/diagnostics/measurement-thread-diagnostic.txt.gz",
+        "originalBytes":  60330598,
+        "archiveBytes":  8346062,
+        "sha256":  "3392BC150E243380BDEEE8A4CA901B97D3A4A97F0D941F905D611A153847D066",
+        "decompressedSha256":  "3392BC150E243380BDEEE8A4CA901B97D3A4A97F0D941F905D611A153847D066"
+    }
+]

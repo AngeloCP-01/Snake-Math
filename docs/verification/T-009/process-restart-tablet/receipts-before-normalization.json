@@ -1,0 +1,35 @@
+[
+    {
+        "value":  [
+                      {
+                          "case":  "classic-ready",
+                          "oldPid":  "19373",
+                          "newPid":  "19795",
+                          "task":  "115",
+                          "launch":  "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.acp.snakemath/.app.MainActivity }\nWarning: Activity not started, its current task has been brought to the front\nStatus: ok\nLaunchState: COLD\nActivity: com.acp.snakemath/.app.MainActivity\nTotalTime: 7121\nWaitTime: 7151\nComplete"
+                      },
+                      {
+                          "case":  "classic-running",
+                          "oldPid":  "19795",
+                          "newPid":  "20402",
+                          "task":  "115",
+                          "launch":  "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.acp.snakemath/.app.MainActivity }\nWarning: Activity not started, its current task has been brought to the front\nStatus: ok\nLaunchState: COLD\nActivity: com.acp.snakemath/.app.MainActivity\nTotalTime: 6132\nWaitTime: 6161\nComplete"
+                      },
+                      {
+                          "case":  "classic-paused",
+                          "oldPid":  "20402",
+                          "newPid":  "21032",
+                          "task":  "115",
+                          "launch":  "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.acp.snakemath/.app.MainActivity }\nWarning: Activity not started, its current task has been brought to the front\nStatus: ok\nLaunchState: COLD\nActivity: com.acp.snakemath/.app.MainActivity\nTotalTime: 5537\nWaitTime: 5543\nComplete"
+                      }
+                  ],
+        "Count":  3
+    },
+    {
+        "case":  "classic-results",
+        "oldPid":  "24303",
+        "newPid":  "24731",
+        "task":  "117",
+        "launch":  "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.acp.snakemath/.app.MainActivity }\nWarning: Activity not started, its current task has been brought to the front\nStatus: ok\nLaunchState: COLD\nActivity: com.acp.snakemath/.app.MainActivity\nTotalTime: 7011\nWaitTime: 7065\nComplete"
+    }
+]

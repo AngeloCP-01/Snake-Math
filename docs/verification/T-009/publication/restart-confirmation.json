@@ -1,0 +1,11 @@
+﻿{
+    "date":  "2026-11-30",
+    "userConfirmation":  "ive restasrted it",
+    "serial":  "emulator-5554",
+    "api":  34,
+    "bootCompleted":  1,
+    "shellProbe":  "publication-resumed",
+    "tabletConnected":  false,
+    "sourceAndApkFingerprints":  "unchanged",
+    "previousAttempt":  "stalled, then failed after device restart/disconnection; retained separately"
+}

@@ -1,0 +1,18 @@
+{
+  "serial": "emulator-5554",
+  "api": "34",
+  "columns": 12,
+  "rows": 16,
+  "cell_px_x": 102.5,
+  "cell_px_y": 102.5,
+  "rotation_attempt_png_size": [
+    1440,
+    3120
+  ],
+  "original_settings": {
+    "accelerometer_rotation": "1",
+    "user_rotation": "0"
+  },
+  "method": "Fresh real Home\u2192Modes\u2192Classic entry; board semantic bounds minus 14dp per side; opposing Android user_rotation setting",
+  "limits": "Fresh launch is not saved-task process evidence. User-rotation setting attempt is not a physical sensor/Studio rotation gesture. Window-resize fit is covered separately by native layout fixtures."
+}

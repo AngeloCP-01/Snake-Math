@@ -1,6 +1,6 @@
 # DD-009 M1.7 navigation foundation boundary
 
-**Decided by:** Dev, agreeing P-005 · **Date:** 2026-11-24 · **Status:** accepted; normal MDAS system Back now returns through Difficulty under [DD-013](DD-013-mdas-difficulty-back-path.md). Other boundary rules remain accepted.
+**Decided by:** Dev, agreeing P-005 · **Date:** 2026-11-24 · **Status:** accepted for the historical M1.7 boundary; normal MDAS system Back returns through Difficulty under [DD-013](DD-013-mdas-difficulty-back-path.md). [DD-018](DD-018-playable-classic-delivery-boundary.md) and [DD-019](DD-019-classic-session-lifecycle-and-back.md) supersede only the Classic placeholder/content/Back clauses through implemented T-009. Other rules and the MDAS placeholder remain accepted. T-009 acceptance is partial; see its [worklog](../worklog/T-009-2026-11-29.md).
 **Satisfies:** [P-005 D1](../requirements/P-005-play-mode-gameplay-flow.md#d1-what-counts-as-m17-before-gameplay-engines-exist), planned [T-005](../requirements/T-005-play-mode-gameplay-flow.md) (separately approved by Dev on 2026-11-24; implementation remains Session B)
 
 ## Question

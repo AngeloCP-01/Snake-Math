@@ -1,0 +1,8 @@
+﻿{
+    "serial":  "emulator-5554",
+    "api":  "34",
+    "fontScale":  "1.0",
+    "originalFontScale":  "1.0",
+    "classes":  "com.acp.snakemath.feature.classic.ClassicGameLifecycleTest#firstPerpendicularHeadingDrawsImmediatelyAtEarlyPhase,com.acp.snakemath.feature.classic.ClassicGameLifecycleTest#committedPoseDrawsAgainstItsOwnNewInterval",
+    "method":  "ADB AndroidJUnitRunner; existing Studio-visible emulator"
+}

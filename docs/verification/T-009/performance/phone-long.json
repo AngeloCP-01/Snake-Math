@@ -1,0 +1,29 @@
+{
+  "serial": "emulator-5554",
+  "profile": "phone",
+  "length": "long",
+  "fixture": {
+    "initialLength": 96,
+    "finalLength": 98,
+    "columns": 12,
+    "rows": 16,
+    "tickMillis": 240,
+    "elapsedMillis": 60967,
+    "committedMoves": 61
+  },
+  "api": "34",
+  "device": "sdk_gphone64_x86_64",
+  "build": "debug x86_64 emulator",
+  "method": "dumpsys gfxinfo framestats; production owner/renderer with test-only deterministic safe steering",
+  "interval_ms": 240,
+  "playback_readiness": {
+    "runId": "1796000918128800500",
+    "startedAtMillis": 54570212,
+    "initialLength": 96
+  },
+  "warmup_after_playback_seconds": 3,
+  "measurement_seconds": 31.85999999998603,
+  "total_seconds": 107.60899999999674,
+  "font_scale": "1.0",
+  "limitations": "Emulator/debug; deterministic route fixture. No release/physical-device, allocation, GPU attribution or all-length acceptance."
+}

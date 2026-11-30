@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.acp.snakemath.core.ui.drawing.SnakeGeometryTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-29T16:27:45.012Z" hostname="ANGELO" time="0.019">
+  <properties/>
+  <testcase name="growthHoldsTailAndLethalFreezesPositionsButTurnsHead" classname="com.acp.snakemath.core.ui.drawing.SnakeGeometryTest" time="0.001"/>
+  <testcase name="rightWrapContinuesRightInsteadOfCuttingAcrossField" classname="com.acp.snakemath.core.ui.drawing.SnakeGeometryTest" time="0.0"/>
+  <testcase name="allDirectionsMoveForwardInUnwrappedSpaceAndClampPhase" classname="com.acp.snakemath.core.ui.drawing.SnakeGeometryTest" time="0.0"/>
+  <testcase name="cornersRemainContinuousAcrossCommitIncludingTailAndTwoAxisWraps" classname="com.acp.snakemath.core.ui.drawing.SnakeGeometryTest" time="0.0"/>
+  <testcase name="repeatedPositionTailUsesItsVisitRatherThanNearestLaterCrossing" classname="com.acp.snakemath.core.ui.drawing.SnakeGeometryTest" time="0.005"/>
+  <testcase name="firstDirectionFacesImmediatelyButLaterTurnsEaseFor35Percent" classname="com.acp.snakemath.core.ui.drawing.SnakeGeometryTest" time="0.001"/>
+  <testcase name="wrapCopiesCoverEachEdgeCornersAndMultiplePeriods" classname="com.acp.snakemath.core.ui.drawing.SnakeGeometryTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

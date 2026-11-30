@@ -1,0 +1,10 @@
+{
+  "serial": "emulator-5554",
+  "api": "34",
+  "device": "sdk_gphone64_x86_64",
+  "size": "Physical size: 1440x3120",
+  "density": "Physical density: 560",
+  "font_scale": 1.0,
+  "original_font_scale": "1.0",
+  "method": "Native stateless screen fixtures using trusted engine snapshots; full production board profile. Terminal rounds are synthetic; RUNNING is frozen at 0.375 for review."
+}

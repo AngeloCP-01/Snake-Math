@@ -22,5 +22,11 @@ Continue profiling on supported physical/release builds before claiming the fram
 
 ## Related
 
+### T-009 production-240ms evidence (2026-11-30)
+
+The [T-009 measurements](../verification/T-009/performance/README.md) add different workloads using the production owner/frame clock at 240ms: six-cell and half-board valid Classic routes. The API34 phone long window reports 71/71 janky frames; API36 tablet long reports 113/113. Their recent-buffer app-draw medians are 183.15ms and 106.22ms respectively. These noisy debug-emulator samples are not matched before/after comparisons to T-008’s 960ms repeated-route fixture, and do not attribute CPU/GPU/system causes.
+
+Three complete opt-in measurement fixtures pass; phone-short collects a raw window but fails on the final null screenshot. Counter windows, bounded-buffer analysis, differing host/device spans and incomplete receipts are labeled separately. This issue remains open. Dev requested [P-010 draft](../requirements/P-010-classic-performance-and-anr-diagnosis.md) for bounded diagnosis; it does not authorize broad optimization or close performance acceptance.
+
 - [T-008](../requirements/T-008-custom-snake-rendering.md), [worklog](../worklog/T-008-2026-11-29.md)
 - [Verification](../verification/T-008/README.md), [DD-017](../decisions/DD-017-native-renderer-presentation-contract.md)

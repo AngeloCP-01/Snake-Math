@@ -1,0 +1,20 @@
+{
+  "final-jvm": {
+    "xml_cases": 91,
+    "passed": 91,
+    "opt_in_assumptions": 0,
+    "failures": 0
+  },
+  "final-phone": {
+    "xml_cases": 82,
+    "passed": 80,
+    "opt_in_assumptions": 2,
+    "failures": 0
+  },
+  "final-phone-after-review": {
+    "xml_cases": 87,
+    "passed": 85,
+    "opt_in_assumptions": 2,
+    "failures": 0
+  }
+}

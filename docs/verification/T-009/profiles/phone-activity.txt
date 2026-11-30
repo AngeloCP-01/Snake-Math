@@ -1,0 +1,1774 @@
+TASK 10193:com.acpaa.appA id=1387 userId=0 displayId=0(type=INTERNAL)
+  ACTIVITY com.acpaa.appA/.MainActivity edeec92 pid=6344 userId=0 uid=10193 displayId=0(type=INTERNAL)
+    Failure while dumping the activity: java.io.IOException: Timeout
+
+TASK null id=10 userId=0 displayId=0(type=INTERNAL)
+  ACTIVITY com.google.android.apps.nexuslauncher/.NexusLauncherActivity a628df6 pid=1114 userId=0 uid=10168 displayId=0(type=INTERNAL)
+    Local Activity 790f913 State:
+      mResumed=false mStopped=true mFinished=false
+      mIsInMultiWindowMode=false mIsInPictureInPictureMode=false
+      mChangingConfigurations=false
+      mCurrentConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h826dp 560dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1440, 3120) mAppBounds=Rect(0, 145 - 1440, 3036) mMaxBounds=Rect(0, 0 - 1440, 3120) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.118 fontWeightAdjustment=0}
+      mLoadersStarted=true
+      FragmentManager misc state:
+        mHost=android.app.Activity$HostCallbacks@e55783b
+        mContainer=android.app.Activity$HostCallbacks@e55783b
+        mCurState=3 mStateSaved=true mDestroyed=false
+    ViewRoot:
+      mAdded=true
+      mRemoved=false
+      mStopped=true
+      mPausedForTransition=false
+      mConsumeBatchedInputScheduled=false
+      mConsumeBatchedInputImmediatelyScheduled=false
+      mPendingInputEventCount=0
+      mProcessInputEventsScheduled=false
+      mTraversalScheduled=false
+      mReportNextDraw=false
+      mLastPerformTraversalsFailedReason=view_not_visible
+      mLastReportedMergedConfiguration={mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h826dp 560dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1440, 3120) mAppBounds=Rect(0, 145 - 1440, 3036) mMaxBounds=Rect(0, 0 - 1440, 3120) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.3955 fontWeightAdjustment=0} mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h826dp 560dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1440, 3120) mAppBounds=Rect(0, 145 - 1440, 3036) mMaxBounds=Rect(0, 0 - 1440, 3120) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.120 fontWeightAdjustment=0}}
+      mLastConfigurationFromResources={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h826dp 560dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1440, 3120) mAppBounds=Rect(0, 145 - 1440, 3036) mMaxBounds=Rect(0, 0 - 1440, 3120) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.112 fontWeightAdjustment=0}
+      mIsAmbientMode=false
+      mUnbufferedInputSource=0
+      mAttachInfo=       AttachInfo:
+        mHasWindowFocus=false
+        mWindowVisibility=8
+        mInTouchMode=true
+        mUnbufferedDispatchRequested=false
+      android.view.ViewRootImpl$NativePreImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$ImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$NativePostImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$WindowInputEventReceiver
+       mInputChannel: b64143c com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)
+       mSeqMap: {}
+       mReceiverPtr:
+        mInputConsumer:
+          mResampleTouch = true
+          mChannel = b64143c com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)
+          mMsgDeferred: false
+          Batches:
+              <empty>
+          mSeqChains:
+              <empty>
+          mConsumeTimes:
+              <empty>
+          
+        mBatchedInputEventPending: false
+        mOutboundQueue:
+          <empty>
+        
+    Choreographer:
+      mFrameScheduled=false
+      mLastFrameTime=52946548 (23042 ms ago)
+    InsetsController:
+      InsetsState
+        mDisplayFrame=Rect(0, 0 - 1440, 3120)
+        mDisplayCutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+        mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+        mRoundedCornerFrame=Rect(0, 0 - 1440, 3120)
+        mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+        mDisplayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+          InsetsSource id=9d100001 type=navigationBars frame=[0,3036][1440,3120] visible=true flags=SUPPRESS_SCRIM insetsRoundedCornerFrame=false
+          InsetsSource id=9d100004 type=systemGestures frame=[0,0][105,3120] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=9d100005 type=mandatorySystemGestures frame=[0,3008][1440,3120] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=9d100006 type=tappableElement frame=[0,0][0,0] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=9d100024 type=systemGestures frame=[1335,0][1440,3120] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=e9ff0000 type=statusBars frame=[0,0][1440,145] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=e9ff0005 type=mandatorySystemGestures frame=[0,0][1440,187] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=e9ff0006 type=tappableElement frame=[0,0][1440,145] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+          InsetsSource id=27 type=displayCutout frame=[0,0][1440,145] visible=true flags= insetsRoundedCornerFrame=false
+    WindowOnBackDispatcher:
+        Top Callback: android.view.ViewRootImpl$$ExternalSyntheticLambda17@88c03e6
+        Callbacks: 
+          Callback: android.view.ViewRootImpl$$ExternalSyntheticLambda17@88c03e6 Priority=0
+    View Hierarchy:
+      DecorView@da85b58[NexusLauncherActivity]
+        android.widget.LinearLayout{a93e4b1 V.E...... .......D 0,0-1440,3120 aid=1073743017}
+          android.view.ViewStub{28c7d96 G.E...... ......I. 0,0-0,0 #10201ca android:id/action_mode_bar_stub}
+          android.widget.FrameLayout{c195d17 V.E...... .......D 0,0-1440,3120 #1020002 android:id/content aid=1073741826}
+            com.android.launcher3.LauncherRootView{7f3d504 V.E...... .......D 0,0-1440,3120 #7f0a01e5 app:id/launcher aid=1073741827}
+              com.android.launcher3.dragndrop.DragLayer{2d11aed V.E...... .......D 0,0-1440,3120 #7f0a0139 app:id/drag_layer aid=1073741828}
+                com.android.launcher3.views.AccessibilityActionsView{98add22 V.E...... ........ 0,145-1440,3036}
+                com.android.launcher3.Workspace{9ccb3b3 V.ED..... .......D 0,0-1440,3120 #7f0a03fa app:id/workspace aid=1073743018}
+                  com.android.launcher3.CellLayout{a5b3d70 V.ED..... .......D 38,163-1402,2278 aid=1073743019}
+                    com.android.launcher3.ShortcutAndWidgetContainer{a3178e9 V.E...... .......D 38,38-1326,2077 aid=1073743020}
+                      com.google.android.apps.nexuslauncher.qsb.SmartspaceViewContainer{e7e315b V.E...... ........ 0,0-1288,363 #7f0a02cf app:id/search_container_workspace aid=1073741923}
+                        com.google.android.systemui.smartspace.BcSmartspaceView{82dad49 V.E...... ........ 56,0-1291,364 #7f0a00a5 app:id/bc_smartspace_view aid=1073741924}
+                          com.google.android.systemui.smartspace.InterceptingViewPager{71da96e VFED...L. ........ 0,0-1235,364 #7f0a0307 app:id/smartspace_card_pager aid=1073741925}
+                            com.google.android.systemui.smartspace.BcSmartspaceCard{a54d80f VFE...C.. ........ 0,0-1235,364 aid=1073743021}
+                              android.widget.RelativeLayout{a8ec09c V.E...... ........ 0,92-1235,272 #7f0a0378 app:id/text_group aid=1073743022}
+                                com.google.android.systemui.smartspace.IcuDateTextView{21fbaa5 VFED..C.. ........ 0,0-1235,82 #7f0a010f app:id/date aid=1073743023}
+                                androidx.constraintlayout.widget.ConstraintLayout{2feee7a V.E...... ........ 0,114-28,180 #7f0a030a app:id/smartspace_subtitle_group aid=1073743024}
+                                  com.google.android.systemui.smartspace.DoubleShadowTextView{f90e62b VFED..C.. ......ID 0,0-0,66 #7f0a0337 app:id/subtitle_text aid=1073743025}
+                                  com.google.android.systemui.smartspace.DoubleShadowTextView{7154a88 IFED..C.. ......ID 28,0-28,66 #7f0a00a3 app:id/base_action_icon_subtitle aid=1073743026}
+                                android.widget.LinearLayout{df65c21 G.E...... ......I. 0,0-0,0 #7f0a0308 app:id/smartspace_extras_group aid=1073743027}
+                                  android.widget.ImageView{47d7846 G.ED..... ......I. 0,0-0,0 #7f0a006e app:id/alarm_icon}
+                                  com.google.android.systemui.smartspace.DoubleShadowTextView{35ba07 G.ED..... ......I. 0,0-0,0 #7f0a006f app:id/alarm_text}
+                                  com.google.android.systemui.smartspace.DoubleShadowTextView{df88734 G.ED..... ......I. 0,0-0,0 #7f0a033d app:id/supplemental_line_text}
+                                  android.widget.ImageView{23b995d G.ED..... ......I. 0,0-0,0 #7f0a012e app:id/dnd_icon}
+                          com.google.android.systemui.smartspace.PageIndicator{708d2d2 G.E...... ......I. 0,0-0,0 #7f0a0309 app:id/smartspace_page_indicator}
+                      com.android.launcher3.views.DoubleShadowBubbleTextView{f69efa3 VFED..CL. ......ID 336,1676-616,2039 #4 aid=1073743028}
+                      com.android.launcher3.views.DoubleShadowBubbleTextView{230e2a0 VFED..CL. ......ID 672,1676-952,2039 #5 aid=1073743029}
+                      com.android.launcher3.views.DoubleShadowBubbleTextView{b9d6e59 VFED..CL. ......ID 1008,1676-1288,2039 #6 aid=1073743030}
+                com.android.launcher3.Hotseat{b7d4a1e V.ED..... .......D 0,2416-1440,3120 #7f0a01b5 app:id/hotseat aid=1073741845}
+                  com.android.launcher3.ShortcutAndWidgetContainer{221e2ff V.E...... .......D 101,0-1339,260 aid=1073743031}
+                    com.android.launcher3.views.DoubleShadowBubbleTextView{bd188cc VFED..CL. ......ID 0,0-231,260 #1 aid=1073743032}
+                    com.android.launcher3.views.DoubleShadowBubbleTextView{9ad9715 VFED..CL. ......ID 336,0-567,260 #2 aid=1073743033}
+                    com.android.launcher3.views.DoubleShadowBubbleTextView{22fea2a VFED..CL. ......ID 672,0-903,260 #3 aid=1073743034}
+                    com.android.launcher3.uioverrides.PredictedAppIcon{e3bb01b VFED..CL. ......ID 1008,0-1239,260 aid=1073743035}
+                  com.google.android.apps.nexuslauncher.qsb.SearchDelegateView{626edf8 VFE...CL. ......ID 100,336-1339,557 #7f0a02ce app:id/search_container_hotseat aid=1073741851}
+                    android.widget.ImageView{ef465b8 VFED..C.. ......ID 14,26-182,194 #7f0a0180 app:id/g_icon aid=1073741852}
+                    android.widget.LinearLayout{95d8f91 V.E...... .......D 889,0-1225,221 #7f0a0153 app:id/end_part aid=1073741853}
+                      com.google.android.apps.nexuslauncher.qsb.AssistantIconView{beae136 V.ED..C.. ......ID 0,0-168,221 #7f0a021e app:id/mic_icon aid=1073741854}
+                      android.widget.ImageButton{9ba7ef6 VFED..C.. ......ID 168,0-336,221 #7f0a01ea app:id/lens_icon aid=1073741855}
+                com.android.launcher3.pageindicators.PageIndicatorDots{f5b32f7 V.ED..... ........ 0,2332-1440,2416 #7f0a0275 app:id/page_indicator}
+                com.android.launcher3.DropTargetBar{5662564 I.E...... ......ID 14,257-1426,453 #7f0a013b app:id/drop_target_bar aid=1073741856}
+                  com.android.launcher3.DeleteDropTarget{b3a93cd V.ED..... ......ID 237,0-650,196 #7f0a011a app:id/delete_target_text aid=1073741857}
+                  com.android.launcher3.SecondaryDropTarget{e879482 V.ED..... ......ID 748,0-1175,196 #7f0a03b0 app:id/uninstall_target_text aid=1073741858}
+                com.android.launcher3.views.ScrimView{d860793 V.ED..... ......ID 0,0-1440,3120 #7f0a02c0 app:id/scrim_view}
+                com.android.quickstep.views.LauncherRecentsView{71233d0 I.ED..... ......I. 0,0-1440,3120 #7f0a0273 app:id/overview_panel}
+                com.google.android.apps.nexuslauncher.overview.NexusOverviewActionsView{1699fc9 V.E...... ........ 0,2594-1440,3120 #7f0a0272 app:id/overview_actions_view aid=1073741859}
+                  android.widget.LinearLayout{71e76ce I.E...... ......ID 0,84-1440,252 #7f0a0044 app:id/action_buttons aid=1073741860}
+                    android.widget.Space{17f89ef I.ED..... ......I. 0,0-284,4}
+                    android.widget.Button{d2ebcfc VFED..C.. ......ID 284,0-713,168 #7f0a005f app:id/action_screenshot aid=1073741861}
+                    android.widget.Space{1636f85 I.ED..... ......I. 713,0-839,4}
+                    android.widget.Button{92f31da VFED..C.. ......ID 839,0-1156,168 #7f0a0060 app:id/action_select aid=1073741862}
+                    android.widget.Space{2e4d60b G.ED..... ......I. 0,0-0,0 #7f0a0064 app:id/action_split_space}
+                    android.widget.Button{c28ace8 GFED..C.. ......I. 0,0-0,0 #7f0a0063 app:id/action_split aid=1073741863}
+                    android.widget.Space{5707f01 I.ED..... ......I. 1156,0-1440,4}
+                    android.widget.Space{35e91a6 G.ED..... ......I. 0,0-0,0 #7f0a0269 app:id/oav_three_button_space}
+                  android.widget.FrameLayout{c08c7e7 G.E...... ......I. 0,0-0,0 #7f0a02e8 app:id/select_mode_buttons aid=1073741864}
+                    android.widget.ImageButton{4faf94 VFED..C.. ......I. 0,0-0,0 #7f0a00e2 app:id/close}
+                  com.google.android.apps.nexuslauncher.overview.ShareTargetsView{9e50a3d I.E...... ......I. 0,56-1440,56 #7f0a02f3 app:id/share_targets_view}
+                com.google.android.apps.nexuslauncher.allapps.SearchContainerView{7d22232 I.ED..... ......ID 0,0-1440,3120 #7f0a0094 app:id/apps_view aid=1073743036}
+                  android.widget.FrameLayout{f8ffb83 G.E...... ......I. 0,0-0,0 #7f0a00af app:id/bottom_sheet_background}
+                    android.view.View{9423100 V.ED..... ......I. 0,0-0,0 #7f0a00b1 app:id/bottom_sheet_handle_area}
+                    android.view.View{21d0d39 V.ED..... ......I. 0,0-0,0 #7f0a00b0 app:id/bottom_sheet_handle}
+                  com.android.launcher3.allapps.SearchRecyclerView{37c2f7e GFED..... ......I. 0,0-0,0 #7f0a02d7 app:id/search_results_list_view}
+                  com.android.launcher3.allapps.AllAppsRecyclerView{bccccdf VFED..... ......ID 0,286-1440,3120 #7f0a0092 app:id/apps_list_view aid=1073741885}
+                    com.android.launcher3.BubbleTextView{195d2c VFED..CL. ......ID 76,654-398,1074 #7f0a01c2 app:id/icon aid=1073743043}
+                    com.android.launcher3.BubbleTextView{13843f5 VFED..CL. ......ID 398,654-720,1074 #7f0a01c2 app:id/icon aid=1073743044}
+                    com.android.launcher3.BubbleTextView{e27c58a VFED..CL. ......ID 720,654-1042,1074 #7f0a01c2 app:id/icon aid=1073743045}
+                    com.android.launcher3.BubbleTextView{7db57fb VFED..CL. ......ID 1042,654-1364,1074 #7f0a01c2 app:id/icon aid=1073743046}
+                    com.android.launcher3.BubbleTextView{4552018 VFED..CL. ......ID 76,1074-398,1494 #7f0a01c2 app:id/icon aid=1073743047}
+                    com.android.launcher3.BubbleTextView{2962a71 VFED..CL. ......ID 398,1074-720,1494 #7f0a01c2 app:id/icon aid=1073743048}
+                    com.android.launcher3.BubbleTextView{f44b056 VFED..CL. ......ID 720,1074-1042,1494 #7f0a01c2 app:id/icon aid=1073743049}
+                    com.android.launcher3.BubbleTextView{67d78d7 VFED..CL. ......ID 1042,1074-1364,1494 #7f0a01c2 app:id/icon aid=1073743050}
+                    com.android.launcher3.BubbleTextView{b8825c4 VFED..CL. ......ID 76,1494-398,1914 #7f0a01c2 app:id/icon aid=1073743051}
+                    com.android.launcher3.BubbleTextView{e11fcad VFED..CL. ......ID 398,1494-720,1914 #7f0a01c2 app:id/icon aid=1073743052}
+                    com.android.launcher3.BubbleTextView{3737be2 VFED..CL. ......ID 720,1494-1042,1914 #7f0a01c2 app:id/icon aid=1073743053}
+                    com.android.launcher3.BubbleTextView{ab6cb73 VFED..CL. ......ID 1042,1494-1364,1914 #7f0a01c2 app:id/icon aid=1073743054}
+                    com.android.launcher3.BubbleTextView{fc3da30 VFED..CL. ......ID 76,1914-398,2334 #7f0a01c2 app:id/icon aid=1073743055}
+                    com.android.launcher3.BubbleTextView{3feb6a9 VFED..CL. ......ID 398,1914-720,2334 #7f0a01c2 app:id/icon aid=1073743056}
+                    com.android.launcher3.BubbleTextView{ed1742e VFED..CL. ......ID 720,1914-1042,2334 #7f0a01c2 app:id/icon aid=1073743057}
+                    com.android.launcher3.BubbleTextView{a28abcf VFED..CL. ......ID 1042,1914-1364,2334 #7f0a01c2 app:id/icon aid=1073743058}
+                    com.android.launcher3.BubbleTextView{8c4695c VFED..CL. ......ID 76,2334-398,2754 #7f0a01c2 app:id/icon aid=1073743059}
+                    com.android.launcher3.BubbleTextView{ce31465 VFED..CL. ......ID 398,2334-720,2754 #7f0a01c2 app:id/icon aid=1073743060}
+                    com.android.launcher3.BubbleTextView{804a53a VFED..CL. ......ID 720,2334-1042,2754 #7f0a01c2 app:id/icon aid=1073743061}
+                    com.android.launcher3.BubbleTextView{92e35eb VFED..CL. ......ID 1042,2334-1364,2754 #7f0a01c2 app:id/icon aid=1073743062}
+                  com.android.launcher3.allapps.FloatingHeaderView{8858410 V.E...... ......ID 0,286-1440,989 #7f0a0077 app:id/all_apps_header aid=1073741866}
+                    com.android.launcher3.appprediction.PredictionRowView{bdcbf48 V.E...... ......ID 76,126-1364,504 #7f0a028a app:id/prediction_row aid=1073741867}
+                      com.android.launcher3.BubbleTextView{8f591e1 VFED..CL. ......ID 0,-21-322,399 #7f0a01c2 app:id/icon aid=1073743037}
+                      com.android.launcher3.BubbleTextView{807db06 VFED..CL. ......ID 322,-21-644,399 #7f0a01c2 app:id/icon aid=1073743038}
+                      com.android.launcher3.BubbleTextView{cb845c7 VFED..CL. ......ID 644,-21-966,399 #7f0a01c2 app:id/icon aid=1073743039}
+                      com.android.launcher3.BubbleTextView{ea287f4 VFED..CL. ......ID 966,-21-1288,399 #7f0a01c2 app:id/icon aid=1073743040}
+                    com.android.launcher3.appprediction.AppsDividerView{b586b1d V.ED..... ......ID 76,504-1364,654 #7f0a0091 app:id/apps_divider_view}
+                    com.android.launcher3.workprofile.PersonalWorkSlidingTabStrip{ab6a192 G.E...... ......I. 0,0-0,0 #7f0a0348 app:id/tabs aid=1073741872}
+                      android.widget.Button{de97763 VFED..C.. ......I. 0,0-0,0 #7f0a0345 app:id/tab_personal}
+                      android.widget.Button{85a2f60 VFED..C.. ......I. 0,0-0,0 #7f0a0346 app:id/tab_work}
+                  android.widget.TextView{d159c19 V.ED..... ......ID 1110,335-1373,552 #7f0a015f app:id/fast_scroller_popup aid=1073743042}
+                  com.android.launcher3.views.RecyclerViewFastScroller{c1944de V.ED..... ......ID 1328,335-1531,3120 #7f0a015e app:id/fast_scroller}
+                  com.google.android.apps.nexuslauncher.allapps.UniversalSearchInputView{af8ec5 V.E...... ......ID 130,170-1310,391 #7f0a02cd app:id/search_container_all_apps aid=1073741873}
+                    android.widget.RelativeLayout{b7226bf V.E...... ......ID 0,15-1166,206 aid=1073743041}
+                      android.widget.FrameLayout{e22e18c V.E...... ......ID 984,4-1166,186 #7f0a0041 app:id/action_btn_container aid=1073741875}
+                        android.widget.ImageButton{3dae0d5 IFED..C.. ......I. 0,0-182,182 #7f0a00db app:id/clear_btn aid=1073741876}
+                        android.widget.ImageButton{e70d0ea IFED..C.. ......I. 0,0-182,182 #7f0a0216 app:id/menu_btn aid=1073741877}
+                      android.widget.ImageView{4ac6fdb VFED..C.. ......ID 14,11-182,179 #7f0a0180 app:id/g_icon aid=1073741878}
+                      com.google.android.apps.nexuslauncher.search.TypeAheadSearchInputView{5e28a78 V.E...... ......ID 196,0-984,191 #7f0a03ad app:id/typeahead_input aid=1073741879}
+                        android.widget.TextView{875b551 I.ED..... ......ID 0,0-788,191 #7f0a01af app:id/hint aid=1073741880}
+                        com.google.android.apps.nexuslauncher.search.SearchEditText{50311b6 VFED..CL. ......ID 0,0-788,191 #7f0a01d9 app:id/input aid=1073741824}
+                      android.widget.LinearLayout{a782eb7 V.E...... ......ID 830,11-1166,179 #7f0a0151 app:id/end_icons aid=1073741881}
+                        com.google.android.apps.nexuslauncher.qsb.AssistantIconView{62dc528 V.ED..C.. ......ID 0,0-168,168 #7f0a021e app:id/mic_icon aid=1073741882}
+                        android.widget.ImageButton{bf1d624 VFED..C.. ......ID 168,0-336,168 #7f0a01ea app:id/lens_icon aid=1073741883}
+                    android.view.View{90f558d V.ED..... ......ID 0,0-1180,221 #7f0a02ae app:id/ripple}
+    Looper (main, tid 2) {abfe485}
+      (Total messages: 0, polling=false, quitting=false)
+    ResourcesManager:
+      total apks: 6
+      resources: 14
+      resource impls: 12
+    2 dumpables:
+    #0: AutofillManager
+        AutofillManager:
+          sessionId: 2147483647
+          state: UNKNOWN
+          context: com.google.android.apps.nexuslauncher.NexusLauncherActivity@790f913
+          service client: null
+          client: android.view.autofill.AutofillClientController@fa69342 (android.os.BinderProxy@7787be2)
+          enabled: false
+          enabledAugmentedOnly: false
+          hasService: true
+          hasCallback: false
+          onInvisibleCalled false
+          last autofilled data: null
+          id of last fill UI shown: null
+          tracked views: null
+          fillable ids: null
+          entered ids: null
+          save trigger id: null
+          save on finish(): false
+          options: logLvl=2, compatMode=false, augmented=false, appDisabledExpiration=0
+          compat mode enabled:   fill dialog enabled: false
+          fill dialog enabled hints: [password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+        false
+          debug: true verbose: false
+        Autofill Compat Mode: false
+    #1: ContentCaptureManager
+        ContentCaptureManager
+          isContentCaptureEnabled(): true
+          Debug: true Verbose: false
+          Context: com.google.android.apps.nexuslauncher.NexusLauncherActivity@790f913
+          User: 0
+          Service: android.view.contentcapture.IContentCaptureManager$Stub$Proxy@1d6ff53
+          Flags: 0
+          Options: logLvl=1, bufferSize=500, idle=5000, textIdle=1000, logSize=20, disableFlushForViewTreeAppearing=false
+          Main session:
+            id: -830763521
+            destroyed: false
+            mContext: com.google.android.apps.nexuslauncher.NexusLauncherActivity@790f913
+            user: 0
+            mDirectServiceInterface: android.view.contentcapture.IContentCaptureDirectManager$Stub$Proxy@7883090
+            mDisabled: false
+            isEnabled(): true
+            state: 2 (ACTIVE)
+            app token: android.os.BinderProxy@7787be2
+            sharable activity token: android.os.BinderProxy@9bb1f3d
+            component name: com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+            flush history:
+        2026-11-30T00:36:49.465933 - r=VIEW_TREE_APPEARED s=2 m=500 i=5000
+        2026-11-30T00:36:49.459401 - r=VIEW_TREE_APPEARING s=2 m=500 i=5000
+        2026-11-30T00:36:48.587062 - r=FORCE_FLUSH s=1 m=500 i=5000
+        2026-11-30T00:34:47.342954 - r=VIEW_TREE_APPEARED s=2 m=500 i=5000
+        2026-11-30T00:34:47.342614 - r=VIEW_TREE_APPEARING s=1 m=500 i=5000
+        2026-11-30T00:34:47.341104 - r=VIEW_TREE_APPEARED s=2 m=500 i=5000
+        2026-11-30T00:34:47.319847 - r=VIEW_TREE_APPEARING s=1 m=500 i=5000
+        2026-11-30T00:34:46.631013 - r=VIEW_TREE_APPEARED s=2 m=500 i=5000
+        2026-11-30T00:34:46.630774 - r=VIEW_TREE_APPEARING s=1 m=500 i=5000
+        2026-11-30T00:34:46.627191 - r=VIEW_TREE_APPEARED s=23 m=500 i=5000
+        2026-11-30T00:34:46.625963 - r=VIEW_TREE_APPEARING s=1 m=500 i=5000
+        2026-11-30T00:34:46.410270 - r=VIEW_TREE_APPEARED s=63 m=500 i=5000
+        2026-11-30T00:34:46.401716 - r=VIEW_TREE_APPEARING s=2 m=500 i=5000
+        2026-11-30T00:34:46.366400 - r=CONNECTED s=1 m=500 i=5000
+        
+            id: -830763521
+            destroyed: false
+    Misc:
+    	deviceProfile isTransposed=false
+    	orientation=1
+    	mSystemUiController: mStates=[10, 0, 0, 0, 0]
+    	mActivityFlags: 
+    	mForceInvisible: 0
+    	mWorkspaceLoading=false
+    	mPendingRequestArgs=null mPendingActivityResult=null
+    	mRotationHelper: [mStateHandlerRequest=0, mCurrentStateRequest=0, mLastActivityFlags=5, mIgnoreAutoRotateSettings=false, mHomeRotationEnabled=false, mForceAllowRotationForTesting=false]
+    	mAppWidgetHolder.isListening: false
+    DragLayer:
+    	dragLayerAlpha : [1.0]
+    StateManager:
+    	mLastStableState:Normal
+    	mCurrentStableState:Normal
+    	mState:Normal
+    	mRestState:null
+    	isInTransition:false
+    PopupDataProvider:
+    	mPackageUserToDotInfos:{com.android.systemui#UserHandle{0},category=-1=1, android#UserHandle{0},category=-1=1}
+    DeviceProfile:
+    	1 dp = 3.5 px
+    	isTablet:false
+    	isPhone:true
+    	transposeLayoutWithOrientation:true
+    	isGestureMode:true
+    	isLandscape:false
+    	isMultiWindowMode:false
+    	isTwoPanels:false
+    	windowX: 0.0px (0.0dp)
+    	windowY: 0.0px (0.0dp)
+    	widthPx: 1440.0px (411.42856dp)
+    	heightPx: 3120.0px (891.4286dp)
+    	availableWidthPx: 1440.0px (411.42856dp)
+    	availableHeightPx: 2891.0px (826.0dp)
+    	mInsets.left: 0.0px (0.0dp)
+    	mInsets.top: 145.0px (41.42857dp)
+    	mInsets.right: 0.0px (0.0dp)
+    	mInsets.bottom: 84.0px (24.0dp)
+    	aspectRatio:2.1666667
+    	isResponsiveGrid:false
+    	isScalableGrid:true
+    	inv.numRows: 5
+    	inv.numColumns: 4
+    	inv.numSearchContainerColumns: 4
+    	minCellSize: PointF(80.0, 104.0)dp
+    	cellWidthPx: 280.0px (80.0dp)
+    	cellHeightPx: 363.0px (103.71429dp)
+    	getCellSize().x: 280.0px (80.0dp)
+    	getCellSize().y: 363.0px (103.71429dp)
+    	cellLayoutBorderSpacePx Horizontal: 56.0px (16.0dp)
+    	cellLayoutBorderSpacePx Vertical: 56.0px (16.0dp)
+    	cellLayoutPaddingPx.left: 38.0px (10.857142dp)
+    	cellLayoutPaddingPx.top: 38.0px (10.857142dp)
+    	cellLayoutPaddingPx.right: 38.0px (10.857142dp)
+    	cellLayoutPaddingPx.bottom: 38.0px (10.857142dp)
+    	iconSizePx: 231.0px (66.0dp)
+    	iconTextSizePx: 49.0px (14.0dp)
+    	iconDrawablePaddingPx: 24.0px (6.857143dp)
+    	inv.numFolderRows: 3
+    	inv.numFolderColumns: 3
+    	folderCellWidthPx: 280.0px (80.0dp)
+    	folderCellHeightPx: 329.0px (94.0dp)
+    	folderChildIconSizePx: 231.0px (66.0dp)
+    	folderChildTextSizePx: 49.0px (14.0dp)
+    	folderChildDrawablePaddingPx: 10.0px (2.857143dp)
+    	folderCellLayoutBorderSpacePx: 56.0px (16.0dp)
+    	folderContentPaddingLeftRight: 56.0px (16.0dp)
+    	folderTopPadding: 84.0px (24.0dp)
+    	folderFooterHeight: 196.0px (56.0dp)
+    	bottomSheetTopPadding: 183.0px (52.285713dp)
+    	bottomSheetOpenDuration: 267
+    	bottomSheetCloseDuration: 267
+    	bottomSheetWorkspaceScale: 1.0
+    	bottomSheetDepth: 0.0
+    	allAppsShiftRange: 1050.0px (300.0dp)
+    	allAppsTopPadding: 0.0px (0.0dp)
+    	allAppsOpenDuration: 600
+    	allAppsCloseDuration: 300
+    	allAppsIconSizePx: 231.0px (66.0dp)
+    	allAppsIconTextSizePx: 49.0px (14.0dp)
+    	allAppsIconDrawablePaddingPx: 25.0px (7.142857dp)
+    	allAppsCellHeightPx: 420.0px (120.0dp)
+    	allAppsCellWidthPx: 280.0px (80.0dp)
+    	allAppsBorderSpacePxX: 56.0px (16.0dp)
+    	allAppsBorderSpacePxY: 56.0px (16.0dp)
+    	numShownAllAppsColumns: 4
+    	allAppsLeftRightPadding: 76.0px (21.714285dp)
+    	allAppsLeftRightMargin: 0.0px (0.0dp)
+    	hotseatBarSizePx: 704.0px (201.14285dp)
+    	inv.hotseatColumnSpan: 4
+    	hotseatCellHeightPx: 260.0px (74.28571dp)
+    	hotseatBarBottomSpacePx: 168.0px (48.0dp)
+    	hotseatBarSidePaddingStartPx: 0.0px (0.0dp)
+    	hotseatBarSidePaddingEndPx: 0.0px (0.0dp)
+    	hotseatBarEndOffset: 0.0px (0.0dp)
+    	hotseatQsbSpace: 126.0px (36.0dp)
+    	hotseatQsbHeight: 221.0px (63.142857dp)
+    	springLoadedHotseatBarTopMarginPx: 266.0px (76.0dp)
+    	getHotseatLayoutPadding(context).top: 0.0px (0.0dp)
+    	getHotseatLayoutPadding(context).bottom: 444.0px (126.85714dp)
+    	getHotseatLayoutPadding(context).left: 100.0px (28.571428dp)
+    	getHotseatLayoutPadding(context).right: 100.0px (28.571428dp)
+    	numShownHotseatIcons: 4
+    	hotseatBorderSpace: 105.0px (30.0dp)
+    	isQsbInline: false
+    	hotseatQsbWidth: 1239.0px (354.0dp)
+    	isTaskbarPresent:false
+    	isTaskbarPresentInApps:false
+    	taskbarHeight: 210.0px (60.0dp)
+    	stashedTaskbarHeight: 84.0px (24.0dp)
+    	taskbarBottomMargin: 0.0px (0.0dp)
+    	taskbarIconSize: 169.0px (48.285713dp)
+    	desiredWorkspaceHorizontalMarginPx: 76.0px (21.714285dp)
+    	workspacePadding.left: 38.0px (10.857142dp)
+    	workspacePadding.top: 18.0px (5.142857dp)
+    	workspacePadding.right: 38.0px (10.857142dp)
+    	workspacePadding.bottom: 758.0px (216.57143dp)
+    	iconScale: 0.99861306px (0.28531802dp)
+    	cellScaleToFit : 0.99861306px (0.28531802dp)
+    	extraSpace: 190.0px (54.285713dp)
+    	unscaled extraSpace: 190.26389px (54.36111dp)
+    	maxEmptySpace: 224.0px (64.0dp)
+    	workspaceTopPadding: 56.0px (16.0dp)
+    	workspaceBottomPadding: 134.0px (38.285713dp)
+    	overviewTaskMarginPx: 56.0px (16.0dp)
+    	overviewTaskIconSizePx: 168.0px (48.0dp)
+    	overviewTaskIconDrawableSizePx: 154.0px (44.0dp)
+    	overviewTaskIconDrawableSizeGridPx: 0.0px (0.0dp)
+    	overviewTaskThumbnailTopMarginPx: 224.0px (64.0dp)
+    	overviewActionsTopMarginPx: 84.0px (24.0dp)
+    	overviewActionsHeight: 168.0px (48.0dp)
+    	overviewActionsClaimedSpaceBelow: 84.0px (24.0dp)
+    	overviewActionsButtonSpacing: 126.0px (36.0dp)
+    	overviewPageSpacing: 56.0px (16.0dp)
+    	overviewRowSpacing: 0.0px (0.0dp)
+    	overviewGridSideMargin: 0.0px (0.0dp)
+    	dropTargetBarTopMarginPx: 112.0px (32.0dp)
+    	dropTargetBarSizePx: 196.0px (56.0dp)
+    	dropTargetBarBottomMarginPx: 56.0px (16.0dp)
+    	getCellLayoutSpringLoadShrunkTop(): 509.0px (145.42857dp)
+    	getCellLayoutSpringLoadShrunkBottom(): 2150.0px (614.2857dp)
+    	workspaceSpringLoadedMinNextPageVisiblePx: 84.0px (24.0dp)
+    	getWorkspaceSpringLoadScale(): 0.77588654px (0.22168186dp)
+    	getCellLayoutHeight(): 2115.0px (604.2857dp)
+    	getCellLayoutWidth(): 1364.0px (389.7143dp)
+
+--- logfile: log-0 ---
+11/28/26 2:11 PM Launcher.Model package removed received com.acp.snakemath
+11/28/26 2:11 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/28/26 2:11 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/28/26 2:11 PM Launcher.Model package removed received com.acp.snakemath.test
+11/28/26 2:11 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/28/26 2:11 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/28/26 2:13 PM Launcher.Model package removed received com.acp.snakemath
+11/28/26 2:13 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/28/26 2:13 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/28/26 2:13 PM Launcher.Model package removed received com.acp.snakemath.test
+11/28/26 2:13 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/28/26 2:13 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/28/26 2:15 PM Launcher.Model package removed received com.acp.snakemath
+11/28/26 2:15 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/28/26 2:15 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/28/26 2:15 PM Launcher.Model package removed received com.acp.snakemath.test
+11/28/26 2:15 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/28/26 2:15 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/28/26 2:16 PM Launcher.Model package removed received com.acp.snakemath
+11/28/26 2:16 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/28/26 2:16 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/28/26 2:16 PM Launcher.Model package removed received com.acp.snakemath.test
+11/28/26 2:16 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/28/26 2:16 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/28/26 2:18 PM Launcher.Model package removed received com.acp.snakemath
+11/28/26 2:18 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/28/26 2:18 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/28/26 2:18 PM Launcher.Model package removed received com.acp.snakemath.test
+11/28/26 2:18 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/28/26 2:18 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/28/26 2:20 PM Launcher.Model package removed received com.acp.snakemath
+11/28/26 2:20 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/28/26 2:20 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/28/26 2:20 PM Launcher.Model package removed received com.acp.snakemath.test
+11/28/26 2:20 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/28/26 2:20 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/28/26 2:25 PM Launcher.Model package removed received com.acp.snakemath
+11/28/26 2:25 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/28/26 2:25 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/28/26 2:25 PM Launcher.Model package removed received com.acp.snakemath.test
+11/28/26 2:25 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/28/26 2:25 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/28/26 2:26 PM Launcher.Model package removed received com.acp.snakemath
+11/28/26 2:26 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/28/26 2:26 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/28/26 2:26 PM Launcher.Model package removed received com.acp.snakemath.test
+11/28/26 2:26 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/28/26 2:26 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/28/26 2:32 PM Launcher.Model package removed received com.acp.snakemath
+11/28/26 2:32 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/28/26 2:32 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/28/26 2:32 PM Launcher.Model package removed received com.acp.snakemath.test
+11/28/26 2:32 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/28/26 2:32 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/28/26 2:40 PM Launcher.Model package removed received com.acp.snakemath
+11/28/26 2:40 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/28/26 2:40 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/28/26 2:40 PM Launcher.Model package removed received com.acp.snakemath.test
+11/28/26 2:40 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/28/26 2:40 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/28/26 2:46 PM Launcher.Model package removed received com.acp.snakemath
+11/28/26 2:46 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/28/26 2:46 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/28/26 2:46 PM Launcher.Model package removed received com.acp.snakemath.test
+11/28/26 2:46 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/28/26 2:46 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/28/26 5:23 PM Launcher.Model package removed received com.acp.snakemath
+11/28/26 5:23 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/28/26 5:23 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/28/26 5:23 PM Launcher.Model package removed received com.acp.snakemath.test
+11/28/26 5:23 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/28/26 5:23 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/28/26 5:32 PM Launcher.Model package removed received com.acp.snakemath
+11/28/26 5:32 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/28/26 5:32 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/28/26 5:32 PM Launcher.Model package removed received com.acp.snakemath.test
+11/28/26 5:32 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/28/26 5:32 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/28/26 5:33 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=84} max=Insets{left=0, top=0, right=0, bottom=84} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=105, top=187, right=105, bottom=112} max=Insets{left=105, top=187, right=105, bottom=112} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=112} max=Insets{left=0, top=187, right=0, bottom=112} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=2.0}]
+11/28/26 5:33 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 0), availableSize=Point(1440, 2975), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 48 - 0, 0), availableSize=Point(2975, 1392), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 48 - 0, 145), availableSize=Point(1440, 2927), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 48 - 145, 0), availableSize=Point(2975, 1392), rotationHint=3}]
+11/28/26 5:33 PM DisplayController Unexpected normalizedDisplayInfo found, invalidating cache: CachedDisplayInfo{size=Point(780, 1688), cutout=Rect(0, 78 - 0, 0), rotation=0}
+11/28/26 5:33 PM DisplayController (Invalid Cache) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 0), availableSize=Point(1440, 2975), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 48 - 0, 0), availableSize=Point(2975, 1392), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 48 - 0, 145), availableSize=Point(1440, 2927), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 48 - 145, 0), availableSize=Point(2975, 1392), rotationHint=3}]
+11/28/26 5:33 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 780, 1688), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=false
+    mandatorySystemGestures=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=false
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=false
+    displayCutout=Insets{left=0, top=78, right=0, bottom=0} max=Insets{left=0, top=78, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 78 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(353, 0 - 424, 78), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=780 displayHeight=1688 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={0.54102564}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=27, center=Point(27, 27)}, RoundedCorner{position=TopRight, radius=27, center=Point(753, 27)}, RoundedCorner{position=BottomRight, radius=27, center=Point(753, 1661)}, RoundedCorner{position=BottomLeft, radius=27, center=Point(27, 1661)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(578, 0 - 742, 78) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=2.0}]
+11/28/26 5:33 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(780, 1688), cutout=Rect(0, 78 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 780, 1688), insets=Rect(0, 78 - 0, 48), availableSize=Point(780, 1562), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1688, 780), insets=Rect(78, 48 - 0, 48), availableSize=Point(1610, 684), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 780, 1688), insets=Rect(0, 48 - 0, 78), availableSize=Point(780, 1562), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1688, 780), insets=Rect(0, 48 - 78, 48), availableSize=Point(1610, 684), rotationHint=3}]
+11/28/26 5:34 PM DisplayController Unexpected normalizedDisplayInfo found, invalidating cache: CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}
+11/28/26 5:34 PM DisplayController (Invalid Cache) perDisplayBounds - CachedDisplayInfo{size=Point(780, 1688), cutout=Rect(0, 78 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 780, 1688), insets=Rect(0, 78 - 0, 48), availableSize=Point(780, 1562), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1688, 780), insets=Rect(78, 48 - 0, 48), availableSize=Point(1610, 684), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 780, 1688), insets=Rect(0, 48 - 0, 78), availableSize=Point(780, 1562), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1688, 780), insets=Rect(0, 48 - 78, 48), availableSize=Point(1610, 684), rotationHint=3}]
+11/28/26 5:34 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=78, right=0, bottom=0} max=Insets{left=0, top=78, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=48} max=Insets{left=0, top=0, right=0, bottom=48} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=60, top=187, right=60, bottom=64} max=Insets{left=60, top=187, right=60, bottom=64} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=64} max=Insets{left=0, top=187, right=0, bottom=64} vis=true
+    tappableElement=Insets{left=0, top=78, right=0, bottom=0} max=Insets{left=0, top=78, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(578, 0 - 742, 78) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=2.0}]
+11/28/26 5:34 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 0), availableSize=Point(1440, 2975), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 48 - 0, 0), availableSize=Point(2975, 1392), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 48 - 0, 145), availableSize=Point(1440, 2927), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 48 - 145, 0), availableSize=Point(2975, 1392), rotationHint=3}]
+11/28/26 5:34 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=78, right=0, bottom=0} max=Insets{left=0, top=78, right=0, bottom=0} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=0, top=187, right=0, bottom=0} max=Insets{left=0, top=187, right=0, bottom=0} vis=false
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=0} max=Insets{left=0, top=187, right=0, bottom=0} vis=false
+    tappableElement=Insets{left=0, top=78, right=0, bottom=0} max=Insets{left=0, top=78, right=0, bottom=0} vis=false
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/28/26 5:34 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/28/26 5:36 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=84} max=Insets{left=0, top=0, right=0, bottom=84} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=105, top=187, right=105, bottom=112} max=Insets{left=105, top=187, right=105, bottom=112} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=112} max=Insets{left=0, top=187, right=0, bottom=112} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=2.0}]
+11/28/26 5:36 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 78 - 0, 0), availableSize=Point(1440, 3042), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 48 - 0, 0), availableSize=Point(2975, 1392), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 48 - 0, 145), availableSize=Point(1440, 2927), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 48 - 145, 0), availableSize=Point(2975, 1392), rotationHint=3}]
+11/28/26 5:36 PM DisplayController Unexpected normalizedDisplayInfo found, invalidating cache: CachedDisplayInfo{size=Point(780, 1688), cutout=Rect(0, 78 - 0, 0), rotation=0}
+11/28/26 5:36 PM DisplayController (Invalid Cache) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 78 - 0, 0), availableSize=Point(1440, 3042), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 48 - 0, 0), availableSize=Point(2975, 1392), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 48 - 0, 145), availableSize=Point(1440, 2927), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 48 - 145, 0), availableSize=Point(2975, 1392), rotationHint=3}]
+11/28/26 5:36 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 780, 1688), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=78, right=0, bottom=0} max=Insets{left=0, top=78, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=120} max=Insets{left=0, top=0, right=0, bottom=120} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=105, top=120, right=105, bottom=120} max=Insets{left=105, top=120, right=105, bottom=120} vis=true
+    mandatorySystemGestures=Insets{left=0, top=120, right=0, bottom=120} max=Insets{left=0, top=120, right=0, bottom=120} vis=true
+    tappableElement=Insets{left=0, top=78, right=0, bottom=120} max=Insets{left=0, top=78, right=0, bottom=120} vis=true
+    displayCutout=Insets{left=0, top=78, right=0, bottom=0} max=Insets{left=0, top=78, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 78 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(353, 0 - 424, 78), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=780 displayHeight=1688 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={0.54102564}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=27, center=Point(27, 27)}, RoundedCorner{position=TopRight, radius=27, center=Point(753, 27)}, RoundedCorner{position=BottomRight, radius=27, center=Point(753, 1661)}, RoundedCorner{position=BottomLeft, radius=27, center=Point(27, 1661)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(578, 0 - 742, 78) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=2.0}]
+11/28/26 5:36 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(780, 1688), cutout=Rect(0, 78 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 780, 1688), insets=Rect(0, 78 - 0, 48), availableSize=Point(780, 1562), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1688, 780), insets=Rect(78, 48 - 0, 48), availableSize=Point(1610, 684), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 780, 1688), insets=Rect(0, 48 - 0, 78), availableSize=Point(780, 1562), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1688, 780), insets=Rect(0, 48 - 78, 48), availableSize=Point(1610, 684), rotationHint=3}]
+11/28/26 5:37 PM DisplayController Unexpected normalizedDisplayInfo found, invalidating cache: CachedDisplayInfo{size=Point(640, 1136), cutout=Rect(0, 53 - 0, 0), rotation=0}
+11/28/26 5:37 PM DisplayController (Invalid Cache) perDisplayBounds - CachedDisplayInfo{size=Point(780, 1688), cutout=Rect(0, 78 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 780, 1688), insets=Rect(0, 78 - 0, 48), availableSize=Point(780, 1562), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1688, 780), insets=Rect(78, 48 - 0, 48), availableSize=Point(1610, 684), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 780, 1688), insets=Rect(0, 48 - 0, 78), availableSize=Point(780, 1562), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1688, 780), insets=Rect(0, 48 - 78, 48), availableSize=Point(1610, 684), rotationHint=3}]
+11/28/26 5:37 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 640, 1136), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=78, right=0, bottom=0} max=Insets{left=0, top=78, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=48} max=Insets{left=0, top=0, right=0, bottom=48} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=60, top=95, right=60, bottom=64} max=Insets{left=60, top=95, right=60, bottom=64} vis=true
+    mandatorySystemGestures=Insets{left=0, top=95, right=0, bottom=64} max=Insets{left=0, top=95, right=0, bottom=64} vis=true
+    tappableElement=Insets{left=0, top=78, right=0, bottom=0} max=Insets{left=0, top=78, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 53 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(238, 0 - 285, 53), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=640 displayHeight=1136 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={0.36410257}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=18, center=Point(18, 18)}, RoundedCorner{position=TopRight, radius=18, center=Point(622, 18)}, RoundedCorner{position=BottomRight, radius=18, center=Point(622, 1118)}, RoundedCorner{position=BottomLeft, radius=18, center=Point(18, 1118)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(438, 0 - 602, 53) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=2.0}]
+11/28/26 5:37 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(640, 1136), cutout=Rect(0, 53 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 53 - 0, 48), availableSize=Point(640, 1035), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(53, 48 - 0, 48), availableSize=Point(1083, 544), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 48 - 0, 53), availableSize=Point(640, 1035), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(0, 48 - 53, 48), availableSize=Point(1083, 544), rotationHint=3}]
+11/28/26 5:37 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 640, 1136), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=48} max=Insets{left=0, top=0, right=0, bottom=48} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=60, top=95, right=60, bottom=64} max=Insets{left=60, top=95, right=60, bottom=64} vis=true
+    mandatorySystemGestures=Insets{left=0, top=95, right=0, bottom=64} max=Insets{left=0, top=95, right=0, bottom=64} vis=true
+    tappableElement=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 53 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(238, 0 - 285, 53), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=640 displayHeight=1136 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={0.36410257}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=18, center=Point(18, 18)}, RoundedCorner{position=TopRight, radius=18, center=Point(622, 18)}, RoundedCorner{position=BottomRight, radius=18, center=Point(622, 1118)}, RoundedCorner{position=BottomLeft, radius=18, center=Point(18, 1118)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(438, 0 - 602, 53) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=2.0}]
+11/28/26 5:37 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(640, 1136), cutout=Rect(0, 53 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 53 - 0, 48), availableSize=Point(640, 1035), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(53, 48 - 0, 48), availableSize=Point(1083, 544), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 48 - 0, 53), availableSize=Point(640, 1035), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(0, 48 - 53, 48), availableSize=Point(1083, 544), rotationHint=3}]
+11/28/26 5:39 PM DisplayController Unexpected normalizedDisplayInfo found, invalidating cache: CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}
+11/28/26 5:39 PM DisplayController (Invalid Cache) perDisplayBounds - CachedDisplayInfo{size=Point(640, 1136), cutout=Rect(0, 53 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 53 - 0, 48), availableSize=Point(640, 1035), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(53, 48 - 0, 48), availableSize=Point(1083, 544), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 48 - 0, 53), availableSize=Point(640, 1035), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(0, 48 - 53, 48), availableSize=Point(1083, 544), rotationHint=3}]
+11/28/26 5:39 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=48} max=Insets{left=0, top=0, right=0, bottom=48} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=60, top=187, right=60, bottom=64} max=Insets{left=60, top=187, right=60, bottom=64} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=64} max=Insets{left=0, top=187, right=0, bottom=64} vis=true
+    tappableElement=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(438, 0 - 602, 53) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=2.0}]
+11/28/26 5:39 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 0), availableSize=Point(1440, 2975), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 48 - 0, 0), availableSize=Point(2975, 1392), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 48 - 0, 145), availableSize=Point(1440, 2927), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 48 - 145, 0), availableSize=Point(2975, 1392), rotationHint=3}]
+11/28/26 5:39 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=120} max=Insets{left=0, top=0, right=0, bottom=120} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=60, top=187, right=60, bottom=120} max=Insets{left=60, top=187, right=60, bottom=120} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=120} max=Insets{left=0, top=187, right=0, bottom=120} vis=true
+    tappableElement=Insets{left=0, top=53, right=0, bottom=120} max=Insets{left=0, top=53, right=0, bottom=120} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/28/26 5:39 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/28/26 5:39 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=0, top=187, right=0, bottom=0} max=Insets{left=0, top=187, right=0, bottom=0} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=0} max=Insets{left=0, top=187, right=0, bottom=0} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/28/26 5:39 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/28/26 5:43 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=84} max=Insets{left=0, top=0, right=0, bottom=84} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=105, top=187, right=105, bottom=112} max=Insets{left=105, top=187, right=105, bottom=112} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=112} max=Insets{left=0, top=187, right=0, bottom=112} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=2.0}]
+11/28/26 5:43 PM DisplayController Unexpected normalizedDisplayInfo found, invalidating cache: CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 53 - 0, 0), rotation=0}
+11/28/26 5:43 PM DisplayController (Invalid Cache) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 0), availableSize=Point(1440, 2975), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 48 - 0, 0), availableSize=Point(2975, 1392), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 48 - 0, 145), availableSize=Point(1440, 2927), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 48 - 145, 0), availableSize=Point(2975, 1392), rotationHint=3}]
+11/28/26 5:43 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 640, 1136), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=null max=null vis=false
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    mandatorySystemGestures=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 53 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(238, 0 - 285, 53), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=640 displayHeight=1136 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={0.36410257}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=18, center=Point(18, 18)}, RoundedCorner{position=TopRight, radius=18, center=Point(622, 18)}, RoundedCorner{position=BottomRight, radius=18, center=Point(622, 1118)}, RoundedCorner{position=BottomLeft, radius=18, center=Point(18, 1118)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(438, 0 - 602, 53) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=2.0}]
+11/28/26 5:43 PM DisplayController normalizedDisplayInfo not found in estimation: CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 53 - 0, 0), rotation=0}
+11/28/26 5:43 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(640, 1136), cutout=Rect(0, 53 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 53 - 0, 48), availableSize=Point(640, 1035), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(53, 48 - 0, 48), availableSize=Point(1083, 544), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 48 - 0, 53), availableSize=Point(640, 1035), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(0, 48 - 53, 48), availableSize=Point(1083, 544), rotationHint=3}]
+11/28/26 5:43 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(640, 1136), cutout=Rect(0, 53 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 53 - 0, 48), availableSize=Point(640, 1035), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(53, 48 - 0, 48), availableSize=Point(1083, 544), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 48 - 0, 53), availableSize=Point(640, 1035), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(0, 48 - 53, 48), availableSize=Point(1083, 544), rotationHint=3}]
+11/28/26 5:43 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 640, 1136), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    navigationBars=null max=null vis=false
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=0, top=95, right=0, bottom=0} max=Insets{left=0, top=95, right=0, bottom=0} vis=true
+    mandatorySystemGestures=Insets{left=0, top=95, right=0, bottom=0} max=Insets{left=0, top=95, right=0, bottom=0} vis=true
+    tappableElement=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 53 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(238, 0 - 285, 53), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=640 displayHeight=1136 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={0.36410257}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=18, center=Point(18, 18)}, RoundedCorner{position=TopRight, radius=18, center=Point(622, 18)}, RoundedCorner{position=BottomRight, radius=18, center=Point(622, 1118)}, RoundedCorner{position=BottomLeft, radius=18, center=Point(18, 1118)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(438, 0 - 602, 53) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=2.0}]
+11/28/26 5:43 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(640, 1136), cutout=Rect(0, 53 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 53 - 0, 48), availableSize=Point(640, 1035), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(53, 48 - 0, 48), availableSize=Point(1083, 544), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 48 - 0, 53), availableSize=Point(640, 1035), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(0, 48 - 53, 48), availableSize=Point(1083, 544), rotationHint=3}]
+11/28/26 5:43 PM DisplayController Unexpected normalizedDisplayInfo found, invalidating cache: CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}
+11/28/26 5:43 PM DisplayController (Invalid Cache) perDisplayBounds - CachedDisplayInfo{size=Point(640, 1136), cutout=Rect(0, 53 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 53 - 0, 48), availableSize=Point(640, 1035), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(53, 48 - 0, 48), availableSize=Point(1083, 544), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 48 - 0, 53), availableSize=Point(640, 1035), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(0, 48 - 53, 48), availableSize=Point(1083, 544), rotationHint=3}]
+11/28/26 5:43 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    navigationBars=null max=null vis=false
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=0, top=187, right=0, bottom=0} max=Insets{left=0, top=187, right=0, bottom=0} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=0} max=Insets{left=0, top=187, right=0, bottom=0} vis=true
+    tappableElement=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(438, 0 - 602, 53) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=2.0}]
+11/28/26 5:43 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 0), availableSize=Point(1440, 2975), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 48 - 0, 0), availableSize=Point(2975, 1392), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 48 - 0, 145), availableSize=Point(1440, 2927), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 48 - 145, 0), availableSize=Point(2975, 1392), rotationHint=3}]
+11/28/26 5:43 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=0, top=187, right=0, bottom=0} max=Insets{left=0, top=187, right=0, bottom=0} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=0} max=Insets{left=0, top=187, right=0, bottom=0} vis=true
+    tappableElement=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/28/26 5:43 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/28/26 5:43 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=0, top=187, right=0, bottom=0} max=Insets{left=0, top=187, right=0, bottom=0} vis=false
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=0} max=Insets{left=0, top=187, right=0, bottom=0} vis=false
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=false
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/28/26 5:43 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/28/26 5:44 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 640, 1136), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=null max=null vis=false
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    mandatorySystemGestures=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 53 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(238, 0 - 285, 53), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=640 displayHeight=1136 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={0.36410257}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=18, center=Point(18, 18)}, RoundedCorner{position=TopRight, radius=18, center=Point(622, 18)}, RoundedCorner{position=BottomRight, radius=18, center=Point(622, 1118)}, RoundedCorner{position=BottomLeft, radius=18, center=Point(18, 1118)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=2.0}]
+11/28/26 5:44 PM DisplayController Unexpected normalizedDisplayInfo found, invalidating cache: CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 53 - 0, 0), rotation=0}
+11/28/26 5:44 PM DisplayController (Invalid Cache) perDisplayBounds - CachedDisplayInfo{size=Point(640, 1136), cutout=Rect(0, 53 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 53 - 0, 48), availableSize=Point(640, 1035), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(53, 48 - 0, 48), availableSize=Point(1083, 544), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 48 - 0, 53), availableSize=Point(640, 1035), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(0, 48 - 53, 48), availableSize=Point(1083, 544), rotationHint=3}]
+11/28/26 5:44 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 640, 1136), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=null max=null vis=false
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    mandatorySystemGestures=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 53 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(238, 0 - 285, 53), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=640 displayHeight=1136 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={0.36410257}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=18, center=Point(18, 18)}, RoundedCorner{position=TopRight, radius=18, center=Point(622, 18)}, RoundedCorner{position=BottomRight, radius=18, center=Point(622, 1118)}, RoundedCorner{position=BottomLeft, radius=18, center=Point(18, 1118)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=2.0}]
+11/28/26 5:44 PM DisplayController normalizedDisplayInfo not found in estimation: CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 53 - 0, 0), rotation=0}
+11/28/26 5:44 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(640, 1136), cutout=Rect(0, 53 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 53 - 0, 48), availableSize=Point(640, 1035), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(53, 48 - 0, 48), availableSize=Point(1083, 544), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 48 - 0, 53), availableSize=Point(640, 1035), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(0, 48 - 53, 48), availableSize=Point(1083, 544), rotationHint=3}]
+11/28/26 5:44 PM DisplayController Unexpected normalizedDisplayInfo found, invalidating cache: CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 53 - 0, 0), rotation=0}
+11/28/26 5:44 PM DisplayController (Invalid Cache) perDisplayBounds - CachedDisplayInfo{size=Point(640, 1136), cutout=Rect(0, 53 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 53 - 0, 48), availableSize=Point(640, 1035), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(53, 48 - 0, 48), availableSize=Point(1083, 544), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 48 - 0, 53), availableSize=Point(640, 1035), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(0, 48 - 53, 48), availableSize=Point(1083, 544), rotationHint=3}]
+11/28/26 5:44 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 640, 1136), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=120} max=Insets{left=0, top=0, right=0, bottom=120} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=60, top=145, right=60, bottom=120} max=Insets{left=60, top=145, right=60, bottom=120} vis=true
+    mandatorySystemGestures=Insets{left=0, top=145, right=0, bottom=120} max=Insets{left=0, top=145, right=0, bottom=120} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=120} max=Insets{left=0, top=145, right=0, bottom=120} vis=true
+    displayCutout=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 53 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(238, 0 - 285, 53), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=640 displayHeight=1136 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={0.36410257}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=18, center=Point(18, 18)}, RoundedCorner{position=TopRight, radius=18, center=Point(622, 18)}, RoundedCorner{position=BottomRight, radius=18, center=Point(622, 1118)}, RoundedCorner{position=BottomLeft, radius=18, center=Point(18, 1118)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(438, 0 - 602, 53) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=2.0}]
+11/28/26 5:44 PM DisplayController normalizedDisplayInfo not found in estimation: CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 53 - 0, 0), rotation=0}
+11/28/26 5:44 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(640, 1136), cutout=Rect(0, 53 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 53 - 0, 48), availableSize=Point(640, 1035), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(53, 48 - 0, 48), availableSize=Point(1083, 544), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 48 - 0, 53), availableSize=Point(640, 1035), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(0, 48 - 53, 48), availableSize=Point(1083, 544), rotationHint=3}]
+11/28/26 5:44 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(640, 1136), cutout=Rect(0, 53 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 53 - 0, 48), availableSize=Point(640, 1035), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(53, 48 - 0, 48), availableSize=Point(1083, 544), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 48 - 0, 53), availableSize=Point(640, 1035), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(0, 48 - 53, 48), availableSize=Point(1083, 544), rotationHint=3}]
+11/28/26 5:45 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 640, 1136), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    navigationBars=null max=null vis=false
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=0, top=95, right=0, bottom=0} max=Insets{left=0, top=95, right=0, bottom=0} vis=true
+    mandatorySystemGestures=Insets{left=0, top=95, right=0, bottom=0} max=Insets{left=0, top=95, right=0, bottom=0} vis=true
+    tappableElement=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=53, right=0, bottom=0} max=Insets{left=0, top=53, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 53 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(238, 0 - 285, 53), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=640 displayHeight=1136 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={0.36410257}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=18, center=Point(18, 18)}, RoundedCorner{position=TopRight, radius=18, center=Point(622, 18)}, RoundedCorner{position=BottomRight, radius=18, center=Point(622, 1118)}, RoundedCorner{position=BottomLeft, radius=18, center=Point(18, 1118)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(438, 0 - 602, 53) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=2.0}]
+11/28/26 5:45 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(640, 1136), cutout=Rect(0, 53 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 53 - 0, 48), availableSize=Point(640, 1035), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(53, 48 - 0, 48), availableSize=Point(1083, 544), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 48 - 0, 53), availableSize=Point(640, 1035), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(0, 48 - 53, 48), availableSize=Point(1083, 544), rotationHint=3}]
+11/28/26 5:45 PM DisplayController Unexpected normalizedDisplayInfo found, invalidating cache: CachedDisplayInfo{size=Point(780, 1688), cutout=Rect(0, 78 - 0, 0), rotation=0}
+11/28/26 5:45 PM DisplayController (Invalid Cache) perDisplayBounds - CachedDisplayInfo{size=Point(640, 1136), cutout=Rect(0, 53 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 53 - 0, 48), availableSize=Point(640, 1035), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(53, 48 - 0, 48), availableSize=Point(1083, 544), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 640, 1136), insets=Rect(0, 48 - 0, 53), availableSize=Point(640, 1035), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1136, 640), insets=Rect(0, 48 - 53, 48), availableSize=Point(1083, 544), rotationHint=3}]
+11/28/26 5:45 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 780, 1688), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=78, right=0, bottom=0} max=Insets{left=0, top=78, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=48} max=Insets{left=0, top=0, right=0, bottom=48} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=60, top=120, right=60, bottom=64} max=Insets{left=60, top=120, right=60, bottom=64} vis=true
+    mandatorySystemGestures=Insets{left=0, top=120, right=0, bottom=64} max=Insets{left=0, top=120, right=0, bottom=64} vis=true
+    tappableElement=Insets{left=0, top=78, right=0, bottom=0} max=Insets{left=0, top=78, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=78, right=0, bottom=0} max=Insets{left=0, top=78, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 78 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(353, 0 - 424, 78), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=780 displayHeight=1688 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={0.54102564}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=27, center=Point(27, 27)}, RoundedCorner{position=TopRight, radius=27, center=Point(753, 27)}, RoundedCorner{position=BottomRight, radius=27, center=Point(753, 1661)}, RoundedCorner{position=BottomLeft, radius=27, center=Point(27, 1661)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(578, 0 - 742, 78) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=2.0}]
+11/28/26 5:45 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(780, 1688), cutout=Rect(0, 78 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 780, 1688), insets=Rect(0, 78 - 0, 48), availableSize=Point(780, 1562), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1688, 780), insets=Rect(78, 48 - 0, 48), availableSize=Point(1610, 684), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 780, 1688), insets=Rect(0, 48 - 0, 78), availableSize=Point(780, 1562), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1688, 780), insets=Rect(0, 48 - 78, 48), availableSize=Point(1610, 684), rotationHint=3}]
+11/28/26 5:46 PM DisplayController Unexpected normalizedDisplayInfo found, invalidating cache: CachedDisplayInfo{size=Point(2048, 1536), cutout=Rect(0, 71 - 0, 0), rotation=0}
+11/28/26 5:46 PM DisplayController (Invalid Cache) perDisplayBounds - CachedDisplayInfo{size=Point(780, 1688), cutout=Rect(0, 78 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 780, 1688), insets=Rect(0, 78 - 0, 48), availableSize=Point(780, 1562), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1688, 780), insets=Rect(78, 48 - 0, 48), availableSize=Point(1610, 684), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 780, 1688), insets=Rect(0, 48 - 0, 78), availableSize=Point(780, 1562), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1688, 780), insets=Rect(0, 48 - 78, 48), availableSize=Point(1610, 684), rotationHint=3}]
+11/28/26 5:46 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 2048, 1536), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=78, right=0, bottom=0} max=Insets{left=0, top=78, right=0, bottom=0} vis=true
+    navigationBars=null max=null vis=false
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=0, top=113, right=0, bottom=0} max=Insets{left=0, top=113, right=0, bottom=0} vis=true
+    mandatorySystemGestures=Insets{left=0, top=113, right=0, bottom=0} max=Insets{left=0, top=113, right=0, bottom=0} vis=true
+    tappableElement=Insets{left=0, top=78, right=0, bottom=0} max=Insets{left=0, top=78, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=71, right=0, bottom=0} max=Insets{left=0, top=71, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 71 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(321, 0 - 385, 71), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=2048 displayHeight=1536 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={0.4923077}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=25, center=Point(25, 25)}, RoundedCorner{position=TopRight, radius=25, center=Point(2023, 25)}, RoundedCorner{position=BottomRight, radius=25, center=Point(2023, 1511)}, RoundedCorner{position=BottomLeft, radius=25, center=Point(25, 1511)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(578, 0 - 742, 78) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=2.0}]
+11/28/26 5:46 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(2048, 1536), cutout=Rect(0, 71 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 2048, 1536), insets=Rect(0, 71 - 0, 0), availableSize=Point(2048, 1465), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1536, 2048), insets=Rect(71, 48 - 0, 0), availableSize=Point(1465, 2000), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 2048, 1536), insets=Rect(0, 48 - 0, 71), availableSize=Point(2048, 1417), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1536, 2048), insets=Rect(0, 48 - 71, 0), availableSize=Point(1465, 2000), rotationHint=3}]
+11/28/26 5:47 PM DisplayController Unexpected normalizedDisplayInfo found, invalidating cache: CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}
+11/28/26 5:47 PM DisplayController (Invalid Cache) perDisplayBounds - CachedDisplayInfo{size=Point(2048, 1536), cutout=Rect(0, 71 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 2048, 1536), insets=Rect(0, 71 - 0, 0), availableSize=Point(2048, 1465), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 1536, 2048), insets=Rect(71, 48 - 0, 0), availableSize=Point(1465, 2000), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 2048, 1536), insets=Rect(0, 48 - 0, 71), availableSize=Point(2048, 1417), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 1536, 2048), insets=Rect(0, 48 - 71, 0), availableSize=Point(1465, 2000), rotationHint=3}]
+11/28/26 5:47 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=71, right=0, bottom=0} max=Insets{left=0, top=71, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=120} max=Insets{left=0, top=0, right=0, bottom=120} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=60, top=187, right=60, bottom=120} max=Insets{left=60, top=187, right=60, bottom=120} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=120} max=Insets{left=0, top=187, right=0, bottom=120} vis=true
+    tappableElement=Insets{left=0, top=71, right=0, bottom=120} max=Insets{left=0, top=71, right=0, bottom=120} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1846, 0 - 2010, 71) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=2.0}]
+11/28/26 5:47 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 0), availableSize=Point(1440, 2975), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 48 - 0, 0), availableSize=Point(2975, 1392), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 48 - 0, 145), availableSize=Point(1440, 2927), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 48 - 145, 0), availableSize=Point(2975, 1392), rotationHint=3}]
+11/28/26 5:47 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=120} max=Insets{left=0, top=0, right=0, bottom=120} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=60, top=187, right=60, bottom=120} max=Insets{left=60, top=187, right=60, bottom=120} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=120} max=Insets{left=0, top=187, right=0, bottom=120} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=120} max=Insets{left=0, top=145, right=0, bottom=120} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1238, 0 - 1402, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/28/26 5:47 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/28/26 5:47 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=0, top=187, right=0, bottom=0} max=Insets{left=0, top=187, right=0, bottom=0} vis=false
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=0} max=Insets{left=0, top=187, right=0, bottom=0} vis=false
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=false
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1238, 0 - 1402, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/28/26 5:47 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/28/26 6:10 PM Launcher.Model package removed received com.acp.snakemath
+11/28/26 6:10 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/28/26 6:10 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/28/26 6:10 PM Launcher.Model package removed received com.acp.snakemath.test
+11/28/26 6:10 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/28/26 6:10 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+
+--- logfile: log-1 ---
+11/29/26 9:32 AM Launcher.Model package removed received com.acp.snakemath
+11/29/26 9:32 AM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/29/26 9:32 AM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/29/26 9:32 AM Launcher.Model package removed received com.acp.snakemath.test
+11/29/26 9:32 AM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/29/26 9:32 AM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/29/26 12:21 PM Launcher.Model package removed received com.acp.snakemath
+11/29/26 12:21 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/29/26 12:21 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/29/26 12:21 PM Launcher.Model package removed received com.acp.snakemath.test
+11/29/26 12:21 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/29/26 12:21 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/29/26 12:59 PM Launcher.Model package removed received com.acp.snakemath
+11/29/26 12:59 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/29/26 12:59 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/29/26 12:59 PM Launcher.Model package removed received com.acp.snakemath.test
+11/29/26 12:59 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/29/26 12:59 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/29/26 1:01 PM Launcher.Model package removed received com.acp.snakemath
+11/29/26 1:01 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/29/26 1:01 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/29/26 1:01 PM Launcher.Model package removed received com.acp.snakemath.test
+11/29/26 1:01 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/29/26 1:01 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/29/26 1:03 PM Launcher.Model package removed received com.acp.snakemath
+11/29/26 1:03 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/29/26 1:03 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/29/26 1:03 PM Launcher.Model package removed received com.acp.snakemath.test
+11/29/26 1:03 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/29/26 1:03 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/29/26 1:14 PM Launcher.Model package removed received com.acp.snakemath
+11/29/26 1:14 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/29/26 1:14 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/29/26 1:14 PM Launcher.Model package removed received com.acp.snakemath.test
+11/29/26 1:14 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/29/26 1:14 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/29/26 1:19 PM Launcher.Model package removed received com.acp.snakemath
+11/29/26 1:19 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/29/26 1:19 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/29/26 1:19 PM Launcher.Model package removed received com.acp.snakemath.test
+11/29/26 1:19 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/29/26 1:19 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/29/26 1:25 PM Launcher.Model package removed received com.acp.snakemath
+11/29/26 1:25 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/29/26 1:25 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/29/26 1:25 PM Launcher.Model package removed received com.acp.snakemath.test
+11/29/26 1:25 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/29/26 1:25 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/29/26 1:37 PM Launcher.Model package removed received com.acp.snakemath
+11/29/26 1:37 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/29/26 1:37 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/29/26 1:37 PM Launcher.Model package removed received com.acp.snakemath.test
+11/29/26 1:37 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/29/26 1:37 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/29/26 1:42 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=84} max=Insets{left=0, top=0, right=0, bottom=84} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=105, top=187, right=105, bottom=112} max=Insets{left=105, top=187, right=105, bottom=112} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=112} max=Insets{left=0, top=187, right=0, bottom=112} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/29/26 1:42 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/29/26 1:46 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=84} max=Insets{left=0, top=0, right=0, bottom=84} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=105, top=187, right=105, bottom=112} max=Insets{left=105, top=187, right=105, bottom=112} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=112} max=Insets{left=0, top=187, right=0, bottom=112} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/29/26 1:46 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/29/26 1:48 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=84} max=Insets{left=0, top=0, right=0, bottom=84} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=105, top=187, right=105, bottom=112} max=Insets{left=105, top=187, right=105, bottom=112} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=112} max=Insets{left=0, top=187, right=0, bottom=112} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/29/26 1:48 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/29/26 1:51 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=84} max=Insets{left=0, top=0, right=0, bottom=84} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=105, top=187, right=105, bottom=112} max=Insets{left=105, top=187, right=105, bottom=112} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=112} max=Insets{left=0, top=187, right=0, bottom=112} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/29/26 1:51 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/29/26 1:57 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=84} max=Insets{left=0, top=0, right=0, bottom=84} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=105, top=187, right=105, bottom=112} max=Insets{left=105, top=187, right=105, bottom=112} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=112} max=Insets{left=0, top=187, right=0, bottom=112} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/29/26 1:57 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/29/26 6:33 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=0, top=187, right=0, bottom=0} max=Insets{left=0, top=187, right=0, bottom=0} vis=false
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=0} max=Insets{left=0, top=187, right=0, bottom=0} vis=false
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=false
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/29/26 6:33 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/29/26 6:34 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=84} max=Insets{left=0, top=0, right=0, bottom=84} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=105, top=187, right=105, bottom=112} max=Insets{left=105, top=187, right=105, bottom=112} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=112} max=Insets{left=0, top=187, right=0, bottom=112} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/29/26 6:34 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/29/26 6:35 PM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=84} max=Insets{left=0, top=0, right=0, bottom=84} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=105, top=187, right=105, bottom=112} max=Insets{left=105, top=187, right=105, bottom=112} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=112} max=Insets{left=0, top=187, right=0, bottom=112} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/29/26 6:35 PM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/29/26 6:52 PM Launcher.Model package removed received com.acp.snakemath
+11/29/26 6:52 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/29/26 6:52 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/29/26 6:52 PM Launcher.Model package removed received com.acp.snakemath.test
+11/29/26 6:52 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/29/26 6:52 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/29/26 10:29 PM Launcher.Model package removed received com.acp.snakemath
+11/29/26 10:29 PM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/29/26 10:29 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/29/26 10:29 PM Launcher.Model package removed received com.acp.snakemath.test
+11/29/26 10:29 PM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/29/26 10:29 PM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+
+--- logfile: log-2 ---
+11/30/26 12:17 AM Launcher.Model package removed received com.acp.snakemath
+11/30/26 12:17 AM PackageUpdatedTask Removing app iconcom.acp.snakemath
+11/30/26 12:17 AM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath] removedComponents=[]]
+11/30/26 12:17 AM Launcher.Model package removed received com.acp.snakemath.test
+11/30/26 12:17 AM PackageUpdatedTask Removing app iconcom.acp.snakemath.test
+11/30/26 12:17 AM ModelWriter removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.acp.snakemath.test] removedComponents=[]]
+11/30/26 12:26 AM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=84} max=Insets{left=0, top=0, right=0, bottom=84} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=105, top=187, right=105, bottom=112} max=Insets{left=105, top=187, right=105, bottom=112} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=112} max=Insets{left=0, top=187, right=0, bottom=112} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/30/26 12:26 AM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/30/26 12:26 AM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=84} max=Insets{left=0, top=0, right=0, bottom=84} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=105, top=187, right=105, bottom=112} max=Insets{left=105, top=187, right=105, bottom=112} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=112} max=Insets{left=0, top=187, right=0, bottom=112} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/30/26 12:26 AM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/30/26 12:28 AM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=84} max=Insets{left=0, top=0, right=0, bottom=84} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=105, top=187, right=105, bottom=112} max=Insets{left=105, top=187, right=105, bottom=112} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=112} max=Insets{left=0, top=187, right=0, bottom=112} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/30/26 12:28 AM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/30/26 12:31 AM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=84} max=Insets{left=0, top=0, right=0, bottom=84} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=105, top=187, right=105, bottom=112} max=Insets{left=105, top=187, right=105, bottom=112} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=112} max=Insets{left=0, top=187, right=0, bottom=112} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/30/26 12:31 AM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/30/26 12:34 AM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=84} max=Insets{left=0, top=0, right=0, bottom=84} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=105, top=187, right=105, bottom=112} max=Insets{left=105, top=187, right=105, bottom=112} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=112} max=Insets{left=0, top=187, right=0, bottom=112} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/30/26 12:34 AM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+11/30/26 12:34 AM b/283944974 possibleMaximumWindowMetrics: [WindowMetrics:{bounds=Rect(0, 0 - 1440, 3120), windowInsets=WindowInsets{
+    statusBars=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    navigationBars=Insets{left=0, top=0, right=0, bottom=84} max=Insets{left=0, top=0, right=0, bottom=84} vis=true
+    captionBar=null max=null vis=false
+    ime=Insets{left=0, top=0, right=0, bottom=0} max=null vis=false
+    systemGestures=Insets{left=105, top=187, right=105, bottom=112} max=Insets{left=105, top=187, right=105, bottom=112} vis=true
+    mandatorySystemGestures=Insets{left=0, top=187, right=0, bottom=112} max=Insets{left=0, top=187, right=0, bottom=112} vis=true
+    tappableElement=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    displayCutout=Insets{left=0, top=145, right=0, bottom=0} max=Insets{left=0, top=145, right=0, bottom=0} vis=true
+    windowDecor=null max=null vis=false
+    systemOverlays=null max=null vis=false
+    cutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+    roundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+    privacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+    displayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+    suppressScrimTypes=navigationBars
+    compatInsetsTypes=statusBars navigationBars captionBar systemOverlays
+    compatIgnoreVisibility=false
+    systemWindowInsetsConsumed=false
+    stableInsetsConsumed=false
+    displayCutoutConsumed=false
+    }, density=3.5}]
+11/30/26 12:34 AM DisplayController (CHANGE_SUPPORTED_BOUNDS) perDisplayBounds - CachedDisplayInfo{size=Point(1440, 3120), cutout=Rect(0, 145 - 0, 0), rotation=0}: [WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 145 - 0, 84), availableSize=Point(1440, 2891), rotationHint=0}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(145, 84 - 0, 84), availableSize=Point(2975, 1272), rotationHint=1}, WindowBounds{bounds=Rect(0, 0 - 1440, 3120), insets=Rect(0, 84 - 0, 145), availableSize=Point(1440, 2891), rotationHint=2}, WindowBounds{bounds=Rect(0, 0 - 3120, 1440), insets=Rect(0, 84 - 145, 84), availableSize=Point(2975, 1272), rotationHint=3}]
+    Recent BC Smartspace Targets (most recent first)
+       Number of targets: 0
+
+       Number of targets: 0
+
+       Number of targets: 0
+
+       Number of targets: 0
+
+       Number of targets: 0
+
+    Data Model:
+     ---- workspace items 
+    	WorkspaceItemInfo(id=1 type=APP container=# com.android.launcher3.logger.LauncherAtom$ContainerInfo@1a1bf6a targetComponent=ComponentInfo{com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity} screen=0 cell(0,0) span(1,1) minSpan(1,1) rank=0 user=UserHandle{0} title=Phone)
+    	WorkspaceItemInfo(id=2 type=APP container=# com.android.launcher3.logger.LauncherAtom$ContainerInfo@1a1ca63 targetComponent=ComponentInfo{com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity} screen=1 cell(1,0) span(1,1) minSpan(1,1) rank=0 user=UserHandle{0} title=Messages)
+    	WorkspaceItemInfo(id=3 type=APP container=# com.android.launcher3.logger.LauncherAtom$ContainerInfo@1a1d55c targetComponent=ComponentInfo{com.android.chrome/com.google.android.apps.chrome.Main} screen=2 cell(2,0) span(1,1) minSpan(1,1) rank=0 user=UserHandle{0} title=Chrome)
+    	WorkspaceItemInfo(id=4 type=APP container=# com.android.launcher3.logger.LauncherAtom$ContainerInfo@1a430db targetComponent=ComponentInfo{com.google.android.gm/com.google.android.gm.ConversationListActivityGmail} screen=0 cell(1,4) span(1,1) minSpan(1,1) rank=0 user=UserHandle{0} title=Gmail)
+    	WorkspaceItemInfo(id=5 type=APP container=# com.android.launcher3.logger.LauncherAtom$ContainerInfo@1a67668 targetComponent=ComponentInfo{com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity} screen=0 cell(2,4) span(1,1) minSpan(1,1) rank=0 user=UserHandle{0} title=Photos)
+    	WorkspaceItemInfo(id=6 type=APP container=# com.android.launcher3.logger.LauncherAtom$ContainerInfo@1a8bbf5 targetComponent=ComponentInfo{com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity} screen=0 cell(3,4) span(1,1) minSpan(1,1) rank=0 user=UserHandle{0} title=YouTube)
+     ---- appwidget items 
+     ---- folder items 
+     ---- items id map 
+    	WorkspaceItemInfo(id=1 type=APP container=# com.android.launcher3.logger.LauncherAtom$ContainerInfo@1a1bf6a targetComponent=ComponentInfo{com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity} screen=0 cell(0,0) span(1,1) minSpan(1,1) rank=0 user=UserHandle{0} title=Phone)
+    	WorkspaceItemInfo(id=2 type=APP container=# com.android.launcher3.logger.LauncherAtom$ContainerInfo@1a1ca63 targetComponent=ComponentInfo{com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity} screen=1 cell(1,0) span(1,1) minSpan(1,1) rank=0 user=UserHandle{0} title=Messages)
+    	WorkspaceItemInfo(id=3 type=APP container=# com.android.launcher3.logger.LauncherAtom$ContainerInfo@1a1d55c targetComponent=ComponentInfo{com.android.chrome/com.google.android.apps.chrome.Main} screen=2 cell(2,0) span(1,1) minSpan(1,1) rank=0 user=UserHandle{0} title=Chrome)
+    	WorkspaceItemInfo(id=4 type=APP container=# com.android.launcher3.logger.LauncherAtom$ContainerInfo@1a430db targetComponent=ComponentInfo{com.google.android.gm/com.google.android.gm.ConversationListActivityGmail} screen=0 cell(1,4) span(1,1) minSpan(1,1) rank=0 user=UserHandle{0} title=Gmail)
+    	WorkspaceItemInfo(id=5 type=APP container=# com.android.launcher3.logger.LauncherAtom$ContainerInfo@1a67668 targetComponent=ComponentInfo{com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity} screen=0 cell(2,4) span(1,1) minSpan(1,1) rank=0 user=UserHandle{0} title=Photos)
+    	WorkspaceItemInfo(id=6 type=APP container=# com.android.launcher3.logger.LauncherAtom$ContainerInfo@1a8bbf5 targetComponent=ComponentInfo{com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity} screen=0 cell(3,4) span(1,1) minSpan(1,1) rank=0 user=UserHandle{0} title=YouTube)
+    DeviceSearchSettings:
+      ShortcutResult:true
+      PixelTipsResult:true
+      WebResult:true
+      PlaySearchResult:true
+      SettingsResult:true
+      PeopleResult:true
+    LauncherClient
+      isConnected: true
+      act.isBound: false
+      app.isBound: true
+      serviceVersion: 11
+      clientVersion: 20
+      isGoogleOverlayDefault: false
+      partnerOverlayProductName: 
+      isPartnerOverlayIconPresent: false
+      mActivityState: 0
+      mServiceStatus: 27
+      mCurrentServiceConnectionOptions: 15
+      Client event history:
+        00:36:54.342+0800  stateChanged : 0
+        00:36:48.559+0800  stateChanged : 1
+        00:34:46.030+0800  attachedToWindow
+        00:34:45.998+0800  stateChanged : 3
+        00:34:45.986+0800  stateChanged : 1
+        00:34:45.981+0800  setPrivateOptions : background_secondary_color_hint,override_bottom_inset,is_background_dark,system_ui_visibility,background_color_hint
+      Service event history:
+        00:34:46.410+0800  onScroll 0, overlay closed
+        00:34:46.400+0800  stateChanged: 0
+    DepthController
+    	mMaxBlurRadius=23
+    	mCrossWindowBlursEnabled=true
+    	mSurface=null
+    	mStateDepth=0.0
+    	mWidgetDepth=0.0
+    	mCurrentBlur=0
+    	mInEarlyWakeUp=false
+    	mIgnoreStateChangesDuringMultiWindowAnimation=false
+    	mPauseBlurs=false
+
+QuickstepLauncher:
+    	mOrientationState: [this=RecentsOrientedState@157583415 mOrientationHandler=PortraitPagedViewHandler@2767327 mDisplayRotation=0 mTouchRotation=0 mRecentsActivityRotation=0 mRecentsRotation=0 isRecentsActivityRotationAllowed=false mSystemRotation=false mStateId=37248 mFlags=291]
+     SplitSelectDataHolder
+    	initialStagePosition= -1
+    	initialTaskId= -1
+    	secondTaskId= -1
+    	initialUser= null
+    	secondUser= null
+    	initialIntent= null
+    	secondIntent= null
+    	secondPendingIntent= null
+    	itemInfo= null
+    	splitEvent= null
+    	initialShortcut= null
+    	secondShortcut= null
+    	RingAppearAnimation	DreamAnimationController event history:
+NexusLauncher
+    OneSearch:
+    		shouldShowSuggest=true
+    		SearchRequestTimeout=200
+    		mEnableOneSearch=true
+    		mUseFallbackAppSearch=false
+    		mShowThreeDotMenuInQsb=false
+    		mLaunchOnDefaultBrowser=false
+    		mUseAppSearchForWeb=true
+    		mEnableQuickSearch=true
+    		mShowSearchEducardQsb=true
+    		mEnableImeLatencyLogger=true
+    		mEnableKeyboardSync=true
+    		mEnablePeekAndMatch=false
+    		mPeekStateCharlen=3
+    		mMatchStateCharlen=6
+    		mPeekBlocklen=4
+    		mEnableRichAnswer=true
+    		mEnableQuickLaunchV2=false
+    		mEnableQuickLaunchV3Qsb=false
+    		mEnableQuickLaunchV3AA=false
+    		mGboardUpdateEnterKey=false
+    		mEnableImpressionLogging=true
+    		mEnableHideGboardHeaderStatic=false
+    		mUninstalledAppsQueryLenLowerBound=2
+    		mUninstalledAppsQueryLenUpperBound=20
+    		mUninstalledAppsCount=2
+    		mIsTrampolineActivityEnabled=false
+    		mIsOpenSrpInBrowserSupported=false
+    		mIsZeroStateDeviceResultsEnabled=true
+    LauncherSmartspace:
+    		mUpdatesPaused=false
+    		mIsAodEnabled=false
+    		mLastReceivedTargetIds={date_card_794317_92634}
+    		mAnimateSmartspaceUpdate=false
+    		mScrollState=0
+    		mCardPosition=0
+    		mPendingTargetIds=[]
+    	RingAppearAnimation	LauncherUnlock event history:
+
+TASK 10246:com.acp.snakemath id=1474 userId=0 displayId=0(type=INTERNAL)
+  ACTIVITY com.acp.snakemath/.app.MainActivity e7b21a8 pid=7538 userId=0 uid=10246 displayId=0(type=INTERNAL)
+    Local Activity 4fe7826 State:
+      mResumed=true mStopped=false mFinished=false
+      mIsInMultiWindowMode=false mIsInPictureInPictureMode=false
+      mChangingConfigurations=false
+      mCurrentConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h826dp 560dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1440, 3120) mAppBounds=Rect(0, 145 - 1440, 3036) mMaxBounds=Rect(0, 0 - 1440, 3120) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.2 fontWeightAdjustment=0}
+      mLoadersStarted=true
+      Active Fragments in c58ec67:
+        #0: ReportFragment{88e3a14 #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
+          mFragmentId=#0 mContainerId=#0 mTag=androidx.lifecycle.LifecycleDispatcher.report_fragment_tag
+          mState=5 mIndex=0 mWho=android:fragment:0 mBackStackNesting=0
+          mAdded=true mRemoving=false mFromLayout=false mInLayout=false
+          mHidden=false mDetached=false mMenuVisible=true mHasMenu=false
+          mRetainInstance=false mRetaining=false mUserVisibleHint=true
+          mFragmentManager=FragmentManager{c58ec67 in HostCallbacks{9b902bd}}
+          mHost=android.app.Activity$HostCallbacks@9b902bd
+          Child FragmentManager{dc9f0b2 in ReportFragment{88e3a14}}:
+            FragmentManager misc state:
+              mHost=android.app.Activity$HostCallbacks@9b902bd
+              mContainer=android.app.Fragment$1@1fde803
+              mParent=ReportFragment{88e3a14 #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
+              mCurState=5 mStateSaved=false mDestroyed=false
+      Added Fragments:
+        #0: ReportFragment{88e3a14 #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
+      FragmentManager misc state:
+        mHost=android.app.Activity$HostCallbacks@9b902bd
+        mContainer=android.app.Activity$HostCallbacks@9b902bd
+        mCurState=5 mStateSaved=false mDestroyed=false
+    ViewRoot:
+      mAdded=true
+      mRemoved=false
+      mStopped=false
+      mPausedForTransition=false
+      mConsumeBatchedInputScheduled=false
+      mConsumeBatchedInputImmediatelyScheduled=false
+      mPendingInputEventCount=0
+      mProcessInputEventsScheduled=false
+      mTraversalScheduled=false
+      mReportNextDraw=false
+      mLastReportedMergedConfiguration={mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h826dp 560dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1440, 3120) mAppBounds=Rect(0, 145 - 1440, 3036) mMaxBounds=Rect(0, 0 - 1440, 3120) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.3923 fontWeightAdjustment=0} mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h826dp 560dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1440, 3120) mAppBounds=Rect(0, 145 - 1440, 3036) mMaxBounds=Rect(0, 0 - 1440, 3120) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.2 fontWeightAdjustment=0}}
+      mLastConfigurationFromResources={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h826dp 560dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1440, 3120) mAppBounds=Rect(0, 145 - 1440, 3036) mMaxBounds=Rect(0, 0 - 1440, 3120) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.2 fontWeightAdjustment=0}
+      mIsAmbientMode=false
+      mUnbufferedInputSource=0
+      mAttachInfo=       AttachInfo:
+        mHasWindowFocus=true
+        mWindowVisibility=0
+        mInTouchMode=true
+        mUnbufferedDispatchRequested=false
+      android.view.ViewRootImpl$NativePreImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$ImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$NativePostImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$WindowInputEventReceiver
+       mInputChannel: 87d9dc6 com.acp.snakemath/com.acp.snakemath.app.MainActivity (client)
+       mSeqMap: {}
+       mReceiverPtr:
+        mInputConsumer:
+          mResampleTouch = true
+          mChannel = 87d9dc6 com.acp.snakemath/com.acp.snakemath.app.MainActivity (client)
+          mMsgDeferred: false
+          Batches:
+              <empty>
+          mSeqChains:
+              <empty>
+          mConsumeTimes:
+              <empty>
+          
+        mBatchedInputEventPending: false
+        mOutboundQueue:
+          <empty>
+        
+    Choreographer:
+      mFrameScheduled=false
+      mLastFrameTime=52953364 (16293 ms ago)
+    InsetsController:
+      InsetsState
+        mDisplayFrame=Rect(0, 0 - 1440, 3120)
+        mDisplayCutout=DisplayCutout{insets=Rect(0, 145 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(653, 0 - 783, 145), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1440 displayHeight=3120 physicalDisplayWidth=1440 physicalDisplayHeight=3120 density={3.5} cutoutSpec={M 677,72 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}}}
+        mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=50, center=Point(50, 50)}, RoundedCorner{position=TopRight, radius=50, center=Point(1390, 50)}, RoundedCorner{position=BottomRight, radius=50, center=Point(1390, 3070)}, RoundedCorner{position=BottomLeft, radius=50, center=Point(50, 3070)}]}
+        mRoundedCornerFrame=Rect(0, 0 - 1440, 3120)
+        mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(1104, 0 - 1391, 145) rotation=0}
+        mDisplayShape=DisplayShape{ spec=2091232517 displayWidth=1440 displayHeight=3120 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
+          InsetsSource id=9d100001 type=navigationBars frame=[0,3036][1440,3120] visible=true flags=SUPPRESS_SCRIM insetsRoundedCornerFrame=false
+          InsetsSource id=9d100004 type=systemGestures frame=[0,0][105,3120] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=9d100005 type=mandatorySystemGestures frame=[0,3008][1440,3120] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=9d100006 type=tappableElement frame=[0,0][0,0] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=9d100024 type=systemGestures frame=[1335,0][1440,3120] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=e9ff0000 type=statusBars frame=[0,0][1440,145] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=e9ff0005 type=mandatorySystemGestures frame=[0,0][1440,187] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=e9ff0006 type=tappableElement frame=[0,0][1440,145] visible=true flags= insetsRoundedCornerFrame=false
+          InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+          InsetsSource id=27 type=displayCutout frame=[0,0][1440,145] visible=true flags= insetsRoundedCornerFrame=false
+    WindowOnBackDispatcher:
+        Top Callback: android.view.ViewRootImpl$$ExternalSyntheticLambda17@6a6fb65
+        Callbacks: 
+          Callback: android.view.ViewRootImpl$$ExternalSyntheticLambda17@6a6fb65 Priority=0
+    View Hierarchy:
+      DecorView@b1ee380[MainActivity]
+        android.widget.LinearLayout{ed102fc V.E...... ......I. 0,0-1440,3120}
+          android.view.ViewStub{a780db9 G.E...... ......I. 0,0-0,0 #10201ca android:id/action_mode_bar_stub}
+          android.widget.FrameLayout{ed9e7da V.E...... ......I. 0,0-1440,3120 #1020002 android:id/content}
+            androidx.compose.ui.platform.ComposeView{408540b V.E...... ......I. 0,0-1440,3120}
+              androidx.compose.ui.platform.AndroidComposeView{844c5bc VFED..... ......I. 0,0-1440,3120 aid=1073741824}
+                androidx.compose.ui.platform.AndroidViewsHandler{f6265fe V.E...... ......ID 0,0-1440,3120}
+        android.view.View{8cf3d85 V.ED..... ........ 0,3036-1440,3120 #1020030 android:id/navigationBarBackground}
+    Looper (main, tid 2) {86d015f}
+      (Total messages: 0, polling=false, quitting=false)
+    ResourcesManager:
+      total apks: 3
+      resources: 3
+      resource impls: 2
+    1 dumpables:
+    #0: AutofillManager
+        AutofillManager:
+          sessionId: 2147483647
+          state: UNKNOWN
+          context: com.acp.snakemath.app.MainActivity@4fe7826
+          service client: null
+          client: android.view.autofill.AutofillClientController@b4eb7ac (android.os.BinderProxy@27de2a0)
+          enabled: false
+          enabledAugmentedOnly: false
+          hasService: true
+          hasCallback: true
+          onInvisibleCalled false
+          last autofilled data: null
+          id of last fill UI shown: null
+          tracked views: null
+          fillable ids: null
+          entered ids: null
+          save trigger id: null
+          save on finish(): false
+          options: logLvl=2, compatMode=false, augmented=false, appDisabledExpiration=0
+          compat mode enabled:   fill dialog enabled: false
+          fill dialog enabled hints: [password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+        false
+          debug: true verbose: false
+        Autofill Compat Mode: false

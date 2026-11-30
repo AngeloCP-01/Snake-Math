@@ -20,5 +20,9 @@ No production or test assertion change was made to turn this result green. Prese
 
 ## Related
 
+### T-009 separate null screenshot receipt (2026-11-30)
+
+The opt-in API34 production-playback measurement reached its movement/Pause assertions and wrote measurement metadata, then `UiAutomation.takeScreenshot()` returned null. The fixture dereferenced it in `Bitmap.compress`, causing [an actual NPE](../verification/T-009/performance/phone-short-instrumentation.log). The test-only dereference explains that fixture failure; the reason Android returned no bitmap remains unknown. This is not evidence of a production crash, a black game board, or a shared cause with the original pixel symptom. The [performance index](../verification/T-009/performance/README.md) distinguishes raw windows from failed complete fixtures. Do not count this run as passing or substitute an after-test launcher image for its missing board capture.
+
 - [T-008 verification](../verification/T-008/README.md), [worklog](../worklog/T-008-2026-11-29.md)
 - [ISS-009](ISS-009-native-capture-interruption.md) is another unresolved capture symptom; no shared cause is asserted.

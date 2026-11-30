@@ -1,0 +1,20 @@
+[
+  {
+    "serial": "emulator-5554",
+    "api": "34",
+    "font_scale": "1.0",
+    "user_rotation": "0",
+    "accelerometer_rotation": "1",
+    "app_pid": null,
+    "studio_visibility": "Previously explicitly confirmed by Dev; ADB is not independent Studio-visibility proof"
+  },
+  {
+    "serial": "emulator-5556",
+    "api": "36",
+    "font_scale": "1.0",
+    "user_rotation": "0",
+    "accelerometer_rotation": "1",
+    "app_pid": null,
+    "studio_visibility": "Previously explicitly confirmed by Dev; ADB is not independent Studio-visibility proof"
+  }
+]

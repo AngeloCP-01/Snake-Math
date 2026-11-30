@@ -1,0 +1,44 @@
+﻿INSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicGameLifecycleTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.acp.snakemath.feature.classic.ClassicGameLifecycleTest:
+INSTRUMENTATION_STATUS: test=readyToRunningKeepsProductionBoardAndGestureOriginFixed
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicGameLifecycleTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Starting play cannot move or resize the input surface expected:<Rect.fromLTRB(56.0, 1068.0, 1384.0, 2806.0)> but was:<Rect.fromLTRB(56.0, 1129.0, 1384.0, 2867.0)>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.acp.snakemath.feature.classic.ClassicGameLifecycleTest.readyToRunningKeepsProductionBoardAndGestureOriginFixed(ClassicGameLifecycleTest.kt:134)
+
+INSTRUMENTATION_STATUS: stream=
+Error in readyToRunningKeepsProductionBoardAndGestureOriginFixed(com.acp.snakemath.feature.classic.ClassicGameLifecycleTest):
+java.lang.AssertionError: Starting play cannot move or resize the input surface expected:<Rect.fromLTRB(56.0, 1068.0, 1384.0, 2806.0)> but was:<Rect.fromLTRB(56.0, 1129.0, 1384.0, 2867.0)>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.acp.snakemath.feature.classic.ClassicGameLifecycleTest.readyToRunningKeepsProductionBoardAndGestureOriginFixed(ClassicGameLifecycleTest.kt:134)
+
+INSTRUMENTATION_STATUS: test=readyToRunningKeepsProductionBoardAndGestureOriginFixed
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 20.378
+There was 1 failure:
+1) readyToRunningKeepsProductionBoardAndGestureOriginFixed(com.acp.snakemath.feature.classic.ClassicGameLifecycleTest)
+java.lang.AssertionError: Starting play cannot move or resize the input surface expected:<Rect.fromLTRB(56.0, 1068.0, 1384.0, 2806.0)> but was:<Rect.fromLTRB(56.0, 1129.0, 1384.0, 2867.0)>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.acp.snakemath.feature.classic.ClassicGameLifecycleTest.readyToRunningKeepsProductionBoardAndGestureOriginFixed(ClassicGameLifecycleTest.kt:134)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

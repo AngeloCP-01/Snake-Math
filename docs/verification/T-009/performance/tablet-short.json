@@ -1,0 +1,29 @@
+{
+  "serial": "emulator-5556",
+  "profile": "tablet",
+  "length": "short",
+  "fixture": {
+    "initialLength": 6,
+    "finalLength": 6,
+    "columns": 20,
+    "rows": 16,
+    "tickMillis": 240,
+    "elapsedMillis": 60357,
+    "committedMoves": 195
+  },
+  "api": "36",
+  "device": "Pixel Tablet",
+  "build": "debug x86_64 emulator",
+  "method": "dumpsys gfxinfo framestats; production owner/renderer with test-only deterministic safe steering",
+  "interval_ms": 240,
+  "playback_readiness": {
+    "runId": "1796001058225149900",
+    "startedAtMillis": 30242613,
+    "initialLength": 6
+  },
+  "warmup_after_playback_seconds": 3,
+  "measurement_seconds": 31.01600000000326,
+  "total_seconds": 97.23499999998603,
+  "font_scale": "1.0",
+  "limitations": "Emulator/debug; deterministic route fixture. No release/physical-device, allocation, GPU attribution or all-length acceptance."
+}

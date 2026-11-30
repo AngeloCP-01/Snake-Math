@@ -1,0 +1,52 @@
+11-30 09:44:56.961 11284 11305 I TestRunner: started: settingsOpensSettingsAndSystemBackReturnsHome(com.acp.snakemath.app.navigation.SnakeMathNavigationTest)
+11-30 09:44:57.017 11284 11305 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@c479992]
+11-30 09:44:57.057 11284 11305 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+11-30 09:44:57.357   624   664 W system_server: Long monitor contention with owner binder:624_5 (847) at void com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied()(ActivityManagerService.java:1584) waiters=0 in void com.android.server.am.BroadcastQueueModernImpl.updateRunningList() for 413ms
+11-30 09:44:57.404   624  1916 W system_server: Long monitor contention with owner binder:624_5 (847) at void com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied()(ActivityManagerService.java:1584) waiters=1 in int com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(android.app.IApplicationThread, java.lang.String, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], java.lang.String[], java.lang.String[], int, android.os.Bundle, boolean, boolean, int) for 297ms
+11-30 09:44:57.940 11605 11620 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10150; state: ENABLED
+11-30 09:44:58.451   624   655 W system_server: Long monitor contention with owner android.display (654) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:1133) waiters=1 in void com.android.server.wm.WindowAnimator.lambda$new$1(long) for 263ms
+11-30 09:44:58.574 11284 11284 D LifecycleMonitor: Lifecycle status change: com.acp.snakemath.app.MainActivity@84289b6 in: PRE_ON_CREATE
+11-30 09:44:58.576 11284 11284 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+11-30 09:44:59.216 11284 11284 D LifecycleMonitor: Lifecycle status change: com.acp.snakemath.app.MainActivity@84289b6 in: CREATED
+11-30 09:44:59.225 11284 11284 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.acp.snakemath.app.MainActivity@84289b6
+11-30 09:44:59.280 11284 11284 D LifecycleMonitor: Lifecycle status change: com.acp.snakemath.app.MainActivity@84289b6 in: STARTED
+11-30 09:44:59.288 11284 11284 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.acp.snakemath.app.MainActivity@84289b6
+11-30 09:44:59.335 11284 11284 D LifecycleMonitor: Lifecycle status change: com.acp.snakemath.app.MainActivity@84289b6 in: RESUMED
+11-30 09:44:59.349 11284 11284 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.acp.snakemath.app.MainActivity@84289b6
+11-30 09:44:59.996 11284 11284 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+11-30 09:45:01.773   862  1267 W ndroid.systemui: Long monitor contention with owner BroadcastRunning (946) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:600) waiters=0 in android.os.Message android.os.MessageQueue.next() for 130ms
+11-30 09:45:02.139 11284 11309 E OpenGLRenderer: Unable to match the desired swap behavior.
+11-30 09:45:53.992   624   657 I android_os_HwBinder: HwBinder: Starting thread pool for getting: android.hidl.manager@1.0::IServiceManager/default
+11-30 09:45:59.781   624   657 I system_server: libdebuggerd_client: started dumping process 624
+11-30 09:45:59.996   210   210 I tombstoned: registered intercept for pid 624 and type kDebuggerdJavaBacktrace
+11-30 09:46:00.074   624   633 I system_server: Thread[2,tid=633,WaitingInMainSignalCatcherLoop,Thread*=0x7581bed676f0,peer=0x15580000,"Signal Catcher"]: reacting to signal 3
+11-30 09:46:00.075   624   633 I system_server: 
+11-30 09:46:01.172   624   724 W system_server: Long monitor contention with owner batterystats-handler (670) at android.os.Message android.os.MessageQueue.next()(MessageQueue.java:364) waiters=0 in boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long) for 755ms
+11-30 09:46:01.231   624   624 W system_server: Long monitor contention with owner AlarmManager (724) at void com.android.server.alarm.AlarmManagerService$AlarmThread.run()(AlarmManagerService.java:4891) waiters=0 in void com.android.server.alarm.AlarmManagerService$DeliveryTracker.alarmComplete(android.os.IBinder) for 1.198s
+11-30 09:46:10.007   210   210 I tombstoned: intercept for pid 624 and type kDebuggerdJavaBacktrace terminated: due to timeout
+11-30 09:46:10.008   624   657 E system_server: libdebuggerd_client: failed to read status response from tombstoned: timeout reached?
+11-30 09:46:10.192   624   657 I system_server: libdebuggerd_client: started dumping process 624
+11-30 09:46:10.210   210   210 I tombstoned: registered intercept for pid 624 and type kDebuggerdNativeBacktrace
+11-30 09:46:10.400   624   729 I libc    : Requested dump for pid 624 (system_server)
+11-30 09:46:12.224   624   657 E system_server: libdebuggerd_client: failed to read status response from tombstoned: Try again
+11-30 09:46:12.243   210   210 I tombstoned: intercept for pid 624 and type kDebuggerdNativeBacktrace terminated: due to input
+11-30 09:46:38.644 11661 11661 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+11-30 09:46:39.013   210   210 I tombstoned: received crash request for pid 624
+11-30 09:46:39.020   210   210 E tombstoned: failed to get crash output for type kDebuggerdNativeBacktrace
+11-30 09:46:39.029 11661 11661 E libc    : failed to read response to DumpRequest packet: No message of desired type
+11-30 09:46:39.048 11661 11661 I crash_dump64: performing dump of process 624 (target tid = 624)
+11-30 09:46:40.930   624   671 E system_server: Cannot read thread CPU times for PID 624
+11-30 09:46:41.978   624   670 W system_server: Long monitor contention with owner batterystats-worker (671) at void com.android.server.power.stats.BatteryExternalStatsWorker.updateExternalStatsLocked(java.lang.String, int, boolean, boolean, int, int[], boolean)(BatteryExternalStatsWorker.java:755) waiters=0 in void com.android.server.am.BatteryStatsService.lambda$notePhoneSignalStrength$47(android.telephony.SignalStrength, long, long) for 386ms
+11-30 09:46:42.060   624   699 W system_server: Long monitor contention with owner android.fg (651) at int com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(android.app.IApplicationThread, java.lang.String, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], java.lang.String[], java.lang.String[], int, android.os.Bundle, boolean, boolean, int)(ActivityManagerService.java:15343) waiters=0 in int com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(android.app.IApplicationThread, java.lang.String, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], java.lang.String[], java.lang.String[], int, android.os.Bundle, boolean, boolean, int) for 430ms
+11-30 09:46:42.443   624   664 W system_server: Long monitor contention with owner android.fg (651) at int com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(android.app.IApplicationThread, java.lang.String, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], java.lang.String[], java.lang.String[], int, android.os.Bundle, boolean, boolean, int)(ActivityManagerService.java:15343) waiters=1 in void com.android.server.am.BroadcastQueueModernImpl.updateRunningList() for 811ms
+11-30 09:46:42.621   624   681 W system_server: Long monitor contention with owner AlarmManager (724) at void com.android.server.power.PowerManagerService.acquireWakeLockInternal(android.os.IBinder, int, int, java.lang.String, java.lang.String, android.os.WorkSource, java.lang.String, int, int, android.os.IWakeLockCallback)(PowerManagerService.java:1633) waiters=0 in void com.android.server.power.PowerManagerService.handleSandman(int) for 1.167s
+11-30 09:46:42.737   624  1920 D WifiNl80211Manager: Scan result ready event
+11-30 09:46:42.843   624  1920 D WifiNative: Scan result ready event
+11-30 09:46:43.232   624   633 W system_server: Suspending all threads took: 166.181ms
+11-30 09:46:43.286   210   210 I tombstoned: received crash request for pid 624
+11-30 09:46:43.330   624   633 I system_server: Wrote stack traces to tombstoned
+11-30 09:46:43.332   210   210 E tombstoned: Traces for pid 624 written to: trace_00
+11-30 09:46:44.065   624  1690 D TelephonyManager: requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=56829700 mSleepTimeMs=0 mIdleTimeMs=54664850 mActivityStatsTechSpecificInfo=[{mRat=UNKNOWN,mFrequencyRange=UNKNOWN,mTxTimeMs[]=[0, 0, 0, 0, 0],mRxTimeMs=0}]}
+11-30 09:46:44.821  1426  1426 W .gms.persistent: Long monitor contention with owner GoogleApiHandler (1778) at boolean abnp.d(abno, android.content.ServiceConnection, java.lang.String, java.util.concurrent.Executor)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):15) waiters=0 in void abnq.onServiceConnected(android.content.ComponentName, android.os.IBinder) for 343ms
+11-30 09:46:45.017  6347  6377 W gle.android.gms: Long monitor contention with owner lowpool[46] (10064) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:600) waiters=0 in android.os.Message android.os.MessageQueue.next() for 192ms
+11-30 09:46:45.919   624   664 W system_server: Long monitor contention with owner binder:624_1C (1912) at void com.android.server.am.ActivityManagerService.serviceDoneExecuting(android.os.IBinder, int, int, int)(ActivityManagerService.java:13465) waiters=1 in void com.android.server.am.BroadcastQueueModernImpl.updateRunningList() for 250ms

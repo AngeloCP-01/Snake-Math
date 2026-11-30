@@ -1,0 +1,10 @@
+[
+  {
+    "sample": "phone-short",
+    "returncode": 1
+  },
+  {
+    "sample": "phone-long",
+    "returncode": 1
+  }
+]

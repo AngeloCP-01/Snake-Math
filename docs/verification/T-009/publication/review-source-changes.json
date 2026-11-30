@@ -1,0 +1,11 @@
+﻿[
+    "app/src\\main\\java\\com\\acp\\snakemath\\feature\\results\\ClassicResultsOverlay.kt",
+    "app/src\\test\\java\\com\\acp\\snakemath\\feature\\game\\GameViewModelTest.kt",
+    "app/src\\androidTest\\java\\com\\acp\\snakemath\\feature\\classic\\ClassicGameLifecycleTest.kt",
+    "app/src\\androidTest\\java\\com\\acp\\snakemath\\feature\\classic\\ClassicGameLayoutTest.kt",
+    "app/src\\androidTest\\java\\com\\acp\\snakemath\\feature\\classic\\ClassicGestureTest.kt",
+    "app/src\\main\\java\\com\\acp\\snakemath\\feature\\game\\BoardSwipeInput.kt",
+    "app/src\\main\\java\\com\\acp\\snakemath\\feature\\game\\PauseOverlay.kt",
+    "app/src\\main\\java\\com\\acp\\snakemath\\feature\\game\\GameViewModel.kt",
+    "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\components\\GameOverlayCard.kt"
+]

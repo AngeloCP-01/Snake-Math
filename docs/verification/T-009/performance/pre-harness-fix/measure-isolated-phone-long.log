@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-009\measure_frames.py", line 56, in <module>
+    # The fixture holds for 60s; overloaded debug emulators can take longer to
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\.pyenv\pyenv-win\versions\3.12.7\Lib\subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\.pyenv\pyenv-win\versions\3.12.7\Lib\subprocess.py", line 1630, in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+subprocess.TimeoutExpired: Command '['C:\\Users\\ThinkPad\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe', '-s', 'emulator-5554', 'shell', 'am', 'instrument', '-w', '-r', '-e', 'class', 'com.acp.snakemath.feature.classic.ClassicPlaybackMeasurementTest', '-e', 'measure', 'true', '-e', 'length', 'long', '-e', 'runId', '1796000183279754400', 'com.acp.snakemath.test/androidx.test.runner.AndroidJUnitRunner']' timed out after 40 seconds

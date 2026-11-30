@@ -1,0 +1,458 @@
+﻿[
+    {
+        "path":  "gradle/libs.versions.toml",
+        "sha256":  "F1358C0414EB8FD2FD42EC06BBEA5E1A45DC18E408B4582F5E30484E51B8D9DD"
+    },
+    {
+        "path":  "app/build.gradle.kts",
+        "sha256":  "AE8EC94A80D7CD0504319EC3B272F62AE89DAFB2D7E1DA667FA83F9CC1C6E585"
+    },
+    {
+        "path":  "app/src\\testDebug\\java\\com\\acp\\snakemath\\debug\\renderer\\InspectionScenesTest.kt",
+        "sha256":  "657605DD5BF85142906C1B28CBCEAE818E7FAD338CE32C3C69FE4335F36E46EE"
+    },
+    {
+        "path":  "app/src\\testDebug\\java\\com\\acp\\snakemath\\debug\\renderer\\InspectionPlaybackTest.kt",
+        "sha256":  "6A9E864BEE0B1FCEB556CAFCCD5A20BFD6FAFCD1713BABF6D6C7E2E73C3B4D96"
+    },
+    {
+        "path":  "app/src\\debug\\AndroidManifest.xml",
+        "sha256":  "C55B2899CBB3C1A677633C5328E7F3D06702DF2D34D9BD0C1ECC945F15ADDB0E"
+    },
+    {
+        "path":  "app/src\\main\\AndroidManifest.xml",
+        "sha256":  "A9A8648C77EF490949D9671DC983BEBBA33FEC27B0FDC055CE10CAE26CB2C77F"
+    },
+    {
+        "path":  "app/src\\main\\res\\values\\strings.xml",
+        "sha256":  "B7E6CE452DB8B65921674819A35F329789556527AFFE7FF513F3EA1E9F2546EC"
+    },
+    {
+        "path":  "app/src\\main\\res\\raw\\nunito_license.txt",
+        "sha256":  "656F26016DDC144BC5F77951BC9C3DD4E3B4FC3DCF1C37AC1C4D6F7BF75E3CEE"
+    },
+    {
+        "path":  "app/src\\main\\res\\raw\\baloo2_license.txt",
+        "sha256":  "7350ACB49E7246C66CBBBB8CA2287F5A7C8BC912CBC26A820DE1FAB0BAAB59DE"
+    },
+    {
+        "path":  "app/src\\debug\\res\\values\\strings.xml",
+        "sha256":  "76E68AA7CA452786A7D421D3E4B6864459716BA976E8D9B5B5793C82FC009B2E"
+    },
+    {
+        "path":  "app/src\\main\\res\\font\\nunito_bold.ttf",
+        "sha256":  "DA730C7D1B296E594385837C9B092695CD57D246684474392F6CE42A8F912154"
+    },
+    {
+        "path":  "app/src\\main\\res\\font\\baloo2_extra_bold.ttf",
+        "sha256":  "61BDF7F21385955C7BE41C53C5E53924CE1FEBE767B5DCB8A637E7667BA7B33F"
+    },
+    {
+        "path":  "app/src\\main\\res\\drawable-nodpi\\snake_path_parts_v1.png",
+        "sha256":  "4CB179135F1D06E1E20BCC23A7BBE640101A5A96D44572A231FF0C2F1F315795"
+    },
+    {
+        "path":  "app/src\\main\\res\\drawable-nodpi\\snake_mascot_v1.png",
+        "sha256":  "9CD40317882D0FFFD8C6135166888C979E600F089CE455CB53D61FD0E31639E8"
+    },
+    {
+        "path":  "app/src\\main\\res\\drawable-nodpi\\forest_background_v1.png",
+        "sha256":  "E4955B04C535E22B3432CB89D142717048315987936EDEF7BFB8536989B4794C"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\app\\SnakeMathApp.kt",
+        "sha256":  "ED71C740C32EF8D82D02DE935242B83655310A589017D40C8740C20B2DF1B90A"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\app\\MainActivity.kt",
+        "sha256":  "5393CC23B73BB5636FF145D4ADBCA6A9D2584AFEF5F878559013A14BEBF9021F"
+    },
+    {
+        "path":  "app/src\\debug\\java\\com\\acp\\snakemath\\debug\\renderer\\RendererInspectionScreen.kt",
+        "sha256":  "3AED58B2FCAA4C8996204387C2EE557F391ADF9E78F5F2054FEADD2AAC8F0B4C"
+    },
+    {
+        "path":  "app/src\\debug\\java\\com\\acp\\snakemath\\debug\\renderer\\RendererInspectionActivity.kt",
+        "sha256":  "CEF90E851898F48A21BB9F8B769400F57CDB97DF8D355FE0361B7EC24B06E38D"
+    },
+    {
+        "path":  "app/src\\debug\\java\\com\\acp\\snakemath\\debug\\renderer\\InspectionScenes.kt",
+        "sha256":  "530D13BE8FBB008EE8E07A08E325762C20849A3EB877B01F2E5F626C7B641626"
+    },
+    {
+        "path":  "app/src\\debug\\java\\com\\acp\\snakemath\\debug\\renderer\\InspectionPlayback.kt",
+        "sha256":  "E88CC4882500F26AA2FB7F92E13DB671C7C5E0059C5C60786AF711929C84719F"
+    },
+    {
+        "path":  "app/src\\debug\\java\\com\\acp\\snakemath\\debug\\renderer\\GameBoardPreviews.kt",
+        "sha256":  "2014ABC5B350300E29763CC0B109266E98927E1D7A4E3C3FED66A090840542BA"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\app\\navigation\\SnakeMathNavHost.kt",
+        "sha256":  "8914B56B2A2865A91A5D4C3BA3606EB92EBAA476CFE84E5DE7F72329D36B3802"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\app\\navigation\\ShellRestorationPolicy.kt",
+        "sha256":  "2138408782FB719B1542CD7C380FD76C61CCC86F3D03D12A736A830E14F73A38"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\app\\navigation\\Destinations.kt",
+        "sha256":  "F2435FE1DAEDA0E71AB0F9F7402872CC2CDF4BF6082CB0EB5137E598C9A82A57"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\feature\\difficulty\\DifficultyUiState.kt",
+        "sha256":  "2A444FF0EF8C86DFB074BD3C775D33BA423F296FACB73C1885E6F902828FD92D"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\feature\\difficulty\\DifficultyScreen.kt",
+        "sha256":  "B0DFD0DEC56C9031BAFBC78327AAAC52A34D662DB7B7BE6C1BD062198330A009"
+    },
+    {
+        "path":  "app/src\\test\\java\\com\\acp\\snakemath\\testutil\\MainDispatcherRule.kt",
+        "sha256":  "05413E4AC92A1026ECB80A6072494E3CD1549CEB2467CA49B6F6D9A629B8D1AD"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\feature\\results\\ClassicResultsOverlay.kt",
+        "sha256":  "EC69C47B8B1E2B3271A698D3CC8E0DF06A1E3DAB709CAAF53C8A111533B384EB"
+    },
+    {
+        "path":  "app/src\\test\\java\\com\\acp\\snakemath\\core\\game\\ClassicEngineTest.kt",
+        "sha256":  "212C7E6DFF93003E8F122C702EEFB4945492FC33EA37C3BD7DFC1AE0E6565DB6"
+    },
+    {
+        "path":  "app/src\\test\\java\\com\\acp\\snakemath\\core\\game\\ClassicAppleSpawnerTest.kt",
+        "sha256":  "CB4E0232F27E4BDF1E5274DA380D8D31EA3490F35C68636AEF3A2CD3E4EE224D"
+    },
+    {
+        "path":  "app/src\\test\\java\\com\\acp\\snakemath\\app\\navigation\\ShellRestorationPolicyTest.kt",
+        "sha256":  "6E912AF8F12B411AB6A7A66EB94F3D49979B9D5415B5F0C9BA24363FFC3F8577"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\feature\\modes\\ModesScreenTest.kt",
+        "sha256":  "6B6551661621E1CE3F5B44F14777C441794F34924A610F5369CFD284191884D4"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\feature\\modes\\ModesLayoutTest.kt",
+        "sha256":  "6168CA463F8441EAFFDE9909F0C318628550893C795C31042986FDDA48AE3E1D"
+    },
+    {
+        "path":  "app/src\\test\\java\\com\\acp\\snakemath\\feature\\game\\SwipeGestureTrackerTest.kt",
+        "sha256":  "564367C808DCDE435FA7E13320CB552F31D7D7EB388525E4AD832CBD6D965E56"
+    },
+    {
+        "path":  "app/src\\test\\java\\com\\acp\\snakemath\\feature\\game\\GameViewModelTest.kt",
+        "sha256":  "1026611C3397908CDFA3A48D542FE0A8A11599B8B457680D41E8C3165922D2F4"
+    },
+    {
+        "path":  "app/src\\test\\java\\com\\acp\\snakemath\\feature\\game\\GameIntervalTest.kt",
+        "sha256":  "668182E0559C8DB1E3443379768E77C2E197DD8D63D36E67F2DEBE9FFB36C813"
+    },
+    {
+        "path":  "app/src\\test\\java\\com\\acp\\snakemath\\core\\ui\\drawing\\SnakeGeometryTest.kt",
+        "sha256":  "6973132CB105FC0321FF538A6A9F28ABF5BC037769982481171EE2044D11C410"
+    },
+    {
+        "path":  "app/src\\test\\java\\com\\acp\\snakemath\\core\\ui\\drawing\\SnakeBodySectionsTest.kt",
+        "sha256":  "663F18BE18E567729987E75AC11260834EB64C03C51B65A7EAFD97DC09AE37F4"
+    },
+    {
+        "path":  "app/src\\test\\java\\com\\acp\\snakemath\\core\\ui\\drawing\\RenderHistoryTest.kt",
+        "sha256":  "036EC569541B1BDD7C6B1CF69198CB1D0F5831AE1AEF23956EA1EB3695B40ED1"
+    },
+    {
+        "path":  "app/src\\test\\java\\com\\acp\\snakemath\\core\\ui\\drawing\\ClassicRenderAdapterTest.kt",
+        "sha256":  "B0A76A2012A878303AA637F786ABCBCAA2757A00196642EEFBD60877B778EEFB"
+    },
+    {
+        "path":  "app/src\\test\\java\\com\\acp\\snakemath\\core\\ui\\drawing\\BoardGeometryTest.kt",
+        "sha256":  "E9A1E06D6B470AA07CF90F04CF456332264C43486015A4E5E9DDA4AB54FD593E"
+    },
+    {
+        "path":  "app/src\\test\\java\\com\\acp\\snakemath\\core\\model\\GameEntryConfigTest.kt",
+        "sha256":  "328F2F3283B8B2137E917838ABD3D7E6B7AEC7B5FA1E4280549ACF95B082EED7"
+    },
+    {
+        "path":  "app/src\\test\\java\\com\\acp\\snakemath\\core\\model\\ClassicConfigTest.kt",
+        "sha256":  "3B204A90CD1D6C79D32AB8D0D2B50811A8D01E859CD7544B1F5B1A4279D4E8A2"
+    },
+    {
+        "path":  "app/src\\test\\java\\com\\acp\\snakemath\\core\\model\\BoardSizeTest.kt",
+        "sha256":  "D83331D476409FB7E200C65A1A1918492A9379B46293F3C8E43DCF3253BD5BC6"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\feature\\home\\HomeScreenTest.kt",
+        "sha256":  "B38525DA7F588747604DA75357C88677E828C81AFA390E2EE1780FC1909B4C87"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\feature\\home\\HomeFitAssertionsTest.kt",
+        "sha256":  "636DE64CEB9C62059885D3A9171C983EED5227973BC133C999C7AB534F11E221"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\feature\\home\\HomeFitAssertions.kt",
+        "sha256":  "BA8A1ACEF649C4A7220A1B65ED95F14EC52AA8B61833B031D8E9CF0D111D8EBD"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\feature\\classic\\ClassicGameScreen.kt",
+        "sha256":  "5F9C0701EDF87DAFD71DB42E9299BD247FC27DF361548DF94BA82933859A4995"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\app\\MainActivityTest.kt",
+        "sha256":  "6635140F6D0048AB12E71EDA4A3E2261FF29CC026569E59480BF1B33DB82A86B"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\feature\\difficulty\\DifficultyScreenTest.kt",
+        "sha256":  "FA43B63DF8408AACED76DE7F36EDD956C46997C4328C5D44951D38717F02996E"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\feature\\difficulty\\DifficultyLayoutTest.kt",
+        "sha256":  "9BB8DBD68FA6BE3949BD735B444322ED75BE6B94F35B180C6FB7DAC053715519"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\feature\\classic\\ClassicGameLifecycleTest.kt",
+        "sha256":  "A92E3FF759813BFD20214C301DA4140807601FCBFCF45A5E231C1532A0BD57E6"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\feature\\classic\\ClassicGameLayoutTest.kt",
+        "sha256":  "7302561840F9D590260B5054038A44B869908EEFA0E27F6C2A4490D1F11AC09D"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\feature\\classic\\ClassicFixtures.kt",
+        "sha256":  "78738C295041AAF9CBDF8C204199ED26FDF2D94C8CF918BDEC84C1C1FE368C9B"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\feature\\classic\\ClassicGameScreenTest.kt",
+        "sha256":  "2D0126D0D73A49FC53B6C23E03212DC742922EFCBC219C62B9C5366CA82FACE9"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\feature\\classic\\ClassicGestureTest.kt",
+        "sha256":  "EAEB285109A4012C3A0D4121FBCA7E0EFE62687A40FEFC45E217534B9C03D3DA"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\feature\\classic\\ClassicPlaybackMeasurementTest.kt",
+        "sha256":  "7ACB2867D5D869A19338403035EF005B1149B071CCEC04777E7FDD961B210B0F"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\debug\\renderer\\RendererInspectionTest.kt",
+        "sha256":  "D6B56EAE6E2C8602596F2AD24896567F0907F3F12CEB382700FAED3F8487FD1A"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\core\\ui\\components\\EntryControlsTest.kt",
+        "sha256":  "188921D22B9E9FAEBBAC83C6594ADEB7DB5E89B38BE3CD5D9CA144B02052E9A9"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\core\\ui\\components\\HomeLogoTest.kt",
+        "sha256":  "F91E3D829BB29A24DB118BFBDBA918978E3DF8D02A77B642E7A13FB74F3758D6"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\core\\ui\\components\\HomeComponentsTest.kt",
+        "sha256":  "CC9AD4C3221A483255FC3D50494B72DFAA507D6BD211612D853D013FFE95D98E"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\feature\\home\\HomeScreen.kt",
+        "sha256":  "0BD9FF9E59CF38C27E3B54C0B9199B9BA879386D212AED0ABE369B093234669F"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\feature\\home\\HomeUiState.kt",
+        "sha256":  "3530882D430936C809E88250072CB76CD7FD982E92FDB09BB302A1AA34ACA6D4"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\feature\\modes\\ModeInformation.kt",
+        "sha256":  "FEF2198B350B0FDE43902CCC0281825EDF5999AEA76291D956115B83B725041C"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\feature\\game\\BoardSwipeInput.kt",
+        "sha256":  "D14F0BC7639B35A24D5A333B4DAC64007E606647FAB69054FADA6B7731687EAF"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\feature\\modes\\ModesScreen.kt",
+        "sha256":  "15135B5380643D9144118A11831346CDCAA10D2A7BAEC1C4F79DFE7F297543AA"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\feature\\modes\\ModesUiState.kt",
+        "sha256":  "EB20D88A49AF8AD7CDCEAACA506A97EA82ABAB80CF83D60E19B860B235D9DDFF"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\feature\\game\\SwipeGestureTracker.kt",
+        "sha256":  "913BD3845D7C86181D4F9DCF920116453A847DCF0A9BDC7ACB2DD3372E93F79E"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\feature\\game\\PauseOverlay.kt",
+        "sha256":  "CBC1AD0FCE7EB2D7FF71AA45F9B3F80265322EA99C37094EF310182FB7F9AF80"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\feature\\game\\GameViewModel.kt",
+        "sha256":  "6135376B7EB919F8573C9FEDB3D12FC319E062FC6573B80B9C65E2D1C723F897"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\feature\\game\\GameUiState.kt",
+        "sha256":  "A37A42C7E0232FF14BD70DCD39721DD1FA634ED1242166D821D6F1E58446117C"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\feature\\game\\GameInterval.kt",
+        "sha256":  "BFF01EDBA0BE38A55234F35CBFF782C8B37801E23667575C683341DE920552E4"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\feature\\game\\GameEntryScreen.kt",
+        "sha256":  "48571DDB7C8561A17966298D2C52153F74A29C793B1162BFC6F994737895BEBC"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\feature\\game\\ClassicGameRoute.kt",
+        "sha256":  "E0FFC2A73F3FDDADBC19728561BF93BFF2021850007BCBC97EC8694304E48BA2"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\core\\ui\\drawing\\PreparedSnakeHeadTest.kt",
+        "sha256":  "5383574011EC244E8F598B2FBB726C31A9141F8A150043D80A662DA1B68E4113"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\core\\ui\\drawing\\GameBoardTest.kt",
+        "sha256":  "8B7152CB3D5C4D6E545B299ABE16F04231C426D4E5D98E236531910E8842E895"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\app\\navigation\\SnakeMathNavigationTest.kt",
+        "sha256":  "F4033AA8D3A0EE7CEDB94EAA9C358D1BE78AD5F02A6C1B049BF0817F70FC0A11"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\game\\ClassicEngine.kt",
+        "sha256":  "8764DE2158D526EF519D4D9CDB4307C048FF227188191E28DF54F1A42B848819"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\app\\navigation\\NavigationRecreationTest.kt",
+        "sha256":  "D875D45080AE01588CFF691FDA46FCC1AF614C31A23B30A70A1F21C91CC2F1BA"
+    },
+    {
+        "path":  "app/src\\androidTest\\java\\com\\acp\\snakemath\\app\\navigation\\ModeEntryNavigationTest.kt",
+        "sha256":  "FDB8662A60A1BC55997DCA155FBF7674DE534837F8FA4BC07C21A7AB1975FFC2"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\game\\ClassicAppleSpawner.kt",
+        "sha256":  "CC3976F978EC089B4324A4E30ADD6533963CFE4671DFB3357A09C9F77E607FDF"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\model\\PlannedMove.kt",
+        "sha256":  "D3EA3595EB8150F1801C5B0A8F2D2FA3EAC10CBD1CCCA43301B20EA61508A98F"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\model\\MdasDifficulty.kt",
+        "sha256":  "27188B7548C5793B39C7ED14A8966317C6B647A99267F3E3F214B18B7F0D36B0"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\model\\GridPoint.kt",
+        "sha256":  "0F82E2432758B21C39069079FF8FD16F53D36DA9571139B17764A59D0F25831B"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\model\\GameMode.kt",
+        "sha256":  "774BACE8CCF1F01B8FD16A5740A1797B25CF3F9B22B663FCFA3ECA194997DA00"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\model\\GameEntryConfig.kt",
+        "sha256":  "02E907EB034D13DD123AD7642D16E57382060AF68FEFE94A66204F01461DAE6C"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\model\\Direction.kt",
+        "sha256":  "D819B61ADE4EC7B98FF54AAAB7EF6BA41002E396D8F87111943D3844475AC98F"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\model\\ClassicState.kt",
+        "sha256":  "12C6E5CB82AF0A626E023DA34107C3DDEB11D22EC19590511AC3A600CB996F0B"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\model\\ClassicConfig.kt",
+        "sha256":  "6CA0574485E4E34714720DD0DE92AA92B070FF1DDC24988BA55A761996444F03"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\model\\BoardSize.kt",
+        "sha256":  "8893B13A44749A1F85048A1A98F97DA3634C3FA931C1671E2861B0A9959AF3F0"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\theme\\Type.kt",
+        "sha256":  "0E707C45CF64DE4831AE99DD45EB11D402AD59840A3F0DFB735C4442039A108A"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\theme\\Theme.kt",
+        "sha256":  "E4006D9F13CA693A39442728576037A79C99F9062E2199B745A38E00D1968290"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\theme\\GameDrawingTokens.kt",
+        "sha256":  "6C59B947CB226AFE5E40BCE5990F33AC152952941B822D931C585F9CD869BC12"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\theme\\Dimens.kt",
+        "sha256":  "04DC6C60849A20586C03BA8B64D9C7E796E96BF6B94726BDEBA17333B036C5AD"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\theme\\Color.kt",
+        "sha256":  "68A98417AE3903008BC279C0511B85590480FB24892278ABE0BF1026E324AF18"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\components\\EntryControls.kt",
+        "sha256":  "4C9D509FBDBD415F90C4D88AEB3ECC5523F61D98B09AA2988CF7686C02A0CC8B"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\components\\BestScoresPanel.kt",
+        "sha256":  "6E25B37FEE958D77F4F937A1AD2C5BAEAB292815053D5A8E37CF6767E37C9DE0"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\components\\ForestBackground.kt",
+        "sha256":  "E0D4ACBB39CCD78081839446315E1BCB2178D794D72F86510D5AC278F1B12556"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\components\\FoundationDestinationScreen.kt",
+        "sha256":  "BB95D34B09C009F8ABE866D4DAFFE1484AA2577B46E144BE5EFD1B7D0D6AF299"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\components\\PrimaryButton.kt",
+        "sha256":  "4E0579CAE863D9442C8658A5E190FD0A26A4368847567684C9FA05D0BCBC8621"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\components\\PillButton.kt",
+        "sha256":  "E1EABB0ACB7DD332C414DF368A9F5A1FCD14E902864F95443D4319C90BCC6766"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\components\\HomeLogo.kt",
+        "sha256":  "75A87BA25D29CD122D0A924048F0ABA30CAE6490C5438B4D1A79D4153259E797"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\components\\HomeArtwork.kt",
+        "sha256":  "7545CD598AD49CE7E02EACBAC8BD886F31F05DE7E9DF585D8292AFB2F592F65F"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\components\\GameOverlayCard.kt",
+        "sha256":  "909E34AFB530162BC68A3F4BF7BA58A22221DD07EFD7B443BC1F822219855D30"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\drawing\\AppleDrawing.kt",
+        "sha256":  "706A1832E1FF758FC376ED52EA58DC2C7DDA79E2E9C9611630E176F9E55F0757"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\drawing\\BoardGeometry.kt",
+        "sha256":  "8EAC803519C2AFB91E2AC8FC3A8654FECC0B636E0790E22BEF93715E326E518E"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\drawing\\SnakeGeometry.kt",
+        "sha256":  "AF8B07867690E404EE21F6F50CD130551CF1E2296FC167A2E0AA498B2F160CEA"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\drawing\\SnakeDrawing.kt",
+        "sha256":  "2C1A31EC9E9BF2E7BB522F344F261B32AD99CB3839899A7FCE87E21545DCF6BA"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\drawing\\SnakeBodySections.kt",
+        "sha256":  "E473E2E8832BE3644794A7E9229E5C4F1064366D47AEA3355470ACEC36ED8FC9"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\drawing\\RenderPose.kt",
+        "sha256":  "A31625DE3754DBDE9FF9C15C198EB3BFE9AF87B8CFB939C77A9D8C396EA6FF15"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\drawing\\RenderHistory.kt",
+        "sha256":  "CFF604C822DD8B629ABE197D7EB6C433DB16A9E1DE535FF2F223759CECD57E81"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\drawing\\PreparedSnakeHead.kt",
+        "sha256":  "9DF660DE56B28DFEBDE74EE03645D4B0F63C273F129477D0E9444AC932EF6D55"
+    },
+    {
+        "path":  "app/src\\main\\java\\com\\acp\\snakemath\\core\\ui\\drawing\\GameBoard.kt",
+        "sha256":  "1AA853EDE029F92D2DAB9E79D4FA7A99F37A8F7D2BAB8EBC870A1886C4D284B0"
+    }
+]

@@ -1,0 +1,10 @@
+{
+  "serial": "emulator-5556",
+  "api": "36",
+  "device": "Pixel Tablet",
+  "size": "Physical size: 2560x1600",
+  "density": "Physical density: 320",
+  "font_scale": 1.0,
+  "original_font_scale": "1.0",
+  "method": "Native stateless screen fixtures using trusted engine snapshots; full production board profile. Terminal rounds are synthetic; RUNNING is frozen at 0.375 for review."
+}

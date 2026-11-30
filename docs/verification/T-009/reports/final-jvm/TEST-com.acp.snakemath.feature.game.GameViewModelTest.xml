@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.acp.snakemath.feature.game.GameViewModelTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-29T16:27:46.025Z" hostname="ANGELO" time="0.453">
+  <properties/>
+  <testcase name="restartRejectsOldSessionCommands" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.351"/>
+  <testcase name="pausePreservesRemainingIntervalAndQueue" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.011"/>
+  <testcase name="pauseReadyResumesWithoutClock" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.006"/>
+  <testcase name="lethalMoveKeepsLastValidBoard" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.004"/>
+  <testcase name="clearingOwnerCancelsLoop" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.004"/>
+  <testcase name="obsoleteLifecycleAttachmentCannotPauseReplacement" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.018"/>
+  <testcase name="readyWaitsForAcceptedSwipeOnBothProfiles" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.009"/>
+  <testcase name="repeatedResumeHasOneLoop" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.007"/>
+  <testcase name="lateTurnKeepsCurrentPlanAndHistory" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.006"/>
+  <testcase name="growthMovesHeadAndHoldsTail" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.007"/>
+  <testcase name="leaveRejectsQueuedTicksAndActions" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.006"/>
+  <testcase name="lateWakeDoesNotCatchUp" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.008"/>
+  <testcase name="wrapHistoryAdvancesWithoutReset" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.008"/>
+  <testcase name="completionPublishesResultsWithoutApple" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,18 @@
+[
+  {
+    "sample": "phone-short",
+    "returncode": 1
+  },
+  {
+    "sample": "phone-long",
+    "returncode": 0
+  },
+  {
+    "sample": "tablet-short",
+    "returncode": 0
+  },
+  {
+    "sample": "tablet-long",
+    "returncode": 0
+  }
+]

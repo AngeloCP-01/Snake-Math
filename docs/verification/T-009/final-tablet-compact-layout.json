@@ -1,0 +1,8 @@
+﻿{
+    "serial":  "emulator-5556",
+    "api":  "36",
+    "fontScale":  "2",
+    "originalFontScale":  "1.0",
+    "classes":  "com.acp.snakemath.feature.classic.ClassicGameLayoutTest",
+    "method":  "ADB AndroidJUnitRunner; existing Studio-visible emulator"
+}

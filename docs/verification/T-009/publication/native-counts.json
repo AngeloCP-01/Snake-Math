@@ -1,0 +1,13 @@
+﻿{
+    "date":  "2026-11-30",
+    "serial":  "emulator-5554",
+    "api":  34,
+    "totalCases":  89,
+    "productPassed":  87,
+    "optInAssumptions":  2,
+    "productFailures":  0,
+    "errors":  0,
+    "gradleExitCode":  0,
+    "utpExitCode":  0,
+    "note":  "Opt-in assumptions appear as UTP failure elements, not product failures. The prior stalled/restart-interrupted run remains a separate failed attempt."
+}

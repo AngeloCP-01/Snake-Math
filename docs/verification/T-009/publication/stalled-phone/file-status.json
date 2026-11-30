@@ -1,0 +1,117 @@
+﻿[
+    {
+        "Name":  "device-info.pb",
+        "Length":  153,
+        "lastWriteUtc":  "2026-11-30T01:39:30.9088956Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.MainActivityTest-launcherDisplaysHome.txt",
+        "Length":  36581,
+        "lastWriteUtc":  "2026-11-30T01:40:23.6505920Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.ModeEntryNavigationTest-classicAndEveryMdasLevelCarryExactConfiguration.txt",
+        "Length":  46389,
+        "lastWriteUtc":  "2026-11-30T01:41:17.9761030Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.ModeEntryNavigationTest-classicHomeDiscardsUnderlyingHardSelection.txt",
+        "Length":  52566,
+        "lastWriteUtc":  "2026-11-30T01:42:00.1601209Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.ModeEntryNavigationTest-departedEntryCallbacksCannotAffectNewerScreens.txt",
+        "Length":  57877,
+        "lastWriteUtc":  "2026-11-30T01:40:39.8234825Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.ModeEntryNavigationTest-injectedValidGameWithoutDifficultyUsesActualHistory.txt",
+        "Length":  44939,
+        "lastWriteUtc":  "2026-11-30T01:41:31.1545583Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.ModeEntryNavigationTest-invalidTypedRoutesReturnToOneModesEntry.txt",
+        "Length":  47285,
+        "lastWriteUtc":  "2026-11-30T01:41:41.9503819Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.ModeEntryNavigationTest-oldDifficultyCallbacksCannotChangeRestoredVisit.txt",
+        "Length":  56088,
+        "lastWriteUtc":  "2026-11-30T01:42:25.9741237Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.ModeEntryNavigationTest-orphanDifficultyRecoversOneModesAboveOriginalHome.txt",
+        "Length":  48338,
+        "lastWriteUtc":  "2026-11-30T01:42:37.8970616Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.ModeEntryNavigationTest-repeatedMixedReturnsKeepFirstTargetAndOriginalHome.txt",
+        "Length":  50363,
+        "lastWriteUtc":  "2026-11-30T01:40:59.2294288Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.ModeEntryNavigationTest-sameTurnSelectionAndMixedStartsUseFirstActionAndLatestLevel.txt",
+        "Length":  46752,
+        "lastWriteUtc":  "2026-11-30T01:42:10.8139247Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.ModeEntryNavigationTest-systemBackTraversesBothFlowsAndRetainsLevel.txt",
+        "Length":  47820,
+        "lastWriteUtc":  "2026-11-30T01:42:53.2973224Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.NavigationRecreationTest-classicAndUnderlyingHardSurviveRecreation.txt",
+        "Length":  49670,
+        "lastWriteUtc":  "2026-11-30T01:43:32.8133509Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.NavigationRecreationTest-difficultyHardSurvivesRecreation.txt",
+        "Length":  51526,
+        "lastWriteUtc":  "2026-11-30T01:43:04.8303149Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.NavigationRecreationTest-mdasHardAndUnderlyingSelectionSurviveRecreation.txt",
+        "Length":  45758,
+        "lastWriteUtc":  "2026-11-30T01:43:45.1090175Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.NavigationRecreationTest-modesHardSurvivesRecreation.txt",
+        "Length":  47622,
+        "lastWriteUtc":  "2026-11-30T01:43:16.2733688Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.NavigationRecreationTest-settingsSurvivesRecreation.txt",
+        "Length":  48417,
+        "lastWriteUtc":  "2026-11-30T01:43:55.0194490Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.SnakeMathNavigationTest-homeIsStartAndRapidActionsKeepOneTarget.txt",
+        "Length":  52059,
+        "lastWriteUtc":  "2026-11-30T01:44:29.0251335Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.SnakeMathNavigationTest-playOpensModesAndBackReturnsHome.txt",
+        "Length":  46088,
+        "lastWriteUtc":  "2026-11-30T01:44:15.8884499Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.SnakeMathNavigationTest-repeatedModesBackRetainsHome.txt",
+        "Length":  55384,
+        "lastWriteUtc":  "2026-11-30T01:44:42.5990651Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.SnakeMathNavigationTest-settingsOpensSettingsAndSystemBackReturnsHome.txt",
+        "Length":  10366,
+        "lastWriteUtc":  "2026-11-30T01:46:53.8292768Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.SnakeMathNavigationTest-staleModesBackCannotPopSettings.txt",
+        "Length":  61490,
+        "lastWriteUtc":  "2026-11-30T01:45:04.8011281Z"
+    },
+    {
+        "Name":  "logcat-com.acp.snakemath.app.navigation.SnakeMathNavigationTest-staleSettingsActionCannotStackAfterModes.txt",
+        "Length":  46056,
+        "lastWriteUtc":  "2026-11-30T01:44:04.5570133Z"
+    }
+]

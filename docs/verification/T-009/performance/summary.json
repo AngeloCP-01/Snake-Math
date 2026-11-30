@@ -1,0 +1,238 @@
+[
+  {
+    "sample": "phone-short",
+    "api": 34,
+    "native_passed": false,
+    "failure": "null screenshot Bitmap.compress NPE",
+    "full_window_frames": 356,
+    "janky_frames": 346,
+    "jank_percent": "97.19%",
+    "histogram_p50_ms": 150,
+    "histogram_p95_ms": 350,
+    "raw_counter_window_seconds_approx": 30.483,
+    "fixture_metadata": null,
+    "recent_buffer": {
+      "raw_buffer_samples": 117,
+      "metrics": {
+        "app_draw_ms": {
+          "p50": 23.8,
+          "p90": 47.1,
+          "p95": 60.77,
+          "p99": 84.3
+        },
+        "render_issue_ms": {
+          "p50": 30.61,
+          "p90": 75.14,
+          "p95": 106.17,
+          "p99": 133.88
+        },
+        "end_to_end_ms": {
+          "p50": 160.7,
+          "p90": 298.33,
+          "p95": 366.85,
+          "p99": 395.35
+        }
+      },
+      "limitation": "Raw framestats is a bounded recent buffer; gfxinfo histogram/counters cover the reset window."
+    },
+    "raw_sha256": "d422c3067a6daa5b4a517aa0bbe961ba38f14dedbd983c077cca2667912acae5"
+  },
+  {
+    "sample": "phone-long",
+    "api": 34,
+    "native_passed": true,
+    "failure": null,
+    "full_window_frames": 71,
+    "janky_frames": 71,
+    "jank_percent": "100.00%",
+    "histogram_p50_ms": 1050,
+    "histogram_p95_ms": 1800,
+    "raw_counter_window_seconds_approx": 30.593,
+    "fixture_metadata": {
+      "serial": "emulator-5554",
+      "profile": "phone",
+      "length": "long",
+      "fixture": {
+        "initialLength": 96,
+        "finalLength": 98,
+        "columns": 12,
+        "rows": 16,
+        "tickMillis": 240,
+        "elapsedMillis": 60967,
+        "committedMoves": 61
+      },
+      "api": "34",
+      "device": "sdk_gphone64_x86_64",
+      "build": "debug x86_64 emulator",
+      "method": "dumpsys gfxinfo framestats; production owner/renderer with test-only deterministic safe steering",
+      "interval_ms": 240,
+      "playback_readiness": {
+        "runId": "1796000918128800500",
+        "startedAtMillis": 54570212,
+        "initialLength": 96
+      },
+      "warmup_after_playback_seconds": 3,
+      "measurement_seconds": 31.85999999998603,
+      "total_seconds": 107.60899999999674,
+      "font_scale": "1.0",
+      "limitations": "Emulator/debug; deterministic route fixture. No release/physical-device, allocation, GPU attribution or all-length acceptance."
+    },
+    "recent_buffer": {
+      "raw_buffer_samples": 70,
+      "metrics": {
+        "app_draw_ms": {
+          "p50": 183.15,
+          "p90": 368.09,
+          "p95": 500.17,
+          "p99": 568.12
+        },
+        "render_issue_ms": {
+          "p50": 402.07,
+          "p90": 604.7,
+          "p95": 702.24,
+          "p99": 770.06
+        },
+        "end_to_end_ms": {
+          "p50": 1247.67,
+          "p90": 1652.82,
+          "p95": 1985.31,
+          "p99": 2126.53
+        }
+      },
+      "limitation": "Raw framestats is a bounded recent buffer; gfxinfo histogram/counters cover the reset window."
+    },
+    "raw_sha256": "f4a98eb5563c313c8512b35f177adabcf5347e68eb853b72aac407f0e6cbe30f"
+  },
+  {
+    "sample": "tablet-short",
+    "api": 36,
+    "native_passed": true,
+    "failure": null,
+    "full_window_frames": 747,
+    "janky_frames": 654,
+    "jank_percent": "87.55%",
+    "histogram_p50_ms": 105,
+    "histogram_p95_ms": 200,
+    "raw_counter_window_seconds_approx": 38.715,
+    "fixture_metadata": {
+      "serial": "emulator-5556",
+      "profile": "tablet",
+      "length": "short",
+      "fixture": {
+        "initialLength": 6,
+        "finalLength": 6,
+        "columns": 20,
+        "rows": 16,
+        "tickMillis": 240,
+        "elapsedMillis": 60357,
+        "committedMoves": 195
+      },
+      "api": "36",
+      "device": "Pixel Tablet",
+      "build": "debug x86_64 emulator",
+      "method": "dumpsys gfxinfo framestats; production owner/renderer with test-only deterministic safe steering",
+      "interval_ms": 240,
+      "playback_readiness": {
+        "runId": "1796001058225149900",
+        "startedAtMillis": 30242613,
+        "initialLength": 6
+      },
+      "warmup_after_playback_seconds": 3,
+      "measurement_seconds": 31.01600000000326,
+      "total_seconds": 97.23499999998603,
+      "font_scale": "1.0",
+      "limitations": "Emulator/debug; deterministic route fixture. No release/physical-device, allocation, GPU attribution or all-length acceptance."
+    },
+    "recent_buffer": {
+      "raw_buffer_samples": 116,
+      "metrics": {
+        "app_draw_ms": {
+          "p50": 13.03,
+          "p90": 30.53,
+          "p95": 36.52,
+          "p99": 58.75
+        },
+        "render_issue_ms": {
+          "p50": 17.53,
+          "p90": 34.53,
+          "p95": 38.99,
+          "p99": 79.69
+        },
+        "end_to_end_ms": {
+          "p50": 93.58,
+          "p90": 157.28,
+          "p95": 188.58,
+          "p99": 240.63
+        }
+      },
+      "limitation": "Raw framestats is a bounded recent buffer; gfxinfo histogram/counters cover the reset window."
+    },
+    "raw_sha256": "b703116b759560236c322256e173d20893ff0838fb6579b740f40c852c77878a"
+  },
+  {
+    "sample": "tablet-long",
+    "api": 36,
+    "native_passed": true,
+    "failure": null,
+    "full_window_frames": 113,
+    "janky_frames": 113,
+    "jank_percent": "100.00%",
+    "histogram_p50_ms": 600,
+    "histogram_p95_ms": 1300,
+    "raw_counter_window_seconds_approx": 30.759,
+    "fixture_metadata": {
+      "serial": "emulator-5556",
+      "profile": "tablet",
+      "length": "long",
+      "fixture": {
+        "initialLength": 160,
+        "finalLength": 160,
+        "columns": 20,
+        "rows": 16,
+        "tickMillis": 240,
+        "elapsedMillis": 60859,
+        "committedMoves": 94
+      },
+      "api": "36",
+      "device": "Pixel Tablet",
+      "build": "debug x86_64 emulator",
+      "method": "dumpsys gfxinfo framestats; production owner/renderer with test-only deterministic safe steering",
+      "interval_ms": 240,
+      "playback_readiness": {
+        "runId": "1796001164829470100",
+        "startedAtMillis": 30339685,
+        "initialLength": 160
+      },
+      "warmup_after_playback_seconds": 3,
+      "measurement_seconds": 31.48399999999674,
+      "total_seconds": 90.25,
+      "font_scale": "1.0",
+      "limitations": "Emulator/debug; deterministic route fixture. No release/physical-device, allocation, GPU attribution or all-length acceptance."
+    },
+    "recent_buffer": {
+      "raw_buffer_samples": 112,
+      "metrics": {
+        "app_draw_ms": {
+          "p50": 106.22,
+          "p90": 241.75,
+          "p95": 266.2,
+          "p99": 364.49
+        },
+        "render_issue_ms": {
+          "p50": 212.98,
+          "p90": 378.37,
+          "p95": 481.73,
+          "p99": 672.77
+        },
+        "end_to_end_ms": {
+          "p50": 727.32,
+          "p90": 1208.5,
+          "p95": 1434.45,
+          "p99": 1803.7
+        }
+      },
+      "limitation": "Raw framestats is a bounded recent buffer; gfxinfo histogram/counters cover the reset window."
+    },
+    "raw_sha256": "eaf6a9f4b973b94610a17b2895eda7589abbdbd35986dce859eecf3d9847524d"
+  }
+]

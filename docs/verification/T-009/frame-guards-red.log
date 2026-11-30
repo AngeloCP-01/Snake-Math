@@ -1,0 +1,77 @@
+﻿INSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicGameLifecycleTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+com.acp.snakemath.feature.classic.ClassicGameLifecycleTest:
+INSTRUMENTATION_STATUS: test=committedPoseDrawsAgainstItsOwnNewInterval
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicGameLifecycleTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Route pixels must match the trusted pose at phase 0.1
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.feature.classic.ClassicGameLifecycleTest.assertBoardDrawMatches(ClassicGameLifecycleTest.kt:144)
+	at com.acp.snakemath.feature.classic.ClassicGameLifecycleTest.committedPoseDrawsAgainstItsOwnNewInterval(ClassicGameLifecycleTest.kt:165)
+
+INSTRUMENTATION_STATUS: stream=
+Error in committedPoseDrawsAgainstItsOwnNewInterval(com.acp.snakemath.feature.classic.ClassicGameLifecycleTest):
+java.lang.AssertionError: Route pixels must match the trusted pose at phase 0.1
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.feature.classic.ClassicGameLifecycleTest.assertBoardDrawMatches(ClassicGameLifecycleTest.kt:144)
+	at com.acp.snakemath.feature.classic.ClassicGameLifecycleTest.committedPoseDrawsAgainstItsOwnNewInterval(ClassicGameLifecycleTest.kt:165)
+
+INSTRUMENTATION_STATUS: test=committedPoseDrawsAgainstItsOwnNewInterval
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicGameLifecycleTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=firstPerpendicularHeadingDrawsImmediatelyAtEarlyPhase
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicGameLifecycleTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Route pixels must match the trusted pose at phase 0.05
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.feature.classic.ClassicGameLifecycleTest.assertBoardDrawMatches(ClassicGameLifecycleTest.kt:144)
+	at com.acp.snakemath.feature.classic.ClassicGameLifecycleTest.firstPerpendicularHeadingDrawsImmediatelyAtEarlyPhase(ClassicGameLifecycleTest.kt:153)
+
+INSTRUMENTATION_STATUS: stream=
+Error in firstPerpendicularHeadingDrawsImmediatelyAtEarlyPhase(com.acp.snakemath.feature.classic.ClassicGameLifecycleTest):
+java.lang.AssertionError: Route pixels must match the trusted pose at phase 0.05
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.feature.classic.ClassicGameLifecycleTest.assertBoardDrawMatches(ClassicGameLifecycleTest.kt:144)
+	at com.acp.snakemath.feature.classic.ClassicGameLifecycleTest.firstPerpendicularHeadingDrawsImmediatelyAtEarlyPhase(ClassicGameLifecycleTest.kt:153)
+
+INSTRUMENTATION_STATUS: test=firstPerpendicularHeadingDrawsImmediatelyAtEarlyPhase
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 58.641
+There were 2 failures:
+1) committedPoseDrawsAgainstItsOwnNewInterval(com.acp.snakemath.feature.classic.ClassicGameLifecycleTest)
+java.lang.AssertionError: Route pixels must match the trusted pose at phase 0.1
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.feature.classic.ClassicGameLifecycleTest.assertBoardDrawMatches(ClassicGameLifecycleTest.kt:144)
+	at com.acp.snakemath.feature.classic.ClassicGameLifecycleTest.committedPoseDrawsAgainstItsOwnNewInterval(ClassicGameLifecycleTest.kt:165)
+2) firstPerpendicularHeadingDrawsImmediatelyAtEarlyPhase(com.acp.snakemath.feature.classic.ClassicGameLifecycleTest)
+java.lang.AssertionError: Route pixels must match the trusted pose at phase 0.05
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.feature.classic.ClassicGameLifecycleTest.assertBoardDrawMatches(ClassicGameLifecycleTest.kt:144)
+	at com.acp.snakemath.feature.classic.ClassicGameLifecycleTest.firstPerpendicularHeadingDrawsImmediatelyAtEarlyPhase(ClassicGameLifecycleTest.kt:153)
+
+FAILURES!!!
+Tests run: 2,  Failures: 2
+
+
+INSTRUMENTATION_CODE: -1

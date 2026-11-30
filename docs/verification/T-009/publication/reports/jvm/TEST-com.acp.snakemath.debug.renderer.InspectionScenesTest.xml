@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.acp.snakemath.debug.renderer.InspectionScenesTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-30T01:37:04.717Z" hostname="ANGELO" time="3.073">
+  <properties/>
+  <testcase name="completedFullBoardClassicFixtureHasNoApple" classname="com.acp.snakemath.debug.renderer.InspectionScenesTest" time="0.041"/>
+  <testcase name="requiredCatalogRendersBothProfilesAtEveryReviewPhase" classname="com.acp.snakemath.debug.renderer.InspectionScenesTest" time="2.969"/>
+  <testcase name="reverseSeekAndResetSelectPrecomputedHistoryWithoutAppending" classname="com.acp.snakemath.debug.renderer.InspectionScenesTest" time="0.027"/>
+  <testcase name="crossingLabelFixtureStartsWithThreeAnswersAwayFromTheHead" classname="com.acp.snakemath.debug.renderer.InspectionScenesTest" time="0.014"/>
+  <testcase name="negativeLiftedHeadsKeepTrustedDestinationsOnTheCorrectWrappedCell" classname="com.acp.snakemath.debug.renderer.InspectionScenesTest" time="0.008"/>
+  <testcase name="repeatedFixturesStartFacingTheirIncomingRouteAndNeverReverseTheActiveHeading" classname="com.acp.snakemath.debug.renderer.InspectionScenesTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
