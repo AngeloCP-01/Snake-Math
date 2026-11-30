@@ -1,13 +1,20 @@
-﻿{
-    "Task":  "T-010",
-    "Date":  "2026-11-30",
-    "Authorization":  "Dev: proceed with the commit and push",
-    "Branch":  "main",
-    "Remote":  "origin",
-    "PrePublicationHead":  "da46b2b17e457b8176c36effea35a84ade659570",
-    "Status":  "preflight_passed",
-    "CollectorTests":  38,
-    "OriginalArtifactsPreserved":  1338,
-    "DeviceAttemptsAdded":  0,
-    "RemoteMatchedBeforeCommit":  true
+{
+  "Task": "T-010",
+  "Date": "2026-11-30",
+  "Authorization": "Dev: proceed with the commit and push",
+  "Branch": "main",
+  "Remote": "origin",
+  "PrePublicationHead": "da46b2b17e457b8176c36effea35a84ade659570",
+  "Status": "published",
+  "CollectorTests": 38,
+  "OriginalArtifactsPreserved": 1338,
+  "DeviceAttemptsAdded": 0,
+  "RemoteMatchedBeforeCommit": true,
+  "TaskCommit": "5f41117248577aa6a1f70bf0d6407fbeffa51d18",
+  "EvidencePreservationCommit": "deca1d541db8551e4016cd7d88972e71b3b9fbf3",
+  "RemoteMainVerified": "deca1d541db8551e4016cd7d88972e71b3b9fbf3",
+  "RemoteVerificationUtc": "2026-11-30T10:42:21.837172+00:00",
+  "PushExitCode": 0,
+  "EvidenceByteMismatches": 0,
+  "Note": "Verified T-010 commits pushed to main. This receipt-only follow-up records that push; its own commit ID is reported separately."
 }

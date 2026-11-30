@@ -31,9 +31,12 @@ or additional profiling is implied.
   `da46b2b17e457b8176c36effea35a84ade659570` (zero ahead/behind). Push uses the
   normal fast-forward path; no force push or workspace cleanup.
 
-Commit/remote receipts are in [publication-state.json](publication-state.json).
-This record is prepared before committing; only explicit verified entries in that
-state file establish an actual push.
+**Published:** task commit `5f41117` and evidence-byte preservation `deca1d5`
+were pushed normally to `origin/main`; direct remote verification matched
+`deca1d541db8551e4016cd7d88972e71b3b9fbf3`. The working tree was clean after
+that push. [Publication state](publication-state.json) records both full hashes
+and verification time. This receipt-only follow-up documents the verified push;
+its own final commit/remote hash is reported separately.
 
 T-010 remains a bounded diagnosis with no app/historical harness fix. Frame cost,
 ANR/stall causes, historical Home arrival and existing acceptance gaps are not
