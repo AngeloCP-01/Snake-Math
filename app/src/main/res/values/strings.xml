@@ -1,4 +1,20 @@
 <resources>
+    <string name="current_score">SCORE</string>
+    <string name="game_best">BEST</string>
+    <string name="game_best_description">Best, unavailable</string>
+    <string name="result_best_description">Best score, unavailable</string>
+    <string name="game_collect_hint">Collect apples.\nKeep growing.</string>
+    <string name="game_ready_hint">SWIPE TO MOVE</string>
+    <string name="game_pause">Pause</string>
+    <string name="game_paused">PAUSED</string>
+    <string name="game_resume">RESUME</string>
+    <string name="game_restart">RESTART</string>
+    <string name="game_home">HOME</string>
+    <string name="game_over">GAME OVER</string>
+    <string name="game_completed">BOARD COMPLETE</string>
+    <string name="game_retry">TRY AGAIN</string>
+    <string name="final_score">FINAL SCORE</string>
+    <string name="final_best">BEST SCORE</string>
     <string name="classic_action">CLASSIC</string>
     <string name="mdas_action">MDAS</string>
     <string name="difficulty">Difficulty</string>

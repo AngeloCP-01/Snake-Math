@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.Color
 
 @Immutable
 data class SnakeMathColors(
+    val gameScrim: Color = Color.Black.copy(alpha = .65f),
     val forest: Color = Color(0xFF023E21),
     val glow: Color = Color(0xFF08502B),
     val panel: Color = Color(0xFF053F1C),

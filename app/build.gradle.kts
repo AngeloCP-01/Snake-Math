@@ -31,6 +31,9 @@ android {
 }
 
 dependencies {
+    implementation(libs.lifecycle.viewmodel.compose)
+    implementation(libs.coroutines.android)
+    testImplementation(libs.coroutines.test)
     implementation(libs.lifecycle.runtime.compose)
     testImplementation(libs.junit)
     implementation(libs.navigation.compose)

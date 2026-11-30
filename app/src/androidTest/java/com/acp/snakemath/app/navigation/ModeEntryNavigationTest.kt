@@ -15,6 +15,9 @@ import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.Lifecycle
+import com.acp.snakemath.feature.game.GameViewModel
 
 class ModeEntryNavigationTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
@@ -32,14 +35,29 @@ class ModeEntryNavigationTest {
     private fun node(label: String) = rule.onNode(hasText(label) or hasContentDescription(label))
     private fun click(label: String) { val target = node(label); if (!target.isDisplayed()) target.performScrollTo(); target.performClick() }
     private fun action(label: String): () -> Boolean = node(label).fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
-    private fun back() = rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+    private fun back() {
+        rule.waitForIdle()
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.waitForIdle()
+    }
 
     @Test fun classicAndEveryMdasLevelCarryExactConfiguration() {
         val controller = host()
         click("CLASSIC")
-        rule.onNodeWithText("Gameplay is not available yet.").assertIsDisplayed()
+        rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
         rule.runOnIdle { assertEquals(Game("CLASSIC"), controller.currentBackStackEntry!!.toRoute<Game>()) }
-        click("Back to modes")
+        rule.runOnIdle {
+            val entry = controller.currentBackStackEntry!!
+            val owner = ViewModelProvider(entry)[GameViewModel::class.java]
+            assertEquals("Classic destination lifecycle",Lifecycle.State.RESUMED,entry.lifecycle.currentState)
+            assertTrue("Classic foreground owner: ${owner.uiState.value}",owner.uiState.value.foregroundEligible)
+            val tablet = rule.activity.resources.configuration.smallestScreenWidthDp >= 600
+            assertEquals(if (tablet) 20 else 12,owner.uiState.value.classic.config.board.columns)
+            assertEquals(16,owner.uiState.value.classic.config.board.rows)
+            assertEquals(if (tablet) android.content.res.Configuration.ORIENTATION_LANDSCAPE
+                else android.content.res.Configuration.ORIENTATION_PORTRAIT,rule.activity.resources.configuration.orientation)
+        }
+        back(); click("HOME"); click("PLAY")
         for ((label, value) in listOf("Easy" to "EASY", "Medium" to "MEDIUM", "Hard" to "HARD")) {
             click("MDAS")
             rule.runOnIdle { assertTrue(controller.currentDestination!!.hasRoute<Difficulty>()) }
@@ -66,11 +84,11 @@ class ModeEntryNavigationTest {
         }
     }
 
-    @Test fun classicReturnRetainsHardAndHomeDiscardsIt() {
+    @Test fun classicHomeDiscardsUnderlyingHardSelection() {
         host()
         click("MDAS"); rule.onNodeWithText("Easy").assertIsSelected()
-        click("Hard"); click("Back to modes"); click("CLASSIC"); click("Back to modes")
-        click("MDAS"); rule.onNodeWithText("Hard").assertIsSelected()
+        click("Hard"); click("Back to modes"); click("CLASSIC"); back(); click("HOME"); click("PLAY")
+        click("MDAS"); rule.onNodeWithText("Easy").assertIsSelected()
         click("PLAY"); click("Home")
         click("PLAY"); click("MDAS"); rule.onNodeWithText("Easy").assertIsSelected()
         click("Hard"); click("Back to modes"); click("Back to Home")
@@ -137,16 +155,19 @@ class ModeEntryNavigationTest {
         back()
         rule.runOnIdle { assertTrue(controller.currentDestination!!.hasRoute<Modes>()) }
         rule.runOnIdle { controller.popBackStack<Home>(false); controller.navigate(Game("CLASSIC")) }
-        click("Back to modes")
+        back(); click("HOME")
         rule.runOnIdle {
-            assertTrue(controller.currentDestination!!.hasRoute<Modes>())
+            assertTrue(controller.currentDestination!!.hasRoute<Home>())
             assertEquals(1, controller.currentBackStack.value.count { it.destination.hasRoute<Home>() })
         }
     }
 
     @Test fun systemBackTraversesBothFlowsAndRetainsLevel() {
         host(); click("CLASSIC"); back()
-        rule.onNodeWithText("Modes").assertIsDisplayed()
+        rule.onNodeWithText("PAUSED").assertIsDisplayed()
+        back(); rule.onNodeWithText("PAUSED").assertIsDisplayed()
+        click("RESTART"); rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
+        back(); click("HOME"); click("PLAY")
         click("MDAS"); click("Hard"); click("PLAY"); back()
         rule.onNodeWithText("Hard").assertIsSelected()
         back(); rule.onNodeWithText("Modes").assertIsDisplayed()
@@ -160,10 +181,15 @@ class ModeEntryNavigationTest {
         click("Back to modes")
         val start = action("CLASSIC")
         rule.runOnIdle { start(); staleHard() }
-        val back = action("Back to modes")
-        val home = action("Home")
-        rule.runOnIdle { back(); home(); back() }
-        rule.onNodeWithText("Modes").assertIsDisplayed()
+        back()
+        val restart = action("RESTART")
+        val oldHome = action("HOME")
+        rule.runOnIdle { restart(); oldHome() }
+        rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
+        back(); val home = action("HOME")
+        rule.runOnIdle { oldHome(); home(); home() }
+        rule.onNodeWithText("PLAY").assertIsDisplayed()
+        click("PLAY")
         click("MDAS"); rule.onNodeWithText("Easy").assertIsSelected(); click("PLAY")
         val backAgain = action("Back to modes")
         val homeAgain = action("Home")

@@ -6,6 +6,14 @@ import androidx.compose.ui.unit.dp
 
 @Immutable
 data class SnakeMathDimens(
+    val gameSwipeThreshold: Dp = 16.dp,
+    val gameRailWidth: Dp = 224.dp,
+    val gameRailBreakpoint: Dp = 700.dp,
+    val gameDetailsMinHeight: Dp = 620.dp,
+    val gameLogoMinWidth: Dp = 360.dp,
+    val gameOverlayWidth: Dp = 360.dp,
+    val gameHudHeight: Dp = 60.dp,
+    val gamePauseGlyph: Dp = 24.dp,
     val entryPrimaryWidth: Dp = 224.dp,
     val entryPrimaryHeight: Dp = 56.dp,
     val entryChoiceWidth: Dp = 224.dp,

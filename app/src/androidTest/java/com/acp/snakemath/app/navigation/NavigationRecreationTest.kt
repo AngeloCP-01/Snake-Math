@@ -12,7 +12,11 @@ class NavigationRecreationTest {
     private fun node(label: String) = rule.onNode(hasText(label) or hasContentDescription(label))
     private fun click(label: String) { val n = node(label); if (!n.isDisplayed()) n.performScrollTo(); n.performClick() }
     private fun action(label: String) = node(label).fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
-    private fun back() = rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+    private fun back() {
+        rule.waitForIdle()
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        rule.waitForIdle()
+    }
 
     private fun recreateFrom(destination: String) {
         click("PLAY")
@@ -26,13 +30,20 @@ class NavigationRecreationTest {
             "Classic" -> { click("Back to modes"); click("CLASSIC") }
             "MDAS" -> click("PLAY")
         }
+        // Establish the rendered destination/owner before recreating its Activity.
+        rule.waitForIdle()
+        if (destination == "Classic") rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
         rule.activityRule.scenario.recreate()
         rule.waitForIdle()
         rule.runOnIdle { staleModesBack(); staleHard(); stalePlay(); staleDiffBack() }
         when (destination) {
             "Classic" -> {
-                rule.onNodeWithText("CLASSIC APPLE").assertExists()
-                click("Back to modes"); click("MDAS")
+                // Paused content is intentionally hidden from accessibility behind the overlay.
+                rule.onNodeWithText("CLASSIC APPLE",useUnmergedTree = true).assertExists()
+                rule.onNodeWithText("PAUSED").assertIsDisplayed()
+                click("HOME"); click("PLAY"); click("MDAS")
+                rule.onNodeWithText("Easy").assertIsSelected()
+                return
             }
             "MDAS" -> {
                 rule.onNodeWithText("Gameplay is not available yet.").assertIsDisplayed()

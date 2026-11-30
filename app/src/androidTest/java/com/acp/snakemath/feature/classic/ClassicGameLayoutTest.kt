@@ -1,0 +1,98 @@
+package com.acp.snakemath.feature.classic
+
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import com.acp.snakemath.app.MainActivity
+import com.acp.snakemath.core.model.ClassicConfig
+import com.acp.snakemath.core.ui.theme.SnakeMathTheme
+import com.acp.snakemath.feature.game.GamePhase
+import com.acp.snakemath.feature.home.assertFullyContained
+import com.acp.snakemath.feature.home.assertTextFits
+import org.junit.Assert.*
+import org.junit.Rule
+import org.junit.Test
+
+class ClassicGameLayoutTest {
+    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+    @Test fun wideLayoutRetainsCompactLogo() {
+        rule.activity.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(1f,1f)) {
+                Box(Modifier.requiredSize(1024.dp,704.dp).consumeWindowInsets(WindowInsets.safeDrawing)) {
+                    SnakeMathTheme { ClassicGameScreen(classicFixture(config = ClassicConfig.tablet()),{ 0f },{},{},{},{},{}) }
+                }
+            }
+        }
+        rule.onNodeWithText("SNAKE",substring = true).assertIsDisplayed()
+    }
+    @Test fun phoneTabletAndResizedTabletKeepControlsAndSquareBoard() {
+        for ((w,h,tablet) in listOf(Triple(320,504,false),Triple(390,780,false),
+            Triple(1024,704,true),Triple(360,576,true))) for (scale in listOf(1f,2f)) {
+            rule.activity.setContent {
+                CompositionLocalProvider(LocalDensity provides Density(1f,scale)) {
+                    Box(Modifier.requiredSize(w.dp,h.dp).testTag("viewport").consumeWindowInsets(WindowInsets.safeDrawing)) {
+                        SnakeMathTheme { ClassicGameScreen(classicFixture(config = if (tablet) ClassicConfig.tablet() else ClassicConfig.phone()),
+                            { 0f }, {}, {}, {}, {}, {}) }
+                    }
+                }
+            }
+            val viewport = rule.onNodeWithTag("viewport").getUnclippedBoundsInRoot()
+            val pause = rule.onNodeWithContentDescription("Pause")
+            assertFullyContained(pause,viewport)
+            assertTrue((pause.getUnclippedBoundsInRoot().right - pause.getUnclippedBoundsInRoot().left) >= 48.dp)
+            assertTrue((pause.getUnclippedBoundsInRoot().bottom - pause.getUnclippedBoundsInRoot().top) >= 48.dp)
+            val board = rule.onNodeWithTag("classic_board")
+            assertFullyContained(board,viewport)
+            assertTrue((board.getUnclippedBoundsInRoot().bottom - board.getUnclippedBoundsInRoot().top) > 100.dp)
+            val bounds = board.getUnclippedBoundsInRoot()
+            val horizontalCell = ((bounds.right - bounds.left).value - 28f) / if (tablet) 20 else 12
+            val verticalCell = ((bounds.bottom - bounds.top).value - 28f) / 16
+            assertEquals("Playable cells must remain square",horizontalCell,verticalCell,.1f)
+            for (label in listOf("CLASSIC APPLE","0","SWIPE TO MOVE","Wrap around the edges. Avoid your own body."))
+                assertTextFits(rule.onNodeWithText(label))
+        }
+    }
+    @Test fun largeTextOverlaysAllowAllActionsWithinViewport() {
+        for (phase in listOf(GamePhase.PAUSED,GamePhase.GAME_OVER,GamePhase.COMPLETED)) {
+            rule.activity.setContent {
+                CompositionLocalProvider(LocalDensity provides Density(1f,2f)) {
+                    Box(Modifier.requiredSize(320.dp,440.dp).consumeWindowInsets(WindowInsets.safeDrawing)) {
+                        SnakeMathTheme { ClassicGameScreen(classicFixture(phase),{ 0f },{},{},{},{},{}) }
+                    }
+                }
+            }
+            for (action in if (phase == GamePhase.PAUSED) listOf("RESUME","RESTART","HOME") else listOf("TRY AGAIN","HOME")) {
+                val node = rule.onNodeWithText(action)
+                if (!node.isDisplayed()) node.performScrollTo()
+                node.assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+            }
+        }
+    }
+    @Test fun gradualPhysicalDragOnCardTextRevealsHome() {
+        var homes = 0
+        rule.activity.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(1f,2f)) {
+                Box(Modifier.requiredSize(320.dp,220.dp).consumeWindowInsets(WindowInsets.safeDrawing)) {
+                    SnakeMathTheme { ClassicGameScreen(classicFixture(GamePhase.PAUSED),{ 0f },{},{},{},{},{ homes++ }) }
+                }
+            }
+        }
+        assertFalse("Fixture must require scrolling",rule.onNodeWithText("HOME").isDisplayed())
+        rule.onNodeWithText("PAUSED").performTouchInput {
+            down(center)
+            repeat(5) { moveBy(Offset(0f,-1f)); advanceEventTime(16) }
+            repeat(30) { moveBy(Offset(0f,-6f)); advanceEventTime(16) }
+            up()
+        }
+        rule.onNodeWithText("HOME").assertIsDisplayed().performTouchInput { click() }
+        rule.runOnIdle { assertEquals(1,homes) }
+    }
+}

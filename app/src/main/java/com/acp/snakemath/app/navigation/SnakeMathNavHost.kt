@@ -21,6 +21,16 @@ import com.acp.snakemath.feature.difficulty.DifficultyScreen
 import com.acp.snakemath.feature.difficulty.DifficultyUiState
 import com.acp.snakemath.core.model.MdasDifficulty
 import com.acp.snakemath.core.model.parseGameEntry
+import com.acp.snakemath.core.model.ClassicConfig
+import com.acp.snakemath.core.model.GameMode
+import com.acp.snakemath.feature.game.ClassicGameRoute
+import com.acp.snakemath.feature.game.GameViewModel
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import android.os.SystemClock
+import kotlin.random.Random
 
 @Composable
 fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modifier) {
@@ -79,6 +89,18 @@ fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modi
                         navController.returnToModes()
                     }
                 }
+            } else if (config.mode == GameMode.CLASSIC) {
+                val configuration = LocalConfiguration.current
+                val owner: GameViewModel = viewModel(viewModelStoreOwner = entry,
+                    factory = viewModelFactory {
+                        initializer {
+                            GameViewModel(
+                                if (configuration.smallestScreenWidthDp >= 600) ClassicConfig.tablet() else ClassicConfig.phone(),
+                                SystemClock::elapsedRealtime, { bound -> Random.nextInt(bound) })
+                        }
+                    })
+                ClassicGameRoute(owner,
+                    onHome = { navController.popBackStack<Home>(inclusive = false) }, isCurrent = isCurrent)
             } else {
                 GameEntryScreen(config,
                     onBackToModes = { if (isCurrent()) navController.returnToModes() },
