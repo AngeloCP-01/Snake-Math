@@ -1,0 +1,23 @@
+﻿{
+    "date":  "2026-11-30",
+    "main":  "65c746d005bc7f9707aa04db720cb3abe727a51c",
+    "testedFeature":  "65c746d005bc7f9707aa04db720cb3abe727a51c",
+    "identicalGitTrees":  true,
+    "mergedBuildJvmLintExit":  0,
+    "artifacts":  [
+                      {
+                          "path":  "app/build/outputs/apk/debug/app-debug.apk",
+                          "nativeTestedSha256":  "A7C8F1F7B51FE8B3B023C422784F360B1DBBDD45144CF9E3370398477419489A",
+                          "mergedSha256":  "A7C8F1F7B51FE8B3B023C422784F360B1DBBDD45144CF9E3370398477419489A",
+                          "identical":  true
+                      },
+                      {
+                          "path":  "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+                          "nativeTestedSha256":  "757B62817F6747B3A307D2928264D387EEA6001B26F10F6583186E5984ACD3EA",
+                          "mergedSha256":  "757B62817F6747B3A307D2928264D387EEA6001B26F10F6583186E5984ACD3EA",
+                          "identical":  true
+                      }
+                  ],
+    "nativeRerunOnMergedTree":  false,
+    "note":  "Fast-forward retains the tested tree; merged build/JVM/lint tasks passed and both APKs match native-tested bytes."
+}

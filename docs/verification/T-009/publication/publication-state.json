@@ -1,0 +1,20 @@
+﻿{
+    "date":  "2026-11-30",
+    "implementationCommit":  "0a76380c163e7728d072afd37f9198e6a9443928",
+    "verificationCommit":  "b04b5200dc4f4623758238df5d61dc8d7c37ff04",
+    "archiveLinkCommit":  "65c746d005bc7f9707aa04db720cb3abe727a51c",
+    "priorMain":  "4e0107fdc64e86c0af735a04e08b112bfa0d4d9f",
+    "publishedImplementationMain":  "65c746d005bc7f9707aa04db720cb3abe727a51c",
+    "verifiedRemoteFeature":  "65c746d005bc7f9707aa04db720cb3abe727a51c",
+    "mergedTreeBuildJvmLintExit":  0,
+    "identicalNativeTestedApks":  true,
+    "sourceJvmTests":  92,
+    "phoneProductPasses":  87,
+    "optInAssumptions":  2,
+    "lintErrors":  0,
+    "lintWarnings":  29,
+    "acceptance":  "partial",
+    "releaseAuthorized":  false,
+    "featureBranchRetained":  true,
+    "note":  "Implementation refs were verified identical after push; subsequent publication receipts are docs-only."
+}
