@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "exec-out",
+    "screencap",
+    "-p"
+  ],
+  "utc": "2026-11-30T03:06:49.072174+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 3.1410000000032596,
+  "stdout_path": "docs\\verification\\T-010\\phone_journey\\02-diagnostic-be48ed27a099\\036-running-screenshot\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_journey\\02-diagnostic-be48ed27a099\\036-running-screenshot\\stderr"
+}

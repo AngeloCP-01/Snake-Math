@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\.pyenv\\pyenv-win\\versions\\3.12.7\\python.exe",
+    "-B",
+    "docs\\verification\\T-010\\review-fixes\\validate.py"
+  ],
+  "utc": "2026-11-30T04:01:12.945908+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 18.780999999959022,
+  "stdout_path": "docs\\verification\\T-010\\review-fixes\\final-check\\artifacts\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\review-fixes\\final-check\\artifacts\\stderr"
+}

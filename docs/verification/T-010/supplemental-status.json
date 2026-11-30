@@ -1,0 +1,442 @@
+[
+  {
+    "case": "phone_focus",
+    "attempt": 1,
+    "original_receipt": "docs\\verification\\T-010\\phone_focus\\01-before-9ab44112c2f6\\receipt.json",
+    "original_classification": {
+      "health": "valid",
+      "instrumentation": "passed",
+      "readiness": "unknown",
+      "movement": "unknown",
+      "counters": "unknown",
+      "trace": "captured_loss_unknown",
+      "screenshot": "unknown",
+      "outcome": "partial",
+      "stop_reason": null
+    },
+    "supplemental_classification": {
+      "health": "valid",
+      "instrumentation": "passed",
+      "readiness": "unknown",
+      "movement": "unknown",
+      "counters": "unknown",
+      "trace": "captured_with_loss",
+      "screenshot": "valid",
+      "outcome": "partial",
+      "stop_reason": null
+    },
+    "captures": [
+      {
+        "label": "focus-exit",
+        "valid": true,
+        "path": "docs\\verification\\T-010\\phone_focus\\01-before-9ab44112c2f6\\031-focus-exit-screenshot\\stdout"
+      }
+    ],
+    "counters": null,
+    "trace": {
+      "categories": [
+        "gfx",
+        "view",
+        "wm",
+        "am",
+        "input",
+        "binder_driver"
+      ],
+      "missing_categories": [],
+      "duration_seconds": 45,
+      "loss": "lost",
+      "failed": false,
+      "path": "docs\\verification\\T-010\\phone_focus\\01-before-9ab44112c2f6\\trace.pftrace",
+      "captured": true
+    },
+    "note": "Offline validation of retained artifacts with reviewed collector; original receipt unchanged. An image validates captured bytes, not the intended composed UI state."
+  },
+  {
+    "case": "phone_focus",
+    "attempt": 2,
+    "original_receipt": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\receipt.json",
+    "original_classification": {
+      "health": "valid",
+      "instrumentation": "passed",
+      "readiness": "unknown",
+      "movement": "unknown",
+      "counters": "unknown",
+      "trace": "captured_loss_unknown",
+      "screenshot": "unknown",
+      "outcome": "partial",
+      "stop_reason": null
+    },
+    "supplemental_classification": {
+      "health": "valid",
+      "instrumentation": "passed",
+      "readiness": "unknown",
+      "movement": "unknown",
+      "counters": "unknown",
+      "trace": "valid",
+      "screenshot": "valid",
+      "outcome": "partial",
+      "stop_reason": null
+    },
+    "captures": [
+      {
+        "label": "focus-exit",
+        "valid": true,
+        "path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\031-focus-exit-screenshot\\stdout"
+      }
+    ],
+    "counters": null,
+    "trace": {
+      "categories": [
+        "gfx",
+        "view",
+        "wm",
+        "am",
+        "input",
+        "binder_driver"
+      ],
+      "missing_categories": [],
+      "duration_seconds": 45,
+      "loss": "none",
+      "failed": false,
+      "path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\trace.pftrace",
+      "captured": true
+    },
+    "note": "Offline validation of retained artifacts with reviewed collector; original receipt unchanged. An image validates captured bytes, not the intended composed UI state."
+  },
+  {
+    "case": "phone_journey",
+    "attempt": 1,
+    "original_receipt": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\receipt.json",
+    "original_classification": {
+      "health": "valid",
+      "instrumentation": "unknown",
+      "readiness": "unknown",
+      "movement": "unknown",
+      "counters": "unknown",
+      "trace": "captured_loss_unknown",
+      "screenshot": "unknown",
+      "outcome": "partial",
+      "stop_reason": null
+    },
+    "supplemental_classification": {
+      "health": "valid",
+      "instrumentation": "unknown",
+      "readiness": "unknown",
+      "movement": "unknown",
+      "counters": "unknown",
+      "trace": "captured_with_loss",
+      "screenshot": "valid",
+      "outcome": "partial",
+      "stop_reason": null
+    },
+    "captures": [
+      {
+        "label": "ready",
+        "valid": true,
+        "path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\033-ready-screenshot\\stdout"
+      },
+      {
+        "label": "running",
+        "valid": true,
+        "path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\036-running-screenshot\\stdout"
+      },
+      {
+        "label": "paused",
+        "valid": true,
+        "path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\040-paused-screenshot\\stdout"
+      },
+      {
+        "label": "home",
+        "valid": true,
+        "path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\050-home-screenshot\\stdout"
+      }
+    ],
+    "counters": null,
+    "trace": {
+      "categories": [
+        "gfx",
+        "view",
+        "wm",
+        "am",
+        "input",
+        "binder_driver"
+      ],
+      "missing_categories": [],
+      "duration_seconds": 45,
+      "loss": "lost",
+      "failed": false,
+      "path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\trace.pftrace",
+      "captured": true
+    },
+    "note": "Offline validation of retained artifacts with reviewed collector; original receipt unchanged. An image validates captured bytes, not the intended composed UI state."
+  },
+  {
+    "case": "phone_journey",
+    "attempt": 2,
+    "original_receipt": "docs\\verification\\T-010\\phone_journey\\02-diagnostic-be48ed27a099\\receipt.json",
+    "original_classification": {
+      "health": "valid",
+      "instrumentation": "unknown",
+      "readiness": "unknown",
+      "movement": "unknown",
+      "counters": "valid",
+      "trace": "captured_loss_unknown",
+      "screenshot": "unknown",
+      "outcome": "partial",
+      "stop_reason": null
+    },
+    "supplemental_classification": {
+      "health": "valid",
+      "instrumentation": "unknown",
+      "readiness": "unknown",
+      "movement": "unknown",
+      "counters": "valid",
+      "trace": "valid",
+      "screenshot": "valid",
+      "outcome": "partial",
+      "stop_reason": null
+    },
+    "captures": [
+      {
+        "label": "ready",
+        "valid": true,
+        "path": "docs\\verification\\T-010\\phone_journey\\02-diagnostic-be48ed27a099\\033-ready-screenshot\\stdout"
+      },
+      {
+        "label": "running",
+        "valid": true,
+        "path": "docs\\verification\\T-010\\phone_journey\\02-diagnostic-be48ed27a099\\036-running-screenshot\\stdout"
+      },
+      {
+        "label": "paused",
+        "valid": true,
+        "path": "docs\\verification\\T-010\\phone_journey\\02-diagnostic-be48ed27a099\\040-paused-screenshot\\stdout"
+      },
+      {
+        "label": "home",
+        "valid": true,
+        "path": "docs\\verification\\T-010\\phone_journey\\02-diagnostic-be48ed27a099\\050-home-screenshot\\stdout"
+      }
+    ],
+    "counters": {
+      "valid": true,
+      "path": "docs\\verification\\T-010\\phone_journey\\02-diagnostic-be48ed27a099\\055-journey-gfx-framestats\\stdout",
+      "window": "since fresh launch; includes navigation",
+      "available_fields": {
+        "app_pid": true,
+        "positive_frames": true,
+        "jank": true,
+        "p50": true,
+        "p95": true,
+        "histogram": true,
+        "matching_pid": true
+      },
+      "app_pid": 8375,
+      "expected_pid": null,
+      "total_frames": 284
+    },
+    "trace": {
+      "categories": [
+        "gfx",
+        "view",
+        "wm",
+        "am",
+        "input",
+        "binder_driver"
+      ],
+      "missing_categories": [],
+      "duration_seconds": 45,
+      "loss": "none",
+      "failed": false,
+      "path": "docs\\verification\\T-010\\phone_journey\\02-diagnostic-be48ed27a099\\trace.pftrace",
+      "captured": true
+    },
+    "note": "Offline validation of retained artifacts with reviewed collector; original receipt unchanged. An image validates captured bytes, not the intended composed UI state."
+  },
+  {
+    "case": "phone_long",
+    "attempt": 1,
+    "original_receipt": "docs\\verification\\T-010\\phone_long\\01-before-ea1b687a9ea7\\receipt.json",
+    "original_classification": {
+      "health": "valid",
+      "instrumentation": "passed",
+      "readiness": "unknown",
+      "movement": "valid",
+      "counters": "unknown",
+      "trace": "unknown",
+      "screenshot": "valid",
+      "outcome": "partial",
+      "stop_reason": null
+    },
+    "supplemental_classification": {
+      "health": "valid",
+      "instrumentation": "passed",
+      "readiness": "unknown",
+      "movement": "valid",
+      "counters": "unknown",
+      "trace": "unknown",
+      "screenshot": "valid",
+      "outcome": "partial",
+      "stop_reason": null
+    },
+    "captures": [],
+    "counters": null,
+    "trace": null,
+    "note": "Offline validation of retained artifacts with reviewed collector; original receipt unchanged. An image validates captured bytes, not the intended composed UI state."
+  },
+  {
+    "case": "phone_long",
+    "attempt": 2,
+    "original_receipt": "docs\\verification\\T-010\\phone_long\\02-diagnostic-b5433f1b0c85\\receipt.json",
+    "original_classification": {
+      "health": "valid",
+      "instrumentation": "passed",
+      "readiness": "valid",
+      "movement": "valid",
+      "counters": "valid",
+      "trace": "captured_loss_unknown",
+      "screenshot": "valid",
+      "outcome": "partial",
+      "stop_reason": null
+    },
+    "supplemental_classification": {
+      "health": "valid",
+      "instrumentation": "passed",
+      "readiness": "valid",
+      "movement": "valid",
+      "counters": "valid",
+      "trace": "valid",
+      "screenshot": "valid",
+      "outcome": "complete",
+      "stop_reason": null
+    },
+    "captures": [],
+    "counters": {
+      "valid": true,
+      "path": "docs\\verification\\T-010\\phone_long\\02-diagnostic-b5433f1b0c85\\045-gfx-framestats\\stdout",
+      "host_window_seconds": 30.530999999959022,
+      "available_fields": {
+        "app_pid": true,
+        "positive_frames": true,
+        "jank": true,
+        "p50": true,
+        "p95": true,
+        "histogram": true,
+        "matching_pid": true
+      },
+      "app_pid": 8165,
+      "expected_pid": 8165,
+      "total_frames": 184
+    },
+    "trace": {
+      "categories": [
+        "gfx",
+        "view",
+        "wm",
+        "am",
+        "input",
+        "binder_driver"
+      ],
+      "missing_categories": [],
+      "duration_seconds": 30,
+      "loss": "none",
+      "failed": false,
+      "path": "docs\\verification\\T-010\\phone_long\\02-diagnostic-b5433f1b0c85\\trace.pftrace",
+      "captured": true
+    },
+    "note": "Offline validation of retained artifacts with reviewed collector; original receipt unchanged. An image validates captured bytes, not the intended composed UI state."
+  },
+  {
+    "case": "phone_short",
+    "attempt": 1,
+    "original_receipt": "docs\\verification\\T-010\\phone_short\\01-before-a52b5bf36dd0\\receipt.json",
+    "original_classification": {
+      "health": "valid",
+      "instrumentation": "unknown",
+      "readiness": "unknown",
+      "movement": "unknown",
+      "counters": "unknown",
+      "trace": "unknown",
+      "screenshot": "failed",
+      "outcome": "partial",
+      "stop_reason": null
+    },
+    "supplemental_classification": {
+      "health": "valid",
+      "instrumentation": "unknown",
+      "readiness": "unknown",
+      "movement": "unknown",
+      "counters": "unknown",
+      "trace": "unknown",
+      "screenshot": "unknown",
+      "outcome": "partial",
+      "stop_reason": null
+    },
+    "captures": [],
+    "counters": null,
+    "trace": null,
+    "note": "Offline validation of retained artifacts with reviewed collector; original receipt unchanged. An image validates captured bytes, not the intended composed UI state."
+  },
+  {
+    "case": "phone_short",
+    "attempt": 2,
+    "original_receipt": "docs\\verification\\T-010\\phone_short\\02-diagnostic-4df7f0807c06\\receipt.json",
+    "original_classification": {
+      "health": "valid",
+      "instrumentation": "passed",
+      "readiness": "valid",
+      "movement": "valid",
+      "counters": "valid",
+      "trace": "captured_loss_unknown",
+      "screenshot": "valid",
+      "outcome": "partial",
+      "stop_reason": null
+    },
+    "supplemental_classification": {
+      "health": "valid",
+      "instrumentation": "passed",
+      "readiness": "valid",
+      "movement": "valid",
+      "counters": "valid",
+      "trace": "valid",
+      "screenshot": "valid",
+      "outcome": "complete",
+      "stop_reason": null
+    },
+    "captures": [],
+    "counters": {
+      "valid": true,
+      "path": "docs\\verification\\T-010\\phone_short\\02-diagnostic-4df7f0807c06\\046-gfx-framestats\\stdout",
+      "host_window_seconds": 30.32799999997951,
+      "available_fields": {
+        "app_pid": true,
+        "positive_frames": true,
+        "jank": true,
+        "p50": true,
+        "p95": true,
+        "histogram": true,
+        "matching_pid": true
+      },
+      "app_pid": 7930,
+      "expected_pid": 7930,
+      "total_frames": 709
+    },
+    "trace": {
+      "categories": [
+        "gfx",
+        "view",
+        "wm",
+        "am",
+        "input",
+        "binder_driver"
+      ],
+      "missing_categories": [],
+      "duration_seconds": 30,
+      "loss": "none",
+      "failed": false,
+      "path": "docs\\verification\\T-010\\phone_short\\02-diagnostic-4df7f0807c06\\trace.pftrace",
+      "captured": true
+    },
+    "note": "Offline validation of retained artifacts with reviewed collector; original receipt unchanged. An image validates captured bytes, not the intended composed UI state."
+  }
+]

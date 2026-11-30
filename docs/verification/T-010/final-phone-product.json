@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "timed_out": false,
+  "argv": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "gradlew.bat",
+    ":app:connectedDebugAndroidTest",
+    "--console=plain"
+  ],
+  "duration_seconds": 351.89100000000326
+}

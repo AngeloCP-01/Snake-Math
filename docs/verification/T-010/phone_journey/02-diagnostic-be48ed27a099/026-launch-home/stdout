@@ -1,0 +1,8 @@
+Stopping: com.acp.snakemath
+Starting: Intent { cmp=com.acp.snakemath/.app.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.acp.snakemath/.app.MainActivity
+TotalTime: 3930
+WaitTime: 3939
+Complete

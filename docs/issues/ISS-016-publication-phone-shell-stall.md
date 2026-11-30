@@ -26,3 +26,15 @@ Dev subsequently reported the requested restart on 2026-11-30. The phone returne
 
 - [T-009](../requirements/T-009-playable-classic-gameplay.md), [publication index](../verification/T-009/publication/README.md), [worklog](../worklog/T-009-2026-11-29.md).
 - [ISS-015 focus timeouts](ISS-015-classic-tablet-focus-anr.md) and [ISS-013 frame cost](ISS-013-renderer-dense-frame-cost.md) remain separate; no shared cause is established.
+
+### T-010 later evidence (2026-11-30)
+
+The required API34 phone passed initial state/shell/boot/API probes, and Dev
+confirmed Running Devices visibility. All eight sequential diagnostic attempts
+had healthy before/after checks; the final full phone product suite passed 87
+product tests plus two expected opt-in assumptions in 351.891s, with no emulator
+or ADB-server restart. No transport failure was reproduced or explained.
+T-010's render-boundary finding does not connect this stall to drawing or the
+focus ANR. This issue remains **open**, with its original failed publication
+receipt preserved. [T-010 result](../verification/T-010/README.md),
+[findings](../verification/T-010/findings.md), [worklog](../worklog/T-010-2026-11-30.md).

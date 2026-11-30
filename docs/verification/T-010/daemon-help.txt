@@ -1,0 +1,11 @@
+trace_processor_daemon.exe: Warning: SetProgramUsageMessage() never called
+
+  Flags from tools/base/profiler/native/trace_processor_daemon/trace_processor_daemon.cc:
+    --llvm_symbolizer_path (Path to llvm symbolizer, used to symbolize traces
+      that contain callstacks); default: "";
+    --server_timeout (How long to keep the server alive when inactive);
+      default: 1h;
+
+Try --helpfull to get a list of all flags or --help=substring shows help for
+flags which include specified substring in either in the name, or description or
+path.

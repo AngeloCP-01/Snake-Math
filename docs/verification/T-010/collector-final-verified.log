@@ -1,0 +1,25 @@
+....................E.
+======================================================================
+ERROR: test_timed_out_focus_with_partial_matching_text_cannot_signal_readiness (test_collect.WriterPrecheckTest.test_timed_out_focus_with_partial_matching_text_cannot_signal_readiness)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 230, in test_timed_out_focus_with_partial_matching_text_cannot_signal_readiness
+    collector.playback()
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\collect.py", line 496, in playback
+    remaining_ready = ready_deadline-time.monotonic()
+                                     ^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\.pyenv\pyenv-win\versions\3.12.7\Lib\unittest\mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\.pyenv\pyenv-win\versions\3.12.7\Lib\unittest\mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\.pyenv\pyenv-win\versions\3.12.7\Lib\unittest\mock.py", line 1200, in _execute_mock_call
+    result = next(effect)
+             ^^^^^^^^^^^^
+StopIteration
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.630s
+
+FAILED (errors=1)

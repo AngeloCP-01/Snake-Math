@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "am",
+    "instrument",
+    "-w",
+    "-r",
+    "-e",
+    "class",
+    "com.acp.snakemath.feature.classic.ClassicGameLifecycleTest#actualBackgroundFreezesNonzeroPhaseUntilExplicitResume",
+    "com.acp.snakemath.test/androidx.test.runner.AndroidJUnitRunner"
+  ],
+  "utc": "2026-11-30T03:07:45.583673+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 11.34399999998277,
+  "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\026-instrumentation\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\026-instrumentation\\stderr"
+}

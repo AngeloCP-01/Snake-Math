@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "echo",
+    "t010-health"
+  ],
+  "utc": "2026-11-30T02:57:52.900390+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.0470000000204891,
+  "stdout_path": "docs\\verification\\T-010\\phone_long\\01-before-ea1b687a9ea7\\002-before-echo\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_long\\01-before-ea1b687a9ea7\\002-before-echo\\stderr"
+}

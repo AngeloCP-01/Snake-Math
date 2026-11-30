@@ -1,0 +1,136 @@
+EEEEEEEEEEEE
+======================================================================
+ERROR: test_failed_precheck_is_saved_without_starting_instrumentation (test_collect.AttemptTest.test_failed_precheck_is_saved_without_starting_instrumentation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 118, in test_failed_precheck_is_saved_without_starting_instrumentation
+    collector = collect.Collector('fake-adb', 'fake', 'phone_short', 'before',
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\collect.py", line 17, in __init__
+    raise NotImplementedError('persist failed precheck before returning')
+NotImplementedError: persist failed precheck before returning
+
+======================================================================
+ERROR: test_failed_prechecks_consume_attempts_and_other_cases_remain_available (test_collect.AttemptTest.test_failed_prechecks_consume_attempts_and_other_cases_remain_available)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 99, in test_failed_prechecks_consume_attempts_and_other_cases_remain_available
+    self.assertEqual(number, collect.begin_attempt(ledger, 'phone_short', 'before'))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\collect.py", line 10, in begin_attempt
+    raise NotImplementedError('count before precheck; reject fourth attempt')
+NotImplementedError: count before precheck; reject fourth attempt
+
+======================================================================
+ERROR: test_unknown_case_and_phase_are_rejected_before_mutation (test_collect.AttemptTest.test_unknown_case_and_phase_are_rejected_before_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 113, in test_unknown_case_and_phase_are_rejected_before_mutation
+    collect.begin_attempt(ledger, case, phase)
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\collect.py", line 10, in begin_attempt
+    raise NotImplementedError('count before precheck; reject fourth attempt')
+NotImplementedError: count before precheck; reject fourth attempt
+
+======================================================================
+ERROR: test_nonzero_exit_is_preserved (test_collect.BoundedCommandTest.test_nonzero_exit_is_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 43, in test_nonzero_exit_is_preserved
+    result = collect.run_bounded([sys.executable, '-c', 'raise SystemExit(7)'],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\collect.py", line 7, in run_bounded
+    raise NotImplementedError('bounded process and partial output retention')
+NotImplementedError: bounded process and partial output retention
+
+======================================================================
+ERROR: test_timeout_preserves_both_partial_streams (test_collect.BoundedCommandTest.test_timeout_preserves_both_partial_streams)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 31, in test_timeout_preserves_both_partial_streams
+    result = collect.run_bounded(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\collect.py", line 7, in run_bounded
+    raise NotImplementedError('bounded process and partial output retention')
+NotImplementedError: bounded process and partial output retention
+
+======================================================================
+ERROR: test_later_unhealthy_host_stops_but_initially_unusable_is_blocked (test_collect.ClassificationTest.test_later_unhealthy_host_stops_but_initially_unusable_is_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 86, in test_later_unhealthy_host_stops_but_initially_unusable_is_blocked
+    result = collect.classify_sample(receipt)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\collect.py", line 13, in classify_sample
+    raise NotImplementedError('independent evidence classification')
+NotImplementedError: independent evidence classification
+
+======================================================================
+ERROR: test_missing_data_never_defaults_to_pass (test_collect.ClassificationTest.test_missing_data_never_defaults_to_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 77, in test_missing_data_never_defaults_to_pass
+    result = collect.classify_sample({})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\collect.py", line 13, in classify_sample
+    raise NotImplementedError('independent evidence classification')
+NotImplementedError: independent evidence classification
+
+======================================================================
+ERROR: test_screenshot_and_instrumentation_failure_keep_independent_counters (test_collect.ClassificationTest.test_screenshot_and_instrumentation_failure_keep_independent_counters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 53, in test_screenshot_and_instrumentation_failure_keep_independent_counters
+    result = collect.classify_sample(receipt)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\collect.py", line 13, in classify_sample
+    raise NotImplementedError('independent evidence classification')
+NotImplementedError: independent evidence classification
+
+======================================================================
+ERROR: test_stale_or_missing_final_metadata_cannot_validate_movement (test_collect.ClassificationTest.test_stale_or_missing_final_metadata_cannot_validate_movement) (mutation='absent')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 72, in test_stale_or_missing_final_metadata_cannot_validate_movement
+    result = collect.classify_sample(receipt)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\collect.py", line 13, in classify_sample
+    raise NotImplementedError('independent evidence classification')
+NotImplementedError: independent evidence classification
+
+======================================================================
+ERROR: test_stale_or_missing_final_metadata_cannot_validate_movement (test_collect.ClassificationTest.test_stale_or_missing_final_metadata_cannot_validate_movement) (mutation='stale')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 72, in test_stale_or_missing_final_metadata_cannot_validate_movement
+    result = collect.classify_sample(receipt)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\collect.py", line 13, in classify_sample
+    raise NotImplementedError('independent evidence classification')
+NotImplementedError: independent evidence classification
+
+======================================================================
+ERROR: test_stale_or_missing_final_metadata_cannot_validate_movement (test_collect.ClassificationTest.test_stale_or_missing_final_metadata_cannot_validate_movement) (mutation='not_cleared')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 72, in test_stale_or_missing_final_metadata_cannot_validate_movement
+    result = collect.classify_sample(receipt)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\collect.py", line 13, in classify_sample
+    raise NotImplementedError('independent evidence classification')
+NotImplementedError: independent evidence classification
+
+======================================================================
+ERROR: test_stale_or_missing_final_metadata_cannot_validate_movement (test_collect.ClassificationTest.test_stale_or_missing_final_metadata_cannot_validate_movement) (mutation='two_writers')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 72, in test_stale_or_missing_final_metadata_cannot_validate_movement
+    result = collect.classify_sample(receipt)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\collect.py", line 13, in classify_sample
+    raise NotImplementedError('independent evidence classification')
+NotImplementedError: independent evidence classification
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.025s
+
+FAILED (errors=12)

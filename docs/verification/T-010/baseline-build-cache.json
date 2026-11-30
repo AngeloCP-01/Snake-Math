@@ -1,0 +1,16 @@
+{
+  "exit_code": 0,
+  "timed_out": false,
+  "argv": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "gradlew.bat",
+    ":app:assembleDebug",
+    ":app:assembleDebugAndroidTest",
+    ":app:testDebugUnitTest",
+    ":app:lintDebug",
+    "--console=plain"
+  ],
+  "duration_seconds": 7.5
+}

@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\.pyenv\\pyenv-win\\versions\\3.12.7\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "docs\\verification\\T-010",
+    "-p",
+    "test_collect.py",
+    "-v"
+  ],
+  "utc": "2026-11-30T04:00:54.160719+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 1.2190000000409782,
+  "stdout_path": "docs\\verification\\T-010\\review-fixes\\final-check\\unit\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\review-fixes\\final-check\\unit\\stderr"
+}

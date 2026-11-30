@@ -25,3 +25,19 @@ Preserve the failed receipts. Stop the affected app after collecting diagnostics
 - [T-009](../requirements/T-009-playable-classic-gameplay.md), [worklog](../worklog/T-009-2026-11-29.md).
 - [Corrected process attempt](../verification/T-009/process-restart-results-corrected.log), [final four saved-task receipts](../verification/T-009/process-restart-tablet/receipts.json).
 - [ISS-013](ISS-013-renderer-dense-frame-cost.md) and [ISS-014](ISS-014-renderer-black-capture-after-interruption.md) remain separate; no common cause is established.
+
+### T-010 bounded non-reproduction (2026-11-30)
+
+On the initially healthy, Dev-confirmed Studio API34 phone, two ordinary
+launch/Classic/start/Pause/Resume journeys issued their final Home taps, but
+Home arrival remains unverified: both retained Home captures show PAUSED and
+no destination-specific post-tap check was collected. Two isolated
+`actualBackgroundFreezesNonzeroPhaseUntilExplicitResume` tests passed. Second
+transition attempts use streamed traces with no recorded buffer/kernel loss;
+the first ring-buffer traces retain explicit loss. All health checks passed and
+the final last-ANR dump says none since boot. The full phone product suite later
+passed 87 product tests plus two expected opt-in assumptions. This is
+**non-reproduction**, not a cause or resolution; no tablet was available and no
+shared cause with frame cost/transport stalls was established. Status remains
+**open**. [T-010 findings](../verification/T-010/findings.md),
+[receipts](../verification/T-010/README.md), [worklog](../worklog/T-010-2026-11-30.md).

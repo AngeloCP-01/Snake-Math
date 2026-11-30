@@ -1,0 +1,90 @@
+{
+  "cap_active_seconds": 7200,
+  "note": "Earlier task/skill authorization reads preceded this investigation ledger; no source audit or profiling performed.",
+  "execution": "inline",
+  "started_utc": "2026-11-30T02:49:20.1190054Z",
+  "intervals": [
+    {
+      "start_utc": "2026-11-30T02:49:20.1324743Z",
+      "category": "active",
+      "purpose": "Required host preflight and bounded investigation",
+      "end_utc": "2026-11-30T02:51:10.140739+00:00",
+      "duration_seconds": 110.008
+    },
+    {
+      "category": "required_build_wait",
+      "start_utc": "2026-11-30T02:51:10.140739+00:00",
+      "purpose": "Baseline exact Gradle tasks; 900s outer deadline",
+      "end_utc": "2026-11-30T02:51:10.543684+00:00",
+      "duration_seconds": 0.403
+    },
+    {
+      "category": "active",
+      "start_utc": "2026-11-30T02:51:10.543684+00:00",
+      "purpose": "Collector TDD, source audit and controlled diagnosis",
+      "end_utc": "2026-11-30T02:52:23.805405+00:00",
+      "duration_seconds": 73.262
+    },
+    {
+      "category": "required_build_wait",
+      "start_utc": "2026-11-30T02:52:23.805405+00:00",
+      "purpose": "baseline-build-cache",
+      "end_utc": "2026-11-30T02:52:31.318439+00:00",
+      "duration_seconds": 7.513
+    },
+    {
+      "category": "active",
+      "start_utc": "2026-11-30T02:52:31.318439+00:00",
+      "purpose": "T-010 investigation",
+      "end_utc": "2026-11-30T03:09:42.695757+00:00",
+      "duration_seconds": 1031.377
+    },
+    {
+      "category": "required_native_wait",
+      "start_utc": "2026-11-30T03:09:42.695757+00:00",
+      "purpose": "final-phone-product",
+      "end_utc": "2026-11-30T03:15:34.597791+00:00",
+      "duration_seconds": 351.902
+    },
+    {
+      "category": "final_records",
+      "start_utc": "2026-11-30T03:15:34.597791+00:00",
+      "purpose": "T-010 records and review; no further profiling",
+      "end_utc": "2026-11-30T03:26:48.826927+00:00",
+      "duration_seconds": 674.229
+    }
+  ],
+  "runtime_model": "unknown",
+  "task": "T-010",
+  "requested_profile": "sol-high",
+  "totals_as_of_utc": "2026-11-30T03:26:48.826927+00:00",
+  "totals_seconds": {
+    "active": 1748.797,
+    "required_build_wait": 7.916,
+    "required_native_wait": 351.902,
+    "final_records": 674.229
+  },
+  "remaining_active_seconds": 5451.203,
+  "diagnosis_stopped_utc": "2026-11-30T03:09:37.078067+00:00",
+  "diagnosis_stop_reason": "approved matrix complete; no supported smallest correction selected",
+  "execution_accounting_note": "Required build/native intervals measure external command wall time; final record drafting and read-only review overlap the final native command. They are not wholly idle human waits. Offline collector guard/review corrections are added as active overlays where timestamps are established; no further real profiling after matrix closure.",
+  "active_overlays": [
+    {
+      "category": "active",
+      "start_utc": "2026-11-30T03:13:45.448452+00:00",
+      "end_utc": "2026-11-30T03:13:51.316896+00:00",
+      "purpose": "Offline closed-matrix collector guard RED/GREEN during native execution; no device work",
+      "duration_seconds": 5.868
+    },
+    {
+      "category": "active",
+      "start_utc": "2026-11-30T03:14:22.260053+00:00",
+      "end_utc": "2026-11-30T03:23:10.541059+00:00",
+      "purpose": "Conservatively charged final-review/collector-correction window, including interleaved record work; no device profiling",
+      "duration_seconds": 528.281
+    }
+  ],
+  "budget_status": "within cap; review/correction overlay charged conservatively, final record-only preparation excluded",
+  "finished_utc": "2026-11-30T03:26:48.826927+00:00",
+  "status": "complete"
+}

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "HEAD"
+  ],
+  "utc": "2026-11-30T03:03:47.730021+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.061999999976251274,
+  "stdout_path": "docs\\verification\\T-010\\phone_long\\02-diagnostic-b5433f1b0c85\\005-head\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_long\\02-diagnostic-b5433f1b0c85\\005-head\\stderr"
+}

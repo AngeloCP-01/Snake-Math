@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "uiautomator",
+    "dump",
+    "/sdcard/t010-ui.xml"
+  ],
+  "utc": "2026-11-30T02:59:40.381794+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 2.5630000000237487,
+  "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\037-ui-dump\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\037-ui-dump\\stderr"
+}

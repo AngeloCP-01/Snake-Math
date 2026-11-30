@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "getprop",
+    "sys.boot_completed"
+  ],
+  "utc": "2026-11-30T03:06:27.523250+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.062000000034458935,
+  "stdout_path": "docs\\verification\\T-010\\phone_journey\\02-diagnostic-be48ed27a099\\003-before-boot\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_journey\\02-diagnostic-be48ed27a099\\003-before-boot\\stderr"
+}

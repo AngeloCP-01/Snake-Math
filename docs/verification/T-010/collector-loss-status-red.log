@@ -1,0 +1,35 @@
+...........F......F.F.
+======================================================================
+FAIL: test_recorded_trace_loss_is_explicit_and_cannot_pass (test_collect.ClassificationTest.test_recorded_trace_loss_is_explicit_and_cannot_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 124, in test_recorded_trace_loss_is_explicit_and_cannot_pass
+    self.assertEqual('captured_with_loss', result['trace'])
+AssertionError: 'captured_with_loss' != 'captured_loss_unknown'
+- captured_with_loss
++ captured_loss_unknown
+
+
+======================================================================
+FAIL: test_trace_loss_channels_and_kernel_deltas_are_required (test_collect.TraceAnalysisTest.test_trace_loss_channels_and_kernel_deltas_are_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 291, in test_trace_loss_channels_and_kernel_deltas_are_required
+    self.assertEqual('unknown', loss(empty))
+AssertionError: 'unknown' != 'no_recorded_loss'
+- unknown
++ no_recorded_loss
+
+
+======================================================================
+FAIL: test_timed_out_focus_with_partial_matching_text_cannot_signal_readiness (test_collect.WriterPrecheckTest.test_timed_out_focus_with_partial_matching_text_cannot_signal_readiness)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 230, in test_timed_out_focus_with_partial_matching_text_cannot_signal_readiness
+    self.assertLess(focus_limits[0], 30)
+AssertionError: 30 not less than 30
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.625s
+
+FAILED (failures=3)

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "git",
+    "status",
+    "--short"
+  ],
+  "utc": "2026-11-30T02:56:52.008060+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.07900000002700835,
+  "stdout_path": "docs\\verification\\T-010\\phone_short\\01-before-a52b5bf36dd0\\006-status\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_short\\01-before-a52b5bf36dd0\\006-status\\stderr"
+}

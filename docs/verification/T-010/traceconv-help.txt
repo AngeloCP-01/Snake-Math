@@ -1,0 +1,65 @@
+
+Trace format conversion tool.
+Usage: C:/Program Files/Android/Android Studio/plugins/android/resources/traceconv/traceconv.exe MODE [OPTIONS] [input_file] [output_file]
+
+CONVERSION MODES AND THEIR SUPPORTED OPTIONS:
+
+ systrace                             Converts to systrace HTML format
+   --truncate [start|end]             Truncates trace to keep start or end
+   --full-sort                        Forces full trace sorting
+
+ json                                 Converts to Chrome JSON format
+   --truncate [start|end]             Truncates trace to keep start or end
+   --full-sort                        Forces full trace sorting
+
+ ctrace                               Converts to compressed systrace format
+   --truncate [start|end]             Truncates trace to keep start or end
+   --full-sort                        Forces full trace sorting
+
+ text                                 Converts to human-readable text format
+   --skip-unknown                     Skip unknown fields when converting to text
+
+ profile                              Converts profile data to pprof format
+                                      (default: auto-detect profile type)
+   --alloc                            Convert only the allocator profile
+   --perf                             Convert only the perf profile
+   --java-heap                        Convert only the heap graph profile
+   --no-annotations                   Don't add derived annotations to frames
+   --timestamps T1,T2,...             Generate profiles for specific timestamps
+   --pid PID                          Generate profiles for specific process
+   --output-dir DIR                   Output directory for profiles (default: random tmp)
+
+ java_heap_profile                    Legacy alias for "profile --java-heap"
+
+ symbolize                            Symbolizes addresses in profiles
+   (no additional options)
+
+ deobfuscate                          Deobfuscates obfuscated profiles
+   (no additional options)
+
+ firefox                              Converts to Firefox profiler format
+   (no additional options)
+
+ decompress_packets                   Decompresses compressed trace packets
+   (no additional options)
+
+ bundle                               Creates bundle with trace + debug data
+                                      (outputs TAR with symbols/deobfuscation mappings)
+                                      Requires input and output file paths (no stdin/stdout)
+   --symbol-paths PATH1,PATH2,...     Additional paths to search for symbols
+                                      (beyond automatic discovery)
+   --no-auto-symbol-paths             Disable automatic symbol path discovery
+   --proguard-map [pkg=]PATH          ProGuard/R8 mapping.txt for Java/Kotlin
+                                      deobfuscation (may be repeated).
+                                      pkg= prefix scopes the map to a package.
+   --no-auto-proguard-maps            Disable automatic ProGuard/R8 mapping
+                                      discovery (e.g. Gradle project layout)
+   --verbose                          Print more detailed output
+
+ binary                               Converts text proto to binary format
+   (no additional options)
+
+NOTES:
+ - If no input file is specified, reads from stdin
+ - If no output file is specified, writes to stdout
+ - Input/output files can be '-' to explicitly use stdin/stdout

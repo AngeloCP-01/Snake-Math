@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "exec-out",
+    "screencap",
+    "-p"
+  ],
+  "utc": "2026-11-30T03:00:40.026803+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 1.547000000020489,
+  "stdout_path": "docs\\verification\\T-010\\phone_focus\\01-before-9ab44112c2f6\\031-focus-exit-screenshot\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_focus\\01-before-9ab44112c2f6\\031-focus-exit-screenshot\\stderr"
+}

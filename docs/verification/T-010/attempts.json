@@ -1,0 +1,105 @@
+{
+  "cases": {
+    "phone_short": [
+      {
+        "attempt": 1,
+        "phase": "before",
+        "directory": "phone_short/01-before-a52b5bf36dd0",
+        "started_utc": "2026-11-30T02:56:51.651776+00:00",
+        "outcome": "partial",
+        "receipt": "docs\\verification\\T-010\\phone_short\\01-before-a52b5bf36dd0\\receipt.json"
+      },
+      {
+        "attempt": 2,
+        "phase": "diagnostic",
+        "directory": "phone_short/02-diagnostic-4df7f0807c06",
+        "started_utc": "2026-11-30T03:01:33.638702+00:00",
+        "outcome": "partial",
+        "receipt": "docs\\verification\\T-010\\phone_short\\02-diagnostic-4df7f0807c06\\receipt.json"
+      }
+    ],
+    "phone_long": [
+      {
+        "attempt": 1,
+        "phase": "before",
+        "directory": "phone_long/01-before-ea1b687a9ea7",
+        "started_utc": "2026-11-30T02:57:52.813847+00:00",
+        "outcome": "partial",
+        "receipt": "docs\\verification\\T-010\\phone_long\\01-before-ea1b687a9ea7\\receipt.json"
+      },
+      {
+        "attempt": 2,
+        "phase": "diagnostic",
+        "directory": "phone_long/02-diagnostic-b5433f1b0c85",
+        "started_utc": "2026-11-30T03:03:47.467283+00:00",
+        "outcome": "partial",
+        "receipt": "docs\\verification\\T-010\\phone_long\\02-diagnostic-b5433f1b0c85\\receipt.json"
+      }
+    ],
+    "phone_journey": [
+      {
+        "attempt": 1,
+        "phase": "before",
+        "directory": "phone_journey/01-before-7a938dc64a53",
+        "started_utc": "2026-11-30T02:59:16.661333+00:00",
+        "outcome": "partial",
+        "receipt": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\receipt.json"
+      },
+      {
+        "attempt": 2,
+        "phase": "diagnostic",
+        "directory": "phone_journey/02-diagnostic-be48ed27a099",
+        "started_utc": "2026-11-30T03:06:27.362466+00:00",
+        "outcome": "partial",
+        "receipt": "docs\\verification\\T-010\\phone_journey\\02-diagnostic-be48ed27a099\\receipt.json"
+      }
+    ],
+    "phone_focus": [
+      {
+        "attempt": 1,
+        "phase": "before",
+        "directory": "phone_focus/01-before-9ab44112c2f6",
+        "started_utc": "2026-11-30T03:00:24.593582+00:00",
+        "outcome": "partial",
+        "receipt": "docs\\verification\\T-010\\phone_focus\\01-before-9ab44112c2f6\\receipt.json"
+      },
+      {
+        "attempt": 2,
+        "phase": "diagnostic",
+        "directory": "phone_focus/02-diagnostic-638509cbc678",
+        "started_utc": "2026-11-30T03:07:31.989907+00:00",
+        "outcome": "partial",
+        "receipt": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\receipt.json"
+      }
+    ],
+    "tablet_short": [],
+    "tablet_long": [],
+    "tablet_journey": [],
+    "tablet_focus": []
+  },
+  "initial_host_usable": true,
+  "matrix_status": "closed; informative phone cases, optional tablet unavailable",
+  "stop_reason": "approved matrix complete; no supported smallest correction selected",
+  "persistent_fixes": 0,
+  "hypotheses": [
+    "H1",
+    "H2"
+  ],
+  "closed_utc": "2026-11-30T03:09:37.078067+00:00",
+  "unexecuted": {
+    "tablet_short": "Unavailable; only the Studio-confirmed API34 phone is connected. No tablet launched.",
+    "tablet_long": "Unavailable; only the Studio-confirmed API34 phone is connected. No tablet launched.",
+    "tablet_journey": "Unavailable; only the Studio-confirmed API34 phone is connected. No tablet launched.",
+    "tablet_focus": "Unavailable; only the Studio-confirmed API34 phone is connected. No tablet launched."
+  },
+  "unused_attempts": {
+    "phone_short": 1,
+    "phone_long": 1,
+    "phone_journey": 1,
+    "phone_focus": 1,
+    "tablet_short": 3,
+    "tablet_long": 3,
+    "tablet_journey": 3,
+    "tablet_focus": 3
+  }
+}

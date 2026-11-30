@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "which",
+    "trace_processor_shell"
+  ],
+  "utc": "2026-11-30T02:55:59.096267+00:00",
+  "exit_code": 1,
+  "timed_out": false,
+  "duration_seconds": 0.06299999996554106,
+  "stdout_path": "docs\\verification\\T-010\\setup\\trace-processor\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\setup\\trace-processor\\stderr"
+}

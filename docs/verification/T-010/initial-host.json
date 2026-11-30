@@ -1,0 +1,81 @@
+{
+  "utc": "2026-11-30T02:49:41.446840+00:00",
+  "studio_visibility": "Confirmed by Dev in this Session B",
+  "commands": [
+    {
+      "name": "devices",
+      "argv": [
+        "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "devices",
+        "-l"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.061999999976251274,
+      "stdout": "List of devices attached\r\nemulator-5554          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:9\r\n\r\n",
+      "stderr": ""
+    },
+    {
+      "name": "state",
+      "argv": [
+        "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "get-state"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.031000000017229468,
+      "stdout": "device\r\n",
+      "stderr": ""
+    },
+    {
+      "name": "echo",
+      "argv": [
+        "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "echo",
+        "t010-preflight"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.15700000000651926,
+      "stdout": "t010-preflight\r\n",
+      "stderr": ""
+    },
+    {
+      "name": "profile",
+      "argv": [
+        "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "sys.boot_completed"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.10899999999674037,
+      "stdout": "1\r\n",
+      "stderr": ""
+    },
+    {
+      "name": "api",
+      "argv": [
+        "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "emulator-5554",
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0779999999795109,
+      "stdout": "34\r\n",
+      "stderr": ""
+    }
+  ]
+}

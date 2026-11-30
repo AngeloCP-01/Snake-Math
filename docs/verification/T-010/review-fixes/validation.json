@@ -1,0 +1,310 @@
+{
+  "validated_utc": "2026-11-30T10:36:47.231862+00:00",
+  "original_artifacts_verified": 1338,
+  "attempts_verified": 8,
+  "traces_reanalyzed": 6,
+  "real_device_attempts_added": 0,
+  "matrix_closed": true,
+  "source_sha256": {
+    "collect.py": "e927f797d1917c471da784c08a682fb4e0fb332eb6b7763afd041aa949a2e86c",
+    "test_collect.py": "926cdb0a9d2d139ae69476216ed2ffcc638d61049ed1516f732ce0735c709fc8"
+  },
+  "attempts": [
+    {
+      "case": "phone_short",
+      "attempt": 1,
+      "original_receipt": "phone_short\\01-before-a52b5bf36dd0\\receipt.json",
+      "classification": {
+        "health": "valid",
+        "instrumentation": "unknown",
+        "readiness": "unknown",
+        "movement": "unknown",
+        "counters": "unknown",
+        "trace": "unknown",
+        "screenshot": "unknown",
+        "home_arrival": "unknown",
+        "trace_loss": "unknown",
+        "trace_coverage": "unknown",
+        "outcome": "partial",
+        "stop_reason": null
+      },
+      "counters": null,
+      "home_arrival": null,
+      "trace_analysis": null
+    },
+    {
+      "case": "phone_short",
+      "attempt": 2,
+      "original_receipt": "phone_short\\02-diagnostic-4df7f0807c06\\receipt.json",
+      "classification": {
+        "health": "valid",
+        "instrumentation": "passed",
+        "readiness": "valid",
+        "movement": "valid",
+        "counters": "valid",
+        "trace": "valid",
+        "screenshot": "valid",
+        "home_arrival": "unknown",
+        "trace_loss": "none",
+        "trace_coverage": "valid",
+        "outcome": "complete",
+        "stop_reason": null
+      },
+      "counters": {
+        "valid": true,
+        "path": "docs\\verification\\T-010\\phone_short\\02-diagnostic-4df7f0807c06\\046-gfx-framestats\\stdout",
+        "host_window_seconds": 30.32799999997951,
+        "available_fields": {
+          "app_pid": true,
+          "positive_frames": true,
+          "jank": true,
+          "p50": true,
+          "p95": true,
+          "histogram": true,
+          "matching_pid": true
+        },
+        "app_pid": 7930,
+        "expected_pid": 7930,
+        "total_frames": 709
+      },
+      "home_arrival": null,
+      "trace_analysis": {
+        "loss": "no_recorded_loss",
+        "coverage": {
+          "scheduler": "observed",
+          "graphics": "observed"
+        },
+        "loss_channels": {
+          "central_observed": true,
+          "kernel_deltas_observed": true
+        },
+        "previous_thread_metrics_unchanged": true
+      }
+    },
+    {
+      "case": "phone_long",
+      "attempt": 1,
+      "original_receipt": "phone_long\\01-before-ea1b687a9ea7\\receipt.json",
+      "classification": {
+        "health": "valid",
+        "instrumentation": "passed",
+        "readiness": "unknown",
+        "movement": "valid",
+        "counters": "unknown",
+        "trace": "unknown",
+        "screenshot": "valid",
+        "home_arrival": "unknown",
+        "trace_loss": "unknown",
+        "trace_coverage": "unknown",
+        "outcome": "partial",
+        "stop_reason": null
+      },
+      "counters": null,
+      "home_arrival": null,
+      "trace_analysis": null
+    },
+    {
+      "case": "phone_long",
+      "attempt": 2,
+      "original_receipt": "phone_long\\02-diagnostic-b5433f1b0c85\\receipt.json",
+      "classification": {
+        "health": "valid",
+        "instrumentation": "passed",
+        "readiness": "valid",
+        "movement": "valid",
+        "counters": "valid",
+        "trace": "valid",
+        "screenshot": "valid",
+        "home_arrival": "unknown",
+        "trace_loss": "none",
+        "trace_coverage": "valid",
+        "outcome": "complete",
+        "stop_reason": null
+      },
+      "counters": {
+        "valid": true,
+        "path": "docs\\verification\\T-010\\phone_long\\02-diagnostic-b5433f1b0c85\\045-gfx-framestats\\stdout",
+        "host_window_seconds": 30.530999999959022,
+        "available_fields": {
+          "app_pid": true,
+          "positive_frames": true,
+          "jank": true,
+          "p50": true,
+          "p95": true,
+          "histogram": true,
+          "matching_pid": true
+        },
+        "app_pid": 8165,
+        "expected_pid": 8165,
+        "total_frames": 184
+      },
+      "home_arrival": null,
+      "trace_analysis": {
+        "loss": "no_recorded_loss",
+        "coverage": {
+          "scheduler": "observed",
+          "graphics": "observed"
+        },
+        "loss_channels": {
+          "central_observed": true,
+          "kernel_deltas_observed": true
+        },
+        "previous_thread_metrics_unchanged": true
+      }
+    },
+    {
+      "case": "phone_journey",
+      "attempt": 1,
+      "original_receipt": "phone_journey\\01-before-7a938dc64a53\\receipt.json",
+      "classification": {
+        "health": "valid",
+        "instrumentation": "unknown",
+        "readiness": "unknown",
+        "movement": "unknown",
+        "counters": "unknown",
+        "trace": "captured_with_loss",
+        "screenshot": "valid",
+        "home_arrival": "unknown",
+        "trace_loss": "lost",
+        "trace_coverage": "valid",
+        "outcome": "partial",
+        "stop_reason": null
+      },
+      "counters": null,
+      "home_arrival": {
+        "confirmed": false,
+        "reason": "Home tap recorded; retained Home PNG shows PAUSED. No destination confirmation."
+      },
+      "trace_analysis": {
+        "loss": "lost",
+        "coverage": {
+          "scheduler": "observed",
+          "graphics": "observed"
+        },
+        "loss_channels": {
+          "central_observed": true,
+          "kernel_deltas_observed": true
+        },
+        "previous_thread_metrics_unchanged": true
+      }
+    },
+    {
+      "case": "phone_journey",
+      "attempt": 2,
+      "original_receipt": "phone_journey\\02-diagnostic-be48ed27a099\\receipt.json",
+      "classification": {
+        "health": "valid",
+        "instrumentation": "unknown",
+        "readiness": "unknown",
+        "movement": "unknown",
+        "counters": "valid",
+        "trace": "valid",
+        "screenshot": "valid",
+        "home_arrival": "unknown",
+        "trace_loss": "none",
+        "trace_coverage": "valid",
+        "outcome": "partial",
+        "stop_reason": null
+      },
+      "counters": {
+        "valid": true,
+        "path": "docs\\verification\\T-010\\phone_journey\\02-diagnostic-be48ed27a099\\055-journey-gfx-framestats\\stdout",
+        "window": "since fresh launch; includes navigation",
+        "available_fields": {
+          "app_pid": true,
+          "positive_frames": true,
+          "jank": true,
+          "p50": true,
+          "p95": true,
+          "histogram": true,
+          "matching_pid": true
+        },
+        "app_pid": 8375,
+        "expected_pid": null,
+        "total_frames": 284
+      },
+      "home_arrival": {
+        "confirmed": false,
+        "reason": "Home tap recorded; retained Home PNG shows PAUSED. No destination confirmation."
+      },
+      "trace_analysis": {
+        "loss": "no_recorded_loss",
+        "coverage": {
+          "scheduler": "observed",
+          "graphics": "observed"
+        },
+        "loss_channels": {
+          "central_observed": true,
+          "kernel_deltas_observed": true
+        },
+        "previous_thread_metrics_unchanged": true
+      }
+    },
+    {
+      "case": "phone_focus",
+      "attempt": 1,
+      "original_receipt": "phone_focus\\01-before-9ab44112c2f6\\receipt.json",
+      "classification": {
+        "health": "valid",
+        "instrumentation": "passed",
+        "readiness": "unknown",
+        "movement": "unknown",
+        "counters": "unknown",
+        "trace": "captured_with_loss",
+        "screenshot": "valid",
+        "home_arrival": "unknown",
+        "trace_loss": "lost",
+        "trace_coverage": "unknown",
+        "outcome": "partial",
+        "stop_reason": null
+      },
+      "counters": null,
+      "home_arrival": null,
+      "trace_analysis": {
+        "loss": "lost",
+        "coverage": {
+          "scheduler": "unknown",
+          "graphics": "unknown"
+        },
+        "loss_channels": {
+          "central_observed": true,
+          "kernel_deltas_observed": true
+        },
+        "previous_thread_metrics_unchanged": true
+      }
+    },
+    {
+      "case": "phone_focus",
+      "attempt": 2,
+      "original_receipt": "phone_focus\\02-diagnostic-638509cbc678\\receipt.json",
+      "classification": {
+        "health": "valid",
+        "instrumentation": "passed",
+        "readiness": "unknown",
+        "movement": "unknown",
+        "counters": "unknown",
+        "trace": "valid",
+        "screenshot": "valid",
+        "home_arrival": "unknown",
+        "trace_loss": "none",
+        "trace_coverage": "valid",
+        "outcome": "partial",
+        "stop_reason": null
+      },
+      "counters": null,
+      "home_arrival": null,
+      "trace_analysis": {
+        "loss": "no_recorded_loss",
+        "coverage": {
+          "scheduler": "observed",
+          "graphics": "observed"
+        },
+        "loss_channels": {
+          "central_observed": true,
+          "kernel_deltas_observed": true
+        },
+        "previous_thread_metrics_unchanged": true
+      }
+    }
+  ]
+}

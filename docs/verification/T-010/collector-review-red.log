@@ -1,0 +1,80 @@
+EE......F....F...FEF.
+======================================================================
+ERROR: test_counter_pass_requires_positive_complete_values_and_same_pid (test_collect.ArtifactValidationTest.test_counter_pass_requires_positive_complete_values_and_same_pid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 241, in test_counter_pass_requires_positive_complete_values_and_same_pid
+    self.assertTrue(collect.counter_status(raw, expected_pid=42)['valid'])
+                    ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'collect' has no attribute 'counter_status'
+
+======================================================================
+ERROR: test_png_requires_complete_crc_checked_chunks (test_collect.ArtifactValidationTest.test_png_requires_complete_crc_checked_chunks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 233, in test_png_requires_complete_crc_checked_chunks
+    self.assertTrue(collect.is_complete_png(png))
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'collect' has no attribute 'is_complete_png'
+
+======================================================================
+ERROR: test_archive_failure_preserves_original_before_any_removal (test_collect.WriterPrecheckTest.test_archive_failure_preserves_original_before_any_removal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 200, in test_archive_failure_preserves_original_before_any_removal
+    self.assertEqual(b'original evidence', original.read_bytes())
+                                           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\.pyenv\pyenv-win\versions\3.12.7\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\.pyenv\pyenv-win\versions\3.12.7\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\ThinkPad\\AppData\\Local\\Temp\\tmpxrg_cgbt\\measurement.json'
+
+======================================================================
+FAIL: test_fixture_screenshot_needs_fresh_start_even_without_final_json (test_collect.ClassificationTest.test_fixture_screenshot_needs_fresh_start_even_without_final_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 89, in test_fixture_screenshot_needs_fresh_start_even_without_final_json
+    self.assertEqual('unknown', collect.classify_sample(receipt)['screenshot'])
+AssertionError: 'unknown' != 'valid'
+- unknown
++ valid
+
+
+======================================================================
+FAIL: test_transition_screenshots_are_classified_independently_of_fixture_metadata (test_collect.ClassificationTest.test_transition_screenshots_are_classified_independently_of_fixture_metadata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 98, in test_transition_screenshots_are_classified_independently_of_fixture_metadata
+    self.assertEqual('valid', collect.classify_sample(receipt)['screenshot'])
+AssertionError: 'valid' != 'unknown'
+- valid
++ unknown
+
+
+======================================================================
+FAIL: test_trace_loss_channels_and_kernel_deltas_are_required (test_collect.TraceAnalysisTest.test_trace_loss_channels_and_kernel_deltas_are_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 280, in test_trace_loss_channels_and_kernel_deltas_are_required
+    self.assertEqual('no_recorded_loss', loss(base))
+AssertionError: 'no_recorded_loss' != 'lost'
+- no_recorded_loss
++ lost
+
+
+======================================================================
+FAIL: test_timed_out_focus_with_partial_matching_text_cannot_signal_readiness (test_collect.WriterPrecheckTest.test_timed_out_focus_with_partial_matching_text_cannot_signal_readiness)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 221, in test_timed_out_focus_with_partial_matching_text_cannot_signal_readiness
+    with self.assertRaises(collect.CollectionStop):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CollectionStop not raised
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.682s
+
+FAILED (failures=4, errors=3)

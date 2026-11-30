@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "getprop",
+    "ro.build.version.sdk"
+  ],
+  "utc": "2026-11-30T03:01:33.833054+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.030999999959021807,
+  "stdout_path": "docs\\verification\\T-010\\phone_short\\02-diagnostic-4df7f0807c06\\004-before-api\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_short\\02-diagnostic-4df7f0807c06\\004-before-api\\stderr"
+}

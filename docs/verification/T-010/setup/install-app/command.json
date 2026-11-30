@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "install",
+    "-r",
+    "app/build/outputs/apk/debug/app-debug.apk"
+  ],
+  "utc": "2026-11-30T02:56:00.583393+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 1.452999999979511,
+  "stdout_path": "docs\\verification\\T-010\\setup\\install-app\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\setup\\install-app\\stderr"
+}

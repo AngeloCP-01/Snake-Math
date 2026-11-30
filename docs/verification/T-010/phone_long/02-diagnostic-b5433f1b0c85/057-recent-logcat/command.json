@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "logcat",
+    "-d",
+    "-t",
+    "2500",
+    "-v",
+    "threadtime"
+  ],
+  "utc": "2026-11-30T03:05:00.624580+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.125,
+  "stdout_path": "docs\\verification\\T-010\\phone_long\\02-diagnostic-b5433f1b0c85\\057-recent-logcat\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_long\\02-diagnostic-b5433f1b0c85\\057-recent-logcat\\stderr"
+}

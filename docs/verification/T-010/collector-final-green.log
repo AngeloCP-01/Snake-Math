@@ -1,0 +1,13 @@
+....................F.
+======================================================================
+FAIL: test_timed_out_focus_with_partial_matching_text_cannot_signal_readiness (test_collect.WriterPrecheckTest.test_timed_out_focus_with_partial_matching_text_cannot_signal_readiness)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 230, in test_timed_out_focus_with_partial_matching_text_cannot_signal_readiness
+    self.assertLess(focus_limits[0], 30)
+AssertionError: 30 not less than 30
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.613s
+
+FAILED (failures=1)

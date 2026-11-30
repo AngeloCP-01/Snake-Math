@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\.pyenv\\pyenv-win\\versions\\3.12.7\\python.exe",
+    "-B",
+    "docs\\verification\\T-010\\review-fixes\\validate.py"
+  ],
+  "utc": "2026-11-30T10:36:47.286755+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 24.07800000003772,
+  "stdout_path": "docs\\verification\\T-010\\publication\\artifact-replay\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\publication\\artifact-replay\\stderr"
+}

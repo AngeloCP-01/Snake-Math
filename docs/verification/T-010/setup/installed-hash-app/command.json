@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "sha256sum",
+    "/data/app/~~KEiXaqx4nb3T_7ZeYVrjHw==/com.acp.snakemath-JMCh6GuUl86CyNt4zq-PNQ==/base.apk"
+  ],
+  "utc": "2026-11-30T02:56:00.844997+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.10999999998603016,
+  "stdout_path": "docs\\verification\\T-010\\setup\\installed-hash-app\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\setup\\installed-hash-app\\stderr"
+}

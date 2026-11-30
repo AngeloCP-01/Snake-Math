@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "input",
+    "tap",
+    "720",
+    "1190"
+  ],
+  "utc": "2026-11-30T03:06:39.543970+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.11000000004423782,
+  "stdout_path": "docs\\verification\\T-010\\phone_journey\\02-diagnostic-be48ed27a099\\032-tap-CLASSIC\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_journey\\02-diagnostic-be48ed27a099\\032-tap-CLASSIC\\stderr"
+}

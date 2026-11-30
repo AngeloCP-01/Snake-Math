@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "0a76380c163e7728d072afd37f9198e6a9443928",
+    "--",
+    "app",
+    "gradle",
+    "build.gradle.kts",
+    "settings.gradle.kts"
+  ],
+  "utc": "2026-11-30T02:57:53.220314+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.046999999962281436,
+  "stdout_path": "docs\\verification\\T-010\\phone_long\\01-before-ea1b687a9ea7\\008-runtime-source\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_long\\01-before-ea1b687a9ea7\\008-runtime-source\\stderr"
+}

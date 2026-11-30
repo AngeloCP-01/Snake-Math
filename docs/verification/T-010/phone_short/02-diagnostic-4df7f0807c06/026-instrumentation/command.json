@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "am",
+    "instrument",
+    "-w",
+    "-r",
+    "-e",
+    "class",
+    "com.acp.snakemath.feature.classic.ClassicPlaybackMeasurementTest",
+    "-e",
+    "measure",
+    "true",
+    "-e",
+    "length",
+    "short",
+    "-e",
+    "runId",
+    "632e680576d2447dad753b2c5fb86c8d",
+    "com.acp.snakemath.test/androidx.test.runner.AndroidJUnitRunner"
+  ],
+  "utc": "2026-11-30T03:02:45.527974+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 69.85899999999674,
+  "stdout_path": "docs\\verification\\T-010\\phone_short\\02-diagnostic-4df7f0807c06\\026-instrumentation\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_short\\02-diagnostic-4df7f0807c06\\026-instrumentation\\stderr"
+}

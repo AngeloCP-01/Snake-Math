@@ -1,0 +1,23 @@
+..........EE.
+======================================================================
+ERROR: test_missing_trace_stats_do_not_imply_loss_free (test_collect.TraceAnalysisTest.test_missing_trace_stats_do_not_imply_loss_free)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 173, in test_missing_trace_stats_do_not_imply_loss_free
+    self.assertEqual('unknown', collect.analyze_trace({})['loss'])
+                                ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'collect' has no attribute 'analyze_trace'
+
+======================================================================
+ERROR: test_retained_scheduler_runtime_runnable_wait_and_nested_slice (test_collect.TraceAnalysisTest.test_retained_scheduler_runtime_runnable_wait_and_nested_slice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 165, in test_retained_scheduler_runtime_runnable_wait_and_nested_slice
+    result = collect.analyze_trace(trace)
+             ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'collect' has no attribute 'analyze_trace'
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.610s
+
+FAILED (errors=2)

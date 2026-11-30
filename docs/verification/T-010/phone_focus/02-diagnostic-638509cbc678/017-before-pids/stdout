@@ -1,0 +1,1859 @@
+USER           PID   TID  PPID        VSZ    RSS WCHAN            ADDR S CMD            
+root             1     1     0   10938964  12548 0                   0 S init
+root             1    91     0   10938964  12548 0                   0 S init
+root             2     2     0          0      0 0                   0 S kthreadd
+root             3     3     2          0      0 0                   0 I rcu_gp
+root             4     4     2          0      0 0                   0 I slub_flushwq
+root             5     5     2          0      0 0                   0 I netns
+root             6     6     2          0      0 0                   0 I kworker/0:0-sock_diag_events
+root             9     9     2          0      0 0                   0 I mm_percpu_wq
+root            11    11     2          0      0 0                   0 I rcu_tasks_kthread
+root            12    12     2          0      0 0                   0 I rcu_tasks_trace_kthread
+root            13    13     2          0      0 0                   0 S ksoftirqd/0
+root            14    14     2          0      0 0                   0 I rcu_preempt
+root            15    15     2          0      0 0                   0 S rcub/0
+root            16    16     2          0      0 0                   0 S rcu_exp_gp_kthread_worker
+root            17    17     2          0      0 0                   0 S rcu_exp_par_gp_kthread_worker
+root            18    18     2          0      0 0                   0 S migration/0
+root            20    20     2          0      0 0                   0 S cpuhp/0
+root            21    21     2          0      0 0                   0 S cpuhp/1
+root            22    22     2          0      0 0                   0 S migration/1
+root            23    23     2          0      0 0                   0 S ksoftirqd/1
+root            26    26     2          0      0 0                   0 S cpuhp/2
+root            27    27     2          0      0 0                   0 S migration/2
+root            28    28     2          0      0 0                   0 S ksoftirqd/2
+root            31    31     2          0      0 0                   0 S cpuhp/3
+root            32    32     2          0      0 0                   0 S migration/3
+root            33    33     2          0      0 0                   0 S ksoftirqd/3
+root            35    35     2          0      0 0                   0 I kworker/3:0H-kblockd
+root            36    36     2          0      0 0                   0 I inet_frag_wq
+root            37    37     2          0      0 0                   0 S kauditd
+root            38    38     2          0      0 0                   0 S khungtaskd
+root            39    39     2          0      0 0                   0 S oom_reaper
+root            40    40     2          0      0 0                   0 I writeback
+root            41    41     2          0      0 0                   0 S kcompactd0
+root            42    42     2          0      0 0                   0 S khugepaged
+root            43    43     2          0      0 0                   0 I cryptd
+root            44    44     2          0      0 0                   0 I kblockd
+root            45    45     2          0      0 0                   0 I blkcg_punt_bio
+root            46    46     2          0      0 0                   0 I edac-poller
+root            47    47     2          0      0 0                   0 I devfreq_wq
+root            48    48     2          0      0 0                   0 S watchdogd
+root            49    49     2          0      0 0                   0 I kworker/3:1-virtio_vsock
+root            51    51     2          0      0 0                   0 S kswapd0
+root            53    53     2          0      0 0                   0 S erofs_worker/0
+root            54    54     2          0      0 0                   0 S erofs_worker/1
+root            55    55     2          0      0 0                   0 S erofs_worker/2
+root            57    57     2          0      0 0                   0 S erofs_worker/3
+root            58    58     2          0      0 0                   0 I kthrotld
+root            59    59     2          0      0 0                   0 S dmabuf-deferred-free-worker
+root            60    60     2          0      0 0                   0 I uas
+root            61    61     2          0      0 0                   0 I dm_bufio_cache
+root            62    62     2          0      0 0                   0 I kworker/3:1H-kblockd
+root            63    63     2          0      0 0                   0 I mld
+root            64    64     2          0      0 0                   0 I ipv6_addrconf
+root            67    67     2          0      0 0                   0 I kworker/3:2-events
+root            69    69     2          0      0 0                   0 S khvcd
+root            70    70     2          0      0 0                   0 S hwrng
+root            74    74     2          0      0 0                   0 S jbd2/vdd1-8
+root            75    75     2          0      0 0                   0 I ext4-rsv-conver
+root            76    76     2          0      0 0                   0 I kdmflush/254:0
+root            77    77     2          0      0 0                   0 I kdmflush/254:1
+root            78    78     2          0      0 0                   0 I kdmflush/254:2
+root            79    79     2          0      0 0                   0 I kdmflush/254:3
+root            80    80     2          0      0 0                   0 I kdmflush/254:4
+root            81    81     2          0      0 0                   0 I kdmflush/254:5
+root            82    82     2          0      0 0                   0 I kverityd
+root            84    84     2          0      0 0                   0 I ext4-rsv-conver
+root            85    85     2          0      0 0                   0 I kworker/1:1H-kblockd
+root            86    86     2          0      0 0                   0 I ext4-rsv-conver
+root            87    87     2          0      0 0                   0 I ext4-rsv-conver
+root            88    88     2          0      0 0                   0 I ext4-rsv-conver
+root            89    89     2          0      0 0                   0 I kworker/2:1H-kblockd
+root            92    92     1   10816124   7356 0                   0 S init
+root            93    93     1   10814308   8420 0                   0 S ueventd
+root           100   100     2          0      0 0                   0 I kdmflush/254:6
+root           101   101     2          0      0 0                   0 I kdmflush/254:7
+root           102   102     2          0      0 0                   0 I kdmflush/254:8
+root           104   104     2          0      0 0                   0 I kdmflush/254:10
+root           105   105     2          0      0 0                   0 I kdmflush/254:11
+root           106   106     2          0      0 0                   0 I kdmflush/254:12
+root           107   107     2          0      0 0                   0 I kdmflush/254:13
+root           108   108     2          0      0 0                   0 I kdmflush/254:14
+root           109   109     2          0      0 0                   0 I kdmflush/254:15
+root           110   110     2          0      0 0                   0 I kdmflush/254:16
+root           112   112     2          0      0 0                   0 I kdmflush/254:18
+root           113   113     2          0      0 0                   0 I kdmflush/254:19
+root           115   115     2          0      0 0                   0 I kdmflush/254:21
+root           116   116     2          0      0 0                   0 I kdmflush/254:22
+root           117   117     2          0      0 0                   0 I kdmflush/254:23
+root           119   119     2          0      0 0                   0 I kdmflush/254:25
+root           121   121     2          0      0 0                   0 I kdmflush/254:27
+root           122   122     2          0      0 0                   0 I kdmflush/254:28
+root           125   125     2          0      0 0                   0 I kdmflush/254:31
+root           127   127     2          0      0 0                   0 I kdmflush/254:33
+root           129   129     2          0      0 0                   0 I kdmflush/254:35
+root           130   130     2          0      0 0                   0 I kdmflush/254:36
+root           131   131     2          0      0 0                   0 I kdmflush/254:37
+root           132   132     2          0      0 0                   0 I kdmflush/254:38
+root           138   138     2          0      0 0                   0 I ext4-rsv-conver
+root           139   139     2          0      0 0                   0 I ext4-rsv-conver
+root           140   140     2          0      0 0                   0 I ext4-rsv-conver
+root           141   141     2          0      0 0                   0 I ext4-rsv-conver
+root           146   146     2          0      0 0                   0 I kworker/1:2-events
+prng_seeder    147   147     1   10860192   6680 0                   0 S prng_seeder
+root           149   149     2          0      0 0                   0 S sugov:0
+root           150   150     2          0      0 0                   0 S sugov:1
+root           151   151     2          0      0 0                   0 S sugov:2
+root           152   152     2          0      0 0                   0 S sugov:3
+root           154   154     2          0      0 0                   0 S irq/18-goldfish_pipe_dprctd
+logd           155   155     1   10780892   9164 0                   0 S logd
+logd           155   163     1   10780892   9164 0                   0 S logd.reader
+logd           155   165     1   10780892   9164 0                   0 S logd.writer
+logd           155   166     1   10780892   9164 0                   0 S logd.control
+logd           155   170     1   10780892   9164 0                   0 S logd.klogd
+logd           155   171     1   10780892   9164 0                   0 S logd.auditd
+logd           155   464     1   10780892   9164 0                   0 S logd.reader.per
+logd           155  3648     1   10780892   9164 0                   0 S logd.pkglist
+lmkd           156   156     1   10847520   2904 0                   0 S lmkd
+lmkd           156   160     1   10847520   2904 0                   0 S lmkd_reaper0
+lmkd           156   161     1   10847520   2904 0                   0 S lmkd_reaper1
+lmkd           156   162     1   10847520   2904 0                   0 S lmkd_watchdog
+system         157   157     1   10846160   5792 0                   0 S servicemanager
+root           158   158     2          0      0 0                   0 I cfg80211
+root           159   159     2          0      0 0                   0 S psimon
+system         164   164     1   10819312   6888 0                   0 S hwservicemanage
+shell          168   168     1   10830416   3452 wait_woken          0 S sh
+root           169   169     1   10880964   3096 0                   0 S qemu-props
+root           173   173     1   10822272  10136 0                   0 S binder:173_2
+root           173   177     1   10822272  10136 0                   0 S binder:173_1
+root           173   178     1   10822272  10136 0                   0 S binder:173_3
+root           173   179     1   10822272  10136 0                   0 S binder:173_2
+root           175   175     2          0      0 0                   0 I usbip_event
+root           176   176     2          0      0 0                   0 I kdmflush/254:40
+system         181   181     1   10925968   5808 0                   0 S android.system.
+system         181   184     1   10925968   5808 0                   0 S binder:181_1
+system         181   185     1   10925968   5808 0                   0 S binder:181_2
+system         181   554     1   10925968   5808 0                   0 S binder:181_3
+system         181   582     1   10925968   5808 0                   0 S binder:181_4
+system         181   896     1   10925968   5808 0                   0 S binder:181_5
+system         181  1406     1   10925968   5808 0                   0 S binder:181_6
+keystore       182   182     1   10871832  16132 0                   0 S binder:182_2
+keystore       182   191     1   10871832  16132 0                   0 S binder:182_1
+keystore       182   192     1   10871832  16132 0                   0 S binder:182_3
+system         183   183     1   10977232   4912 0                   0 S atrace@1.0-serv
+nobody         186   186     1   10795644   9048 0                   0 S android.hardwar
+root           195   195     2          0      0 0                   0 I blk_crypto_wq
+root           205   205     2          0      0 0                   0 S jbd2/dm-40-8
+root           206   206     2          0      0 0                   0 I ext4-rsv-conver
+tombstoned     211   211     1   10777984   2672 0                   0 S tombstoned
+root           243   243     2          0      0 0                   0 I ext4-rsv-conver
+root           251   251     2          0      0 0                   0 I ext4-rsv-conver
+root           256   256     2          0      0 0                   0 I kverityd
+root           257   257     2          0      0 0                   0 I ext4-rsv-conver
+root           258   258     2          0      0 0                   0 I ext4-rsv-conver
+root           259   259     2          0      0 0                   0 I ext4-rsv-conver
+root           260   260     2          0      0 0                   0 I ext4-rsv-conver
+root           261   261     2          0      0 0                   0 I ext4-rsv-conver
+root           262   262     2          0      0 0                   0 I ext4-rsv-conver
+root           263   263     2          0      0 0                   0 I ext4-rsv-conver
+root           264   264     2          0      0 0                   0 I ext4-rsv-conver
+root           265   265     2          0      0 0                   0 I kverityd
+root           266   266     2          0      0 0                   0 I ext4-rsv-conver
+root           267   267     2          0      0 0                   0 I kverityd
+root           269   269     2          0      0 0                   0 I kverityd
+root           270   270     2          0      0 0                   0 I ext4-rsv-conver
+root           271   271     2          0      0 0                   0 I kverityd
+root           272   272     2          0      0 0                   0 I kverityd
+root           273   273     2          0      0 0                   0 I kverityd
+root           274   274     2          0      0 0                   0 I ext4-rsv-conver
+root           275   275     2          0      0 0                   0 I kverityd
+root           276   276     2          0      0 0                   0 I ext4-rsv-conver
+root           277   277     2          0      0 0                   0 I kverityd
+root           278   278     2          0      0 0                   0 I ext4-rsv-conver
+root           279   279     2          0      0 0                   0 I ext4-rsv-conver
+root           280   280     2          0      0 0                   0 I ext4-rsv-conver
+root           281   281     2          0      0 0                   0 I kverityd
+root           282   282     2          0      0 0                   0 I ext4-rsv-conver
+root           283   283     2          0      0 0                   0 I ext4-rsv-conver
+root           284   284     2          0      0 0                   0 I kverityd
+root           285   285     2          0      0 0                   0 I kverityd
+root           286   286     2          0      0 0                   0 I kverityd
+root           287   287     2          0      0 0                   0 I ext4-rsv-conver
+root           288   288     2          0      0 0                   0 I kverityd
+root           289   289     2          0      0 0                   0 I kverityd
+root           290   290     2          0      0 0                   0 I ext4-rsv-conver
+root           291   291     2          0      0 0                   0 I ext4-rsv-conver
+root           292   292     2          0      0 0                   0 I kverityd
+root           294   294     2          0      0 0                   0 I kverityd
+root           295   295     2          0      0 0                   0 I ext4-rsv-conver
+root           296   296     2          0      0 0                   0 I ext4-rsv-conver
+root           297   297     2          0      0 0                   0 I kverityd
+root           298   298     2          0      0 0                   0 I kverityd
+root           299   299     2          0      0 0                   0 I kverityd
+root           300   300     2          0      0 0                   0 I kverityd
+root           301   301     2          0      0 0                   0 I ext4-rsv-conver
+root           302   302     2          0      0 0                   0 I ext4-rsv-conver
+root           304   304     2          0      0 0                   0 I ext4-rsv-conver
+root           305   305     2          0      0 0                   0 I kverityd
+root           306   306     2          0      0 0                   0 I ext4-rsv-conver
+root           307   307     2          0      0 0                   0 I ext4-rsv-conver
+root           308   308     2          0      0 0                   0 I kverityd
+root           309   309     2          0      0 0                   0 I kverityd
+root           310   310     2          0      0 0                   0 I ext4-rsv-conver
+root           311   311     2          0      0 0                   0 I ext4-rsv-conver
+root           312   312     2          0      0 0                   0 I ext4-rsv-conver
+root           313   313     2          0      0 0                   0 I ext4-rsv-conver
+root           314   314     2          0      0 0                   0 I ext4-rsv-conver
+root           338   338     1   10786392   2996 0                   0 S dhcpclient
+statsd         352   352     1   10869584   6092 0                   0 S binder:352_2
+statsd         352   355     1   10869584   6092 0                   0 S binder:352_1
+statsd         352   356     1   10869584   6092 0                   0 S binder:352_2
+statsd         352   357     1   10869584   6092 0                   0 S binder:352_3
+statsd         352   575     1   10869584   6092 0                   0 S statsd.writer
+statsd         352   576     1   10869584   6092 0                   0 S binder:352_2
+statsd         352   941     1   10869584   6092 0                   0 S binder:352_4
+statsd         352  1113     1   10869584   6092 0                   0 S binder:352_5
+statsd         352  1124     1   10869584   6092 0                   0 S binder:352_6
+root           353   353     1   10982688  12608 0                   0 S binder:353_3
+root           353   374     1   10982688  12608 0                   0 S netd
+root           353   382     1   10982688  12608 0                   0 S netd
+root           353   383     1   10982688  12608 0                   0 S netd
+root           353   384     1   10982688  12608 0                   0 S netd
+root           353   385     1   10982688  12608 0                   0 S netd
+root           353   386     1   10982688  12608 0                   0 S NFLogListener
+root           353   390     1   10982688  12608 0                   0 S doh-handler
+root           353   391     1   10982688  12608 0                   0 S netd
+root           353   392     1   10982688  12608 0                   0 S binder:353_1
+root           353   393     1   10982688  12608 0                   0 S binder:353_2
+root           353   395     1   10982688  12608 0                   0 S binder:353_4
+root           353   398     1   10982688  12608 0                   0 S MDnsSdMonitor
+root           353   400     1   10982688  12608 0                   0 S binder:353_3
+root           353   401     1   10982688  12608 0                   0 S HwBinder:353_1
+root           353  2422     1   10982688  12608 0                   0 S binder:353_5
+root           354   354     1   14385528 178260 0                   0 S main
+system         358   358     1   10822932   3304 0                   0 S allocator@1.0-s
+audioserver    359   359     1   11003444  15112 0                   0 S binder:359_2
+audioserver    359   366     1   11003444  15112 0                   0 S binder:359_1
+audioserver    359   367     1   11003444  15112 0                   0 S binder:359_3
+audioserver    359   402     1   11003444  15112 0                   0 S HwBinder:359_1
+audioserver    359   403     1   11003444  15112 0                   0 S HwBinder:359_2
+audioserver    359   605     1   11003444  15112 0                   0 S HwBinder:359_3
+audioserver    359  4321     1   11003444  15112 0                   0 S binder:359_2
+audioserver    359  6648     1   11003444  15112 0                   0 S binder:359_2
+hsm            360   360     1   10813420   3664 0                   0 S android.hardwar
+system         361   361     1   10933436  11432 0                   0 S binder:361_2
+system         361   396     1   10933436  11432 0                   0 S binder:361_1
+system         361   399     1   10933436  11432 0                   0 S binder:361_3
+system         362   362     1   10892436  15984 0                   0 S camera.provider
+system         362   409     1   10892436  15984 0                   0 S binder:362_1
+system         362   410     1   10892436  15984 0                   0 S binder:362_3
+system         363   363     1   10853972   5636 0                   0 S gatekeeper@1.0-
+system         364   364     1   10939368  15204 0                   0 S allocator@3.0-s
+system         364   413     1   10939368  15204 0                   0 S HwBinder:364_1
+system         364   414     1   10939368  15204 0                   0 S HwBinder:364_2
+system         364  5106     1   10939368  15204 0                   0 S HwBinder:364_3
+system         365   365     1   10852696   6320 0                   0 S android.hardwar
+media          368   368     1   11050944  16856 0                   0 S c2@1.0-service-
+media          368   416     1   11050944  16856 0                   0 S HwBinder:368_1
+media          368   417     1   11050944  16856 0                   0 S HwBinder:368_2
+media          368   968     1   11050944  16856 0                   0 S c2@1.0-service-
+media          368   969     1   11050944  16856 0                   0 S c2@1.0-service-
+media          368  1017     1   11050944  16856 0                   0 S HwBinder:368_3
+media          368  1023     1   11050944  16856 0                   0 S HwBinder:368_4
+media          368  1777     1   11050944  16856 0                   0 S HwBinder:368_2
+system         369   369     1   10918112  11160 0                   0 S android.hardwar
+system         370   370     1   10833912   8852 0                   0 S android.hardwar
+root           371   371   353   10880168   3508 0                   0 S iptables-restor
+system         372   372     1   10875756  10868 0                   0 S android.hardwar
+root           373   373   353   10837160   3684 0                   0 S ip6tables-resto
+system         375   375     1   10825992   7052 0                   0 S android.hardwar
+system         375   388     1   10825992   7052 0                   0 S android.hardwar
+system         375   389     1   10825992   7052 0                   0 S android.hardwar
+system         375   779     1   10825992   7052 0                   0 S android.hardwar
+system         375   780     1   10825992   7052 0                   0 S android.hardwar
+system         376   376     1   10881204   5284 0                   0 S thermal@2.0-ser
+system         377   377     1   10919520   5496 0                   0 S android.hardwar
+system         377   894     1   10919520   5496 0                   0 S android.hardwar
+wifi           378   378     1   10869168   6752 0                   0 S binder:378_2
+wifi           378   408     1   10869168   6752 0                   0 S binder:378_1
+wifi           378   938     1   10869168   6752 0                   0 S binder:378_3
+wifi           378   942     1   10869168   6752 0                   0 S binder:378_2
+bluetooth      379   379     1   10838516   6292 0                   0 S android.hardwar
+bluetooth      379  1310     1   10838516   6292 0                   0 S android.hardwar
+media          380   380     1   10848580   5416 0                   0 S android.hardwar
+context_hub    381   381     1   10838060   5324 0                   0 S android.hardwar
+nobody         387   387     1   10860496   5656 0                   0 S android.hardwar
+nobody         387  1292     1   10860496   5656 0                   0 S android.hardwar
+system         394   394     1   11101012  29420 0                   0 S binder:394_2
+system         394   412     1   11101012  29420 0                   0 S binder:394_1
+system         394   460     1   11101012  29420 0                   0 S binder:394_1
+system         394   729     1   11101012  29420 0                   0 S binder:394_3
+nobody         397   397     1   10897396   5928 0                   0 S android.hardwar
+nobody         404   404     1   10846580   5348 0                   0 S android.hardwar
+nobody         405   405     1   10910096   5236 0                   0 S android.hardwar
+system         406   406     1   10928176   5288 0                   0 S android.hardwar
+system         407   407     1   10852472   5240 0                   0 S android.hardwar
+nobody         411   411     1   10838472   5268 0                   0 S android.hardwar
+media          415   415     1   10860192   8148 0                   0 S android.hardwar
+audioserver    418   418     1   11292740  28452 0                   0 S audioserver
+audioserver    418   433     1   11292740  28452 0                   0 S binder:418_1
+audioserver    418   434     1   11292740  28452 0                   0 S AudioFlinger_Pa
+audioserver    418   435     1   11292740  28452 0                   0 S binder:418_2
+audioserver    418   440     1   11292740  28452 0                   0 S HwBinder:418_1
+audioserver    418   441     1   11292740  28452 0                   0 S HwBinder:418_2
+audioserver    418   538     1   11292740  28452 0                   0 S ApmAudio
+audioserver    418   539     1   11292740  28452 0                   0 S ApmOutput
+audioserver    418   556     1   11292740  28452 0                   0 S TimerThread
+audioserver    418   580     1   11292740  28452 0                   0 S AudioOut_D
+audioserver    418   588     1   11292740  28452 0                   0 S AudioOut_15
+audioserver    418   767     1   11292740  28452 0                   0 S binder:418_3
+audioserver    418  2695     1   11292740  28452 0                   0 S binder:418_4
+audioserver    418  3499     1   11292740  28452 0                   0 S binder:418_5
+credstore      419   419     1   10866288   7756 0                   0 S credstore
+credstore      419   425     1   10866288   7756 0                   0 S binder:419_1
+gpu_service    420   420     1   10911552   8444 0                   0 S binder:420_2
+gpu_service    420   428     1   10911552   8444 0                   0 S binder:420_1
+gpu_service    420   429     1   10911552   8444 0                   0 S TracingMuxer
+gpu_service    420   430     1   10911552   8444 0                   0 S gpuservice
+system         421   421     1   11148676  43144 0                   0 S surfaceflinger
+system         421   431     1   11148676  43144 0                   0 S binder:421_1
+system         421   432     1   11148676  43144 0                   0 S binder:421_2
+system         421   436     1   11148676  43144 0                   0 S surfaceflinger
+system         421   438     1   11148676  43144 0                   0 S RenderEngine
+system         421   476     1   11148676  43144 0                   0 S HwcAsyncWorker
+system         421   499     1   11148676  43144 0                   0 S TimerDispatch
+system         421   500     1   11148676  43144 0                   0 S app
+system         421   503     1   11148676  43144 0                   0 S appSf
+system         421   504     1   11148676  43144 0                   0 S RegionSampling
+system         421   505     1   11148676  43144 0                   0 S RegSampIdle
+system         421   506     1   11148676  43144 0                   0 S surfaceflinger
+system         421   509     1   11148676  43144 0                   0 S surfaceflinger
+system         421   642     1   11148676  43144 0                   0 S binder:421_3
+system         421   728     1   11148676  43144 0                   0 S binder:421_4
+system         421   954     1   11148676  43144 0                   0 S binder:421_5
+system         421  1534     1   11148676  43144 0                   0 S TracingMuxer
+system         421  7320     1   11148676  43144 0                   0 S RE Completion
+system         421  7788     1   11148676  43144 0                   0 S HWC release
+system         421  7789     1   11148676  43144 0                   0 S GPU completion
+shell          437   437     1   10954108  12644 0                   0 R adbd
+shell          437   444     1   10954108  12644 0                   0 S adbd
+shell          437   445     1   10954108  12644 0                   0 S adbd
+shell          437   446     1   10954108  12644 0                   0 S adbd auth
+shell          437   448     1   10954108  12644 0                   0 S server socket
+shell          437   449     1   10954108  12644 0                   0 S server socket
+shell          437   450     1   10954108  12644 0                   0 S jdwp control
+shell          437   465     1   10954108  12644 0                   0 S adbd
+shell          437   467     1   10954108  12644 0                   0 S adbd
+shell          437   468     1   10954108  12644 0                   0 S adbd
+shell          437   469     1   10954108  12644 0                   0 S adbd
+shell          437   522     1   10954108  12644 0                   0 S shell svc 517
+shell          437  4839     1   10954108  12644 0                   0 S shell svc 4838
+shell          437  8701     1   10954108  12644 0                   0 S shell svc 8700
+drm            443   443     1   10844036   8320 0                   0 S drmserver
+drm            443   452     1   10844036   8320 0                   0 S DrmManagerMetri
+drm            443   453     1   10844036   8320 0                   0 S binder:443_1
+drm            443  2476     1   10844036   8320 0                   0 S binder:443_2
+mdnsr          451   451     1   10824928   3700 0                   0 S mdnsd
+nobody         454   454     1   10854872   9564 0                   0 S traced_probes
+nobody         454   457     1   10854872   9564 0                   0 S traced_probes
+nobody         454   458     1   10854872   9564 0                   0 S traced_probes
+nobody         455   455     1   10842268   6152 0                   0 S traced
+nobody         455   461     1   10842268   6152 0                   0 S traced
+logd           459   459     1   10798748   4020 0                   0 S logcat
+bluetooth      462   462     1   10823628   4180 0                   0 S bt_vhci_forward
+cameraserver   463   463     1   11262156  28132 0                   0 S binder:463_2
+cameraserver   463   612     1   11262156  28132 0                   0 S HwBinder:463_1
+cameraserver   463   613     1   11262156  28132 0                   0 S HwBinder:463_2
+cameraserver   463   617     1   11262156  28132 0                   0 S binder:463_1
+cameraserver   463   618     1   11262156  28132 0                   0 S binder:463_3
+cameraserver   463   619     1   11262156  28132 0                   0 S binder:463_4
+cameraserver   463  3200     1   11262156  28132 0                   0 S binder:463_5
+incidentd      470   470     1   10902604   5852 0                   0 S binder:470_2
+incidentd      470   484     1   10902604   5852 0                   0 S binder:470_1
+incidentd      470   486     1   10902604   5852 0                   0 S binder:470_3
+root           478   478     1   10832668   7316 0                   0 S binder:478_2
+root           478   482     1   10832668   7316 0                   0 S binder:478_1
+root           478  4867     1   10832668   7316 0                   0 S binder:478_3
+mediaex        480   480     1   11429576  29032 0                   0 S mediaextractor
+mediaex        480   552     1   11429576  29032 0                   0 S binder:480_1
+mediaex        480   989     1   11429576  29032 0                   0 S binder:480_2
+mediaex        480   990     1   11429576  29032 0                   0 S binder:480_3
+mediaex        480  4347     1   11429576  29032 0                   0 S binder:480_4
+media          487   487     1   10928104   8584 0                   0 S mediametrics
+media          487   527     1   10928104   8584 0                   0 S mediametrics
+media          487   530     1   10928104   8584 0                   0 S binder:487_1
+media          487   635     1   10928104   8584 0                   0 S binder:487_2
+media          487   636     1   10928104   8584 0                   0 S binder:487_3
+media          487   637     1   10928104   8584 0                   0 S binder:487_4
+media          487  1416     1   10928104   8584 0                   0 S binder:487_5
+media          495   495     1   11465712  33636 0                   0 S mediaserver
+media          495   578     1   11465712  33636 0                   0 S binder:495_1
+media          495  1045     1   11465712  33636 0                   0 S binder:495_2
+media          495  2073     1   11465712  33636 0                   0 S binder:495_3
+media          495  2158     1   11465712  33636 0                   0 S binder:495_4
+media          495  2284     1   11465712  33636 0                   0 S binder:495_5
+media          495  2824     1   11465712  33636 0                   0 S binder:495_6
+media          495  4289     1   11465712  33636 0                   0 S HwBinder:495_1
+media          495  4291     1   11465712  33636 0                   0 S HwBinder:495_2
+media          495  4308     1   11465712  33636 0                   0 S CCodecWatchdog
+media          495  4309     1   11465712  33636 0                   0 S NPDecoder-CL
+media          495  4310     1   11465712  33636 0                   0 S NPDecoder-CL
+media          495  4312     1   11465712  33636 0                   0 S HwBinder:495_3
+media          495  4322     1   11465712  33636 0                   0 S HwBinder:495_4
+media          495  4324     1   11465712  33636 0                   0 S HwBinder:495_5
+root           502   502     1   10837888   6716 0                   0 S storaged
+root           502   643     1   10837888   6716 0                   0 S storaged
+root           502   644     1   10837888   6716 0                   0 S binder:502_1
+root           502   645     1   10837888   6716 0                   0 S binder:502_2
+wifi           511   511     1   10871988   7656 0                   0 S wificond
+wifi           511   525     1   10871988   7656 0                   0 S HwBinder:511_1
+radio          513   513     1   10995040  17560 0                   0 S libgoldfish-ril
+radio          513   549     1   10995040  17560 0                   0 S libgoldfish-ril
+radio          513   550     1   10995040  17560 0                   0 S libgoldfish-ril
+radio          513   551     1   10995040  17560 0                   0 S libgoldfish-ril
+radio          513   553     1   10995040  17560 0                   0 S libgoldfish-ril
+mediacodec     514   514     1   11225256  30172 0                   0 S mediaswcodec
+mediacodec     514   567     1   11225256  30172 0                   0 S HwBinder:514_1
+mediacodec     514   971     1   11225256  30172 0                   0 S HwBinder:514_2
+mediacodec     514   972     1   11225256  30172 0                   0 S HwBinder:514_3
+mediacodec     514   973     1   11225256  30172 0                   0 S HwBinder:514_3
+mediacodec     514   974     1   11225256  30172 0                   0 S HwBinder:514_3
+mediacodec     514  1036     1   11225256  30172 0                   0 S HwBinder:514_4
+mediacodec     514  1068     1   11225256  30172 0                   0 S HwBinder:514_4
+mediacodec     514  1080     1   11225256  30172 0                   0 S HwBinder:514_5
+mediacodec     514  4346     1   11225256  30172 0                   0 S HwBinder:514_6
+shell          517   517   437   10869520   3336 __se_sys_nanosleep  0 S process-tracker
+system         520   520     1   10839512   6700 0                   0 S gatekeeperd
+system         656   656   354   15642464 388904 0                   0 S system_server
+system         656   670   354   15642464 388904 0                   0 S Signal Catcher
+system         656   671   354   15642464 388904 0                   0 S perfetto_hprof_
+system         656   672   354   15642464 388904 0                   0 S Jit thread pool
+system         656   673   354   15642464 388904 0                   0 S HeapTaskDaemon
+system         656   674   354   15642464 388904 0                   0 S ReferenceQueueD
+system         656   675   354   15642464 388904 0                   0 S FinalizerDaemon
+system         656   676   354   15642464 388904 0                   0 S FinalizerWatchd
+system         656   677   354   15642464 388904 0                   0 S binder:656_1
+system         656   678   354   15642464 388904 0                   0 S binder:656_2
+system         656   683   354   15642464 388904 0                   0 S Thread-2
+system         656   692   354   15642464 388904 0                   0 S atchdog.monitor
+system         656   693   354   15642464 388904 0                   0 S android.fg
+system         656   694   354   15642464 388904 0                   0 S android.ui
+system         656   695   354   15642464 388904 0                   0 S android.io
+system         656   696   354   15642464 388904 0                   0 S android.display
+system         656   697   354   15642464 388904 0                   0 S android.anim
+system         656   698   354   15642464 388904 0                   0 S android.anim.lf
+system         656   699   354   15642464 388904 0                   0 S watchdog
+system         656   705   354   15642464 388904 0                   0 S PowerStatsServi
+system         656   706   354   15642464 388904 0                   0 S android.bg
+system         656   707   354   15642464 388904 0                   0 S ActivityManager
+system         656   708   354   15642464 388904 0                   0 S ActivityManager
+system         656   709   354   15642464 388904 0                   0 S ActivityManager
+system         656   710   354   15642464 388904 0                   0 S ActivityManager
+system         656   711   354   15642464 388904 0                   0 S Thread-3
+system         656   712   354   15642464 388904 0                   0 S OomAdjuster
+system         656   713   354   15642464 388904 0                   0 S batterystats-ha
+system         656   714   354   15642464 388904 0                   0 S batterystats-wo
+system         656   715   354   15642464 388904 0                   0 S bgres-controlle
+system         656   716   354   15642464 388904 0                   0 S FileObserver
+system         656   717   354   15642464 388904 0                   0 S CpuTracker
+system         656   718   354   15642464 388904 0                   0 S CriticalEventLo
+system         656   719   354   15642464 388904 0                   0 S DataLoaderManag
+system         656   720   354   15642464 388904 0                   0 S Thread-5
+system         656   721   354   15642464 388904 0                   0 S Thread-4
+system         656   722   354   15642464 388904 0                   0 S Thread-7
+system         656   723   354   15642464 388904 0                   0 S Thread-6
+system         656   724   354   15642464 388904 0                   0 S PowerManagerSer
+system         656   725   354   15642464 388904 0                   0 S BatteryStats_wa
+system         656   733   354   15642464 388904 0                   0 S PackageManagerB
+system         656   734   354   15642464 388904 0                   0 S PermissionManag
+system         656   735   354   15642464 388904 0                   0 S DefaultPermGran
+system         656   736   354   15642464 388904 0                   0 S PackageManager
+system         656   761   354   15642464 388904 0                   0 S PackageInstalle
+system         656   764   354   15642464 388904 0                   0 S binder:656_3
+system         656   765   354   15642464 388904 0                   0 S binder:656_4
+system         656   766   354   15642464 388904 0                   0 S binder:656_5
+system         656   768   354   15642464 388904 0                   0 S OverlayManager
+system         656   781   354   15642464 388904 0                   0 S SensorEventAckR
+system         656   782   354   15642464 388904 0                   0 S SensorService
+system         656   783   354   15642464 388904 0                   0 S HealthServiceBi
+system         656   784   354   15642464 388904 0                   0 S eduling.default
+system         656   785   354   15642464 388904 0                   0 S RollbackPackage
+system         656   786   354   15642464 388904 0                   0 S RollbackManager
+system         656   787   354   15642464 388904 0                   0 S NativeTombstone
+system         656   788   354   15642464 388904 0                   0 S CpuMonitorServi
+system         656   791   354   15642464 388904 0                   0 S AccountManagerS
+system         656   795   354   15642464 388904 0                   0 S SettingsProvide
+system         656   796   354   15642464 388904 0                   0 S CachedAppOptimi
+system         656   797   354   15642464 388904 0                   0 S oregroundThread
+system         656   798   354   15642464 388904 0                   0 S Thread-8
+system         656   799   354   15642464 388904 0                   0 S tare
+system         656   800   354   15642464 388904 0                   0 S AlarmManager
+system         656   802   354   15642464 388904 0                   0 S pool-2-thread-1
+system         656   803   354   15642464 388904 0                   0 S CameraService_p
+system         656   804   354   15642464 388904 0                   0 S LazyTaskWriterT
+system         656   805   354   15642464 388904 0                   0 S AccessibilityTr
+system         656   810   354   15642464 388904 0                   0 S InputDispatcher
+system         656   811   354   15642464 388904 0                   0 S HwBinder:656_1
+system         656   812   354   15642464 388904 0                   0 S InputReader
+system         656   813   354   15642464 388904 0                   0 S HwBinder:656_2
+system         656   814   354   15642464 388904 0                   0 S BluetoothManage
+system         656   815   354   15642464 388904 0                   0 S NetworkWatchlis
+system         656   820   354   15642464 388904 0                   0 S AppIntegrityMan
+system         656   821   354   15642464 388904 0                   0 S android.imms
+system         656   822   354   15642464 388904 0                   0 S FlashNotificati
+system         656   823   354   15642464 388904 0                   0 S FlashNotifContr
+system         656   825   354   15642464 388904 0                   0 S StorageManagerS
+system         656   827   354   15642464 388904 0                   0 S LocaleManagerSe
+system         656   833   354   15642464 388904 0                   0 S LockSettingsSer
+system         656   854   354   15642464 388904 0                   0 S NetworkStats
+system         656   855   354   15642464 388904 0                   0 S TracingMuxer
+system         656   856   354   15642464 388904 0                   0 S NetworkPolicy
+system         656   857   354   15642464 388904 0                   0 S tworkPolicy.uid
+system         656   858   354   15642464 388904 0                   0 S WifiHandlerThre
+system         656   859   354   15642464 388904 0                   0 S WifiDiagnostics
+system         656   862   354   15642464 388904 0                   0 S WifiP2pService
+system         656   863   354   15642464 388904 0                   0 S PasspointProvis
+system         656   866   354   15642464 388904 0                   0 S WifiScanningSer
+system         656   867   354   15642464 388904 0                   0 S WifiManagerThre
+system         656   868   354   15642464 388904 0                   0 S pacproxyservice
+system         656   869   354   15642464 388904 0                   0 S ConnectivitySer
+system         656   870   354   15642464 388904 0                   0 S CarrierPrivileg
+system         656   871   354   15642464 388904 0                   0 S ackgroundThread
+system         656   872   354   15642464 388904 0                   0 S NsdService
+system         656   873   354   15642464 388904 0                   0 S oregroundThread
+system         656   874   354   15642464 388904 0                   0 S VpnManagerServi
+system         656   875   354   15642464 388904 0                   0 S VcnManagementSe
+system         656   876   354   15642464 388904 0                   0 S ranker
+system         656   877   354   15642464 388904 0                   0 S onProviders.ECP
+system         656   878   354   15642464 388904 0                   0 S DeviceStorageMo
+system         656   883   354   15642464 388904 0                   0 S AS.SfxWorker
+system         656   884   354   15642464 388904 0                   0 S AudioService
+system         656   885   354   15642464 388904 0                   0 S AudioDeviceBrok
+system         656   886   354   15642464 388904 0                   0 S AudioPortEventH
+system         656   887   354   15642464 388904 0                   0 S backActivityMon
+system         656   888   354   15642464 388904 0                   0 S MediaFocusContr
+system         656   889   354   15642464 388904 0                   0 S Thread-9
+system         656   890   354   15642464 388904 0                   0 S pool-16-thread-
+system         656   891   354   15642464 388904 0                   0 S SoundTriggerHal
+system         656   893   354   15642464 388904 0                   0 S UEventObserver
+system         656   895   354   15642464 388904 0                   0 S ConnectivityThr
+system         656   897   354   15642464 388904 0                   0 S backup
+system         656   898   354   15642464 388904 0                   0 S AppWidgetServic
+system         656   899   354   15642464 388904 0                   0 S ackgroundThread
+system         656   908   354   15642464 388904 0                   0 S NetworkTimeUpda
+system         656   909   354   15642464 388904 0                   0 S BlobStore
+system         656   910   354   15642464 388904 0                   0 S GraphicsStats-d
+system         656   912   354   15642464 388904 0                   0 S SessionRecordTh
+system         656   917   354   15642464 388904 0                   0 S BackgroundInsta
+system         656   919   354   15642464 388904 0                   0 S SliceManagerSer
+system         656   921   354   15642464 388904 0                   0 S StatsCompanionS
+system         656   927   354   15642464 388904 0                   0 S SdkSandboxManag
+system         656   928   354   15642464 388904 0                   0 S SdkSandboxManag
+system         656   929   354   15642464 388904 0                   0 S ackgroundThread
+system         656   930   354   15642464 388904 0                   0 S AdServicesManag
+system         656   931   354   15642464 388904 0                   0 S Thread-11
+system         656   932   354   15642464 388904 0                   0 S ClipboardServic
+system         656   937   354   15642464 388904 0                   0 S PhotonicModulat
+system         656   943   354   15642464 388904 0                   0 S TaskSnapshotPer
+system         656   944   354   15642464 388904 0                   0 S HealthServiceBi
+system         656   947   354   15642464 388904 0                   0 S android.perm
+system         656   955   354   15642464 388904 0                   0 S GameManagerServ
+system         656   961   354   15642464 388904 0                   0 S pool-22-thread-
+system         656   962   354   15642464 388904 0                   0 S ackgroundThread
+system         656   967   354   15642464 388904 0                   0 S SyncManager
+system         656   970   354   15642464 388904 0                   0 S NetworkStatsObs
+system         656  1013   354   15642464 388904 0                   0 S Thread-14
+system         656  1046   354   15642464 388904 0                   0 S CCodecWatchdog
+system         656  1047   354   15642464 388904 0                   0 S NDK MediaCodec_
+system         656  1048   354   15642464 388904 0                   0 S NDK MediaCodec_
+system         656  1049   354   15642464 388904 0                   0 S nearbyfg
+system         656  1050   354   15642464 388904 0                   0 S HwBinder:656_3
+system         656  1072   354   15642464 388904 0                   0 S HwBinder:656_4
+system         656  1081   354   15642464 388904 0                   0 S binder:656_6
+system         656  1085   354   15642464 388904 0                   0 S binder:656_7
+system         656  1100   354   15642464 388904 0                   0 S HwBinder:656_5
+system         656  1108   354   15642464 388904 0                   0 S EmergencyAfford
+system         656  1255   354   15642464 388904 0                   0 S DeviceLockContr
+system         656  1266   354   15642464 388904 0                   0 S binder:656_8
+system         656  1381   354   15642464 388904 0                   0 S BluetoothRouteM
+system         656  1388   354   15642464 388904 0                   0 S uteStateMachine
+system         656  1390   354   15642464 388904 0                   0 S CallAudioModeSt
+system         656  1391   354   15642464 388904 0                   0 S ConnectionSvrFo
+system         656  1393   354   15642464 388904 0                   0 S VoipCallMonitor
+system         656  1401   354   15642464 388904 0                   0 S binder:656_9
+system         656  1542   354   15642464 388904 0                   0 S PowerStatsServi
+system         656  1561   354   15642464 388904 0                   0 S pool-25-thread-
+system         656  1573   354   15642464 388904 0                   0 S pool-7-thread-1
+system         656  1580   354   15642464 388904 0                   0 S RedirectListene
+system         656  1585   354   15642464 388904 0                   0 S AdbDebuggingMan
+system         656  1588   354   15642464 388904 0                   0 S OsuServerHandle
+system         656  1665   354   15642464 388904 0                   0 S StorageUserConn
+system         656  1757   354   15642464 388904 0                   0 S queued-work-loo
+system         656  1802   354   15642464 388904 0                   0 S binder:656_A
+system         656  1805   354   15642464 388904 0                   0 S backup-0
+system         656  1819   354   15642464 388904 0                   0 S binder:656_B
+system         656  1821   354   15642464 388904 0                   0 S pool-63-thread-
+system         656  1823   354   15642464 388904 0                   0 S pool-64-thread-
+system         656  1843   354   15642464 388904 0                   0 S binder:656_C
+system         656  1856   354   15642464 388904 0                   0 S binder:656_D
+system         656  1858   354   15642464 388904 0                   0 S binder:656_E
+system         656  1859   354   15642464 388904 0                   0 S binder:656_F
+system         656  1878   354   15642464 388904 0                   0 S LazyTaskWriterT
+system         656  1937   354   15642464 388904 0                   0 S pool-21-thread-
+system         656  1942   354   15642464 388904 0                   0 S binder:656_10
+system         656  1943   354   15642464 388904 0                   0 S binder:656_11
+system         656  1952   354   15642464 388904 0                   0 S pool-71-thread-
+system         656  2056   354   15642464 388904 0                   0 S binder:656_12
+system         656  2059   354   15642464 388904 0                   0 S binder:656_13
+system         656  2370   354   15642464 388904 0                   0 S binder:656_14
+system         656  2371   354   15642464 388904 0                   0 S binder:656_15
+system         656  2372   354   15642464 388904 0                   0 S binder:656_16
+system         656  2373   354   15642464 388904 0                   0 S binder:656_17
+system         656  2390   354   15642464 388904 0                   0 S binder:656_18
+system         656  2399   354   15642464 388904 0                   0 S binder:656_19
+system         656  2401   354   15642464 388904 0                   0 S binder:656_1A
+system         656  2406   354   15642464 388904 0                   0 S binder:656_1B
+system         656  2407   354   15642464 388904 0                   0 S binder:656_1C
+system         656  2417   354   15642464 388904 0                   0 S binder:656_1D
+system         656  2419   354   15642464 388904 0                   0 S binder:656_1E
+system         656  2426   354   15642464 388904 0                   0 S binder:656_1F
+system         656  2427   354   15642464 388904 0                   0 S binder:656_20
+system         656  2691   354   15642464 388904 0                   0 S pool-9-thread-1
+system         656  2729   354   15642464 388904 0                   0 S AsyncQueryWorke
+system         656  2849   354   15642464 388904 0                   0 S RenderThread
+system         656  2883   354   15642464 388904 0                   0 S SurfaceSyncGrou
+system         656  2939   354   15642464 388904 0                   0 S hwuiTask0
+system         656  2940   354   15642464 388904 0                   0 S hwuiTask1
+system         656  2973   354   15642464 388904 0                   0 S binder:656_3
+system         656  4341   354   15642464 388904 0                   0 S AudioTrack
+system         656  5076   354   15642464 388904 0                   0 S GrallocUploadTh
+system         656  5239   354   15642464 388904 0                   0 S AsyncTask #4
+system         656  5241   354   15642464 388904 0                   0 S pool-6-thread-1
+system         656  5243   354   15642464 388904 0                   0 S pool-13-thread-
+system         656  5244   354   15642464 388904 0                   0 S pool-12-thread-
+wifi           951   951     1   11064116  10604 0                   0 S wpa_supplicant
+u0_a169        978   978   354   14154616 265476 0                   0 S ndroid.systemui
+u0_a169        978   986   354   14154616 265476 0                   0 S Signal Catcher
+u0_a169        978   987   354   14154616 265476 0                   0 S perfetto_hprof_
+u0_a169        978   988   354   14154616 265476 0                   0 S ADB-JDWP Connec
+u0_a169        978   991   354   14154616 265476 0                   0 S Jit thread pool
+u0_a169        978   992   354   14154616 265476 0                   0 S HeapTaskDaemon
+u0_a169        978   993   354   14154616 265476 0                   0 S ReferenceQueueD
+u0_a169        978   994   354   14154616 265476 0                   0 S FinalizerDaemon
+u0_a169        978   995   354   14154616 265476 0                   0 S FinalizerWatchd
+u0_a169        978   996   354   14154616 265476 0                   0 S binder:978_1
+u0_a169        978   997   354   14154616 265476 0                   0 S binder:978_2
+u0_a169        978  1002   354   14154616 265476 0                   0 S binder:978_3
+u0_a169        978  1012   354   14154616 265476 0                   0 S Profile Saver
+u0_a169        978  1015   354   14154616 265476 0                   0 S wmshell.main
+u0_a169        978  1035   354   14154616 265476 0                   0 S InteractionJank
+u0_a169        978  1037   354   14154616 265476 0                   0 S hell.background
+u0_a169        978  1038   354   14154616 265476 0                   0 S wmshell.anim
+u0_a169        978  1039   354   14154616 265476 0                   0 S ll.splashscreen
+u0_a169        978  1040   354   14154616 265476 0                   0 S ll.splashworker
+u0_a169        978  1071   354   14154616 265476 0                   0 S binder:978_4
+u0_a169        978  1079   354   14154616 265476 0                   0 S SysUiBg
+u0_a169        978  1083   354   14154616 265476 0                   0 S RenderThread
+u0_a169        978  1086   354   14154616 265476 0                   0 S LogBuffer-Nearb
+u0_a169        978  1087   354   14154616 265476 0                   0 S android.bg
+u0_a169        978  1088   354   14154616 265476 0                   0 S binder:978_5
+u0_a169        978  1091   354   14154616 265476 0                   0 S pool-2-thread-1
+u0_a169        978  1094   354   14154616 265476 0                   0 S BroadcastRunnin
+u0_a169        978  1098   354   14154616 265476 0                   0 S LogBuffer-Broad
+u0_a169        978  1104   354   14154616 265476 0                   0 S LogBuffer-Udfps
+u0_a169        978  1106   354   14154616 265476 0                   0 S LogBuffer-Keygu
+u0_a169        978  1107   354   14154616 265476 0                   0 S biometrics
+u0_a169        978  1110   354   14154616 265476 0                   0 S LogBuffer-DozeL
+u0_a169        978  1111   354   14154616 265476 0                   0 S LogBuffer-WakeL
+u0_a169        978  1112   354   14154616 265476 0                   0 S LogBuffer-Notif
+u0_a169        978  1114   354   14154616 265476 0                   0 S LogBuffer-Notif
+u0_a169        978  1115   354   14154616 265476 0                   0 S plugin
+u0_a169        978  1119   354   14154616 265476 0                   0 S pool-4-thread-1
+u0_a169        978  1121   354   14154616 265476 0                   0 S async_sensor
+u0_a169        978  1146   354   14154616 265476 0                   0 S AsyncTask #1
+u0_a169        978  1147   354   14154616 265476 0                   0 S LogBuffer-Shade
+u0_a169        978  1148   354   14154616 265476 0                   0 S LogBuffer-Biome
+u0_a169        978  1149   354   14154616 265476 0                   0 S LogBuffer-Notif
+u0_a169        978  1150   354   14154616 265476 0                   0 S LogBuffer-Media
+u0_a169        978  1151   354   14154616 265476 0                   0 S LogBuffer-Media
+u0_a169        978  1155   354   14154616 265476 0                   0 S LogBuffer-Media
+u0_a169        978  1160   354   14154616 265476 0                   0 S DefaultDispatch
+u0_a169        978  1164   354   14154616 265476 0                   0 S SysUiLng
+u0_a169        978  1165   354   14154616 265476 0                   0 S DefaultWallpape
+u0_a169        978  1166   354   14154616 265476 0                   0 S ImageWallpaper
+u0_a169        978  1216   354   14154616 265476 0                   0 S binder:978_6
+u0_a169        978  1226   354   14154616 265476 0                   0 S LogBuffer-Priva
+u0_a169        978  1236   354   14154616 265476 0                   0 S LogBuffer-Scree
+u0_a169        978  1238   354   14154616 265476 0                   0 S ScreenDecoratio
+u0_a169        978  1285   354   14154616 265476 0                   0 S LogBuffer-Notif
+u0_a169        978  1287   354   14154616 265476 0                   0 S SurfaceSyncGrou
+u0_a169        978  1286   354   14154616 265476 0                   0 S LogBuffer-Notif
+u0_a169        978  1301   354   14154616 265476 0                   0 S WifiManagerThre
+u0_a169        978  1308   354   14154616 265476 0                   0 S LogBuffer-Statu
+u0_a169        978  1311   354   14154616 265476 0                   0 S ConnectivityThr
+u0_a169        978  1312   354   14154616 265476 0                   0 S LogBuffer-Notif
+u0_a169        978  1314   354   14154616 265476 0                   0 S LogBuffer-LSSha
+u0_a169        978  1315   354   14154616 265476 0                   0 S LogBuffer-Media
+u0_a169        978  1333   354   14154616 265476 0                   0 S LogBuffer-Shade
+u0_a169        978  1336   354   14154616 265476 0                   0 S hwuiTask0
+u0_a169        978  1337   354   14154616 265476 0                   0 S hwuiTask1
+u0_a169        978  1349   354   14154616 265476 0                   0 S binder:978_4
+u0_a169        978  1354   354   14154616 265476 0                   0 S LogBuffer-Keygu
+u0_a169        978  1409   354   14154616 265476 0                   0 S VolumeDialogCon
+u0_a169        978  1431   354   14154616 265476 0                   0 S queued-work-loo
+u0_a169        978  1432   354   14154616 265476 0                   0 S TimeTick
+u0_a169        978  1433   354   14154616 265476 0                   0 S LogBuffer-Bluet
+u0_a169        978  1434   354   14154616 265476 0                   0 S LogBuffer-Devic
+u0_a169        978  1438   354   14154616 265476 0                   0 S LogBuffer-Swipe
+u0_a169        978  1458   354   14154616 265476 0                   0 S Keyboard
+u0_a169        978  1466   354   14154616 265476 0                   0 S CCodecWatchdog
+u0_a169        978  1467   354   14154616 265476 0                   0 S NDK MediaCodec_
+u0_a169        978  1468   354   14154616 265476 0                   0 S NDK MediaCodec_
+u0_a169        978  1469   354   14154616 265476 0                   0 S HwBinder:978_1
+u0_a169        978  1481   354   14154616 265476 0                   0 S DefaultDispatch
+u0_a169        978  1487   354   14154616 265476 0                   0 S CameraManagerGl
+u0_a169        978  1490   354   14154616 265476 0                   0 S DefaultDispatch
+u0_a169        978  1491   354   14154616 265476 0                   0 S DefaultDispatch
+u0_a169        978  1511   354   14154616 265476 0                   0 S LogBuffer-Devic
+u0_a169        978  1516   354   14154616 265476 0                   0 S LogBuffer-Media
+u0_a169        978  1521   354   14154616 265476 0                   0 S LogBuffer-Chipb
+u0_a169        978  1523   354   14154616 265476 0                   0 S LogBuffer-Media
+u0_a169        978  1524   354   14154616 265476 0                   0 S MTViewCapture
+u0_a169        978  1527   354   14154616 265476 0                   0 S pool-5-thread-1
+u0_a169        978  1532   354   14154616 265476 0                   0 S LogBuffer-QSTil
+u0_a169        978  1566   354   14154616 265476 0                   0 S LogBuffer-Share
+u0_a169        978  1570   354   14154616 265476 0                   0 S LogBuffer-Mobil
+u0_a169        978  1571   354   14154616 265476 0                   0 S LogBuffer-Verbo
+u0_a169        978  1572   354   14154616 265476 0                   0 S LogBuffer-Mobil
+u0_a169        978  1574   354   14154616 265476 0                   0 S LogBuffer-WifiI
+u0_a169        978  1600   354   14154616 265476 0                   0 S LogBuffer-Carri
+u0_a169        978  1638   354   14154616 265476 0                   0 S LogBuffer-Keygu
+u0_a169        978  1640   354   14154616 265476 0                   0 S LogBuffer-Keygu
+u0_a169        978  1641   354   14154616 265476 0                   0 S LogBuffer-Keygu
+u0_a169        978  1694   354   14154616 265476 0                   0 S AsyncLayoutInfl
+u0_a169        978  1784   354   14154616 265476 0                   0 S ndroid.systemui
+u0_a169        978  1814   354   14154616 265476 0                   0 S ndroid.systemui
+u0_a169        978  1815   354   14154616 265476 0                   0 S ndroid.systemui
+u0_a169        978  1816   354   14154616 265476 0                   0 S ndroid.systemui
+u0_a169        978  1817   354   14154616 265476 0                   0 S RSMessageThread
+u0_a169        978  1876   354   14154616 265476 0                   0 S LogBuffer-QSLog
+u0_a169        978  1882   354   14154616 265476 0                   0 S LogBuffer-QSCon
+u0_a169        978  1907   354   14154616 265476 0                   0 S LogBuffer-Colla
+u0_a169        978  2004   354   14154616 265476 0                   0 S binder:978_7
+u0_a169        978  2027   354   14154616 265476 0                   0 S LogBuffer-QSFra
+u0_a169        978  2033   354   14154616 265476 0                   0 S binder:978_8
+u0_a169        978  2146   354   14154616 265476 0                   0 S LogBuffer-Unsee
+u0_a169        978  2301   354   14154616 265476 0                   0 S LogBuffer-Toast
+u0_a169        978  2362   354   14154616 265476 0                   0 S LogBuffer-Notif
+u0_a169        978  3624   354   14154616 265476 0                   0 S GrallocUploadTh
+u0_a169        978  3653   354   14154616 265476 0                   0 S pool-7-thread-1
+u0_a169        978  4315   354   14154616 265476 0                   0 S AudioPortEventH
+u0_a169        978  4357   354   14154616 265476 0                   0 S pool-3-thread-1
+u0_a169        978  4967   354   14154616 265476 0                   0 S binder:978_9
+u0_a169        978  5031   354   14154616 265476 0                   0 S binder:978_A
+u0_a169        978  5048   354   14154616 265476 0                   0 S binder:978_B
+u0_a169        978  5057   354   14154616 265476 0                   0 S binder:978_C
+u0_a169        978  5073   354   14154616 265476 0                   0 S binder:978_D
+u0_a169        978  5074   354   14154616 265476 0                   0 S binder:978_E
+u0_a169        978  5138   354   14154616 265476 0                   0 S binder:978_F
+u0_a169        978  5506   354   14154616 265476 0                   0 S binder:978_10
+u0_a169        978  7324   354   14154616 265476 0                   0 S HWC release
+u0_a169        978  7338   354   14154616 265476 0                   0 S GPU completion
+webview_zygote 1058 1058   354   14452196  91212 0                   0 S webview_zygote
+webview_zygote 1058 1064   354   14452196  91212 0                   0 S HeapTaskDaemon
+webview_zygote 1058 1065   354   14452196  91212 0                   0 S ReferenceQueueD
+webview_zygote 1058 1066   354   14452196  91212 0                   0 S FinalizerDaemon
+webview_zygote 1058 1067   354   14452196  91212 0                   0 S FinalizerWatchd
+gps           1070  1070     1   10880028   5712 0                   0 S binder:1070_2
+gps           1070  1073     1   10880028   5712 0                   0 S binder:1070_1
+gps           1070  1074     1   10880028   5712 0                   0 S binder:1070_3
+network_stack 1122  1122   354   13700428 118952 0                   0 S rkstack.process
+network_stack 1122  1130   354   13700428 118952 0                   0 S Signal Catcher
+network_stack 1122  1131   354   13700428 118952 0                   0 S perfetto_hprof_
+network_stack 1122  1132   354   13700428 118952 0                   0 S Jit thread pool
+network_stack 1122  1133   354   13700428 118952 0                   0 S HeapTaskDaemon
+network_stack 1122  1134   354   13700428 118952 0                   0 S ReferenceQueueD
+network_stack 1122  1135   354   13700428 118952 0                   0 S FinalizerDaemon
+network_stack 1122  1136   354   13700428 118952 0                   0 S FinalizerWatchd
+network_stack 1122  1137   354   13700428 118952 0                   0 S binder:1122_1
+network_stack 1122  1138   354   13700428 118952 0                   0 S binder:1122_2
+network_stack 1122  1143   354   13700428 118952 0                   0 S binder:1122_3
+network_stack 1122  1153   354   13700428 118952 0                   0 S Profile Saver
+network_stack 1122  1162   354   13700428 118952 0                   0 S NetworkStackNot
+network_stack 1122  1170   354   13700428 118952 0                   0 S droid.tethering
+network_stack 1122  1184   354   13700428 118952 0                   0 S WifiManagerThre
+network_stack 1122  1367   354   13700428 118952 0                   0 S binder:1122_4
+network_stack 1122  1369   354   13700428 118952 0                   0 S IpClient.wlan0
+network_stack 1122  1579   354   13700428 118952 0                   0 S pool-2-thread-1
+network_stack 1122  1920   354   13700428 118952 0                   0 S NetworkMonitor/
+network_stack 1122  1926   354   13700428 118952 0                   0 S Thread-2
+network_stack 1122  1951   354   13700428 118952 0                   0 S binder:1122_5
+network_stack 1122  2125   354   13700428 118952 0                   0 S Okio Watchdog
+network_stack 1122  3170   354   13700428 118952 0                   0 S NetworkMonitor/
+network_stack 1122  3231   354   13700428 118952 0                   0 S binder:1122_6
+network_stack 1122  5246   354   13700428 118952 0                   0 S AsyncTask #2
+network_stack 1122  6688   354   13700428 118952 0                   0 S binder:1122_7
+network_stack 1122  8414   354   13700428 118952 0                   0 S OkHttp Connecti
+bluetooth     1173  1173   354   13838180 126188 0                   0 S droid.bluetooth
+bluetooth     1173  1178   354   13838180 126188 0                   0 S Signal Catcher
+bluetooth     1173  1179   354   13838180 126188 0                   0 S perfetto_hprof_
+bluetooth     1173  1180   354   13838180 126188 0                   0 S Jit thread pool
+bluetooth     1173  1181   354   13838180 126188 0                   0 S HeapTaskDaemon
+bluetooth     1173  1182   354   13838180 126188 0                   0 S ReferenceQueueD
+bluetooth     1173  1183   354   13838180 126188 0                   0 S FinalizerDaemon
+bluetooth     1173  1185   354   13838180 126188 0                   0 S FinalizerWatchd
+bluetooth     1173  1186   354   13838180 126188 0                   0 S binder:1173_1
+bluetooth     1173  1187   354   13838180 126188 0                   0 S binder:1173_2
+bluetooth     1173  1188   354   13838180 126188 0                   0 S binder:1173_3
+bluetooth     1173  1194   354   13838180 126188 0                   0 S Profile Saver
+bluetooth     1173  1257   354   13838180 126188 0                   0 S ackgroundThread
+bluetooth     1173  1265   354   13838180 126188 0                   0 S AdapterState
+bluetooth     1173  1288   354   13838180 126188 0                   0 S android.bg
+bluetooth     1173  1293   354   13838180 126188 0                   0 S bt_stack_manage
+bluetooth     1173  1296   354   13838180 126188 0                   0 S bt_main_thread
+bluetooth     1173  1297   354   13838180 126188 0                   0 S POSIX timer 0
+bluetooth     1173  1298   354   13838180 126188 0                   0 S POSIX timer 1
+bluetooth     1173  1299   354   13838180 126188 0                   0 S alarm_default_c
+bluetooth     1173  1300   354   13838180 126188 0                   0 S alarm_dispatche
+bluetooth     1173  1302   354   13838180 126188 0                   0 S bt_stack_manage
+bluetooth     1173  1303   354   13838180 126188 0                   0 S bt_stack_manage
+bluetooth     1173  1348   354   13838180 126188 0                   0 S BT Service Call
+bluetooth     1173  1352   354   13838180 126188 0                   0 S Thread-4
+bluetooth     1173  1353   354   13838180 126188 0                   0 S Thread-5
+bluetooth     1173  1356   354   13838180 126188 0                   0 S BluetoothDataba
+bluetooth     1173  1363   354   13838180 126188 0                   0 S BluetoothActive
+bluetooth     1173  1368   354   13838180 126188 0                   0 S AudioPortEventH
+bluetooth     1173  1373   354   13838180 126188 0                   0 S AsyncTask #1
+bluetooth     1173  1437   354   13838180 126188 0                   0 S BondStateMachin
+bluetooth     1173  1444   354   13838180 126188 0                   0 S BluetoothAdvert
+bluetooth     1173  1446   354   13838180 126188 0                   0 S BluetoothScanMa
+bluetooth     1173  1448   354   13838180 126188 0                   0 S DistanceMeasure
+bluetooth     1173  1449   354   13838180 126188 0                   0 S queued-work-loo
+bluetooth     1173  1450   354   13838180 126188 0                   0 S bt_main_thread
+bluetooth     1173  1451   354   13838180 126188 0                   0 S btif_sock
+bluetooth     1173  1452   354   13838180 126188 0                   0 S bt_stack_manage
+bluetooth     1173  1460   354   13838180 126188 0                   0 S binder:1173_4
+bluetooth     1173  1465   354   13838180 126188 0                   0 S e.StateMachines
+bluetooth     1173  1482   354   13838180 126188 0                   0 S bt_a2dp_source_
+bluetooth     1173  1497   354   13838180 126188 0                   0 S e.StateMachines
+bluetooth     1173  1498   354   13838180 126188 0                   0 S e.StateMachines
+bluetooth     1173  1499   354   13838180 126188 0                   0 S BluetoothMapHan
+bluetooth     1173  1502   354   13838180 126188 0                   0 S Thread-6
+bluetooth     1173  1503   354   13838180 126188 0                   0 S Thread-7
+bluetooth     1173  1514   354   13838180 126188 0                   0 S PbapHandlerThre
+bluetooth     1173  1518   354   13838180 126188 0                   0 S Thread-9
+bluetooth     1173  1519   354   13838180 126188 0                   0 S Thread-10
+bluetooth     1173  1575   354   13838180 126188 0                   0 S Thread-11
+bluetooth     1173  1576   354   13838180 126188 0                   0 S Thread-12
+bluetooth     1173  1582   354   13838180 126188 0                   0 S binder:1173_5
+bluetooth     1173  2195   354   13838180 126188 0                   0 S binder:1173_6
+bluetooth     1173  4886   354   13838180 126188 0                   0 S binder:1173_7
+secure_element 1199 1199   354   13682680  97208 0                   0 S com.android.se
+secure_element 1199 1205   354   13682680  97208 0                   0 S Signal Catcher
+secure_element 1199 1206   354   13682680  97208 0                   0 S perfetto_hprof_
+secure_element 1199 1207   354   13682680  97208 0                   0 S Jit thread pool
+secure_element 1199 1208   354   13682680  97208 0                   0 S HeapTaskDaemon
+secure_element 1199 1209   354   13682680  97208 0                   0 S ReferenceQueueD
+secure_element 1199 1210   354   13682680  97208 0                   0 S FinalizerDaemon
+secure_element 1199 1211   354   13682680  97208 0                   0 S FinalizerWatchd
+secure_element 1199 1214   354   13682680  97208 0                   0 S binder:1199_1
+secure_element 1199 1215   354   13682680  97208 0                   0 S binder:1199_2
+secure_element 1199 1225   354   13682680  97208 0                   0 S binder:1199_3
+secure_element 1199 1235   354   13682680  97208 0                   0 S Profile Saver
+secure_element 1199 1249   354   13682680  97208 0                   0 S android.bg
+secure_element 1199 1291   354   13682680  97208 0                   0 S queued-work-loo
+radio         1223  1223   354   13731436 143596 0                   0 S m.android.phone
+radio         1223  1231   354   13731436 143596 0                   0 S Signal Catcher
+radio         1223  1233   354   13731436 143596 0                   0 S perfetto_hprof_
+radio         1223  1237   354   13731436 143596 0                   0 S Jit thread pool
+radio         1223  1239   354   13731436 143596 0                   0 S HeapTaskDaemon
+radio         1223  1240   354   13731436 143596 0                   0 S ReferenceQueueD
+radio         1223  1241   354   13731436 143596 0                   0 S FinalizerDaemon
+radio         1223  1248   354   13731436 143596 0                   0 S FinalizerWatchd
+radio         1223  1259   354   13731436 143596 0                   0 S binder:1223_1
+radio         1223  1260   354   13731436 143596 0                   0 S binder:1223_2
+radio         1223  1345   354   13731436 143596 0                   0 S Profile Saver
+radio         1223  1394   354   13731436 143596 0                   0 S queued-work-loo
+radio         1223  1397   354   13731436 143596 0                   0 S PersistAtomsThr
+radio         1223  1398   354   13731436 143596 0                   0 S DeviceStateHelp
+radio         1223  1400   354   13731436 143596 0                   0 S binder:1223_3
+radio         1223  1402   354   13731436 143596 0                   0 S RHC
+radio         1223  1404   354   13731436 143596 0                   0 S binder:1223_4
+radio         1223  1405   354   13731436 143596 0                   0 S binder:1223_5
+radio         1223  1413   354   13731436 143596 0                   0 S SMSVC
+radio         1223  1414   354   13731436 143596 0                   0 S SMSVC
+radio         1223  1435   354   13731436 143596 0                   0 S CellBroadcastCo
+radio         1223  1479   354   13731436 143596 0                   0 S ConnectivityThr
+radio         1223  1513   354   13731436 143596 0                   0 S pool-2-thread-1
+radio         1223  1517   354   13731436 143596 0                   0 S ImsResolver
+radio         1223  1522   354   13731436 143596 0                   0 S RcsProvisioning
+radio         1223  1525   354   13731436 143596 0                   0 S SatelliteContro
+radio         1223  1535   354   13731436 143596 0                   0 S ImsStateCallbac
+radio         1223  1541   354   13731436 143596 0                   0 S ImsProvisioning
+radio         1223  1545   354   13731436 143596 0                   0 S android.bg
+radio         1223  1562   354   13731436 143596 0                   0 S binder:1223_6
+radio         1223  1565   354   13731436 143596 0                   0 S binder:1223_7
+radio         1223  1583   354   13731436 143596 0                   0 S binder:1223_8
+radio         1223  1589   354   13731436 143596 0                   0 S DataService
+radio         1223  1654   354   13731436 143596 0                   0 S binder:1223_9
+radio         1223  1670   354   13731436 143596 0                   0 S binder:1223_A
+radio         1223  1789   354   13731436 143596 0                   0 S CatServiceThrea
+radio         1223  1790   354   13731436 143596 0                   0 S RilMessageDecod
+radio         1223  1791   354   13731436 143596 0                   0 S Cat Icon Loader
+radio         1223  1875   354   13731436 143596 0                   0 S NetworkService
+radio         1223  2268   354   13731436 143596 0                   0 S Stk App Service
+radio         1223  2346   354   13731436 143596 0                   0 S binder:1223_B
+radio         1223  2917   354   13731436 143596 0                   0 S Thread-3
+radio         1223  2926   354   13731436 143596 0                   0 S ONSNetworkScanC
+radio         1223  2927   354   13731436 143596 0                   0 S ONSProfileSelec
+u0_a168       1267  1267   354   13801100 178876 0                   0 S s.nexuslauncher
+u0_a168       1267  1274   354   13801100 178876 0                   0 S Signal Catcher
+u0_a168       1267  1275   354   13801100 178876 0                   0 S perfetto_hprof_
+u0_a168       1267  1276   354   13801100 178876 0                   0 S Jit thread pool
+u0_a168       1267  1277   354   13801100 178876 0                   0 S HeapTaskDaemon
+u0_a168       1267  1278   354   13801100 178876 0                   0 S ReferenceQueueD
+u0_a168       1267  1279   354   13801100 178876 0                   0 S FinalizerDaemon
+u0_a168       1267  1280   354   13801100 178876 0                   0 S FinalizerWatchd
+u0_a168       1267  1281   354   13801100 178876 0                   0 S binder:1267_1
+u0_a168       1267  1282   354   13801100 178876 0                   0 S binder:1267_2
+u0_a168       1267  1289   354   13801100 178876 0                   0 S binder:1267_3
+u0_a168       1267  1341   354   13801100 178876 0                   0 S Profile Saver
+u0_a168       1267  1364   354   13801100 178876 0                   0 S UiThreadHelper
+u0_a168       1267  1365   354   13801100 178876 0                   0 S launcher-loader
+u0_a168       1267  1826   354   13801100 178876 0                   0 S binder:1267_4
+u0_a168       1267  1837   354   13801100 178876 0                   0 S InteractionJank
+u0_a168       1267  1950   354   13801100 178876 0                   0 S file-logger
+u0_a168       1267  1986   354   13801100 178876 0                   0 S RenderThread
+u0_a168       1267  2005   354   13801100 178876 0                   0 S binder:1267_5
+u0_a168       1267  2011   354   13801100 178876 0                   0 S pool-2-thread-1
+u0_a168       1267  2086   354   13801100 178876 0                   0 S queued-work-loo
+u0_a168       1267  2163   354   13801100 178876 0                   0 S equicksearchbox
+u0_a168       1267  2165   354   13801100 178876 0                   0 S pool-2-thread-2
+u0_a168       1267  2178   354   13801100 178876 0                   0 S binder:1267_6
+u0_a168       1267  2242   354   13801100 178876 0                   0 S android.bg
+u0_a168       1267  2256   354   13801100 178876 0                   0 S SAViewCapture
+u0_a168       1267  2265   354   13801100 178876 0                   0 S GrallocUploadTh
+u0_a168       1267  2558   354   13801100 178876 0                   0 S llpaper.recents
+u0_a168       1267  2559   354   13801100 178876 0                   0 S SurfaceSyncGrou
+u0_a168       1267  2566   354   13801100 178876 0                   0 S hwuiTask0
+u0_a168       1267  2567   354   13801100 178876 0                   0 S hwuiTask1
+u0_a168       1267  2595   354   13801100 178876 0                   0 S WellbeingHandle
+u0_a168       1267  2596   354   13801100 178876 0                   0 S binder:1267_3
+u0_a168       1267  3394   354   13801100 178876 0                   0 S gle.android.gms
+u0_a168       1267  3432   354   13801100 178876 0                   0 S pool-2-thread-3
+u0_a168       1267  3433   354   13801100 178876 0                   0 S pool-2-thread-4
+u0_a168       1267  3479   354   13801100 178876 0                   0 S binder:1267_7
+u0_a168       1267  5030   354   13801100 178876 0                   0 S binder:1267_8
+u0_a168       1267  5075   354   13801100 178876 0                   0 S TaskThumbnailIc
+u0_a168       1267  5482   354   13801100 178876 0                   0 S binder:1267_9
+u0_a168       1267  7322   354   13801100 178876 0                   0 S GPU completion
+u0_a168       1267  7323   354   13801100 178876 0                   0 S HWC release
+system        1295  1295     1   10842820   5544 0                   0 S binder:1295_2
+system        1295  1305     1   10842820   5544 0                   0 S binder:1295_1
+system        1295  1307     1   10842820   5544 0                   0 S binder:1295_1
+u0_a171       1316  1316   354   13682640  96092 0                   0 S id.ext.services
+u0_a171       1316  1321   354   13682640  96092 0                   0 S Signal Catcher
+u0_a171       1316  1322   354   13682640  96092 0                   0 S perfetto_hprof_
+u0_a171       1316  1323   354   13682640  96092 0                   0 S Jit thread pool
+u0_a171       1316  1324   354   13682640  96092 0                   0 S HeapTaskDaemon
+u0_a171       1316  1325   354   13682640  96092 0                   0 S ReferenceQueueD
+u0_a171       1316  1326   354   13682640  96092 0                   0 S FinalizerDaemon
+u0_a171       1316  1328   354   13682640  96092 0                   0 S FinalizerWatchd
+u0_a171       1316  1330   354   13682640  96092 0                   0 S binder:1316_1
+u0_a171       1316  1331   354   13682640  96092 0                   0 S binder:1316_2
+u0_a171       1316  1342   354   13682640  96092 0                   0 S binder:1316_3
+u0_a171       1316  1351   354   13682640  96092 0                   0 S Profile Saver
+u0_a171       1316  1441   354   13682640  96092 0                   0 S queued-work-loo
+u0_a171       1316  5285   354   13682640  96092 0                   0 S binder:1316_4
+u0_a171       1316  5289   354   13682640  96092 0                   0 S binder:1316_5
+u0_a147       1543  1543   354   13836576 204128 0                   0 S putmethod.latin
+u0_a147       1543  1552   354   13836576 204128 0                   0 S Signal Catcher
+u0_a147       1543  1553   354   13836576 204128 0                   0 S perfetto_hprof_
+u0_a147       1543  1554   354   13836576 204128 0                   0 S Jit thread pool
+u0_a147       1543  1555   354   13836576 204128 0                   0 S HeapTaskDaemon
+u0_a147       1543  1556   354   13836576 204128 0                   0 S ReferenceQueueD
+u0_a147       1543  1557   354   13836576 204128 0                   0 S FinalizerDaemon
+u0_a147       1543  1558   354   13836576 204128 0                   0 S FinalizerWatchd
+u0_a147       1543  1559   354   13836576 204128 0                   0 S binder:1543_1
+u0_a147       1543  1560   354   13836576 204128 0                   0 S binder:1543_2
+u0_a147       1543  1568   354   13836576 204128 0                   0 S binder:1543_3
+u0_a147       1543  1581   354   13836576 204128 0                   0 S Profile Saver
+u0_a147       1543  1591   354   13836576 204128 0                   0 S queued-work-loo
+u0_a147       1543  1593   354   13836576 204128 0                   0 S ImeScheduler-0
+u0_a147       1543  1648   354   13836576 204128 0                   0 S ExeSeq-P10-1
+u0_a147       1543  1692   354   13836576 204128 0                   0 S ExeSeq-P10-1
+u0_a147       1543  1820   354   13836576 204128 0                   0 S RenderThread
+u0_a147       1543  1827   354   13836576 204128 0                   0 S binder:1543_4
+u0_a147       1543  2180   354   13836576 204128 0                   0 S binder:1543_5
+u0_a147       1543  2364   354   13836576 204128 0                   0 S sp-control-1
+u0_a147       1543  2368   354   13836576 204128 0                   0 S DFacilitator-1
+u0_a147       1543  2374   354   13836576 204128 0                   0 S GoogleApiHandle
+u0_a147       1543  2375   354   13836576 204128 0                   0 S ExeSeq-P11-1
+u0_a147       1543  2446   354   13836576 204128 0                   0 S Primes-1
+u0_a147       1543  2448   354   13836576 204128 0                   0 S Primes-nativecr
+u0_a147       1543  2661   354   13836576 204128 0                   0 S DecoderWrapper-
+u0_a147       1543  2738   354   13836576 204128 0                   0 S SplitInstallSer
+u0_a147       1543  2811   354   13836576 204128 0                   0 S GmsDynamite
+u0_a147       1543  2812   354   13836576 204128 0                   0 S Primes-2
+u0_a147       1543  2820   354   13836576 204128 0                   0 S ProcessStablePh
+u0_a147       1543  2878   354   13836576 204128 0                   0 S CronetInit
+u0_a147       1543  2881   354   13836576 204128 0                   0 S ThreadPoolServi
+u0_a147       1543  2882   354   13836576 204128 0                   0 S ThreadPoolForeg
+u0_a147       1543  2884   354   13836576 204128 0                   0 S ChromiumNet
+u0_a147       1543  2948   354   13836576 204128 0                   0 S binder:1543_6
+u0_a147       1543  2958   354   13836576 204128 0                   0 S ThreadPoolForeg
+u0_a147       1543  2959   354   13836576 204128 0                   0 S ThreadPoolForeg
+u0_a147       1543  2982   354   13836576 204128 0                   0 S Network File Th
+u0_a147       1543  5123   354   13836576 204128 0                   0 S binder:1543_7
+u0_a120       1599  1599   354   13776860 127220 0                   0 S .apps.wellbeing
+u0_a120       1599  1610   354   13776860 127220 0                   0 S Signal Catcher
+u0_a120       1599  1611   354   13776860 127220 0                   0 S perfetto_hprof_
+u0_a120       1599  1612   354   13776860 127220 0                   0 S Jit thread pool
+u0_a120       1599  1613   354   13776860 127220 0                   0 S HeapTaskDaemon
+u0_a120       1599  1614   354   13776860 127220 0                   0 S ReferenceQueueD
+u0_a120       1599  1615   354   13776860 127220 0                   0 S FinalizerDaemon
+u0_a120       1599  1616   354   13776860 127220 0                   0 S FinalizerWatchd
+u0_a120       1599  1618   354   13776860 127220 0                   0 S binder:1599_1
+u0_a120       1599  1619   354   13776860 127220 0                   0 S binder:1599_2
+u0_a120       1599  1623   354   13776860 127220 0                   0 S binder:1599_3
+u0_a120       1599  1677   354   13776860 127220 0                   0 S Profile Saver
+u0_a120       1599  1704   354   13776860 127220 0                   0 S Blocking Thread
+u0_a120       1599  1709   354   13776860 127220 0                   0 S Scheduler Threa
+u0_a120       1599  1710   354   13776860 127220 0                   0 S BG Thread #0
+u0_a120       1599  1712   354   13776860 127220 0                   0 S GoogleApiHandle
+u0_a120       1599  1718   354   13776860 127220 0                   0 S BG Thread #1
+u0_a120       1599  1726   354   13776860 127220 0                   0 S BG Thread #2
+u0_a120       1599  1727   354   13776860 127220 0                   0 S BG Thread #3
+u0_a120       1599  1803   354   13776860 127220 0                   0 S Lite Thread #0
+u0_a120       1599  1818   354   13776860 127220 0                   0 S Lite Thread #1
+u0_a120       1599  2147   354   13776860 127220 0                   0 S queued-work-loo
+u0_a120       1599  2637   354   13776860 127220 0                   0 S binder:1599_4
+u0_a120       1599  2814   354   13776860 127220 0                   0 S GmsDynamite
+u0_a120       1599  2821   354   13776860 127220 0                   0 S Lite Thread #0
+u0_a120       1599  2956   354   13776860 127220 0                   0 S binder:1599_5
+u0_a120       1599  3905   354   13776860 127220 0                   0 S android.bg
+u0_a120       1599  4864   354   13776860 127220 0                   0 S binder:1599_6
+u0_a120       1599  6215   354   13776860 127220 0                   0 S binder:1599_7
+u0_a120       1599  6869   354   13776860 127220 0                   0 S binder:1599_8
+u0_a120       1599  8003   354   13776860 127220 0                   0 S binder:1599_9
+u0_a120       1599  8238   354   13776860 127220 0                   0 S binder:1599_A
+u0_a120       1599  8634   354   13776860 127220 0                   0 S binder:1599_B
+u0_a191       1673  1673   354   13814740 131560 0                   0 S rs.media.module
+u0_a191       1673  1682   354   13814740 131560 0                   0 S Signal Catcher
+u0_a191       1673  1684   354   13814740 131560 0                   0 S perfetto_hprof_
+u0_a191       1673  1685   354   13814740 131560 0                   0 S Jit thread pool
+u0_a191       1673  1686   354   13814740 131560 0                   0 S HeapTaskDaemon
+u0_a191       1673  1687   354   13814740 131560 0                   0 S ReferenceQueueD
+u0_a191       1673  1688   354   13814740 131560 0                   0 S FinalizerDaemon
+u0_a191       1673  1689   354   13814740 131560 0                   0 S FinalizerWatchd
+u0_a191       1673  1690   354   13814740 131560 0                   0 S binder:1673_1
+u0_a191       1673  1691   354   13814740 131560 0                   0 S binder:1673_2
+u0_a191       1673  1693   354   13814740 131560 0                   0 S binder:1673_3
+u0_a191       1673  1696   354   13814740 131560 0                   0 S Profile Saver
+u0_a191       1673  1702   354   13814740 131560 0                   0 S ent.InfoHandler
+u0_a191       1673  1703   354   13814740 131560 0                   0 S nt.EventHandler
+u0_a191       1673  1732   354   13814740 131560 0                   0 S ackgroundThread
+u0_a191       1673  1747   354   13814740 131560 0                   0 S queued-work-loo
+u0_a191       1673  1759   354   13814740 131560 0                   0 S CCodecWatchdog
+u0_a191       1673  1765   354   13814740 131560 0                   0 S CodecLooper
+u0_a191       1673  1766   354   13814740 131560 0                   0 S CodecLooper
+u0_a191       1673  1767   354   13814740 131560 0                   0 S HwBinder:1673_1
+u0_a191       1673  1778   354   13814740 131560 0                   0 S fg
+u0_a191       1673  1788   354   13814740 131560 0                   0 S android.bg
+u0_a191       1673  1798   354   13814740 131560 0                   0 S emulated;0
+u0_a191       1673  1799   354   13814740 131560 0                   0 S emulated;0
+u0_a191       1673  1800   354   13814740 131560 0                   0 S Thread-8
+u0_a191       1673  1801   354   13814740 131560 0                   0 S Thread-7
+u0_a191       1673  1884   354   13814740 131560 0                   0 S public:253,80
+u0_a191       1673  1885   354   13814740 131560 0                   0 S public:253,80
+u0_a191       1673  1886   354   13814740 131560 0                   0 S Thread-4
+u0_a191       1673  1887   354   13814740 131560 0                   0 S Thread-5
+u0_a191       1673  1927   354   13814740 131560 0                   0 S binder:1673_4
+u0_a191       1673  1946   354   13814740 131560 0                   0 S AsyncTask #1
+u0_a191       1673  2688   354   13814740 131560 0                   0 S Thread-6
+u0_a191       1673  4769   354   13814740 131560 0                   0 S Thread-9
+u0_a191       1673  7493   354   13814740 131560 0                   0 S Thread-10
+u0_a127       1708  1708   354   14042892 200900 0                   0 S ogle.android.as
+u0_a127       1708  1717   354   14042892 200900 0                   0 S Signal Catcher
+u0_a127       1708  1719   354   14042892 200900 0                   0 S perfetto_hprof_
+u0_a127       1708  1720   354   14042892 200900 0                   0 S Jit thread pool
+u0_a127       1708  1721   354   14042892 200900 0                   0 S HeapTaskDaemon
+u0_a127       1708  1722   354   14042892 200900 0                   0 S ReferenceQueueD
+u0_a127       1708  1723   354   14042892 200900 0                   0 S FinalizerDaemon
+u0_a127       1708  1724   354   14042892 200900 0                   0 S FinalizerWatchd
+u0_a127       1708  1725   354   14042892 200900 0                   0 S binder:1708_1
+u0_a127       1708  1728   354   14042892 200900 0                   0 S binder:1708_2
+u0_a127       1708  1748   354   14042892 200900 0                   0 S binder:1708_3
+u0_a127       1708  1917   354   14042892 200900 0                   0 S Profile Saver
+u0_a127       1708  1929   354   14042892 200900 0                   0 S BG Thread #0
+u0_a127       1708  1930   354   14042892 200900 0                   0 S android.bg
+u0_a127       1708  1940   354   14042892 200900 0                   0 S aiai-speech-rs-
+u0_a127       1708  1945   354   14042892 200900 0                   0 S aiai-app-predic
+u0_a127       1708  1947   354   14042892 200900 0                   0 S arch_disk_io_0
+u0_a127       1708  1953   354   14042892 200900 0                   0 S WM.task-1
+u0_a127       1708  1956   354   14042892 200900 0                   0 S arch_disk_io_1
+u0_a127       1708  1961   354   14042892 200900 0                   0 S arch_disk_io_2
+u0_a127       1708  1962   354   14042892 200900 0                   0 S arch_disk_io_3
+u0_a127       1708  1994   354   14042892 200900 0                   0 S aiai-normal-sha
+u0_a127       1708  1998   354   14042892 200900 0                   0 S Background #0
+u0_a127       1708  1999   354   14042892 200900 0                   0 S aiai-min-shared
+u0_a127       1708  2006   354   14042892 200900 0                   0 S aiai-brella-0
+u0_a127       1708  2030   354   14042892 200900 0                   0 S DefaultDispatch
+u0_a127       1708  2031   354   14042892 200900 0                   0 S DefaultDispatch
+u0_a127       1708  2032   354   14042892 200900 0                   0 S grpc-timer-0
+u0_a127       1708  2069   354   14042892 200900 0                   0 S aiai-sp-0
+u0_a127       1708  2070   354   14042892 200900 0                   0 S superpacks-cont
+u0_a127       1708  2110   354   14042892 200900 0                   0 S CameraManagerGl
+u0_a127       1708  2124   354   14042892 200900 0                   0 S aiai-tc-0
+u0_a127       1708  2127   354   14042892 200900 0                   0 S aiai-captions-l
+u0_a127       1708  2167   354   14042892 200900 0                   0 S binder:1708_4
+u0_a127       1708  2168   354   14042892 200900 0                   0 S WM.task-2
+u0_a127       1708  2212   354   14042892 200900 0                   0 S aiai-speech-rs-
+u0_a127       1708  2217   354   14042892 200900 0                   0 S WM.task-3
+u0_a127       1708  2220   354   14042892 200900 0                   0 S binder:1708_5
+u0_a127       1708  2231   354   14042892 200900 0                   0 S aiai-pecan-0
+u0_a127       1708  2234   354   14042892 200900 0                   0 S aiai-nls-0
+u0_a127       1708  2247   354   14042892 200900 0                   0 S aiai-vc-0
+u0_a127       1708  2253   354   14042892 200900 0                   0 S aiai-cc-datasha
+u0_a127       1708  2262   354   14042892 200900 0                   0 S aiai-chronicle-
+u0_a127       1708  2267   354   14042892 200900 0                   0 S aiai-autofill-0
+u0_a127       1708  2414   354   14042892 200900 0                   0 S Background #1
+u0_a127       1708  2416   354   14042892 200900 0                   0 S aiai-geller-0
+u0_a127       1708  2418   354   14042892 200900 0                   0 S Background #2
+u0_a127       1708  2421   354   14042892 200900 0                   0 S aiai-overview-0
+u0_a127       1708  2453   354   14042892 200900 0                   0 S aiai-notificati
+u0_a127       1708  2508   354   14042892 200900 0                   0 S aiai-captions-r
+u0_a127       1708  2511   354   14042892 200900 0                   0 S aiai-fedass-0
+u0_a127       1708  2529   354   14042892 200900 0                   0 S aiai-translate-
+u0_a127       1708  2819   354   14042892 200900 0                   0 S AsyncTask #1
+u0_a127       1708  2831   354   14042892 200900 0                   0 S greco
+u0_a127       1708  2840   354   14042892 200900 0                   0 S greco
+u0_a127       1708  2874   354   14042892 200900 0                   0 S binder:1708_8
+u0_a127       1708  2880   354   14042892 200900 0                   0 S queued-work-loo
+u0_a127       1708  2963   354   14042892 200900 0                   0 S vkp-mediapipe-0
+u0_a127       1708  2964   354   14042892 200900 0                   0 S vkp-mediapipe-1
+u0_a127       1708  2965   354   14042892 200900 0                   0 S ocr_det_0
+u0_a127       1708  2966   354   14042892 200900 0                   0 S ocr_det_0
+u0_a127       1708  2967   354   14042892 200900 0                   0 S ocr_det_0
+u0_a127       1708  2968   354   14042892 200900 0                   0 S ocr_segm
+u0_a127       1708  2969   354   14042892 200900 0                   0 S ocr_segm
+u0_a127       1708  2970   354   14042892 200900 0                   0 S ocr_segm
+u0_a127       1708  2971   354   14042892 200900 0                   0 S ocr_segm
+u0_a127       1708  2972   354   14042892 200900 0                   0 S ocr_segm
+u0_a127       1708  2974   354   14042892 200900 0                   0 S ocr_segm
+u0_a127       1708  2979   354   14042892 200900 0                   0 S binder:1708_9
+u0_a127       1708  2980   354   14042892 200900 0                   0 S binder:1708_A
+u0_a127       1708  3071   354   14042892 200900 0                   0 S aiai-tulip-tts-
+u0_a127       1708  3691   354   14042892 200900 0                   0 S WifiManagerThre
+u0_a127       1708  5260   354   14042892 200900 0                   0 S aiai-ambientcon
+u0_a127       1708  5261   354   14042892 200900 0                   0 S pool-4-thread-1
+u0_a173       1729  1729   354   13723108 120060 0                   0 S ssioncontroller
+u0_a173       1729  1742   354   13723108 120060 0                   0 S Signal Catcher
+u0_a173       1729  1743   354   13723108 120060 0                   0 S perfetto_hprof_
+u0_a173       1729  1744   354   13723108 120060 0                   0 S Jit thread pool
+u0_a173       1729  1745   354   13723108 120060 0                   0 S HeapTaskDaemon
+u0_a173       1729  1746   354   13723108 120060 0                   0 S ReferenceQueueD
+u0_a173       1729  1752   354   13723108 120060 0                   0 S FinalizerDaemon
+u0_a173       1729  1753   354   13723108 120060 0                   0 S FinalizerWatchd
+u0_a173       1729  1775   354   13723108 120060 0                   0 S binder:1729_1
+u0_a173       1729  1786   354   13723108 120060 0                   0 S binder:1729_2
+u0_a173       1729  1822   354   13723108 120060 0                   0 S binder:1729_3
+u0_a173       1729  1925   354   13723108 120060 0                   0 S Profile Saver
+u0_a173       1729  1957   354   13723108 120060 0                   0 S DefaultDispatch
+u0_a173       1729  1958   354   13723108 120060 0                   0 S DefaultDispatch
+u0_a173       1729  1959   354   13723108 120060 0                   0 S DefaultDispatch
+u0_a173       1729  1963   354   13723108 120060 0                   0 S queued-work-loo
+u0_a173       1729  2560   354   13723108 120060 0                   0 S pool-2-thread-1
+u0_a173       1729  2564   354   13723108 120060 0                   0 S pool-2-thread-2
+u0_a173       1729  2692   354   13723108 120060 0                   0 S pool-2-thread-3
+u0_a173       1729  2693   354   13723108 120060 0                   0 S pool-2-thread-4
+u0_a173       1729  2712   354   13723108 120060 0                   0 S pool-2-thread-5
+u0_a173       1729  2713   354   13723108 120060 0                   0 S pool-2-thread-6
+u0_a173       1729  2714   354   13723108 120060 0                   0 S pool-2-thread-7
+u0_a173       1729  2715   354   13723108 120060 0                   0 S pool-2-thread-8
+u0_a173       1729  3218   354   13723108 120060 0                   0 S binder:1729_4
+u0_a173       1729  4097   354   13723108 120060 0                   0 S DefaultDispatch
+u0_a173       1729  4852   354   13723108 120060 0                   0 S binder:1729_5
+u0_a173       1729  6216   354   13723108 120060 0                   0 S binder:1729_6
+u0_a173       1729  6833   354   13723108 120060 0                   0 S binder:1729_7
+u0_a173       1729  6834   354   13723108 120060 0                   0 S AsyncTask #1
+u0_a173       1729  8004   354   13723108 120060 0                   0 S binder:1729_8
+u0_a173       1729  8239   354   13723108 120060 0                   0 S binder:1729_9
+u0_a173       1729  8635   354   13723108 120060 0                   0 S binder:1729_A
+u0_a173       1729  8636   354   13723108 120060 0                   0 S binder:1729_B
+u0_a173       1729  8637   354   13723108 120060 0                   0 S binder:1729_C
+u0_a173       1729  8639   354   13723108 120060 0                   0 S binder:1729_D
+u0_a132       1755  1755   354   14711668 209800 0                   0 S hbox:interactor
+u0_a132       1755  1783   354   14711668 209800 0                   0 S Signal Catcher
+u0_a132       1755  1785   354   14711668 209800 0                   0 S perfetto_hprof_
+u0_a132       1755  1787   354   14711668 209800 0                   0 S Jit thread pool
+u0_a132       1755  1792   354   14711668 209800 0                   0 S HeapTaskDaemon
+u0_a132       1755  1793   354   14711668 209800 0                   0 S ReferenceQueueD
+u0_a132       1755  1794   354   14711668 209800 0                   0 S FinalizerDaemon
+u0_a132       1755  1795   354   14711668 209800 0                   0 S FinalizerWatchd
+u0_a132       1755  1796   354   14711668 209800 0                   0 S binder:1755_1
+u0_a132       1755  1804   354   14711668 209800 0                   0 S binder:1755_2
+u0_a132       1755  1811   354   14711668 209800 0                   0 S binder:1755_3
+u0_a132       1755  1879   354   14711668 209800 0                   0 S Profile Saver
+u0_a132       1755  1922   354   14711668 209800 0                   0 S Blocking Thread
+u0_a132       1755  1924   354   14711668 209800 0                   0 S GoogleApiHandle
+u0_a132       1755  1993   354   14711668 209800 0                   0 S Lite Thread #0
+u0_a132       1755  1997   354   14711668 209800 0                   0 S Primes-1
+u0_a132       1755  2000   354   14711668 209800 0                   0 S Primes-nativecr
+u0_a132       1755  2001   354   14711668 209800 0                   0 S Primes-2
+u0_a132       1755  2003   354   14711668 209800 0                   0 S Scheduler Threa
+u0_a132       1755  2062   354   14711668 209800 0                   0 S BG Thread #0
+u0_a132       1755  2065   354   14711668 209800 0                   0 S BG Thread #1
+u0_a132       1755  2227   354   14711668 209800 0                   0 S Lite Thread #0
+u0_a132       1755  2230   354   14711668 209800 0                   0 S Lite Thread #1
+u0_a132       1755  2260   354   14711668 209800 0                   0 S BG Thread #2
+u0_a132       1755  2261   354   14711668 209800 0                   0 S BG Thread #3
+u0_a132       1755  2369   354   14711668 209800 0                   0 S android.bg
+u0_a132       1755  2947   354   14711668 209800 0                   0 S binder:1755_4
+u0_a132       1755  3256   354   14711668 209800 0                   0 S binder:1755_5
+u0_a132       1755  3797   354   14711668 209800 0                   0 S binder:1755_6
+u0_a132       1755  7412   354   14711668 209800 0                   0 S binder:1755_7
+u0_a132       1755  8443   354   14711668 209800 0                   0 S Blocking Thread
+u0_a132       1755  8444   354   14711668 209800 0                   0 S Blocking Thread
+u0_a132       1755  8500   354   14711668 209800 0                   0 S binder:1755_8
+u0_a132       1755  8519   354   14711668 209800 0                   0 S Blocking Thread
+system        1845  1845   354   13682356  97176 0                   0 S or.multidisplay
+system        1845  1850   354   13682356  97176 0                   0 S Signal Catcher
+system        1845  1851   354   13682356  97176 0                   0 S perfetto_hprof_
+system        1845  1852   354   13682356  97176 0                   0 S Jit thread pool
+system        1845  1853   354   13682356  97176 0                   0 S HeapTaskDaemon
+system        1845  1854   354   13682356  97176 0                   0 S ReferenceQueueD
+system        1845  1860   354   13682356  97176 0                   0 S FinalizerDaemon
+system        1845  1861   354   13682356  97176 0                   0 S FinalizerWatchd
+system        1845  1866   354   13682356  97176 0                   0 S binder:1845_1
+system        1845  1867   354   13682356  97176 0                   0 S binder:1845_2
+system        1845  1868   354   13682356  97176 0                   0 S binder:1845_3
+system        1845  1869   354   13682356  97176 0                   0 S Profile Saver
+system        1845  2048   354   13682356  97176 0                   0 S binder:1845_4
+system        1845  2052   354   13682356  97176 0                   0 S MultiDisplaySer
+system        1845  2054   354   13682356  97176 0                   0 S queued-work-loo
+u0_a132       2034  2034   354   31727128 405036 0                   0 S earchbox:search
+u0_a132       2034  2041   354   31727128 405036 0                   0 S Signal Catcher
+u0_a132       2034  2042   354   31727128 405036 0                   0 S perfetto_hprof_
+u0_a132       2034  2043   354   31727128 405036 0                   0 S Jit thread pool
+u0_a132       2034  2044   354   31727128 405036 0                   0 S HeapTaskDaemon
+u0_a132       2034  2045   354   31727128 405036 0                   0 S ReferenceQueueD
+u0_a132       2034  2046   354   31727128 405036 0                   0 S FinalizerDaemon
+u0_a132       2034  2047   354   31727128 405036 0                   0 S FinalizerWatchd
+u0_a132       2034  2049   354   31727128 405036 0                   0 S binder:2034_1
+u0_a132       2034  2055   354   31727128 405036 0                   0 S binder:2034_2
+u0_a132       2034  2072   354   31727128 405036 0                   0 S binder:2034_3
+u0_a132       2034  2097   354   31727128 405036 0                   0 S Profile Saver
+u0_a132       2034  2254   354   31727128 405036 0                   0 S Blocking Thread
+u0_a132       2034  2255   354   31727128 405036 0                   0 S GoogleApiHandle
+u0_a132       2034  2275   354   31727128 405036 0                   0 S Lite Thread #0
+u0_a132       2034  2277   354   31727128 405036 0                   0 S Primes-1
+u0_a132       2034  2282   354   31727128 405036 0                   0 S Primes-nativecr
+u0_a132       2034  2285   354   31727128 405036 0                   0 S Primes-2
+u0_a132       2034  2286   354   31727128 405036 0                   0 S BG Thread #0
+u0_a132       2034  2289   354   31727128 405036 0                   0 S Scheduler Threa
+u0_a132       2034  2308   354   31727128 405036 0                   0 S BG Thread #1
+u0_a132       2034  2310   354   31727128 405036 0                   0 S SharedPreferenc
+u0_a132       2034  2311   354   31727128 405036 0                   0 S BG Thread #2
+u0_a132       2034  2312   354   31727128 405036 0                   0 S BG Thread #3
+u0_a132       2034  2315   354   31727128 405036 0                   0 S Lite Thread #0
+u0_a132       2034  2316   354   31727128 405036 0                   0 S SharedPreferenc
+u0_a132       2034  2318   354   31727128 405036 0                   0 S Lite Thread #1
+u0_a132       2034  2376   354   31727128 405036 0                   0 S SharedPreferenc
+u0_a132       2034  2412   354   31727128 405036 0                   0 S binder:2034_4
+u0_a132       2034  2413   354   31727128 405036 0                   0 S binder:2034_5
+u0_a132       2034  2543   354   31727128 405036 0                   0 S android.bg
+u0_a132       2034  2663   354   31727128 405036 0                   0 S WifiManagerThre
+u0_a132       2034  2674   354   31727128 405036 0                   0 S ConnectivityThr
+u0_a132       2034  2805   354   31727128 405036 0                   0 S GmsDynamite
+u0_a132       2034  2868   354   31727128 405036 0                   0 S ExoPlayer:Frame
+u0_a132       2034  2891   354   31727128 405036 0                   0 S ExoPlayer:Playb
+u0_a132       2034  3051   354   31727128 405036 0                   0 S RenderThread
+u0_a132       2034  3064   354   31727128 405036 0                   0 S queued-work-loo
+u0_a132       2034  3067   354   31727128 405036 0                   0 S binder:2034_6
+u0_a132       2034  3074   354   31727128 405036 0                   0 S SurfaceSyncGrou
+u0_a132       2034  3073   354   31727128 405036 0                   0 S glide-active-re
+u0_a132       2034  3084   354   31727128 405036 0                   0 S ProtoDataStore-
+u0_a132       2034  3111   354   31727128 405036 0                   0 S hwuiTask0
+u0_a132       2034  3112   354   31727128 405036 0                   0 S hwuiTask1
+u0_a132       2034  3216   354   31727128 405036 0                   0 S EventBus0
+u0_a132       2034  3228   354   31727128 405036 0                   0 S TimerThread0
+u0_a132       2034  3260   354   31727128 405036 0                   0 S binder:2034_3
+u0_a132       2034  3282   354   31727128 405036 0                   0 S SharedPreferenc
+u0_a132       2034  3340   354   31727128 405036 0                   0 S CronetInit
+u0_a132       2034  3345   354   31727128 405036 0                   0 S ThreadPoolServi
+u0_a132       2034  3347   354   31727128 405036 0                   0 S ChromiumNet
+u0_a132       2034  3366   354   31727128 405036 0                   0 S glide-disk-cach
+u0_a132       2034  3383   354   31727128 405036 0                   0 S Network File Th
+u0_a132       2034  3621   354   31727128 405036 0                   0 S binder:2034_7
+u0_a132       2034  3697   354   31727128 405036 0                   0 S Cookies thread0
+u0_a132       2034  3709   354   31727128 405036 0                   0 S CookieMonsterCl
+u0_a132       2034  3710   354   31727128 405036 0                   0 S CookieMonsterBa
+u0_a132       2034  3768   354   31727128 405036 0                   0 S CronetInit
+u0_a132       2034  3769   354   31727128 405036 0                   0 S ThreadPoolServi
+u0_a132       2034  3770   354   31727128 405036 0                   0 S ThreadPoolForeg
+u0_a132       2034  3774   354   31727128 405036 0                   0 S ThreadPoolForeg
+u0_a132       2034  3776   354   31727128 405036 0                   0 S ThreadPoolForeg
+u0_a132       2034  3780   354   31727128 405036 0                   0 S ChromiumNet
+u0_a132       2034  3783   354   31727128 405036 0                   0 S arch_disk_io_0
+u0_a132       2034  3803   354   31727128 405036 0                   0 S Network File Th
+u0_a132       2034  3893   354   31727128 405036 0                   0 S arch_disk_io_1
+u0_a132       2034  4131   354   31727128 405036 0                   0 S binder:2034_8
+u0_a132       2034  4132   354   31727128 405036 0                   0 S binder:2034_9
+u0_a132       2034  4367   354   31727128 405036 0                   0 S glide-source-th
+u0_a132       2034  4368   354   31727128 405036 0                   0 S glide-source-th
+u0_a132       2034  4373   354   31727128 405036 0                   0 S glide-source-th
+u0_a132       2034  4374   354   31727128 405036 0                   0 S glide-source-th
+u0_a132       2034  6714   354   31727128 405036 0                   0 S ThreadPoolForeg
+u0_a132       2034  7244   354   31727128 405036 0                   0 S UserFacingBlock
+u0_a132       2034  7243   354   31727128 405036 0                   0 S UserFacingBlock
+u0_a132       2034  7742   354   31727128 405036 0                   0 S HWC release
+u0_a132       2034  7748   354   31727128 405036 0                   0 S GPU completion
+u0_a132       2034  8392   354   31727128 405036 0                   0 S Blocking Thread
+u0_a132       2034  8393   354   31727128 405036 0                   0 S UserFacingBlock
+u0_a132       2034  8394   354   31727128 405036 0                   0 S Blocking Thread
+u0_a132       2034  8397   354   31727128 405036 0                   0 S ThreadPoolForeg
+u0_a132       2034  8442   354   31727128 405036 0                   0 S Blocking Thread
+u0_a132       2034  8472   354   31727128 405036 0                   0 S Blocking Thread
+u0_a128       2131  2131   354   14069516 235232 0                   0 S gle.android.gms
+u0_a128       2131  2137   354   14069516 235232 0                   0 S Signal Catcher
+u0_a128       2131  2138   354   14069516 235232 0                   0 S perfetto_hprof_
+u0_a128       2131  2139   354   14069516 235232 0                   0 S Jit thread pool
+u0_a128       2131  2140   354   14069516 235232 0                   0 S HeapTaskDaemon
+u0_a128       2131  2141   354   14069516 235232 0                   0 S ReferenceQueueD
+u0_a128       2131  2142   354   14069516 235232 0                   0 S FinalizerDaemon
+u0_a128       2131  2143   354   14069516 235232 0                   0 S FinalizerWatchd
+u0_a128       2131  2144   354   14069516 235232 0                   0 S binder:2131_1
+u0_a128       2131  2145   354   14069516 235232 0                   0 S binder:2131_2
+u0_a128       2131  2225   354   14069516 235232 0                   0 S binder:2131_3
+u0_a128       2131  2246   354   14069516 235232 0                   0 S Profile Saver
+u0_a128       2131  2506   354   14069516 235232 0                   0 S binder:2131_4
+u0_a128       2131  2563   354   14069516 235232 0                   0 S FileObserver
+u0_a128       2131  2647   354   14069516 235232 0                   0 S GlobalDispatchi
+u0_a128       2131  2648   354   14069516 235232 0                   0 S highpool[0]
+u0_a128       2131  2666   354   14069516 235232 0                   0 S GlobalScheduler
+u0_a128       2131  2846   354   14069516 235232 0                   0 S binder:2131_5
+u0_a128       2131  2925   354   14069516 235232 0                   0 S GoogleApiHandle
+u0_a128       2131  2977   354   14069516 235232 0                   0 S binder:2131_6
+u0_a128       2131  3044   354   14069516 235232 0                   0 S pool-23-thread-
+u0_a128       2131  3076   354   14069516 235232 0                   0 S highpool[1]
+u0_a128       2131  3117   354   14069516 235232 0                   0 S queued-work-loo
+u0_a128       2131  3268   354   14069516 235232 0                   0 S ice] processing
+u0_a128       2131  3276   354   14069516 235232 0                   0 S binder:2131_7
+u0_a128       2131  3374   354   14069516 235232 0                   0 S DG
+u0_a128       2131  3391   354   14069516 235232 0                   0 S highpool[2]
+u0_a128       2131  3393   354   14069516 235232 0                   0 S lowpool[2]
+u0_a128       2131  3496   354   14069516 235232 0                   0 S highpool[3]
+u0_a128       2131  3695   354   14069516 235232 0                   0 S lowpool[4]
+u0_a128       2131  3756   354   14069516 235232 0                   0 S binder:2131_8
+u0_a128       2131  3778   354   14069516 235232 0                   0 S Okio Watchdog
+u0_a128       2131  3899   354   14069516 235232 0                   0 S CronetInit
+u0_a128       2131  3900   354   14069516 235232 0                   0 S ThreadPoolServi
+u0_a128       2131  3901   354   14069516 235232 0                   0 S ThreadPoolForeg
+u0_a128       2131  3903   354   14069516 235232 0                   0 S ThreadPoolForeg
+u0_a128       2131  3904   354   14069516 235232 0                   0 S ThreadPoolForeg
+u0_a128       2131  3906   354   14069516 235232 0                   0 S ChromiumNet
+u0_a128       2131  3909   354   14069516 235232 0                   0 S Network File Th
+u0_a128       2131  4316   354   14069516 235232 0                   0 S Thread-27
+u0_a128       2131  4317   354   14069516 235232 0                   0 S Thread-28
+u0_a128       2131  4318   354   14069516 235232 0                   0 S Thread-29
+u0_a128       2131  4319   354   14069516 235232 0                   0 S Thread-30
+u0_a128       2131  4320   354   14069516 235232 0                   0 S Thread-31
+u0_a128       2131  4637   354   14069516 235232 0                   0 S binder:2131_9
+u0_a128       2131  4638   354   14069516 235232 0                   0 S binder:2131_A
+u0_a128       2131  4644   354   14069516 235232 0                   0 S binder:2131_B
+u0_a128       2131  4702   354   14069516 235232 0                   0 S AsyncTask #1
+u0_a128       2131  4708   354   14069516 235232 0                   0 S WifiManagerThre
+u0_a128       2131  4870   354   14069516 235232 0                   0 S grpc-timer-0
+u0_a128       2131  4925   354   14069516 235232 0                   0 S lowpool[10]
+u0_a128       2131  6223   354   14069516 235232 0                   0 S binder:2131_C
+u0_a128       2131  6324   354   14069516 235232 0                   0 S ConnectivityThr
+u0_a128       2131  6372   354   14069516 235232 0                   0 S binder:2131_D
+u0_a128       2131  6373   354   14069516 235232 0                   0 S binder:2131_E
+u0_a128       2131  6471   354   14069516 235232 0                   0 S binder:2131_F
+u0_a128       2131  6569   354   14069516 235232 0                   0 S binder:2131_10
+u0_a128       2131  6886   354   14069516 235232 0                   0 S lowpool[16]
+u0_a128       2269  2269   354   13697000  99660 0                   0 S ocess.gservices
+u0_a128       2269  2283   354   13697000  99660 0                   0 S Signal Catcher
+u0_a128       2269  2293   354   13697000  99660 0                   0 S perfetto_hprof_
+u0_a128       2269  2294   354   13697000  99660 0                   0 S Jit thread pool
+u0_a128       2269  2295   354   13697000  99660 0                   0 S HeapTaskDaemon
+u0_a128       2269  2296   354   13697000  99660 0                   0 S ReferenceQueueD
+u0_a128       2269  2297   354   13697000  99660 0                   0 S FinalizerDaemon
+u0_a128       2269  2298   354   13697000  99660 0                   0 S FinalizerWatchd
+u0_a128       2269  2300   354   13697000  99660 0                   0 S binder:2269_1
+u0_a128       2269  2302   354   13697000  99660 0                   0 S binder:2269_2
+u0_a128       2269  2309   354   13697000  99660 0                   0 S binder:2269_3
+u0_a128       2269  2365   354   13697000  99660 0                   0 S Profile Saver
+u0_a128       2269  2389   354   13697000  99660 0                   0 S GoogleApiHandle
+u0_a128       2269  2507   354   13697000  99660 0                   0 S binder:2269_4
+u0_a128       2269  2716   354   13697000  99660 0                   0 S binder:2269_5
+u0_a128       2269  3197   354   13697000  99660 0                   0 S binder:2269_6
+u0_a128       2269  3357   354   13697000  99660 0                   0 S binder:2269_7
+u0_a128       2269  3472   354   13697000  99660 0                   0 S binder:2269_8
+u0_a128       2269  3541   354   13697000  99660 0                   0 S binder:2269_9
+u0_a128       2269  4608   354   13697000  99660 0                   0 S binder:2269_A
+u0_a128       2269  4609   354   13697000  99660 0                   0 S binder:2269_B
+u0_a128       2269  4634   354   13697000  99660 0                   0 S binder:2269_C
+u0_a128       2269  6260   354   13697000  99660 0                   0 S binder:2269_D
+u0_a128       2269  8638   354   13697000  99660 0                   0 S binder:2269_E
+system        2669  2669   354   13704232  98388 0                   0 S ndroid.keychain
+system        2669  2679   354   13704232  98388 0                   0 S Signal Catcher
+system        2669  2680   354   13704232  98388 0                   0 S perfetto_hprof_
+system        2669  2682   354   13704232  98388 0                   0 S Jit thread pool
+system        2669  2683   354   13704232  98388 0                   0 S HeapTaskDaemon
+system        2669  2684   354   13704232  98388 0                   0 S ReferenceQueueD
+system        2669  2685   354   13704232  98388 0                   0 S FinalizerDaemon
+system        2669  2686   354   13704232  98388 0                   0 S FinalizerWatchd
+system        2669  2687   354   13704232  98388 0                   0 S binder:2669_1
+system        2669  2689   354   13704232  98388 0                   0 S binder:2669_2
+system        2669  2710   354   13704232  98388 0                   0 S binder:2669_3
+system        2669  2800   354   13704232  98388 0                   0 S binder:2669_4
+system        2669  2801   354   13704232  98388 0                   0 S queued-work-loo
+system        2669  4857   354   13704232  98388 0                   0 S binder:2669_5
+system        2669  6209   354   13704232  98388 0                   0 S binder:2669_6
+system        2669  7620   354   13704232  98388 0                   0 S binder:2669_7
+root          2722  2722     2          0      0 0                   0 I kworker/0:5H
+root          2723  2723     2          0      0 0                   0 I kworker/0:6H-kblockd
+u0_a131       2910  2910   354   13832836 156276 0                   0 S s.messaging:rcs
+u0_a131       2910  2916   354   13832836 156276 0                   0 S Signal Catcher
+u0_a131       2910  2918   354   13832836 156276 0                   0 S perfetto_hprof_
+u0_a131       2910  2919   354   13832836 156276 0                   0 S Jit thread pool
+u0_a131       2910  2920   354   13832836 156276 0                   0 S HeapTaskDaemon
+u0_a131       2910  2921   354   13832836 156276 0                   0 S ReferenceQueueD
+u0_a131       2910  2922   354   13832836 156276 0                   0 S FinalizerDaemon
+u0_a131       2910  2923   354   13832836 156276 0                   0 S FinalizerWatchd
+u0_a131       2910  2924   354   13832836 156276 0                   0 S binder:2910_1
+u0_a131       2910  2928   354   13832836 156276 0                   0 S binder:2910_2
+u0_a131       2910  2934   354   13832836 156276 0                   0 S binder:2910_3
+u0_a131       2910  2976   354   13832836 156276 0                   0 S Profile Saver
+u0_a131       2910  2988   354   13832836 156276 0                   0 S Blocking Thread
+u0_a131       2910  2993   354   13832836 156276 0                   0 S GoogleApiHandle
+u0_a131       2910  3004   354   13832836 156276 0                   0 S Scheduler Threa
+u0_a131       2910  3017   354   13832836 156276 0                   0 S BG Thread #0
+u0_a131       2910  3019   354   13832836 156276 0                   0 S Primes-nativecr
+u0_a131       2910  3024   354   13832836 156276 0                   0 S BG Thread #1
+u0_a131       2910  3033   354   13832836 156276 0                   0 S BG Thread #2
+u0_a131       2910  3081   354   13832836 156276 0                   0 S AsyncTask #1
+u0_a131       2910  3088   354   13832836 156276 0                   0 S ConnectivityThr
+u0_a131       2910  3124   354   13832836 156276 0                   0 S queued-work-loo
+u0_a131       2910  3126   354   13832836 156276 0                   0 S BG Thread #3
+u0_a131       2910  3281   354   13832836 156276 0                   0 S binder:2910_4
+u0_a131       2910  3337   354   13832836 156276 0                   0 S DG
+u0_a131       2910  3338   354   13832836 156276 0                   0 S ProvisioningSta
+u0_a131       2910  3343   354   13832836 156276 0                   0 S SimStateTracker
+u0_a131       2910  3359   354   13832836 156276 0                   0 S RCS Engine Hand
+u0_a131       2910  3542   354   13832836 156276 0                   0 S Lite Thread #0
+u0_a131       2910  3662   354   13832836 156276 0                   0 S Lite Thread #1
+u0_a131       2910  4703   354   13832836 156276 0                   0 S binder:2910_5
+u0_a128       2998  2998   354   14045044 244512 0                   0 S .gms.persistent
+u0_a128       2998  3010   354   14045044 244512 0                   0 S Signal Catcher
+u0_a128       2998  3012   354   14045044 244512 0                   0 S perfetto_hprof_
+u0_a128       2998  3013   354   14045044 244512 0                   0 S Jit thread pool
+u0_a128       2998  3014   354   14045044 244512 0                   0 S HeapTaskDaemon
+u0_a128       2998  3015   354   14045044 244512 0                   0 S ReferenceQueueD
+u0_a128       2998  3016   354   14045044 244512 0                   0 S FinalizerDaemon
+u0_a128       2998  3018   354   14045044 244512 0                   0 S FinalizerWatchd
+u0_a128       2998  3021   354   14045044 244512 0                   0 S binder:2998_1
+u0_a128       2998  3022   354   14045044 244512 0                   0 S binder:2998_2
+u0_a128       2998  3028   354   14045044 244512 0                   0 S binder:2998_3
+u0_a128       2998  3040   354   14045044 244512 0                   0 S Profile Saver
+u0_a128       2998  3054   354   14045044 244512 0                   0 S FileObserver
+u0_a128       2998  3055   354   14045044 244512 0                   0 S binder:2998_4
+u0_a128       2998  3056   354   14045044 244512 0                   0 S binder:2998_5
+u0_a128       2998  3057   354   14045044 244512 0                   0 S binder:2998_6
+u0_a128       2998  3058   354   14045044 244512 0                   0 S binder:2998_7
+u0_a128       2998  3059   354   14045044 244512 0                   0 S binder:2998_8
+u0_a128       2998  3060   354   14045044 244512 0                   0 S GoogleApiHandle
+u0_a128       2998  3089   354   14045044 244512 0                   0 S highpool[2]
+u0_a128       2998  3104   354   14045044 244512 0                   0 S GlobalDispatchi
+u0_a128       2998  3105   354   14045044 244512 0                   0 S highpool[3]
+u0_a128       2998  3156   354   14045044 244512 0                   0 S GlobalScheduler
+u0_a128       2998  3198   354   14045044 244512 0                   0 S binder:2998_9
+u0_a128       2998  3246   354   14045044 244512 0                   0 S ConnectivityThr
+u0_a128       2998  3272   354   14045044 244512 0                   0 S WifiManagerThre
+u0_a128       2998  3342   354   14045044 244512 0                   0 S binder:2998_A
+u0_a128       2998  3344   354   14045044 244512 0                   0 S binder:2998_B
+u0_a128       2998  3400   354   14045044 244512 0                   0 S android.bg
+u0_a128       2998  3425   354   14045044 244512 0                   0 S DG
+u0_a128       2998  3460   354   14045044 244512 0                   0 S FlpThread
+u0_a128       2998  3539   354   14045044 244512 0                   0 S pool-58-thread-
+u0_a128       2998  3574   354   14045044 244512 0                   0 S highpool[4]
+u0_a128       2998  3616   354   14045044 244512 0                   0 S binder:2998_C
+u0_a128       2998  3617   354   14045044 244512 0                   0 S binder:2998_D
+u0_a128       2998  3655   354   14045044 244512 0                   0 S ice] processing
+u0_a128       2998  3656   354   14045044 244512 0                   0 S queued-work-loo
+u0_a128       2998  3702   354   14045044 244512 0                   0 S GoogleLocationS
+u0_a128       2998  3743   354   14045044 244512 0                   0 S netscheduler-qu
+u0_a128       2998  3757   354   14045044 244512 0                   0 S lowpool[8]
+u0_a128       2998  3785   354   14045044 244512 0                   0 S lowpool[9]
+u0_a128       2998  3852   354   14045044 244512 0                   0 S NearbyDiscovery
+u0_a128       2998  3853   354   14045044 244512 0                   0 S binder:2998_E
+u0_a128       2998  3980   354   14045044 244512 0                   0 S lowpool[12]
+u0_a128       2998  4143   354   14045044 244512 0                   0 S CronetInit
+u0_a128       2998  4147   354   14045044 244512 0                   0 S ThreadPoolServi
+u0_a128       2998  4148   354   14045044 244512 0                   0 S ThreadPoolForeg
+u0_a128       2998  4152   354   14045044 244512 0                   0 S ThreadPoolForeg
+u0_a128       2998  4153   354   14045044 244512 0                   0 S ThreadPoolForeg
+u0_a128       2998  4184   354   14045044 244512 0                   0 S ChromiumNet
+u0_a128       2998  4190   354   14045044 244512 0                   0 S Network File Th
+u0_a128       2998  4242   354   14045044 244512 0                   0 S grpc-timer-0
+u0_a128       2998  4313   354   14045044 244512 0                   0 S highpool[7]
+u0_a128       2998  4649   354   14045044 244512 0                   0 S arch_disk_io_0
+u0_a128       2998  4650   354   14045044 244512 0                   0 S arch_disk_io_1
+u0_a128       2998  4651   354   14045044 244512 0                   0 S arch_disk_io_2
+u0_a128       2998  4752   354   14045044 244512 0                   0 S DirectFelicaCF
+u0_a128       2998  4755   354   14045044 244512 0                   0 S binder:2998_F
+u0_a128       2998  8285   354   14045044 244512 0                   0 S lowpool[57]
+u0_a128       2998  8520   354   14045044 244512 0                   0 S lowpool[58]
+u0_a128       3543  3543   354   13937176 177452 0                   0 S id.gms.unstable
+u0_a128       3543  3548   354   13937176 177452 0                   0 S Signal Catcher
+u0_a128       3543  3549   354   13937176 177452 0                   0 S perfetto_hprof_
+u0_a128       3543  3550   354   13937176 177452 0                   0 S Jit thread pool
+u0_a128       3543  3551   354   13937176 177452 0                   0 S HeapTaskDaemon
+u0_a128       3543  3552   354   13937176 177452 0                   0 S ReferenceQueueD
+u0_a128       3543  3553   354   13937176 177452 0                   0 S FinalizerDaemon
+u0_a128       3543  3554   354   13937176 177452 0                   0 S FinalizerWatchd
+u0_a128       3543  3555   354   13937176 177452 0                   0 S binder:3543_1
+u0_a128       3543  3556   354   13937176 177452 0                   0 S binder:3543_2
+u0_a128       3543  3561   354   13937176 177452 0                   0 S binder:3543_3
+u0_a128       3543  3563   354   13937176 177452 0                   0 S Profile Saver
+u0_a128       3543  3579   354   13937176 177452 0                   0 S FileObserver
+u0_a128       3543  3585   354   13937176 177452 0                   0 S GlobalDispatchi
+u0_a128       3543  3587   354   13937176 177452 0                   0 S highpool[0]
+u0_a128       3543  3591   354   13937176 177452 0                   0 S GlobalScheduler
+u0_a128       3543  3593   354   13937176 177452 0                   0 S lowpool[0]
+u0_a128       3543  3594   354   13937176 177452 0                   0 S GoogleApiHandle
+u0_a128       3543  3620   354   13937176 177452 0                   0 S binder:3543_4
+u0_a128       3543  3643   354   13937176 177452 0                   0 S binder:3543_5
+u0_a128       3543  3818   354   13937176 177452 0                   0 S queued-work-loo
+u0_a128       3543  4122   354   13937176 177452 0                   0 S binder:3543_6
+u0_a128       3543  4642   354   13937176 177452 0                   0 S lowpool[1]
+u0_a128       3543  4661   354   13937176 177452 0                   0 S CronetInit
+u0_a128       3543  4663   354   13937176 177452 0                   0 S ThreadPoolServi
+u0_a128       3543  4664   354   13937176 177452 0                   0 S ThreadPoolForeg
+u0_a128       3543  4668   354   13937176 177452 0                   0 S ThreadPoolForeg
+u0_a128       3543  4669   354   13937176 177452 0                   0 S ThreadPoolForeg
+u0_a128       3543  4671   354   13937176 177452 0                   0 S ChromiumNet
+u0_a128       3543  4673   354   13937176 177452 0                   0 S Network File Th
+u0_a128       3543  4674   354   13937176 177452 0                   0 S highpool[1]
+u0_a128       3543  4675   354   13937176 177452 0                   0 S lowpool[2]
+u0_a128       3543  4676   354   13937176 177452 0                   0 S highpool[2]
+u0_a128       3543  4677   354   13937176 177452 0                   0 S highpool[3]
+u0_a128       3543  4688   354   13937176 177452 0                   0 S lowpool[3]
+u0_a128       3543  6451   354   13937176 177452 0                   0 S binder:3543_7
+u0_a128       3543  6452   354   13937176 177452 0                   0 S binder:3543_8
+u0_a128       3543  6717   354   13937176 177452 0                   0 S binder:3543_9
+u0_a128       3543  8007   354   13937176 177452 0                   0 S binder:3543_A
+u0_a128       3543  8236   354   13937176 177452 0                   0 S binder:3543_B
+u0_a128       3543  8632   354   13937176 177452 0                   0 S binder:3543_C
+u0_a128       3543  8633   354   13937176 177452 0                   0 S binder:3543_D
+root          4233  4233     2          0      0 0                   0 I kworker/2:3H-kblockd
+shell         4838  4838   437   10901540   4768 unix_stream_read_generic 0 S abb
+shell         4838  4842   437   10901540   4768 binder_ioctl_write_read 0 S binder:4838_1
+shell         4838  4843   437   10901540   4768 binder_ioctl_write_read 0 S binder:4838_2
+shell         4838  4868   437   10901540   4768 binder_ioctl_write_read 0 S binder:4838_3
+shell         4838  4936   437   10901540   4768 binder_ioctl_write_read 0 S binder:4838_4
+root          4848  4848     2          0      0 0                   0 I kworker/1:2H
+root          5184  5184     2          0      0 0                   0 I kworker/1:0-events
+u0_a85        6297  6297   354   13680700  92224 0                   0 S externalstorage
+u0_a85        6297  6303   354   13680700  92224 0                   0 S Signal Catcher
+u0_a85        6297  6304   354   13680700  92224 0                   0 S perfetto_hprof_
+u0_a85        6297  6305   354   13680700  92224 0                   0 S Jit thread pool
+u0_a85        6297  6306   354   13680700  92224 0                   0 S HeapTaskDaemon
+u0_a85        6297  6307   354   13680700  92224 0                   0 S ReferenceQueueD
+u0_a85        6297  6308   354   13680700  92224 0                   0 S FinalizerDaemon
+u0_a85        6297  6309   354   13680700  92224 0                   0 S FinalizerWatchd
+u0_a85        6297  6310   354   13680700  92224 0                   0 S binder:6297_1
+u0_a85        6297  6311   354   13680700  92224 0                   0 S binder:6297_2
+u0_a85        6297  6315   354   13680700  92224 0                   0 S binder:6297_3
+u0_a85        6297  6331   354   13680700  92224 0                   0 S Profile Saver
+u0_a85        6297  6337   354   13680700  92224 0                   0 S binder:6297_4
+u0_a85        6297  8006   354   13680700  92224 0                   0 S binder:6297_5
+u0_a149       6314  6314   354   30637504 128828 0                   0 S .android.chrome
+u0_a149       6314  6322   354   30637504 128828 0                   0 S Signal Catcher
+u0_a149       6314  6323   354   30637504 128828 0                   0 S perfetto_hprof_
+u0_a149       6314  6325   354   30637504 128828 0                   0 S Jit thread pool
+u0_a149       6314  6326   354   30637504 128828 0                   0 S HeapTaskDaemon
+u0_a149       6314  6328   354   30637504 128828 0                   0 S ReferenceQueueD
+u0_a149       6314  6329   354   30637504 128828 0                   0 S FinalizerDaemon
+u0_a149       6314  6330   354   30637504 128828 0                   0 S FinalizerWatchd
+u0_a149       6314  6332   354   30637504 128828 0                   0 S binder:6314_1
+u0_a149       6314  6333   354   30637504 128828 0                   0 S binder:6314_2
+u0_a149       6314  6334   354   30637504 128828 0                   0 S binder:6314_3
+u0_a149       6314  6341   354   30637504 128828 0                   0 S Profile Saver
+u0_a149       6314  6660   354   30637504 128828 0                   0 S binder:6314_4
+u0_a149       6314  6674   354   30637504 128828 0                   0 S GmsDynamite
+u0_a149       6314  8010   354   30637504 128828 0                   0 S binder:6314_5
+u0_a131       6384  6384   354   14014944 187644 0                   0 S .apps.messaging
+u0_a131       6384  6389   354   14014944 187644 0                   0 S Signal Catcher
+u0_a131       6384  6390   354   14014944 187644 0                   0 S perfetto_hprof_
+u0_a131       6384  6391   354   14014944 187644 0                   0 S Jit thread pool
+u0_a131       6384  6392   354   14014944 187644 0                   0 S HeapTaskDaemon
+u0_a131       6384  6393   354   14014944 187644 0                   0 S ReferenceQueueD
+u0_a131       6384  6394   354   14014944 187644 0                   0 S FinalizerDaemon
+u0_a131       6384  6395   354   14014944 187644 0                   0 S FinalizerWatchd
+u0_a131       6384  6396   354   14014944 187644 0                   0 S binder:6384_1
+u0_a131       6384  6397   354   14014944 187644 0                   0 S binder:6384_2
+u0_a131       6384  6398   354   14014944 187644 0                   0 S binder:6384_3
+u0_a131       6384  6400   354   14014944 187644 0                   0 S Profile Saver
+u0_a131       6384  6401   354   14014944 187644 0                   0 S Blocking Thread
+u0_a131       6384  6402   354   14014944 187644 0                   0 S BG Thread #0
+u0_a131       6384  6403   354   14014944 187644 0                   0 S BG Thread #1
+u0_a131       6384  6404   354   14014944 187644 0                   0 S BG Thread #2
+u0_a131       6384  6405   354   14014944 187644 0                   0 S GoogleApiHandle
+u0_a131       6384  6407   354   14014944 187644 0                   0 S BG Thread #3
+u0_a131       6384  6408   354   14014944 187644 0                   0 S Scheduler Threa
+u0_a131       6384  6409   354   14014944 187644 0                   0 S Primes-nativecr
+u0_a131       6384  6415   354   14014944 187644 0                   0 S Lite Thread #0
+u0_a131       6384  6416   354   14014944 187644 0                   0 S AsyncTask #1
+u0_a131       6384  6419   354   14014944 187644 0                   0 S binder:6384_4
+u0_a131       6384  6420   354   14014944 187644 0                   0 S queued-work-loo
+u0_a131       6384  6421   354   14014944 187644 0                   0 S Lite Thread #1
+u0_a131       6384  6423   354   14014944 187644 0                   0 S DG
+u0_a131       6384  6425   354   14014944 187644 0                   0 S ConnectivityThr
+u0_a131       6384  6431   354   14014944 187644 0                   0 S Lite Thread #0
+u0_a131       6384  6433   354   14014944 187644 0                   0 S SimStateTracker
+u0_a131       6384  6438   354   14014944 187644 0                   0 S Firebase-Messag
+u0_a131       6384  6440   354   14014944 187644 0                   0 S Firebase-Messag
+u0_a131       6384  6441   354   14014944 187644 0                   0 S Firebase Backgr
+u0_a131       6384  6456   354   14014944 187644 0                   0 S RCS_PROVISIONIN
+u0_a131       6384  6463   354   14014944 187644 0                   0 S Okio Watchdog
+u0_a131       6384  6696   354   14014944 187644 0                   0 S binder:6384_5
+u0_a131       6384  6727   354   14014944 187644 0                   0 S RCS_PROVISIONIN
+u0_a131       6384  6768   354   14014944 187644 0                   0 S binder:6384_6
+u0_a131       6384  8012   354   14014944 187644 0                   0 S binder:6384_7
+u0_a131       6384  8237   354   14014944 187644 0                   0 S binder:6384_8
+u0_a129       6482  6482   354   13682888  96080 0                   0 S d.configupdater
+u0_a129       6482  6491   354   13682888  96080 0                   0 S Signal Catcher
+u0_a129       6482  6492   354   13682888  96080 0                   0 S perfetto_hprof_
+u0_a129       6482  6493   354   13682888  96080 0                   0 S Jit thread pool
+u0_a129       6482  6494   354   13682888  96080 0                   0 S HeapTaskDaemon
+u0_a129       6482  6495   354   13682888  96080 0                   0 S ReferenceQueueD
+u0_a129       6482  6496   354   13682888  96080 0                   0 S FinalizerDaemon
+u0_a129       6482  6497   354   13682888  96080 0                   0 S FinalizerWatchd
+u0_a129       6482  6499   354   13682888  96080 0                   0 S binder:6482_1
+u0_a129       6482  6500   354   13682888  96080 0                   0 S binder:6482_2
+u0_a129       6482  6501   354   13682888  96080 0                   0 S binder:6482_3
+u0_a129       6482  6504   354   13682888  96080 0                   0 S Profile Saver
+u0_a129       6482  6506   354   13682888  96080 0                   0 S GoogleApiHandle
+u0_a129       6482  8008   354   13682888  96080 0                   0 S binder:6482_4
+u0_a129       6482  8234   354   13682888  96080 0                   0 S binder:6482_5
+u0_a138       6540  6540   354   19016704 196048 0                   0 S android.youtube
+u0_a138       6540  6545   354   19016704 196048 0                   0 S Signal Catcher
+u0_a138       6540  6546   354   19016704 196048 0                   0 S perfetto_hprof_
+u0_a138       6540  6547   354   19016704 196048 0                   0 S Jit thread pool
+u0_a138       6540  6548   354   19016704 196048 0                   0 S HeapTaskDaemon
+u0_a138       6540  6549   354   19016704 196048 0                   0 S ReferenceQueueD
+u0_a138       6540  6550   354   19016704 196048 0                   0 S FinalizerDaemon
+u0_a138       6540  6551   354   19016704 196048 0                   0 S FinalizerWatchd
+u0_a138       6540  6552   354   19016704 196048 0                   0 S binder:6540_1
+u0_a138       6540  6553   354   19016704 196048 0                   0 S binder:6540_2
+u0_a138       6540  6554   354   19016704 196048 0                   0 S binder:6540_3
+u0_a138       6540  6556   354   19016704 196048 0                   0 S Profile Saver
+u0_a138       6540  6557   354   19016704 196048 0                   0 S Blocking Thread
+u0_a138       6540  6558   354   19016704 196048 0                   0 S BG Thread #0
+u0_a138       6540  6559   354   19016704 196048 0                   0 S Scheduler Threa
+u0_a138       6540  6560   354   19016704 196048 0                   0 S anrV33-1
+u0_a138       6540  6561   354   19016704 196048 0                   0 S Primes-nativecr
+u0_a138       6540  6563   354   19016704 196048 0                   0 S yt-critical Thr
+u0_a138       6540  6564   354   19016704 196048 0                   0 S yt-critical Thr
+u0_a138       6540  6565   354   19016704 196048 0                   0 S yt-critical Thr
+u0_a138       6540  6566   354   19016704 196048 0                   0 S yt-critical Thr
+u0_a138       6540  6568   354   19016704 196048 0                   0 S ProcessStablePh
+u0_a138       6540  6570   354   19016704 196048 0                   0 S BG Thread #1
+u0_a138       6540  6571   354   19016704 196048 0                   0 S GoogleApiHandle
+u0_a138       6540  6572   354   19016704 196048 0                   0 S BG Thread #2
+u0_a138       6540  6573   354   19016704 196048 0                   0 S BG Thread #3
+u0_a138       6540  6574   354   19016704 196048 0                   0 S Lite Thread #0
+u0_a138       6540  6575   354   19016704 196048 0                   0 S Primes-1
+u0_a138       6540  6579   354   19016704 196048 0                   0 S BG Thread #4
+u0_a138       6540  6580   354   19016704 196048 0                   0 S BG Thread #5
+u0_a138       6540  6583   354   19016704 196048 0                   0 S BG Thread #6
+u0_a138       6540  6584   354   19016704 196048 0                   0 S BG Thread #7
+u0_a138       6540  6585   354   19016704 196048 0                   0 S BG Thread #8
+u0_a138       6540  6586   354   19016704 196048 0                   0 S BG Thread #10
+u0_a138       6540  6587   354   19016704 196048 0                   0 S BG Thread #9
+u0_a138       6540  6589   354   19016704 196048 0                   0 S CronetInit
+u0_a138       6540  6590   354   19016704 196048 0                   0 S glide-active-re
+u0_a138       6540  6591   354   19016704 196048 0                   0 S WifiManagerThre
+u0_a138       6540  6592   354   19016704 196048 0                   0 S ConnectivityThr
+u0_a138       6540  6596   354   19016704 196048 0                   0 S BG Thread #11
+u0_a138       6540  6600   354   19016704 196048 0                   0 S BG Thread #13
+u0_a138       6540  6601   354   19016704 196048 0                   0 S BG Thread #12
+u0_a138       6540  6602   354   19016704 196048 0                   0 S ThreadPoolServi
+u0_a138       6540  6603   354   19016704 196048 0                   0 S BG Thread #15
+u0_a138       6540  6604   354   19016704 196048 0                   0 S ThreadPoolForeg
+u0_a138       6540  6605   354   19016704 196048 0                   0 S JSInstanceDispo
+u0_a138       6540  6606   354   19016704 196048 0                   0 S BG Thread #14
+u0_a138       6540  6608   354   19016704 196048 0                   0 S Lite Thread #0
+u0_a138       6540  6609   354   19016704 196048 0                   0 S Lite Thread #1
+u0_a138       6540  6612   354   19016704 196048 0                   0 S ChromiumNet
+u0_a138       6540  6616   354   19016704 196048 0                   0 S ThreadPoolForeg
+u0_a138       6540  6617   354   19016704 196048 0                   0 S ThreadPoolForeg
+u0_a138       6540  6631   354   19016704 196048 0                   0 S Network File Th
+u0_a138       6540  6637   354   19016704 196048 0                   0 S CsiReporter-0
+u0_a138       6540  6642   354   19016704 196048 0                   0 S mediaReq6-1
+u0_a138       6540  6643   354   19016704 196048 0                   0 S FrameworkPlayer
+u0_a138       6540  6644   354   19016704 196048 0                   0 S ExoPlayer:Frame
+u0_a138       6540  6645   354   19016704 196048 0                   0 S ExoPlayer:Playb
+u0_a138       6540  6646   354   19016704 196048 0                   0 S binder:6540_4
+u0_a138       6540  6647   354   19016704 196048 0                   0 S queued-work-loo
+u0_a138       6540  6650   354   19016704 196048 0                   0 S AudioPortEventH
+u0_a138       6540  6651   354   19016704 196048 0                   0 S FileObserver
+u0_a138       6540  6655   354   19016704 196048 0                   0 S Firebase-Messag
+u0_a138       6540  6656   354   19016704 196048 0                   0 S Firebase-Messag
+u0_a138       6540  6657   354   19016704 196048 0                   0 S Firebase Backgr
+u0_a138       6540  6661   354   19016704 196048 0                   0 S GmsDynamite
+u0_a138       6540  6663   354   19016704 196048 0                   0 S V8 DefaultWorke
+u0_a138       6540  6664   354   19016704 196048 0                   0 S V8 DefaultWorke
+u0_a138       6540  6665   354   19016704 196048 0                   0 S V8 DefaultWorke
+u0_a138       6540  6666   354   19016704 196048 0                   0 S android.bg
+u0_a138       6540  6673   354   19016704 196048 0                   0 S binder:6540_5
+u0_a138       6540  6676   354   19016704 196048 0                   0 S Firebase Backgr
+u0_a138       6540  6679   354   19016704 196048 0                   0 S Firebase Backgr
+u0_a138       6540  6680   354   19016704 196048 0                   0 S Firebase Backgr
+u0_a138       6540  6683   354   19016704 196048 0                   0 S Primes-2
+u0_a138       6540  8009   354   19016704 196048 0                   0 S binder:6540_6
+u0_a138       6540  8235   354   19016704 196048 0                   0 S binder:6540_7
+u0_a138       6540  8629   354   19016704 196048 0                   0 S binder:6540_8
+u0_a138       6540  8630   354   19016704 196048 0                   0 S binder:6540_9
+u0_a138       6540  8631   354   19016704 196048 0                   0 S binder:6540_A
+u0_a83        6720  6720   354   13683144 108232 0                   0 S d.process.acore
+u0_a83        6720  6726   354   13683144 108232 0                   0 S Signal Catcher
+u0_a83        6720  6729   354   13683144 108232 0                   0 S perfetto_hprof_
+u0_a83        6720  6732   354   13683144 108232 0                   0 S Jit thread pool
+u0_a83        6720  6733   354   13683144 108232 0                   0 S HeapTaskDaemon
+u0_a83        6720  6734   354   13683144 108232 0                   0 S ReferenceQueueD
+u0_a83        6720  6735   354   13683144 108232 0                   0 S FinalizerDaemon
+u0_a83        6720  6736   354   13683144 108232 0                   0 S FinalizerWatchd
+u0_a83        6720  6737   354   13683144 108232 0                   0 S binder:6720_1
+u0_a83        6720  6738   354   13683144 108232 0                   0 S binder:6720_2
+u0_a83        6720  6739   354   13683144 108232 0                   0 S binder:6720_3
+u0_a83        6720  6740   354   13683144 108232 0                   0 S Profile Saver
+u0_a83        6720  6750   354   13683144 108232 0                   0 S queued-work-loo
+u0_a83        6720  6771   354   13683144 108232 0                   0 S binder:6720_4
+u0_a83        6720  6783   354   13683144 108232 0                   0 S binder:6720_5
+root          6749  6749     2          0      0 0                   0 I kworker/u9:1-fscrypt_read_queue
+root          6775  6775     2          0      0 0                   0 I kworker/2:2-virtio_vsock
+root          6798  6798     2          0      0 0                   0 I kworker/u8:2-events_unbound
+root          6799  6799     2          0      0 0                   0 I kworker/2:1-virtio_vsock
+root          6801  6801     2          0      0 0                   0 I kworker/u8:0-phy1
+u0_a94        6846  6846   354   13681252  90072 0                   0 S ackageinstaller
+u0_a94        6846  6855   354   13681252  90072 0                   0 S Signal Catcher
+u0_a94        6846  6856   354   13681252  90072 0                   0 S perfetto_hprof_
+u0_a94        6846  6857   354   13681252  90072 0                   0 S Jit thread pool
+u0_a94        6846  6858   354   13681252  90072 0                   0 S HeapTaskDaemon
+u0_a94        6846  6859   354   13681252  90072 0                   0 S ReferenceQueueD
+u0_a94        6846  6860   354   13681252  90072 0                   0 S FinalizerDaemon
+u0_a94        6846  6861   354   13681252  90072 0                   0 S FinalizerWatchd
+u0_a94        6846  6862   354   13681252  90072 0                   0 S binder:6846_1
+u0_a94        6846  6863   354   13681252  90072 0                   0 S binder:6846_2
+u0_a94        6846  6864   354   13681252  90072 0                   0 S binder:6846_3
+u0_a94        6846  6866   354   13681252  90072 0                   0 S Profile Saver
+u0_a249       7164  7164   354   13753624 107704 0                   0 S .snakemath.test
+u0_a249       7164  7169   354   13753624 107704 0                   0 S Signal Catcher
+u0_a249       7164  7170   354   13753624 107704 0                   0 S perfetto_hprof_
+u0_a249       7164  7171   354   13753624 107704 0                   0 S ADB-JDWP Connec
+u0_a249       7164  7172   354   13753624 107704 0                   0 S Jit thread pool
+u0_a249       7164  7173   354   13753624 107704 0                   0 S HeapTaskDaemon
+u0_a249       7164  7174   354   13753624 107704 0                   0 S ReferenceQueueD
+u0_a249       7164  7175   354   13753624 107704 0                   0 S FinalizerDaemon
+u0_a249       7164  7176   354   13753624 107704 0                   0 S FinalizerWatchd
+u0_a249       7164  7177   354   13753624 107704 0                   0 S binder:7164_1
+u0_a249       7164  7178   354   13753624 107704 0                   0 S binder:7164_2
+u0_a249       7164  7180   354   13753624 107704 0                   0 S binder:7164_3
+u0_a249       7164  7182   354   13753624 107704 0                   0 S Profile Saver
+u0_a249       7164  7184   354   13753624 107704 0                   0 S RenderThread
+u0_a249       7164  7204   354   13753624 107704 0                   0 S SurfaceSyncGrou
+u0_a249       7164  7211   354   13753624 107704 0                   0 S hwuiTask0
+u0_a249       7164  7212   354   13753624 107704 0                   0 S hwuiTask1
+u0_a249       7164  7231   354   13753624 107704 0                   0 S queued-work-loo
+u0_a249       7164  7780   354   13753624 107704 0                   0 S binder:7164_4
+u0_a249       7164  7781   354   13753624 107704 0                   0 S binder:7164_5
+u0_a249       7164  7782   354   13753624 107704 0                   0 S binder:7164_6
+u0_a249       7164  7785   354   13753624 107704 0                   0 S HWC release
+u0_a249       7164  7787   354   13753624 107704 0                   0 S GPU completion
+u0_a249       7164  8033   354   13753624 107704 0                   0 S binder:7164_7
+u0_a249       7164  8261   354   13753624 107704 0                   0 S binder:7164_8
+u0_a249       7164  8640   354   13753624 107704 0                   0 S binder:7164_9
+u0_a124       7183  7183   354   13682400  96628 0                   0 S id.partnersetup
+u0_a124       7183  7191   354   13682400  96628 0                   0 S Signal Catcher
+u0_a124       7183  7192   354   13682400  96628 0                   0 S perfetto_hprof_
+u0_a124       7183  7193   354   13682400  96628 0                   0 S Jit thread pool
+u0_a124       7183  7194   354   13682400  96628 0                   0 S HeapTaskDaemon
+u0_a124       7183  7195   354   13682400  96628 0                   0 S ReferenceQueueD
+u0_a124       7183  7196   354   13682400  96628 0                   0 S FinalizerDaemon
+u0_a124       7183  7197   354   13682400  96628 0                   0 S FinalizerWatchd
+u0_a124       7183  7198   354   13682400  96628 0                   0 S binder:7183_1
+u0_a124       7183  7199   354   13682400  96628 0                   0 S binder:7183_2
+u0_a124       7183  7200   354   13682400  96628 0                   0 S binder:7183_3
+u0_a124       7183  7201   354   13682400  96628 0                   0 S binder:7183_4
+u0_a124       7183  7203   354   13682400  96628 0                   0 S Profile Saver
+u0_a124       7183  7208   354   13682400  96628 0                   0 S queued-work-loo
+root          7206  7206     2          0      0 0                   0 I kworker/u9:0-hci0
+u0_a187       7437  7437   354   13692432 102204 0                   0 S elockcontroller
+u0_a187       7437  7445   354   13692432 102204 0                   0 S Signal Catcher
+u0_a187       7437  7446   354   13692432 102204 0                   0 S perfetto_hprof_
+u0_a187       7437  7447   354   13692432 102204 0                   0 S Jit thread pool
+u0_a187       7437  7448   354   13692432 102204 0                   0 S HeapTaskDaemon
+u0_a187       7437  7449   354   13692432 102204 0                   0 S ReferenceQueueD
+u0_a187       7437  7450   354   13692432 102204 0                   0 S FinalizerDaemon
+u0_a187       7437  7451   354   13692432 102204 0                   0 S FinalizerWatchd
+u0_a187       7437  7452   354   13692432 102204 0                   0 S binder:7437_1
+u0_a187       7437  7453   354   13692432 102204 0                   0 S binder:7437_2
+u0_a187       7437  7454   354   13692432 102204 0                   0 S binder:7437_3
+u0_a187       7437  7456   354   13692432 102204 0                   0 S Profile Saver
+u0_a187       7437  7464   354   13692432 102204 0                   0 S WM.task-1
+u0_a187       7437  7466   354   13692432 102204 0                   0 S WM.task-2
+u0_a187       7437  7467   354   13692432 102204 0                   0 S WM.task-3
+u0_a187       7437  7469   354   13692432 102204 0                   0 S androidx.work-1
+u0_a187       7437  7471   354   13692432 102204 0                   0 S queued-work-loo
+u0_a187       7437  7760   354   13692432 102204 0                   0 S binder:7437_4
+root          7526  7526     2          0      0 0                   0 I kworker/0:1-virtio_vsock
+system        7606  7606   354   13754400 131512 0                   0 S ndroid.settings
+system        7606  7611   354   13754400 131512 0                   0 S Signal Catcher
+system        7606  7612   354   13754400 131512 0                   0 S perfetto_hprof_
+system        7606  7613   354   13754400 131512 0                   0 S Jit thread pool
+system        7606  7614   354   13754400 131512 0                   0 S HeapTaskDaemon
+system        7606  7615   354   13754400 131512 0                   0 S ReferenceQueueD
+system        7606  7616   354   13754400 131512 0                   0 S FinalizerDaemon
+system        7606  7617   354   13754400 131512 0                   0 S FinalizerWatchd
+system        7606  7618   354   13754400 131512 0                   0 S binder:7606_1
+system        7606  7619   354   13754400 131512 0                   0 S binder:7606_2
+system        7606  7622   354   13754400 131512 0                   0 S Profile Saver
+system        7606  7624   354   13754400 131512 0                   0 S AsyncTask #1
+system        7606  7625   354   13754400 131512 0                   0 S arch_disk_io_0
+system        7606  7627   354   13754400 131512 0                   0 S arch_disk_io_1
+system        7606  7628   354   13754400 131512 0                   0 S arch_disk_io_2
+system        7606  7629   354   13754400 131512 0                   0 S arch_disk_io_3
+system        7606  8005   354   13754400 131512 0                   0 S binder:7606_3
+root          7658  7658     2          0      0 0                   0 I kworker/u8:1-phy1
+root          8299  8299     2          0      0 0                   0 I kworker/1:1-mm_percpu_wq
+root          8313  8313     2          0      0 0                   0 I kworker/2:0-virtio_vsock
+artd          8322  8322     1   10877556  10772 0                   0 S binder:8322_2
+artd          8322  8323     1   10877556  10772 0                   0 S binder:8322_1
+artd          8322  8324     1   10877556  10772 0                   0 S binder:8322_3
+u0_a248       8375  8375   354   13793936 195476 0                   0 S m.acp.snakemath
+u0_a248       8375  8381   354   13793936 195476 0                   0 S Signal Catcher
+u0_a248       8375  8382   354   13793936 195476 0                   0 S perfetto_hprof_
+u0_a248       8375  8383   354   13793936 195476 0                   0 S ADB-JDWP Connec
+u0_a248       8375  8384   354   13793936 195476 0                   0 S Jit thread pool
+u0_a248       8375  8385   354   13793936 195476 0                   0 S HeapTaskDaemon
+u0_a248       8375  8386   354   13793936 195476 0                   0 S ReferenceQueueD
+u0_a248       8375  8387   354   13793936 195476 0                   0 S FinalizerDaemon
+u0_a248       8375  8388   354   13793936 195476 0                   0 S FinalizerWatchd
+u0_a248       8375  8389   354   13793936 195476 0                   0 S binder:8375_1
+u0_a248       8375  8390   354   13793936 195476 0                   0 S binder:8375_2
+u0_a248       8375  8391   354   13793936 195476 0                   0 S binder:8375_3
+u0_a248       8375  8396   354   13793936 195476 0                   0 S Profile Saver
+u0_a248       8375  8398   354   13793936 195476 0                   0 S RenderThread
+u0_a248       8375  8415   354   13793936 195476 0                   0 S SurfaceSyncGrou
+u0_a248       8375  8416   354   13793936 195476 0                   0 S HWC release
+u0_a248       8375  8418   354   13793936 195476 0                   0 S hwuiTask0
+u0_a248       8375  8419   354   13793936 195476 0                   0 S hwuiTask1
+u0_a248       8375  8420   354   13793936 195476 0                   0 S GPU completion
+u0_a248       8375  8440   354   13793936 195476 0                   0 S binder:8375_2
+u0_a248       8375  8495   354   13793936 195476 0                   0 S binder:8375_4
+shell         8700  8700   437   10897244   6176 0                   0 R ps

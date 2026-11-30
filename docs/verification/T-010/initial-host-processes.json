@@ -1,0 +1,20 @@
+﻿[
+    {
+        "Id":  25868,
+        "ProcessName":  "emulator",
+        "CPU":  0.140625,
+        "WorkingSet64":  4149248
+    },
+    {
+        "Id":  8744,
+        "ProcessName":  "qemu-system-x86_64",
+        "CPU":  4497.328125,
+        "WorkingSet64":  1015644160
+    },
+    {
+        "Id":  16116,
+        "ProcessName":  "studio64",
+        "CPU":  21565.171875,
+        "WorkingSet64":  2992914432
+    }
+]

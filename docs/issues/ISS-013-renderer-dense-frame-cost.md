@@ -30,3 +30,17 @@ Three complete opt-in measurement fixtures pass; phone-short collects a raw wind
 
 - [T-008](../requirements/T-008-custom-snake-rendering.md), [worklog](../worklog/T-008-2026-11-29.md)
 - [Verification](../verification/T-008/README.md), [DD-017](../decisions/DD-017-native-renderer-presentation-contract.md)
+
+### T-010 current-source diagnosis (2026-11-30)
+
+[Current phone evidence](../verification/T-010/README.md) uses unchanged published
+app/APK bytes at 240ms, with streamed traces and fresh metadata. Short (6→9 cells)
+reports 604/709 janky frames, long (96→99) 184/184; full-window p50 93/400ms.
+RenderThread is the largest individual identified app CPU thread; its flush p50
+39.826/150.573ms and main `postAndWait` p50 32.209/115.587ms support a dominant
+render/presentation boundary. This does not isolate a safe Kotlin-symbol fix,
+allocation or physical GPU cause. No app/historical harness correction was selected.
+The bounded investigation is complete; this performance issue remains **open**.
+See [findings/limits](../verification/T-010/findings.md) and
+[worklog](../worklog/T-010-2026-11-30.md). No quality, timing, history or artwork
+change was used to improve the result.

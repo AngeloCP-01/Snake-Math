@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "push",
+    "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\trace.pbtx",
+    "/data/misc/perfetto-configs/t010-643a41a8ef2947a8a026dd034c5a758c.pbtx"
+  ],
+  "utc": "2026-11-30T03:07:33.407039+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.0470000000204891,
+  "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\020-trace-config-push\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\020-trace-config-push\\stderr"
+}

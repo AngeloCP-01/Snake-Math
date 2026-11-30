@@ -1,0 +1,35 @@
+# T-010 publication
+
+2026-11-30. After review and corrections, Dev explicitly requested “proceed with
+the commit and push.” Authorization covers the reviewed T-010 proposal/task,
+decision, diagnostic collector/tests, evidence, worklog, issue updates and tracker.
+The preserved checkout is on `main`; no branch merge or PR is needed. No release
+or additional profiling is implied.
+
+## Fresh publication checks
+
+- [Collector suite](collector/stderr): **38 tests pass**, 0.761s; bounded command
+  exit 0, [command metadata](collector/command.json).
+- [Artifact replay](artifact-replay/stdout): **1,338 originals unchanged**, eight
+  attempts/six traces, both playback windows valid, both Home arrivals unknown;
+  exit 0, [command metadata](artifact-replay/command.json).
+- Final two-axis [re-review](../review-recheck.md): no outstanding standards/spec
+  findings. Application/toolchain source diff remains empty. No native/build
+  repetition for Python/docs-only publication; saved Android/JVM results retain
+  their explicit historical/reuse qualifications.
+- Packaging audit includes the lossless archives, excludes large raw trace
+  originals, generated APKs, caches, signing keys and local configuration. Largest
+  new file is below 12 MiB; no new file reaches 50 MiB. Existing original receipts
+  are retained unchanged rather than regenerated for publication.
+- `origin/main` was fetched and matched local pre-publication HEAD
+  `da46b2b17e457b8176c36effea35a84ade659570` (zero ahead/behind). Push uses the
+  normal fast-forward path; no force push or workspace cleanup.
+
+Commit/remote receipts are in [publication-state.json](publication-state.json).
+This record is prepared before committing; only explicit verified entries in that
+state file establish an actual push.
+
+T-010 remains a bounded diagnosis with no app/historical harness fix. Frame cost,
+ANR/stall causes, historical Home arrival and existing acceptance gaps are not
+closed by committing these records. The separate physical-device APK stays in
+ignored build output.

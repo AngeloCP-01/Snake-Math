@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.acp.snakemath.feature.game.SwipeGestureTrackerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-30T01:37:08.919Z" hostname="ANGELO" time="0.005">
+  <properties/>
+  <testcase name="rejectsNegativeThreshold" classname="com.acp.snakemath.feature.game.SwipeGestureTrackerTest" time="0.002"/>
+  <testcase name="tiesAreVerticalAndEachEventEmitsOnce" classname="com.acp.snakemath.feature.game.SwipeGestureTrackerTest" time="0.001"/>
+  <testcase name="rejectsZeroThreshold" classname="com.acp.snakemath.feature.game.SwipeGestureTrackerTest" time="0.001"/>
+  <testcase name="continuousPathRebasesAtEveryThreshold" classname="com.acp.snakemath.feature.game.SwipeGestureTrackerTest" time="0.0"/>
+  <testcase name="cancelledContactCannotSteerUntilFreshDown" classname="com.acp.snakemath.feature.game.SwipeGestureTrackerTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

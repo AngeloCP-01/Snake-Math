@@ -1,0 +1,62 @@
+.........FFFFF
+======================================================================
+FAIL: test_wrong_profile_length_or_interval_cannot_validate_movement (test_collect.ClassificationTest.test_wrong_profile_length_or_interval_cannot_validate_movement) (field='columns')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 88, in test_wrong_profile_length_or_interval_cannot_validate_movement
+    self.assertEqual('invalid', collect.classify_sample(receipt)['movement'])
+AssertionError: 'invalid' != 'valid'
+- invalid
+? --
++ valid
+
+
+======================================================================
+FAIL: test_wrong_profile_length_or_interval_cannot_validate_movement (test_collect.ClassificationTest.test_wrong_profile_length_or_interval_cannot_validate_movement) (field='rows')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 88, in test_wrong_profile_length_or_interval_cannot_validate_movement
+    self.assertEqual('invalid', collect.classify_sample(receipt)['movement'])
+AssertionError: 'invalid' != 'valid'
+- invalid
+? --
++ valid
+
+
+======================================================================
+FAIL: test_wrong_profile_length_or_interval_cannot_validate_movement (test_collect.ClassificationTest.test_wrong_profile_length_or_interval_cannot_validate_movement) (field='initialLength')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 88, in test_wrong_profile_length_or_interval_cannot_validate_movement
+    self.assertEqual('invalid', collect.classify_sample(receipt)['movement'])
+AssertionError: 'invalid' != 'valid'
+- invalid
+? --
++ valid
+
+
+======================================================================
+FAIL: test_wrong_profile_length_or_interval_cannot_validate_movement (test_collect.ClassificationTest.test_wrong_profile_length_or_interval_cannot_validate_movement) (field='tickMillis')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 88, in test_wrong_profile_length_or_interval_cannot_validate_movement
+    self.assertEqual('invalid', collect.classify_sample(receipt)['movement'])
+AssertionError: 'invalid' != 'valid'
+- invalid
+? --
++ valid
+
+
+======================================================================
+FAIL: test_unsupported_activity_dump_cannot_establish_single_writer (test_collect.WriterPrecheckTest.test_unsupported_activity_dump_cannot_establish_single_writer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 147, in test_unsupported_activity_dump_cannot_establish_single_writer
+    with self.assertRaises(collect.CollectionStop):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CollectionStop not raised
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.634s
+
+FAILED (failures=5)

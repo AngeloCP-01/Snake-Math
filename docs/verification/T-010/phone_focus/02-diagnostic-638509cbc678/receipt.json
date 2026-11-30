@@ -1,0 +1,407 @@
+{
+  "serial": "emulator-5554",
+  "case": "phone_focus",
+  "phase": "diagnostic",
+  "run_id": "643a41a8ef2947a8a026dd034c5a758c",
+  "commands": [
+    {
+      "name": "before-state",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.031000000017229468,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\001-before-state\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\001-before-state\\stderr"
+    },
+    {
+      "name": "before-echo",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.030999999959021807,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\002-before-echo\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\002-before-echo\\stderr"
+    },
+    {
+      "name": "before-boot",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\003-before-boot\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\003-before-boot\\stderr"
+    },
+    {
+      "name": "before-api",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.031000000017229468,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\004-before-api\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\004-before-api\\stderr"
+    },
+    {
+      "name": "head",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.03200000000651926,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\005-head\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\005-head\\stderr"
+    },
+    {
+      "name": "status",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\006-status\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\006-status\\stderr"
+    },
+    {
+      "name": "dirty-patch",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06299999996554106,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\007-dirty-patch\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\007-dirty-patch\\stderr"
+    },
+    {
+      "name": "runtime-source",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.09299999999348074,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\008-runtime-source\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\008-runtime-source\\stderr"
+    },
+    {
+      "name": "package",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.062000000034458935,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\009-package\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\009-package\\stderr"
+    },
+    {
+      "name": "display",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06299999996554106,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\010-display\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\010-display\\stderr"
+    },
+    {
+      "name": "size",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.062000000034458935,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\011-size\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\011-size\\stderr"
+    },
+    {
+      "name": "density",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06299999996554106,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\012-density\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\012-density\\stderr"
+    },
+    {
+      "name": "font-scale",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.062000000034458935,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\013-font-scale\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\013-font-scale\\stderr"
+    },
+    {
+      "name": "avd",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.030999999959021807,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\014-avd\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\014-avd\\stderr"
+    },
+    {
+      "name": "before-window",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06300000002374873,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\015-before-window\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\015-before-window\\stderr"
+    },
+    {
+      "name": "before-activity",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.045999999972991645,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\016-before-activity\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\016-before-activity\\stderr"
+    },
+    {
+      "name": "before-pids",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.32900000002700835,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\017-before-pids\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\017-before-pids\\stderr"
+    },
+    {
+      "name": "before-load",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.045999999972991645,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\018-before-load\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\018-before-load\\stderr"
+    },
+    {
+      "name": "trace-categories",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\019-trace-categories\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\019-trace-categories\\stderr"
+    },
+    {
+      "name": "trace-config-push",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\020-trace-config-push\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\020-trace-config-push\\stderr"
+    },
+    {
+      "name": "trace-start",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.34399999998277053,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\021-trace-start\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\021-trace-start\\stderr"
+    },
+    {
+      "name": "instrumentation-entry-window",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0779999999795109,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\022-instrumentation-entry-window\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\022-instrumentation-entry-window\\stderr"
+    },
+    {
+      "name": "instrumentation-entry-activity",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\023-instrumentation-entry-activity\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\023-instrumentation-entry-activity\\stderr"
+    },
+    {
+      "name": "instrumentation-entry-pids",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.3119999999762513,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\024-instrumentation-entry-pids\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\024-instrumentation-entry-pids\\stderr"
+    },
+    {
+      "name": "instrumentation-entry-load",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\025-instrumentation-entry-load\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\025-instrumentation-entry-load\\stderr"
+    },
+    {
+      "name": "instrumentation",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 11.34399999998277,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\026-instrumentation\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\026-instrumentation\\stderr"
+    },
+    {
+      "name": "instrumentation-exit-window",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.2029999999795109,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\027-instrumentation-exit-window\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\027-instrumentation-exit-window\\stderr"
+    },
+    {
+      "name": "instrumentation-exit-activity",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.15700000000651926,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\028-instrumentation-exit-activity\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\028-instrumentation-exit-activity\\stderr"
+    },
+    {
+      "name": "instrumentation-exit-pids",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.6870000000344589,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\029-instrumentation-exit-pids\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\029-instrumentation-exit-pids\\stderr"
+    },
+    {
+      "name": "instrumentation-exit-load",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.09399999998277053,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\030-instrumentation-exit-load\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\030-instrumentation-exit-load\\stderr"
+    },
+    {
+      "name": "focus-exit-screenshot",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 1.6089999999967404,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\031-focus-exit-screenshot\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\031-focus-exit-screenshot\\stderr"
+    },
+    {
+      "name": "focus-exit-gfx-framestats",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0779999999795109,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\032-focus-exit-gfx-framestats\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\032-focus-exit-gfx-framestats\\stderr"
+    },
+    {
+      "name": "trace-pull",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.4529999999795109,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\033-trace-pull\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\033-trace-pull\\stderr"
+    },
+    {
+      "name": "after-state",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.015000000013969839,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\034-after-state\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\034-after-state\\stderr"
+    },
+    {
+      "name": "after-echo",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.031000000017229468,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\035-after-echo\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\035-after-echo\\stderr"
+    },
+    {
+      "name": "after-boot",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.030999999959021807,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\036-after-boot\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\036-after-boot\\stderr"
+    },
+    {
+      "name": "after-api",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.031000000017229468,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\037-after-api\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\037-after-api\\stderr"
+    },
+    {
+      "name": "after-window",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0779999999795109,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\038-after-window\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\038-after-window\\stderr"
+    },
+    {
+      "name": "after-activity",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\039-after-activity\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\039-after-activity\\stderr"
+    },
+    {
+      "name": "after-pids",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.35899999999674037,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\040-after-pids\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\040-after-pids\\stderr"
+    },
+    {
+      "name": "after-load",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06300000002374873,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\041-after-load\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\041-after-load\\stderr"
+    },
+    {
+      "name": "recent-logcat",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.14100000000325963,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\042-recent-logcat\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\042-recent-logcat\\stderr"
+    },
+    {
+      "name": "last-anr",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06300000002374873,
+      "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\043-last-anr\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\043-last-anr\\stderr"
+    }
+  ],
+  "started_utc": "2026-11-30T03:07:31.978788+00:00",
+  "attempt": 2,
+  "initial_host_usable": true,
+  "health_before": true,
+  "source_commit": "da46b2b17e457b8176c36effea35a84ade659570",
+  "apk_sha256": {
+    "app": "a7c8f1f7b51fe8b3b023c422784f360b1dbbdd45144cf9e3370398477419489a",
+    "test": "757b62817f6747b3a307d2928264d387eea6001b26f10f6583186e5984acd3ea"
+  },
+  "trace": {
+    "categories": [
+      "gfx",
+      "view",
+      "wm",
+      "am",
+      "input",
+      "binder_driver"
+    ],
+    "missing_categories": [],
+    "duration_seconds": 45,
+    "loss": "unknown",
+    "failed": false,
+    "path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\trace.pftrace",
+    "captured": true
+  },
+  "instrumentation": {
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_seconds": 11.34399999998277,
+    "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\026-instrumentation\\stdout",
+    "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\026-instrumentation\\stderr",
+    "passed": true
+  },
+  "captures": [
+    {
+      "label": "focus-exit",
+      "valid": true,
+      "path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\031-focus-exit-screenshot\\stdout",
+      "utc": "2026-11-30T03:07:48.378737+00:00"
+    }
+  ],
+  "health_after": true,
+  "classification": {
+    "health": "valid",
+    "instrumentation": "passed",
+    "readiness": "unknown",
+    "movement": "unknown",
+    "counters": "unknown",
+    "trace": "captured_loss_unknown",
+    "screenshot": "unknown",
+    "outcome": "partial",
+    "stop_reason": null
+  },
+  "finished_utc": "2026-11-30T03:08:21.134735+00:00",
+  "duration_seconds": 49.14100000000326
+}

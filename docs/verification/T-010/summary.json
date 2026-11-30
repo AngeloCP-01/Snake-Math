@@ -1,0 +1,576 @@
+[
+  {
+    "case": "phone_short",
+    "receipt": "docs\\verification\\T-010\\phone_short\\02-diagnostic-4df7f0807c06\\receipt.json",
+    "fixture": {
+      "initialLength": 6,
+      "finalLength": 9,
+      "columns": 12,
+      "rows": 16,
+      "tickMillis": 240,
+      "elapsedMillis": 60068,
+      "committedMoves": 211
+    },
+    "window_seconds": 30.32799999997951,
+    "full_window_frames": 709,
+    "full_window_jank": "604 (85.19%)",
+    "full_window_p50_ms": 93,
+    "full_window_p95_ms": 150,
+    "recent_buffer": {
+      "raw_buffer_samples": 119,
+      "metrics": {
+        "app_draw_ms": {
+          "p50": 6.13,
+          "p90": 13.1,
+          "p95": 17.26,
+          "p99": 24.39
+        },
+        "render_issue_ms": {
+          "p50": 42.37,
+          "p90": 67.84,
+          "p95": 76.87,
+          "p99": 87.8
+        },
+        "end_to_end_ms": {
+          "p50": 134.74,
+          "p90": 216.84,
+          "p95": 237.85,
+          "p99": 261.55
+        }
+      },
+      "limitation": "Raw framestats is a bounded recent buffer; gfxinfo histogram/counters cover the reset window."
+    },
+    "trace_loss": "no_recorded_loss",
+    "main": {
+      "tid": 7930,
+      "pid": 7930,
+      "name": "m.acp.snakemath",
+      "running_ms": 7861.649,
+      "runnable_wait_ms": 1786.498,
+      "max_runnable_wait_ms": 27.158,
+      "slices": [
+        {
+          "name": "traversal",
+          "count": 679,
+          "inclusive_ms": 24962.474,
+          "p50_ms": 39.229,
+          "p95_ms": 62.017
+        },
+        {
+          "name": "draw",
+          "count": 679,
+          "inclusive_ms": 24767.745,
+          "p50_ms": 39.055,
+          "p95_ms": 61.646
+        },
+        {
+          "name": "postAndWait",
+          "count": 679,
+          "inclusive_ms": 19975.579,
+          "p50_ms": 32.209,
+          "p95_ms": 50.899
+        },
+        {
+          "name": "Record View#draw()",
+          "count": 679,
+          "inclusive_ms": 4570.029,
+          "p50_ms": 5.535,
+          "p95_ms": 14.307
+        },
+        {
+          "name": "animation",
+          "count": 680,
+          "inclusive_ms": 2367.093,
+          "p50_ms": 2.062,
+          "p95_ms": 11.39
+        },
+        {
+          "name": "Recomposer:animation",
+          "count": 680,
+          "inclusive_ms": 1145.422,
+          "p50_ms": 1.294,
+          "p95_ms": 3.878
+        },
+        {
+          "name": "Recomposer:recompose",
+          "count": 680,
+          "inclusive_ms": 1006.462,
+          "p50_ms": 0.1,
+          "p95_ms": 9.06
+        },
+        {
+          "name": "Compose:recompose",
+          "count": 294,
+          "inclusive_ms": 546.553,
+          "p50_ms": 1.23,
+          "p95_ms": 4.433
+        },
+        {
+          "name": "Choreographer#scheduleVsyncLocked",
+          "count": 680,
+          "inclusive_ms": 268.959,
+          "p50_ms": 0.239,
+          "p95_ms": 1.133
+        },
+        {
+          "name": "AndroidOwner:measureAndLayout",
+          "count": 98,
+          "inclusive_ms": 184.75,
+          "p50_ms": 1.245,
+          "p95_ms": 5.375
+        },
+        {
+          "name": "Choreographer#doFrame 1662013",
+          "count": 1,
+          "inclusive_ms": 164.247,
+          "p50_ms": 164.247,
+          "p95_ms": 164.247
+        },
+        {
+          "name": "Choreographer#doFrame - resynced to 1662019 in 18.6ms",
+          "count": 1,
+          "inclusive_ms": 163.341,
+          "p50_ms": 163.341,
+          "p95_ms": 163.341
+        },
+        {
+          "name": "Choreographer#doFrame 1661904",
+          "count": 1,
+          "inclusive_ms": 140.292,
+          "p50_ms": 140.292,
+          "p95_ms": 140.292
+        },
+        {
+          "name": "Choreographer#doFrame - resynced to 1661910 in 21.4ms",
+          "count": 1,
+          "inclusive_ms": 139.367,
+          "p50_ms": 139.367,
+          "p95_ms": 139.367
+        },
+        {
+          "name": "Compose:applyChanges",
+          "count": 294,
+          "inclusive_ms": 112.712,
+          "p50_ms": 0.24,
+          "p95_ms": 1.107
+        },
+        {
+          "name": "Choreographer#doFrame 1676770",
+          "count": 1,
+          "inclusive_ms": 105.861,
+          "p50_ms": 105.861,
+          "p95_ms": 105.861
+        }
+      ]
+    },
+    "render": {
+      "tid": 7959,
+      "pid": 7930,
+      "name": "RenderThread",
+      "running_ms": 27134.272,
+      "runnable_wait_ms": 308.556,
+      "max_runnable_wait_ms": 13.038,
+      "slices": [
+        {
+          "name": "Drawing  0.00  0.00 1440.00 3120.00",
+          "count": 679,
+          "inclusive_ms": 29031.371,
+          "p50_ms": 44.156,
+          "p95_ms": 68.049
+        },
+        {
+          "name": "flush commands",
+          "count": 679,
+          "inclusive_ms": 25023.11,
+          "p50_ms": 39.826,
+          "p95_ms": 60.817
+        },
+        {
+          "name": "auto skgpu::v1::OpsTask::onExecute(GrOpFlushState *)::(anonymous class)::operator()() const",
+          "count": 1364,
+          "inclusive_ms": 18930.486,
+          "p50_ms": 7.129,
+          "p95_ms": 37.634
+        },
+        {
+          "name": "DrawAtlasPathOp",
+          "count": 31286,
+          "inclusive_ms": 7485.448,
+          "p50_ms": 0.189,
+          "p95_ms": 0.863
+        },
+        {
+          "name": "FillRectOp",
+          "count": 28878,
+          "inclusive_ms": 5979.939,
+          "p50_ms": 0.154,
+          "p95_ms": 0.748
+        },
+        {
+          "name": "auto skgpu::v1::OpsTask::onPrepare(GrOpFlushState *)::(anonymous class)::operator()() const",
+          "count": 1363,
+          "inclusive_ms": 3042.051,
+          "p50_ms": 1.947,
+          "p95_ms": 4.552
+        },
+        {
+          "name": "eglSwapBuffersWithDamageKHR",
+          "count": 680,
+          "inclusive_ms": 2395.826,
+          "p50_ms": 2.623,
+          "p95_ms": 11.203
+        },
+        {
+          "name": "glVertexAttribPointerOffset encode",
+          "count": 121090,
+          "inclusive_ms": 2193.198,
+          "p50_ms": 0.012,
+          "p95_ms": 0.024
+        },
+        {
+          "name": "PathStencilCoverOp",
+          "count": 1363,
+          "inclusive_ms": 2069.074,
+          "p50_ms": 1.201,
+          "p95_ms": 3.073
+        },
+        {
+          "name": "FillRRectOp",
+          "count": 5504,
+          "inclusive_ms": 1818.158,
+          "p50_ms": 0.196,
+          "p95_ms": 1.125
+        },
+        {
+          "name": "queueBuffer",
+          "count": 1360,
+          "inclusive_ms": 1787.641,
+          "p50_ms": 1.134,
+          "p95_ms": 2.451
+        },
+        {
+          "name": "CircularRRectOp",
+          "count": 6800,
+          "inclusive_ms": 1046.457,
+          "p50_ms": 0.127,
+          "p95_ms": 0.57
+        },
+        {
+          "name": "glVertexAttribDivisor encode",
+          "count": 55028,
+          "inclusive_ms": 999.267,
+          "p50_ms": 0.012,
+          "p95_ms": 0.024
+        },
+        {
+          "name": "glBufferDataSyncAEMU encode",
+          "count": 2666,
+          "inclusive_ms": 803.802,
+          "p50_ms": 0.157,
+          "p95_ms": 0.835
+        },
+        {
+          "name": "dequeueBuffer - VRI[MainActivity]#0(BLAST Consumer)0",
+          "count": 680,
+          "inclusive_ms": 715.493,
+          "p50_ms": 0.183,
+          "p95_ms": 9.241
+        },
+        {
+          "name": "glUseProgram encode",
+          "count": 36588,
+          "inclusive_ms": 700.933,
+          "p50_ms": 0.012,
+          "p95_ms": 0.027
+        }
+      ]
+    }
+  },
+  {
+    "case": "phone_long",
+    "receipt": "docs\\verification\\T-010\\phone_long\\02-diagnostic-b5433f1b0c85\\receipt.json",
+    "fixture": {
+      "initialLength": 96,
+      "finalLength": 99,
+      "columns": 12,
+      "rows": 16,
+      "tickMillis": 240,
+      "elapsedMillis": 60131,
+      "committedMoves": 148
+    },
+    "window_seconds": 30.530999999959022,
+    "full_window_frames": 184,
+    "full_window_jank": "184 (100.00%)",
+    "full_window_p50_ms": 400,
+    "full_window_p95_ms": 550,
+    "recent_buffer": {
+      "raw_buffer_samples": 119,
+      "metrics": {
+        "app_draw_ms": {
+          "p50": 20.84,
+          "p90": 73.18,
+          "p95": 82.63,
+          "p99": 92.26
+        },
+        "render_issue_ms": {
+          "p50": 155.74,
+          "p90": 211.88,
+          "p95": 224.0,
+          "p99": 293.7
+        },
+        "end_to_end_ms": {
+          "p50": 506.04,
+          "p90": 639.85,
+          "p95": 659.58,
+          "p99": 694.44
+        }
+      },
+      "limitation": "Raw framestats is a bounded recent buffer; gfxinfo histogram/counters cover the reset window."
+    },
+    "trace_loss": "no_recorded_loss",
+    "main": {
+      "tid": 8165,
+      "pid": 8165,
+      "name": "m.acp.snakemath",
+      "running_ms": 5555.594,
+      "runnable_wait_ms": 1459.196,
+      "max_runnable_wait_ms": 22.507,
+      "slices": [
+        {
+          "name": "traversal",
+          "count": 177,
+          "inclusive_ms": 27287.082,
+          "p50_ms": 149.742,
+          "p95_ms": 220.101
+        },
+        {
+          "name": "draw",
+          "count": 177,
+          "inclusive_ms": 27240.608,
+          "p50_ms": 149.571,
+          "p95_ms": 219.947
+        },
+        {
+          "name": "postAndWait",
+          "count": 178,
+          "inclusive_ms": 20408.803,
+          "p50_ms": 115.587,
+          "p95_ms": 198.27
+        },
+        {
+          "name": "Record View#draw()",
+          "count": 178,
+          "inclusive_ms": 6831.814,
+          "p50_ms": 25.846,
+          "p95_ms": 92.324
+        },
+        {
+          "name": "animation",
+          "count": 178,
+          "inclusive_ms": 1256.145,
+          "p50_ms": 3.257,
+          "p95_ms": 21.296
+        },
+        {
+          "name": "Recomposer:recompose",
+          "count": 178,
+          "inclusive_ms": 862.097,
+          "p50_ms": 0.591,
+          "p95_ms": 18.916
+        },
+        {
+          "name": "Compose:recompose",
+          "count": 180,
+          "inclusive_ms": 390.7,
+          "p50_ms": 1.399,
+          "p95_ms": 7.314
+        },
+        {
+          "name": "Choreographer#doFrame 1732918",
+          "count": 1,
+          "inclusive_ms": 379.968,
+          "p50_ms": 379.968,
+          "p95_ms": 379.968
+        },
+        {
+          "name": "Choreographer#doFrame - resynced to 1733001 in 22.4ms",
+          "count": 1,
+          "inclusive_ms": 378.44,
+          "p50_ms": 378.44,
+          "p95_ms": 378.44
+        },
+        {
+          "name": "Recomposer:animation",
+          "count": 178,
+          "inclusive_ms": 332.385,
+          "p50_ms": 1.322,
+          "p95_ms": 4.089
+        },
+        {
+          "name": "Choreographer#doFrame 1739014",
+          "count": 1,
+          "inclusive_ms": 315.573,
+          "p50_ms": 315.573,
+          "p95_ms": 315.573
+        },
+        {
+          "name": "Choreographer#doFrame - resynced to 1739073 in 18.4ms",
+          "count": 1,
+          "inclusive_ms": 312.722,
+          "p50_ms": 312.722,
+          "p95_ms": 312.722
+        },
+        {
+          "name": "Choreographer#doFrame 1733015",
+          "count": 1,
+          "inclusive_ms": 296.174,
+          "p50_ms": 296.174,
+          "p95_ms": 296.174
+        },
+        {
+          "name": "Choreographer#doFrame 1739836",
+          "count": 1,
+          "inclusive_ms": 295.527,
+          "p50_ms": 295.527,
+          "p95_ms": 295.527
+        },
+        {
+          "name": "Choreographer#doFrame - resynced to 1739916 in 25.5ms",
+          "count": 1,
+          "inclusive_ms": 294.171,
+          "p50_ms": 294.171,
+          "p95_ms": 294.171
+        },
+        {
+          "name": "Choreographer#doFrame - resynced to 1733139 in 24.1ms",
+          "count": 1,
+          "inclusive_ms": 293.587,
+          "p50_ms": 293.587,
+          "p95_ms": 293.587
+        }
+      ]
+    },
+    "render": {
+      "tid": 8192,
+      "pid": 8165,
+      "name": "RenderThread",
+      "running_ms": 24285.743,
+      "runnable_wait_ms": 994.091,
+      "max_runnable_wait_ms": 18.291,
+      "slices": [
+        {
+          "name": "Drawing  0.00  0.00 1440.00 3120.00",
+          "count": 177,
+          "inclusive_ms": 29233.265,
+          "p50_ms": 156.295,
+          "p95_ms": 228.503
+        },
+        {
+          "name": "flush commands",
+          "count": 178,
+          "inclusive_ms": 28206.135,
+          "p50_ms": 150.573,
+          "p95_ms": 222.463
+        },
+        {
+          "name": "glTexSubImage2D encode",
+          "count": 13850,
+          "inclusive_ms": 8043.489,
+          "p50_ms": 0.422,
+          "p95_ms": 1.44
+        },
+        {
+          "name": "auto skgpu::v1::OpsTask::onExecute(GrOpFlushState *)::(anonymous class)::operator()() const",
+          "count": 358,
+          "inclusive_ms": 5219.579,
+          "p50_ms": 4.486,
+          "p95_ms": 30.721
+        },
+        {
+          "name": "FillRectOp",
+          "count": 22491,
+          "inclusive_ms": 3330.307,
+          "p50_ms": 0.129,
+          "p95_ms": 0.495
+        },
+        {
+          "name": "glGenTextures encode",
+          "count": 6437,
+          "inclusive_ms": 1245.654,
+          "p50_ms": 0.127,
+          "p95_ms": 0.59
+        },
+        {
+          "name": "FillRRectOp",
+          "count": 5141,
+          "inclusive_ms": 1061.896,
+          "p50_ms": 0.179,
+          "p95_ms": 0.771
+        },
+        {
+          "name": "glBindTexture encode",
+          "count": 41773,
+          "inclusive_ms": 881.237,
+          "p50_ms": 0.012,
+          "p95_ms": 0.032
+        },
+        {
+          "name": "glTexParameteri encode",
+          "count": 38676,
+          "inclusive_ms": 818.954,
+          "p50_ms": 0.012,
+          "p95_ms": 0.03
+        },
+        {
+          "name": "auto skgpu::v1::OpsTask::onPrepare(GrOpFlushState *)::(anonymous class)::operator()() const",
+          "count": 356,
+          "inclusive_ms": 785.107,
+          "p50_ms": 2.096,
+          "p95_ms": 5.372
+        },
+        {
+          "name": "eglSwapBuffersWithDamageKHR",
+          "count": 178,
+          "inclusive_ms": 452.564,
+          "p50_ms": 2.363,
+          "p95_ms": 4.357
+        },
+        {
+          "name": "queueBuffer",
+          "count": 356,
+          "inclusive_ms": 438.777,
+          "p50_ms": 1.079,
+          "p95_ms": 2.403
+        },
+        {
+          "name": "glVertexAttribPointerOffset encode",
+          "count": 23983,
+          "inclusive_ms": 392.269,
+          "p50_ms": 0.011,
+          "p95_ms": 0.023
+        },
+        {
+          "name": "DrawFrames 1732844",
+          "count": 1,
+          "inclusive_ms": 387.789,
+          "p50_ms": 387.789,
+          "p95_ms": 387.789
+        },
+        {
+          "name": "glUniformMatrix3fv encode",
+          "count": 22446,
+          "inclusive_ms": 364.668,
+          "p50_ms": 0.011,
+          "p95_ms": 0.023
+        },
+        {
+          "name": "glPixelStorei encode",
+          "count": 13854,
+          "inclusive_ms": 326.843,
+          "p50_ms": 0.012,
+          "p95_ms": 0.04
+        }
+      ]
+    }
+  }
+]

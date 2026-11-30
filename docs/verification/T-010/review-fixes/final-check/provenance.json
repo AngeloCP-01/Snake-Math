@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-30T04:02:26.265376+00:00",
+  "source_diff_from_head": "",
+  "default_debug_apk_present": false,
+  "recorded_apk_sha256": {
+    "app": "a7c8f1f7b51fe8b3b023c422784f360b1dbbdd45144cf9e3370398477419489a",
+    "test": "757b62817f6747b3a307d2928264d387eea6001b26f10f6583186e5984acd3ea"
+  },
+  "current_generated_sha256": {
+    "app/build/outputs/apk/debug/snake&math-dev.apk": "52b497cb2f8ee4c0977aee59ed6f37cb70c6b1963d951180388d6104ef2e77e4",
+    "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk": "c040330f12e0b1912448edb81aa896f42f5be836cdf08198c131d1a0a8e88f0b"
+  },
+  "current_apks_used_for_android_verification": false,
+  "note": "Current generated outputs differ from T-010 installed-artifact receipts; no current native/build verification claimed. Outputs preserved."
+}

@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "C:/Program Files/Android/Android Studio/plugins/android/resources/traceconv/traceconv.exe",
+    "json",
+    "docs\\verification\\T-010\\phone_focus\\01-before-9ab44112c2f6\\trace.pftrace",
+    "docs\\verification\\T-010\\phone_focus\\01-before-9ab44112c2f6\\trace.json"
+  ],
+  "utc": "2026-11-30T03:05:27.081142+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.8589999999967404,
+  "stdout_path": "docs\\verification\\T-010\\phone_focus\\01-before-9ab44112c2f6\\convert-json\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_focus\\01-before-9ab44112c2f6\\convert-json\\stderr"
+}

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "dumpsys",
+    "activity",
+    "activities"
+  ],
+  "utc": "2026-11-30T03:00:25.449141+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.046999999962281436,
+  "stdout_path": "docs\\verification\\T-010\\phone_focus\\01-before-9ab44112c2f6\\016-before-activity\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_focus\\01-before-9ab44112c2f6\\016-before-activity\\stderr"
+}

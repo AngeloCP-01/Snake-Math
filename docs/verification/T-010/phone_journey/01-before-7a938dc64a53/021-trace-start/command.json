@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "perfetto",
+    "--background-wait",
+    "--txt",
+    "-c",
+    "/data/misc/perfetto-configs/t010-fadc25f8dbbe49c0b26dc4f50109f65f.pbtx",
+    "-o",
+    "/data/misc/perfetto-traces/t010-fadc25f8dbbe49c0b26dc4f50109f65f.pftrace"
+  ],
+  "utc": "2026-11-30T02:59:19.396128+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.8290000000270084,
+  "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\021-trace-start\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\021-trace-start\\stderr"
+}

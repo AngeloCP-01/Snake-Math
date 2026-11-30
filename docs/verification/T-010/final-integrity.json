@@ -1,0 +1,32 @@
+{
+  "markdown_links_checked": 321,
+  "broken_links": [],
+  "head": "da46b2b17e457b8176c36effea35a84ade659570",
+  "app_diff": "",
+  "apk_sha256": {
+    "app": "a7c8f1f7b51fe8b3b023c422784f360b1dbbdd45144cf9e3370398477419489a",
+    "test": "757b62817f6747b3a307d2928264d387eea6001b26f10f6583186e5984acd3ea"
+  },
+  "final_document_links_checked": 282,
+  "final_broken_links": [],
+  "final_native_counts": {
+    "tests": 89,
+    "product_passes": 87,
+    "assumptions": 2,
+    "product_failures": 0,
+    "product_errors": 0
+  },
+  "collector_final_log": "collector-final-clock-green.log",
+  "active_seconds_charged": 1748.797,
+  "attempts": {
+    "phone_short": 2,
+    "phone_long": 2,
+    "phone_journey": 2,
+    "phone_focus": 2,
+    "tablet_short": 0,
+    "tablet_long": 0,
+    "tablet_journey": 0,
+    "tablet_focus": 0
+  },
+  "scratch_task_directory_removed": true
+}

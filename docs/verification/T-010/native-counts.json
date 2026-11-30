@@ -1,0 +1,53 @@
+{
+  "counts": {
+    "tests": 89,
+    "product_passes": 87,
+    "assumptions": 2,
+    "product_failures": 0,
+    "product_errors": 0
+  },
+  "assumptions": [
+    {
+      "classname": "com.acp.snakemath.feature.classic.ClassicGameScreenTest",
+      "name": "captureClassicStatesForNativeReview",
+      "xml_tag": "failure",
+      "exception_type": "org.junit.AssumptionViolatedException",
+      "message": "org.junit.AssumptionViolatedException: Opt-in capture fixture"
+    },
+    {
+      "classname": "com.acp.snakemath.feature.classic.ClassicPlaybackMeasurementTest",
+      "name": "productionPlaybackFixture",
+      "xml_tag": "failure",
+      "exception_type": "org.junit.AssumptionViolatedException",
+      "message": "org.junit.AssumptionViolatedException: Opt-in measurement, not a normal regression"
+    }
+  ],
+  "raw_xml": [
+    {
+      "path": "docs\\verification\\T-010\\native-reports\\TEST-Pixel_6_Pro_API_34(AVD) - 14.xml",
+      "attributes": {
+        "tests": "89",
+        "failures": "2",
+        "errors": "0",
+        "skipped": "0",
+        "time": "0.000",
+        "timestamp": "2026-11-30T03:15:30",
+        "hostname": "localhost"
+      }
+    }
+  ],
+  "gradle": {
+    "exit_code": 0,
+    "timed_out": false,
+    "argv": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "gradlew.bat",
+      ":app:connectedDebugAndroidTest",
+      "--console=plain"
+    ],
+    "duration_seconds": 351.89100000000326
+  },
+  "note": "UTP serializes expected opt-in AssumptionViolatedException cases as failure elements; classified by actual exception text, not ignored product assertions."
+}

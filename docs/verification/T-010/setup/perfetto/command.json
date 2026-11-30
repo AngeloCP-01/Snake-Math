@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "perfetto",
+    "--version"
+  ],
+  "utc": "2026-11-30T02:55:59.023753+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.062000000034458935,
+  "stdout_path": "docs\\verification\\T-010\\setup\\perfetto\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\setup\\perfetto\\stderr"
+}

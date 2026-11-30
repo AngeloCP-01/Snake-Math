@@ -1,0 +1,581 @@
+{
+  "serial": "emulator-5554",
+  "case": "phone_journey",
+  "phase": "before",
+  "run_id": "fadc25f8dbbe49c0b26dc4f50109f65f",
+  "commands": [
+    {
+      "name": "before-state",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.030999999959021807,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\001-before-state\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\001-before-state\\stderr"
+    },
+    {
+      "name": "before-echo",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\002-before-echo\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\002-before-echo\\stderr"
+    },
+    {
+      "name": "before-boot",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06299999996554106,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\003-before-boot\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\003-before-boot\\stderr"
+    },
+    {
+      "name": "before-api",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.07800000003771856,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\004-before-api\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\004-before-api\\stderr"
+    },
+    {
+      "name": "head",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.09399999998277053,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\005-head\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\005-head\\stderr"
+    },
+    {
+      "name": "status",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.09299999999348074,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\006-status\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\006-status\\stderr"
+    },
+    {
+      "name": "dirty-patch",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.09399999998277053,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\007-dirty-patch\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\007-dirty-patch\\stderr"
+    },
+    {
+      "name": "runtime-source",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.07800000003771856,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\008-runtime-source\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\008-runtime-source\\stderr"
+    },
+    {
+      "name": "package",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.18699999997625127,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\009-package\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\009-package\\stderr"
+    },
+    {
+      "name": "display",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06300000002374873,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\010-display\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\010-display\\stderr"
+    },
+    {
+      "name": "size",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.061999999976251274,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\011-size\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\011-size\\stderr"
+    },
+    {
+      "name": "density",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06300000002374873,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\012-density\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\012-density\\stderr"
+    },
+    {
+      "name": "font-scale",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06300000002374873,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\013-font-scale\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\013-font-scale\\stderr"
+    },
+    {
+      "name": "avd",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\014-avd\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\014-avd\\stderr"
+    },
+    {
+      "name": "before-window",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.09399999998277053,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\015-before-window\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\015-before-window\\stderr"
+    },
+    {
+      "name": "before-activity",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.061999999976251274,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\016-before-activity\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\016-before-activity\\stderr"
+    },
+    {
+      "name": "before-pids",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.35899999999674037,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\017-before-pids\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\017-before-pids\\stderr"
+    },
+    {
+      "name": "before-load",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.031000000017229468,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\018-before-load\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\018-before-load\\stderr"
+    },
+    {
+      "name": "trace-categories",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.10899999999674037,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\019-trace-categories\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\019-trace-categories\\stderr"
+    },
+    {
+      "name": "trace-config-push",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.061999999976251274,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\020-trace-config-push\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\020-trace-config-push\\stderr"
+    },
+    {
+      "name": "trace-start",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.8290000000270084,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\021-trace-start\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\021-trace-start\\stderr"
+    },
+    {
+      "name": "journey-before-launch-window",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06299999996554106,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\022-journey-before-launch-window\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\022-journey-before-launch-window\\stderr"
+    },
+    {
+      "name": "journey-before-launch-activity",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.062000000034458935,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\023-journey-before-launch-activity\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\023-journey-before-launch-activity\\stderr"
+    },
+    {
+      "name": "journey-before-launch-pids",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.3279999999795109,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\024-journey-before-launch-pids\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\024-journey-before-launch-pids\\stderr"
+    },
+    {
+      "name": "journey-before-launch-load",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\025-journey-before-launch-load\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\025-journey-before-launch-load\\stderr"
+    },
+    {
+      "name": "launch-home",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 4.937999999965541,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\026-launch-home\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\026-launch-home\\stderr"
+    },
+    {
+      "name": "ui-dump",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 2.9689999999827705,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\027-ui-dump\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\027-ui-dump\\stderr"
+    },
+    {
+      "name": "ui-read",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\028-ui-read\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\028-ui-read\\stderr"
+    },
+    {
+      "name": "tap-PLAY",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.14100000000325963,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\029-tap-PLAY\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\029-tap-PLAY\\stderr"
+    },
+    {
+      "name": "ui-dump",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 2.3119999999762513,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\030-ui-dump\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\030-ui-dump\\stderr"
+    },
+    {
+      "name": "ui-read",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\031-ui-read\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\031-ui-read\\stderr"
+    },
+    {
+      "name": "tap-CLASSIC",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.09399999998277053,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\032-tap-CLASSIC\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\032-tap-CLASSIC\\stderr"
+    },
+    {
+      "name": "ready-screenshot",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.8599999999860302,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\033-ready-screenshot\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\033-ready-screenshot\\stderr"
+    },
+    {
+      "name": "journey-size",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06299999996554106,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\034-journey-size\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\034-journey-size\\stderr"
+    },
+    {
+      "name": "start-swipe",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.28200000000651926,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\035-start-swipe\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\035-start-swipe\\stderr"
+    },
+    {
+      "name": "running-screenshot",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 1.0160000000032596,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\036-running-screenshot\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\036-running-screenshot\\stderr"
+    },
+    {
+      "name": "ui-dump",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 2.5630000000237487,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\037-ui-dump\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\037-ui-dump\\stderr"
+    },
+    {
+      "name": "ui-read",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.061999999976251274,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\038-ui-read\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\038-ui-read\\stderr"
+    },
+    {
+      "name": "tap-Pause",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.10899999999674037,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\039-tap-Pause\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\039-tap-Pause\\stderr"
+    },
+    {
+      "name": "paused-screenshot",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.9380000000237487,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\040-paused-screenshot\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\040-paused-screenshot\\stderr"
+    },
+    {
+      "name": "ui-dump",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 2.312999999965541,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\041-ui-dump\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\041-ui-dump\\stderr"
+    },
+    {
+      "name": "ui-read",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\042-ui-read\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\042-ui-read\\stderr"
+    },
+    {
+      "name": "tap-RESUME",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.09399999998277053,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\043-tap-RESUME\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\043-tap-RESUME\\stderr"
+    },
+    {
+      "name": "ui-dump",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 2.9060000000172295,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\044-ui-dump\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\044-ui-dump\\stderr"
+    },
+    {
+      "name": "ui-read",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06299999996554106,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\045-ui-read\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\045-ui-read\\stderr"
+    },
+    {
+      "name": "tap-Pause",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.125,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\046-tap-Pause\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\046-tap-Pause\\stderr"
+    },
+    {
+      "name": "ui-dump",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 2.1880000000237487,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\047-ui-dump\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\047-ui-dump\\stderr"
+    },
+    {
+      "name": "ui-read",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.046999999962281436,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\048-ui-read\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\048-ui-read\\stderr"
+    },
+    {
+      "name": "tap-HOME",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.07800000003771856,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\049-tap-HOME\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\049-tap-HOME\\stderr"
+    },
+    {
+      "name": "home-screenshot",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.7339999999967404,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\050-home-screenshot\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\050-home-screenshot\\stderr"
+    },
+    {
+      "name": "journey-after-home-window",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0779999999795109,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\051-journey-after-home-window\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\051-journey-after-home-window\\stderr"
+    },
+    {
+      "name": "journey-after-home-activity",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\052-journey-after-home-activity\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\052-journey-after-home-activity\\stderr"
+    },
+    {
+      "name": "journey-after-home-pids",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.34399999998277053,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\053-journey-after-home-pids\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\053-journey-after-home-pids\\stderr"
+    },
+    {
+      "name": "journey-after-home-load",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.045999999972991645,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\054-journey-after-home-load\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\054-journey-after-home-load\\stderr"
+    },
+    {
+      "name": "trace-pull",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.2029999999795109,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\055-trace-pull\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\055-trace-pull\\stderr"
+    },
+    {
+      "name": "after-state",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.03200000000651926,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\056-after-state\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\056-after-state\\stderr"
+    },
+    {
+      "name": "after-echo",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.061999999976251274,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\057-after-echo\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\057-after-echo\\stderr"
+    },
+    {
+      "name": "after-boot",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.031000000017229468,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\058-after-boot\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\058-after-boot\\stderr"
+    },
+    {
+      "name": "after-api",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.031000000017229468,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\059-after-api\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\059-after-api\\stderr"
+    },
+    {
+      "name": "after-window",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06299999996554106,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\060-after-window\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\060-after-window\\stderr"
+    },
+    {
+      "name": "after-activity",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.062000000034458935,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\061-after-activity\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\061-after-activity\\stderr"
+    },
+    {
+      "name": "after-pids",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.2809999999590218,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\062-after-pids\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\062-after-pids\\stderr"
+    },
+    {
+      "name": "after-load",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\063-after-load\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\063-after-load\\stderr"
+    },
+    {
+      "name": "recent-logcat",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.09399999998277053,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\064-recent-logcat\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\064-recent-logcat\\stderr"
+    },
+    {
+      "name": "last-anr",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\065-last-anr\\stdout",
+      "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\065-last-anr\\stderr"
+    }
+  ],
+  "started_utc": "2026-11-30T02:59:16.645970+00:00",
+  "attempt": 1,
+  "initial_host_usable": true,
+  "health_before": true,
+  "source_commit": "da46b2b17e457b8176c36effea35a84ade659570",
+  "apk_sha256": {
+    "app": "a7c8f1f7b51fe8b3b023c422784f360b1dbbdd45144cf9e3370398477419489a",
+    "test": "757b62817f6747b3a307d2928264d387eea6001b26f10f6583186e5984acd3ea"
+  },
+  "trace": {
+    "categories": [
+      "gfx",
+      "view",
+      "wm",
+      "am",
+      "input",
+      "binder_driver"
+    ],
+    "missing_categories": [],
+    "duration_seconds": 45,
+    "loss": "unknown",
+    "failed": false,
+    "path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\trace.pftrace",
+    "captured": true
+  },
+  "journey_transitions": [
+    {
+      "action": "start-swipe",
+      "utc": "2026-11-30T02:59:31.773365+00:00"
+    },
+    {
+      "action": "resume",
+      "utc": "2026-11-30T02:59:45.999861+00:00"
+    },
+    {
+      "action": "home",
+      "utc": "2026-11-30T02:59:57.171129+00:00"
+    }
+  ],
+  "health_after": true,
+  "classification": {
+    "health": "valid",
+    "instrumentation": "unknown",
+    "readiness": "unknown",
+    "movement": "unknown",
+    "counters": "unknown",
+    "trace": "captured_loss_unknown",
+    "screenshot": "unknown",
+    "outcome": "partial",
+    "stop_reason": null
+  },
+  "finished_utc": "2026-11-30T03:00:06.377813+00:00",
+  "duration_seconds": 49.70299999997951
+}

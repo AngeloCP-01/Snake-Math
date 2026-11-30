@@ -1,0 +1,20 @@
+E
+======================================================================
+ERROR: test_collect (unittest.loader._FailedTest.test_collect)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_collect
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\.pyenv\pyenv-win\versions\3.12.7\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\.pyenv\pyenv-win\versions\3.12.7\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 10, in <module>
+    import collect
+ModuleNotFoundError: No module named 'collect'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

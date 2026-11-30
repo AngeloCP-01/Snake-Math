@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "dumpsys",
+    "gfxinfo",
+    "com.acp.snakemath",
+    "framestats"
+  ],
+  "utc": "2026-11-30T03:04:30.939002+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.5149999999557622,
+  "stdout_path": "docs\\verification\\T-010\\phone_long\\02-diagnostic-b5433f1b0c85\\045-gfx-framestats\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_long\\02-diagnostic-b5433f1b0c85\\045-gfx-framestats\\stderr"
+}

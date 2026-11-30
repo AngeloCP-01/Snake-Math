@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "dumpsys",
+    "activity",
+    "activities"
+  ],
+  "utc": "2026-11-30T02:59:19.524531+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.062000000034458935,
+  "stdout_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\023-journey-before-launch-activity\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_journey\\01-before-7a938dc64a53\\023-journey-before-launch-activity\\stderr"
+}

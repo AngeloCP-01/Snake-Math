@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "--binary",
+    "HEAD"
+  ],
+  "utc": "2026-11-30T03:07:32.340825+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.06299999996554106,
+  "stdout_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\007-dirty-patch\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_focus\\02-diagnostic-638509cbc678\\007-dirty-patch\\stderr"
+}

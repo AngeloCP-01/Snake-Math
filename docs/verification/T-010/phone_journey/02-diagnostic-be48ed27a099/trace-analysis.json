@@ -1,0 +1,1482 @@
+{
+  "loss": "no_recorded_loss",
+  "loss_channels": {
+    "central_observed": true,
+    "kernel_deltas_observed": true
+  },
+  "buffers": [
+    {
+      "abi_violations": 0,
+      "buffer_size": 8388608,
+      "bytes_overwritten": 0,
+      "bytes_read": 41811968,
+      "bytes_written": 42008576,
+      "chunks_committed_out_of_order": 0,
+      "chunks_discarded": 0,
+      "chunks_overwritten": 0,
+      "chunks_read": 1276,
+      "chunks_relocated": 0,
+      "chunks_rewritten": 0,
+      "chunks_written": 1282,
+      "data_loss_chunk_corrupted": 0,
+      "data_loss_orphan_continuation": 0,
+      "data_loss_overwrite": 0,
+      "data_loss_read_gap": 0,
+      "data_loss_reassembly_broken_chain": 0,
+      "data_loss_reassembly_gap": 0,
+      "data_loss_smb_full": 0,
+      "data_loss_writer_abort": 0,
+      "incremental_sequences_dropped": 0,
+      "padding_bytes_cleared": 0,
+      "padding_bytes_written": 0,
+      "patches_failed": 0,
+      "patches_succeeded": 2602,
+      "readaheads_failed": 36,
+      "readaheads_succeeded": 790,
+      "sequence_packet_loss": 0,
+      "trace_writer_packet_loss": 0,
+      "write_wrap_count": 5
+    },
+    {
+      "abi_violations": 0,
+      "buffer_size": 1048576,
+      "bytes_overwritten": 0,
+      "bytes_read": 0,
+      "bytes_written": 32768,
+      "chunks_committed_out_of_order": 0,
+      "chunks_discarded": 0,
+      "chunks_overwritten": 0,
+      "chunks_read": 0,
+      "chunks_relocated": 0,
+      "chunks_rewritten": 0,
+      "chunks_written": 1,
+      "padding_bytes_cleared": 0,
+      "padding_bytes_written": 0,
+      "patches_failed": 0,
+      "patches_succeeded": 2,
+      "readaheads_failed": 10,
+      "readaheads_succeeded": 0,
+      "trace_writer_packet_loss": 0,
+      "write_wrap_count": 0
+    }
+  ],
+  "ftrace_loss": {
+    "ftrace_cpu_commit_overrun_begin": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ftrace_cpu_commit_overrun_delta": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ftrace_cpu_commit_overrun_end": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ftrace_cpu_dropped_events_begin": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ftrace_cpu_dropped_events_delta": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ftrace_cpu_dropped_events_end": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ftrace_cpu_overrun_begin": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ftrace_cpu_overrun_delta": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ftrace_cpu_overrun_end": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "metatrace_overruns": 0
+  },
+  "setup_errors": 35,
+  "observed_start_seconds": 4214.075688,
+  "observed_end_seconds": 4258.858874,
+  "app_threads": [
+    {
+      "tid": 8398,
+      "pid": 8375,
+      "name": "RenderThread",
+      "running_ms": 19406.804,
+      "runnable_wait_ms": 344.471,
+      "max_runnable_wait_ms": 26.756,
+      "slices": [
+        {
+          "name": "Drawing  0.00  0.00 1440.00 3120.00",
+          "count": 284,
+          "inclusive_ms": 22150.264,
+          "p50_ms": 57.561,
+          "p95_ms": 203.08
+        },
+        {
+          "name": "flush commands",
+          "count": 284,
+          "inclusive_ms": 17927.336,
+          "p50_ms": 51.602,
+          "p95_ms": 143.129
+        },
+        {
+          "name": "auto skgpu::v1::OpsTask::onExecute(GrOpFlushState *)::(anonymous class)::operator()() const",
+          "count": 549,
+          "inclusive_ms": 15249.495,
+          "p50_ms": 7.358,
+          "p95_ms": 82.449
+        },
+        {
+          "name": "DrawAtlasPathOp",
+          "count": 16910,
+          "inclusive_ms": 6070.925,
+          "p50_ms": 0.283,
+          "p95_ms": 1.176
+        },
+        {
+          "name": "FillRectOp",
+          "count": 18346,
+          "inclusive_ms": 5683.852,
+          "p50_ms": 0.18,
+          "p95_ms": 0.98
+        },
+        {
+          "name": "eglSwapBuffersWithDamageKHR",
+          "count": 284,
+          "inclusive_ms": 3125.436,
+          "p50_ms": 3.032,
+          "p95_ms": 50.55
+        },
+        {
+          "name": "auto skgpu::v1::OpsTask::onPrepare(GrOpFlushState *)::(anonymous class)::operator()() const",
+          "count": 549,
+          "inclusive_ms": 2263.328,
+          "p50_ms": 2.465,
+          "p95_ms": 10.119
+        },
+        {
+          "name": "rcCreateSyncKHR encode",
+          "count": 284,
+          "inclusive_ms": 1684.368,
+          "p50_ms": 0.301,
+          "p95_ms": 18.852
+        },
+        {
+          "name": "glVertexAttribPointerOffset encode",
+          "count": 62006,
+          "inclusive_ms": 1590.734,
+          "p50_ms": 0.013,
+          "p95_ms": 0.031
+        },
+        {
+          "name": "PathStencilCoverOp",
+          "count": 518,
+          "inclusive_ms": 1442.771,
+          "p50_ms": 1.121,
+          "p95_ms": 5.464
+        },
+        {
+          "name": "queueBuffer",
+          "count": 568,
+          "inclusive_ms": 1112.162,
+          "p50_ms": 1.348,
+          "p95_ms": 4.73
+        },
+        {
+          "name": "FillRRectOp",
+          "count": 2236,
+          "inclusive_ms": 1038.495,
+          "p50_ms": 0.199,
+          "p95_ms": 1.471
+        },
+        {
+          "name": "glBufferDataSyncAEMU encode",
+          "count": 814,
+          "inclusive_ms": 1009.342,
+          "p50_ms": 0.198,
+          "p95_ms": 2.213
+        },
+        {
+          "name": "glVertexAttribDivisor encode",
+          "count": 36337,
+          "inclusive_ms": 890.453,
+          "p50_ms": 0.013,
+          "p95_ms": 0.03
+        },
+        {
+          "name": "CircularRRectOp",
+          "count": 2700,
+          "inclusive_ms": 676.686,
+          "p50_ms": 0.13,
+          "p95_ms": 0.872
+        },
+        {
+          "name": "dequeueBuffer - VRI[MainActivity]#0(BLAST Consumer)0",
+          "count": 285,
+          "inclusive_ms": 643.414,
+          "p50_ms": 0.209,
+          "p95_ms": 12.113
+        }
+      ]
+    },
+    {
+      "tid": 8375,
+      "pid": 8375,
+      "name": "m.acp.snakemath",
+      "running_ms": 10458.566,
+      "runnable_wait_ms": 2273.408,
+      "max_runnable_wait_ms": 58.208,
+      "slices": [
+        {
+          "name": "traversal",
+          "count": 289,
+          "inclusive_ms": 21249.234,
+          "p50_ms": 48.846,
+          "p95_ms": 196.076
+        },
+        {
+          "name": "draw",
+          "count": 289,
+          "inclusive_ms": 18018.768,
+          "p50_ms": 48.39,
+          "p95_ms": 169.053
+        },
+        {
+          "name": "postAndWait",
+          "count": 286,
+          "inclusive_ms": 13348.985,
+          "p50_ms": 36.749,
+          "p95_ms": 122.121
+        },
+        {
+          "name": "Record View#draw()",
+          "count": 286,
+          "inclusive_ms": 4494.172,
+          "p50_ms": 10.245,
+          "p95_ms": 45.26
+        },
+        {
+          "name": "animation",
+          "count": 291,
+          "inclusive_ms": 2885.298,
+          "p50_ms": 3.736,
+          "p95_ms": 33.503
+        },
+        {
+          "name": "Choreographer#doFrame 1799544",
+          "count": 1,
+          "inclusive_ms": 2597.464,
+          "p50_ms": 2597.464,
+          "p95_ms": 2597.464
+        },
+        {
+          "name": "Choreographer#doFrame - resynced to 1799719 in 26.3ms",
+          "count": 1,
+          "inclusive_ms": 2596.314,
+          "p50_ms": 2596.314,
+          "p95_ms": 2596.314
+        },
+        {
+          "name": "Compose:recompose",
+          "count": 190,
+          "inclusive_ms": 2124.82,
+          "p50_ms": 1.776,
+          "p95_ms": 26.356
+        },
+        {
+          "name": "Recomposer:recompose",
+          "count": 288,
+          "inclusive_ms": 1721.22,
+          "p50_ms": 0.337,
+          "p95_ms": 25.316
+        },
+        {
+          "name": "Recomposer:animation",
+          "count": 272,
+          "inclusive_ms": 930.831,
+          "p50_ms": 1.894,
+          "p95_ms": 6.512
+        },
+        {
+          "name": "measure",
+          "count": 15,
+          "inclusive_ms": 882.781,
+          "p50_ms": 2.723,
+          "p95_ms": 303.622
+        },
+        {
+          "name": "AndroidOwner:onMeasure",
+          "count": 15,
+          "inclusive_ms": 859.141,
+          "p50_ms": 2.309,
+          "p95_ms": 303.248
+        },
+        {
+          "name": "bindApplication",
+          "count": 1,
+          "inclusive_ms": 734.692,
+          "p50_ms": 734.692,
+          "p95_ms": 734.692
+        },
+        {
+          "name": "/data/app/~~KEiXaqx4nb3T_7ZeYVrjHw==/com.acp.snakemath-JMCh6GuUl86CyNt4zq-PNQ==/base.apk",
+          "count": 1,
+          "inclusive_ms": 534.956,
+          "p50_ms": 534.956,
+          "p95_ms": 534.956
+        },
+        {
+          "name": "Choreographer#doFrame 1804919",
+          "count": 1,
+          "inclusive_ms": 508.906,
+          "p50_ms": 508.906,
+          "p95_ms": 508.906
+        },
+        {
+          "name": "Choreographer#doFrame - resynced to 1804964 in 40.7ms",
+          "count": 1,
+          "inclusive_ms": 478.843,
+          "p50_ms": 478.843,
+          "p95_ms": 478.843
+        }
+      ]
+    },
+    {
+      "tid": 8384,
+      "pid": 8375,
+      "name": "Jit thread pool",
+      "running_ms": 706.802,
+      "runnable_wait_ms": 1106.912,
+      "max_runnable_wait_ms": 61.912,
+      "slices": []
+    },
+    {
+      "tid": 8423,
+      "pid": 8375,
+      "name": "EmojiCompatInit",
+      "running_ms": 465.875,
+      "runnable_wait_ms": 192.37,
+      "max_runnable_wait_ms": 12.385,
+      "slices": [
+        {
+          "name": "EmojiCompat.FontRequestEmojiCompatConfig.buildTypeface",
+          "count": 1,
+          "inclusive_ms": 612.968,
+          "p50_ms": 612.968,
+          "p95_ms": 612.968
+        },
+        {
+          "name": "EmojiCompat.MetadataRepo.create",
+          "count": 1,
+          "inclusive_ms": 542.743,
+          "p50_ms": 542.743,
+          "p95_ms": 542.743
+        },
+        {
+          "name": "FontProvider.getFontFamilyResult",
+          "count": 1,
+          "inclusive_ms": 69.792,
+          "p50_ms": 69.792,
+          "p95_ms": 69.792
+        },
+        {
+          "name": "FontProvider.query",
+          "count": 1,
+          "inclusive_ms": 64.377,
+          "p50_ms": 64.377,
+          "p95_ms": 64.377
+        },
+        {
+          "name": "TypefaceCompat.createFromFontInfo",
+          "count": 1,
+          "inclusive_ms": 28.568,
+          "p50_ms": 28.568,
+          "p95_ms": 28.568
+        },
+        {
+          "name": "ContentQueryWrapper.query",
+          "count": 1,
+          "inclusive_ms": 21.343,
+          "p50_ms": 21.343,
+          "p95_ms": 21.343
+        },
+        {
+          "name": "FontProvider.getProvider",
+          "count": 1,
+          "inclusive_ms": 4.912,
+          "p50_ms": 4.912,
+          "p95_ms": 4.912
+        }
+      ]
+    },
+    {
+      "tid": 8390,
+      "pid": 8375,
+      "name": "binder:8375_2",
+      "running_ms": 180.164,
+      "runnable_wait_ms": 451.309,
+      "max_runnable_wait_ms": 56.14,
+      "slices": [
+        {
+          "name": "releaseBufferCallbackLocked",
+          "count": 139,
+          "inclusive_ms": 92.572,
+          "p50_ms": 0.356,
+          "p95_ms": 1.857
+        },
+        {
+          "name": "releaseBufferCallback - VRI[MainActivity]#0(f:0,a:2)",
+          "count": 111,
+          "inclusive_ms": 71.735,
+          "p50_ms": 0.362,
+          "p95_ms": 1.682
+        },
+        {
+          "name": "releaseBuffer",
+          "count": 139,
+          "inclusive_ms": 46.118,
+          "p50_ms": 0.132,
+          "p95_ms": 1.208
+        },
+        {
+          "name": "releaseBufferCallback - VRI[MainActivity]#0(f:0,a:3)",
+          "count": 28,
+          "inclusive_ms": 45.76,
+          "p50_ms": 0.93,
+          "p95_ms": 6.079
+        },
+        {
+          "name": "transactionCallback - VRI[MainActivity]#0(f:0,a:1)",
+          "count": 111,
+          "inclusive_ms": 8.802,
+          "p50_ms": 0.052,
+          "p95_ms": 0.127
+        },
+        {
+          "name": "wait",
+          "count": 278,
+          "inclusive_ms": 7.129,
+          "p50_ms": 0.017,
+          "p95_ms": 0.048
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:2)frame=20",
+          "count": 1,
+          "inclusive_ms": 5.987,
+          "p50_ms": 5.987,
+          "p95_ms": 5.987
+        },
+        {
+          "name": "setTransformHint",
+          "count": 139,
+          "inclusive_ms": 4.686,
+          "p50_ms": 0.015,
+          "p95_ms": 0.061
+        },
+        {
+          "name": "transactionCallback - VRI[MainActivity]#0(f:0,a:2)",
+          "count": 28,
+          "inclusive_ms": 3.944,
+          "p50_ms": 0.064,
+          "p95_ms": 0.952
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=36",
+          "count": 1,
+          "inclusive_ms": 2.839,
+          "p50_ms": 2.839,
+          "p95_ms": 2.839
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:2)frame=28",
+          "count": 1,
+          "inclusive_ms": 2.487,
+          "p50_ms": 2.487,
+          "p95_ms": 2.487
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:2)frame=48",
+          "count": 1,
+          "inclusive_ms": 2.4,
+          "p50_ms": 2.4,
+          "p95_ms": 2.4
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:2)frame=25",
+          "count": 1,
+          "inclusive_ms": 2.133,
+          "p50_ms": 2.133,
+          "p95_ms": 2.133
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:2)frame=33",
+          "count": 1,
+          "inclusive_ms": 1.971,
+          "p50_ms": 1.971,
+          "p95_ms": 1.971
+        },
+        {
+          "name": "VRI[MainActivity]#0(BLAST Consumer)0: 1",
+          "count": 47,
+          "inclusive_ms": 1.82,
+          "p50_ms": 0.013,
+          "p95_ms": 0.036
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=281",
+          "count": 1,
+          "inclusive_ms": 1.606,
+          "p50_ms": 1.606,
+          "p95_ms": 1.606
+        }
+      ]
+    },
+    {
+      "tid": 8385,
+      "pid": 8375,
+      "name": "HeapTaskDaemon",
+      "running_ms": 93.143,
+      "runnable_wait_ms": 40.547,
+      "max_runnable_wait_ms": 8.25,
+      "slices": []
+    },
+    {
+      "tid": 8389,
+      "pid": 8375,
+      "name": "binder:8375_1",
+      "running_ms": 85.203,
+      "runnable_wait_ms": 360.317,
+      "max_runnable_wait_ms": 22.3,
+      "slices": [
+        {
+          "name": "releaseBufferCallbackLocked",
+          "count": 69,
+          "inclusive_ms": 35.622,
+          "p50_ms": 0.336,
+          "p95_ms": 1.246
+        },
+        {
+          "name": "releaseBufferCallback - VRI[MainActivity]#0(f:0,a:2)",
+          "count": 67,
+          "inclusive_ms": 35.564,
+          "p50_ms": 0.377,
+          "p95_ms": 1.159
+        },
+        {
+          "name": "releaseBuffer",
+          "count": 69,
+          "inclusive_ms": 14.691,
+          "p50_ms": 0.129,
+          "p95_ms": 0.562
+        },
+        {
+          "name": "transactionCallback - VRI[MainActivity]#0(f:0,a:1)",
+          "count": 67,
+          "inclusive_ms": 5.764,
+          "p50_ms": 0.047,
+          "p95_ms": 0.339
+        },
+        {
+          "name": "wait",
+          "count": 138,
+          "inclusive_ms": 5.397,
+          "p50_ms": 0.017,
+          "p95_ms": 0.037
+        },
+        {
+          "name": "releaseBufferCallback - VRI[MainActivity]#0(f:0,a:3)",
+          "count": 2,
+          "inclusive_ms": 3.569,
+          "p50_ms": 0.582,
+          "p95_ms": 2.987
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=73",
+          "count": 1,
+          "inclusive_ms": 2.914,
+          "p50_ms": 2.914,
+          "p95_ms": 2.914
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:2)frame=64",
+          "count": 1,
+          "inclusive_ms": 2.771,
+          "p50_ms": 2.771,
+          "p95_ms": 2.771
+        },
+        {
+          "name": "setTransformHint",
+          "count": 69,
+          "inclusive_ms": 1.52,
+          "p50_ms": 0.014,
+          "p95_ms": 0.05
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=131",
+          "count": 1,
+          "inclusive_ms": 1.157,
+          "p50_ms": 1.157,
+          "p95_ms": 1.157
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=72",
+          "count": 1,
+          "inclusive_ms": 1.043,
+          "p50_ms": 1.043,
+          "p95_ms": 1.043
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=78",
+          "count": 1,
+          "inclusive_ms": 0.976,
+          "p50_ms": 0.976,
+          "p95_ms": 0.976
+        },
+        {
+          "name": "merge",
+          "count": 17,
+          "inclusive_ms": 0.898,
+          "p50_ms": 0.028,
+          "p95_ms": 0.076
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=76",
+          "count": 1,
+          "inclusive_ms": 0.795,
+          "p50_ms": 0.795,
+          "p95_ms": 0.795
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=95",
+          "count": 1,
+          "inclusive_ms": 0.751,
+          "p50_ms": 0.751,
+          "p95_ms": 0.751
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=187",
+          "count": 1,
+          "inclusive_ms": 0.732,
+          "p50_ms": 0.732,
+          "p95_ms": 0.732
+        }
+      ]
+    },
+    {
+      "tid": 8420,
+      "pid": 8375,
+      "name": "GPU completion",
+      "running_ms": 84.532,
+      "runnable_wait_ms": 460.119,
+      "max_runnable_wait_ms": 29.491,
+      "slices": [
+        {
+          "name": "waitForever",
+          "count": 282,
+          "inclusive_ms": 3417.823,
+          "p50_ms": 7.934,
+          "p95_ms": 24.587
+        },
+        {
+          "name": "waiting for GPU completion 63",
+          "count": 1,
+          "inclusive_ms": 267.857,
+          "p50_ms": 267.857,
+          "p95_ms": 267.857
+        },
+        {
+          "name": "waiting for GPU completion 72",
+          "count": 1,
+          "inclusive_ms": 135.008,
+          "p50_ms": 135.008,
+          "p95_ms": 135.008
+        },
+        {
+          "name": "waiting for GPU completion 61",
+          "count": 1,
+          "inclusive_ms": 119.925,
+          "p50_ms": 119.925,
+          "p95_ms": 119.925
+        },
+        {
+          "name": "waiting for GPU completion 67",
+          "count": 1,
+          "inclusive_ms": 91.872,
+          "p50_ms": 91.872,
+          "p95_ms": 91.872
+        },
+        {
+          "name": "waiting for GPU completion 65",
+          "count": 1,
+          "inclusive_ms": 83.23,
+          "p50_ms": 83.23,
+          "p95_ms": 83.23
+        },
+        {
+          "name": "waiting for GPU completion 64",
+          "count": 1,
+          "inclusive_ms": 83.077,
+          "p50_ms": 83.077,
+          "p95_ms": 83.077
+        },
+        {
+          "name": "waiting for GPU completion 46",
+          "count": 1,
+          "inclusive_ms": 55.293,
+          "p50_ms": 55.293,
+          "p95_ms": 55.293
+        },
+        {
+          "name": "waiting for GPU completion 47",
+          "count": 1,
+          "inclusive_ms": 52.453,
+          "p50_ms": 52.453,
+          "p95_ms": 52.453
+        },
+        {
+          "name": "waiting for GPU completion 69",
+          "count": 1,
+          "inclusive_ms": 37.684,
+          "p50_ms": 37.684,
+          "p95_ms": 37.684
+        },
+        {
+          "name": "waiting for GPU completion 0",
+          "count": 1,
+          "inclusive_ms": 37.501,
+          "p50_ms": 37.501,
+          "p95_ms": 37.501
+        },
+        {
+          "name": "waiting for GPU completion 51",
+          "count": 1,
+          "inclusive_ms": 34.593,
+          "p50_ms": 34.593,
+          "p95_ms": 34.593
+        },
+        {
+          "name": "waiting for GPU completion 60",
+          "count": 1,
+          "inclusive_ms": 30.703,
+          "p50_ms": 30.703,
+          "p95_ms": 30.703
+        },
+        {
+          "name": "waiting for GPU completion 45",
+          "count": 1,
+          "inclusive_ms": 26.279,
+          "p50_ms": 26.279,
+          "p95_ms": 26.279
+        },
+        {
+          "name": "waiting for GPU completion 52",
+          "count": 1,
+          "inclusive_ms": 25.846,
+          "p50_ms": 25.846,
+          "p95_ms": 25.846
+        },
+        {
+          "name": "waiting for GPU completion 48",
+          "count": 1,
+          "inclusive_ms": 24.641,
+          "p50_ms": 24.641,
+          "p95_ms": 24.641
+        }
+      ]
+    },
+    {
+      "tid": 8495,
+      "pid": 8375,
+      "name": "binder:8375_4",
+      "running_ms": 76.462,
+      "runnable_wait_ms": 314.311,
+      "max_runnable_wait_ms": 27.128,
+      "slices": [
+        {
+          "name": "releaseBufferCallbackLocked",
+          "count": 64,
+          "inclusive_ms": 43.222,
+          "p50_ms": 0.425,
+          "p95_ms": 2.723
+        },
+        {
+          "name": "releaseBufferCallback - VRI[MainActivity]#0(f:0,a:2)",
+          "count": 61,
+          "inclusive_ms": 41.958,
+          "p50_ms": 0.45,
+          "p95_ms": 1.185
+        },
+        {
+          "name": "releaseBuffer",
+          "count": 64,
+          "inclusive_ms": 20.205,
+          "p50_ms": 0.147,
+          "p95_ms": 0.955
+        },
+        {
+          "name": "transactionCallback - VRI[MainActivity]#0(f:0,a:1)",
+          "count": 61,
+          "inclusive_ms": 5.822,
+          "p50_ms": 0.049,
+          "p95_ms": 0.215
+        },
+        {
+          "name": "releaseBufferCallback - VRI[MainActivity]#0(f:0,a:3)",
+          "count": 3,
+          "inclusive_ms": 4.423,
+          "p50_ms": 1.298,
+          "p95_ms": 2.774
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=84",
+          "count": 1,
+          "inclusive_ms": 4.182,
+          "p50_ms": 4.182,
+          "p95_ms": 4.182
+        },
+        {
+          "name": "wait",
+          "count": 128,
+          "inclusive_ms": 4.039,
+          "p50_ms": 0.016,
+          "p95_ms": 0.054
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=82",
+          "count": 1,
+          "inclusive_ms": 3.357,
+          "p50_ms": 3.357,
+          "p95_ms": 3.357
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=81",
+          "count": 1,
+          "inclusive_ms": 2.727,
+          "p50_ms": 2.727,
+          "p95_ms": 2.727
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:2)frame=68",
+          "count": 1,
+          "inclusive_ms": 2.621,
+          "p50_ms": 2.621,
+          "p95_ms": 2.621
+        },
+        {
+          "name": "setTransformHint",
+          "count": 64,
+          "inclusive_ms": 1.165,
+          "p50_ms": 0.015,
+          "p95_ms": 0.043
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=113",
+          "count": 1,
+          "inclusive_ms": 1.072,
+          "p50_ms": 1.072,
+          "p95_ms": 1.072
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:2)frame=70",
+          "count": 1,
+          "inclusive_ms": 0.998,
+          "p50_ms": 0.998,
+          "p95_ms": 0.998
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=116",
+          "count": 1,
+          "inclusive_ms": 0.927,
+          "p50_ms": 0.927,
+          "p95_ms": 0.927
+        },
+        {
+          "name": "VRI[MainActivity]#0(BLAST Consumer)0: 0",
+          "count": 23,
+          "inclusive_ms": 0.854,
+          "p50_ms": 0.018,
+          "p95_ms": 0.206
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=85",
+          "count": 1,
+          "inclusive_ms": 0.848,
+          "p50_ms": 0.848,
+          "p95_ms": 0.848
+        }
+      ]
+    },
+    {
+      "tid": 8400,
+      "pid": 8375,
+      "name": "RenderThread",
+      "running_ms": 30.383,
+      "runnable_wait_ms": 4.874,
+      "max_runnable_wait_ms": 2.03,
+      "slices": [
+        {
+          "name": "eglGetDisplay",
+          "count": 1,
+          "inclusive_ms": 35.927,
+          "p50_ms": 35.927,
+          "p95_ms": 35.927
+        },
+        {
+          "name": "open",
+          "count": 1,
+          "inclusive_ms": 35.729,
+          "p50_ms": 35.729,
+          "p95_ms": 35.729
+        },
+        {
+          "name": "attempt_to_load_system_driver",
+          "count": 1,
+          "inclusive_ms": 30.981,
+          "p50_ms": 30.981,
+          "p95_ms": 30.981
+        },
+        {
+          "name": "init_api",
+          "count": 2,
+          "inclusive_ms": 16.958,
+          "p50_ms": 1.38,
+          "p95_ms": 15.578
+        },
+        {
+          "name": "load_system_driver",
+          "count": 4,
+          "inclusive_ms": 11.179,
+          "p50_ms": 4.921,
+          "p95_ms": 4.951
+        },
+        {
+          "name": "do_android_load_sphal_library",
+          "count": 3,
+          "inclusive_ms": 9.698,
+          "p50_ms": 4.432,
+          "p95_ms": 4.566
+        },
+        {
+          "name": "do_dlopen",
+          "count": 3,
+          "inclusive_ms": 3.626,
+          "p50_ms": 1.309,
+          "p95_ms": 1.774
+        },
+        {
+          "name": "setDriverLoaded",
+          "count": 1,
+          "inclusive_ms": 0.827,
+          "p50_ms": 0.827,
+          "p95_ms": 0.827
+        },
+        {
+          "name": "sendGpuStatsLocked",
+          "count": 1,
+          "inclusive_ms": 0.73,
+          "p50_ms": 0.73,
+          "p95_ms": 0.73
+        },
+        {
+          "name": "getPlatformDisplay",
+          "count": 1,
+          "inclusive_ms": 0.015,
+          "p50_ms": 0.015,
+          "p95_ms": 0.015
+        },
+        {
+          "name": "attempt_to_load_angle",
+          "count": 1,
+          "inclusive_ms": 0.011,
+          "p50_ms": 0.011,
+          "p95_ms": 0.011
+        },
+        {
+          "name": "attempt_to_load_updated_driver",
+          "count": 1,
+          "inclusive_ms": 0.011,
+          "p50_ms": 0.011,
+          "p95_ms": 0.011
+        },
+        {
+          "name": "setDriverToLoad",
+          "count": 1,
+          "inclusive_ms": 0.011,
+          "p50_ms": 0.011,
+          "p95_ms": 0.011
+        }
+      ]
+    },
+    {
+      "tid": 8391,
+      "pid": 8375,
+      "name": "binder:8375_3",
+      "running_ms": 20.981,
+      "runnable_wait_ms": 150.331,
+      "max_runnable_wait_ms": 17.115,
+      "slices": [
+        {
+          "name": "releaseBufferCallback - VRI[MainActivity]#0(f:0,a:2)",
+          "count": 10,
+          "inclusive_ms": 9.314,
+          "p50_ms": 0.382,
+          "p95_ms": 5.484
+        },
+        {
+          "name": "releaseBufferCallbackLocked",
+          "count": 11,
+          "inclusive_ms": 9.113,
+          "p50_ms": 0.338,
+          "p95_ms": 5.456
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=275",
+          "count": 1,
+          "inclusive_ms": 5.394,
+          "p50_ms": 5.394,
+          "p95_ms": 5.394
+        },
+        {
+          "name": "releaseBuffer",
+          "count": 11,
+          "inclusive_ms": 1.565,
+          "p50_ms": 0.106,
+          "p95_ms": 0.499
+        },
+        {
+          "name": "transactionCallback - VRI[MainActivity]#0(f:0,a:1)",
+          "count": 11,
+          "inclusive_ms": 1.34,
+          "p50_ms": 0.046,
+          "p95_ms": 0.541
+        },
+        {
+          "name": "wait",
+          "count": 22,
+          "inclusive_ms": 0.443,
+          "p50_ms": 0.016,
+          "p95_ms": 0.041
+        },
+        {
+          "name": "releaseBufferCallback - VRI[MainActivity]#0(f:0,a:3)",
+          "count": 1,
+          "inclusive_ms": 0.42,
+          "p50_ms": 0.42,
+          "p95_ms": 0.42
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=243",
+          "count": 1,
+          "inclusive_ms": 0.392,
+          "p50_ms": 0.392,
+          "p95_ms": 0.392
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=242",
+          "count": 1,
+          "inclusive_ms": 0.306,
+          "p50_ms": 0.306,
+          "p95_ms": 0.306
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=276",
+          "count": 1,
+          "inclusive_ms": 0.278,
+          "p50_ms": 0.278,
+          "p95_ms": 0.278
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=265",
+          "count": 1,
+          "inclusive_ms": 0.274,
+          "p50_ms": 0.274,
+          "p95_ms": 0.274
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:2)frame=10",
+          "count": 1,
+          "inclusive_ms": 0.253,
+          "p50_ms": 0.253,
+          "p95_ms": 0.253
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=278",
+          "count": 1,
+          "inclusive_ms": 0.208,
+          "p50_ms": 0.208,
+          "p95_ms": 0.208
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=277",
+          "count": 1,
+          "inclusive_ms": 0.201,
+          "p50_ms": 0.201,
+          "p95_ms": 0.201
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=268",
+          "count": 1,
+          "inclusive_ms": 0.196,
+          "p50_ms": 0.196,
+          "p95_ms": 0.196
+        },
+        {
+          "name": "releaseBuffer - VRI[MainActivity]#0(f:0,a:1)frame=267",
+          "count": 1,
+          "inclusive_ms": 0.167,
+          "p50_ms": 0.167,
+          "p95_ms": 0.167
+        }
+      ]
+    },
+    {
+      "tid": 8386,
+      "pid": 8375,
+      "name": "ReferenceQueueD",
+      "running_ms": 16.819,
+      "runnable_wait_ms": 9.807,
+      "max_runnable_wait_ms": 5.137,
+      "slices": []
+    },
+    {
+      "tid": 8440,
+      "pid": 8375,
+      "name": "binder:8375_2",
+      "running_ms": 15.273,
+      "runnable_wait_ms": 276.538,
+      "max_runnable_wait_ms": 47.354,
+      "slices": []
+    },
+    {
+      "tid": 8445,
+      "pid": 8375,
+      "name": "pool-2-thread-1",
+      "running_ms": 12.22,
+      "runnable_wait_ms": 1.429,
+      "max_runnable_wait_ms": 0.862,
+      "slices": []
+    },
+    {
+      "tid": 8396,
+      "pid": 8375,
+      "name": "Profile Saver",
+      "running_ms": 9.274,
+      "runnable_wait_ms": 15.976,
+      "max_runnable_wait_ms": 6.983,
+      "slices": []
+    },
+    {
+      "tid": 8416,
+      "pid": 8375,
+      "name": "HWC release",
+      "running_ms": 8.961,
+      "runnable_wait_ms": 56.119,
+      "max_runnable_wait_ms": 29.293,
+      "slices": [
+        {
+          "name": "waitForever",
+          "count": 20,
+          "inclusive_ms": 609.354,
+          "p50_ms": 7.633,
+          "p95_ms": 89.197
+        },
+        {
+          "name": "waiting for HWC release 64",
+          "count": 1,
+          "inclusive_ms": 267.584,
+          "p50_ms": 267.584,
+          "p95_ms": 267.584
+        },
+        {
+          "name": "waiting for HWC release 68",
+          "count": 1,
+          "inclusive_ms": 89.3,
+          "p50_ms": 89.3,
+          "p95_ms": 89.3
+        },
+        {
+          "name": "waiting for HWC release 66",
+          "count": 1,
+          "inclusive_ms": 88.623,
+          "p50_ms": 88.623,
+          "p95_ms": 88.623
+        },
+        {
+          "name": "waiting for HWC release 48",
+          "count": 1,
+          "inclusive_ms": 50.636,
+          "p50_ms": 50.636,
+          "p95_ms": 50.636
+        },
+        {
+          "name": "waiting for HWC release 70",
+          "count": 1,
+          "inclusive_ms": 38.995,
+          "p50_ms": 38.995,
+          "p95_ms": 38.995
+        },
+        {
+          "name": "waiting for HWC release 71",
+          "count": 1,
+          "inclusive_ms": 18.688,
+          "p50_ms": 18.688,
+          "p95_ms": 18.688
+        },
+        {
+          "name": "waiting for HWC release 49",
+          "count": 1,
+          "inclusive_ms": 15.783,
+          "p50_ms": 15.783,
+          "p95_ms": 15.783
+        },
+        {
+          "name": "waiting for HWC release 23",
+          "count": 1,
+          "inclusive_ms": 9.409,
+          "p50_ms": 9.409,
+          "p95_ms": 9.409
+        },
+        {
+          "name": "waiting for HWC release 16",
+          "count": 1,
+          "inclusive_ms": 8.678,
+          "p50_ms": 8.678,
+          "p95_ms": 8.678
+        },
+        {
+          "name": "waiting for HWC release 76",
+          "count": 1,
+          "inclusive_ms": 7.683,
+          "p50_ms": 7.683,
+          "p95_ms": 7.683
+        },
+        {
+          "name": "waiting for HWC release 13",
+          "count": 1,
+          "inclusive_ms": 3.579,
+          "p50_ms": 3.579,
+          "p95_ms": 3.579
+        },
+        {
+          "name": "waiting for HWC release 28",
+          "count": 1,
+          "inclusive_ms": 3.493,
+          "p50_ms": 3.493,
+          "p95_ms": 3.493
+        },
+        {
+          "name": "waiting for HWC release 22",
+          "count": 1,
+          "inclusive_ms": 1.968,
+          "p50_ms": 1.968,
+          "p95_ms": 1.968
+        },
+        {
+          "name": "waiting for HWC release 8",
+          "count": 1,
+          "inclusive_ms": 1.734,
+          "p50_ms": 1.734,
+          "p95_ms": 1.734
+        },
+        {
+          "name": "waiting for HWC release 30",
+          "count": 1,
+          "inclusive_ms": 1.728,
+          "p50_ms": 1.728,
+          "p95_ms": 1.728
+        }
+      ]
+    },
+    {
+      "tid": 8383,
+      "pid": 8375,
+      "name": "ADB-JDWP Connec",
+      "running_ms": 3.504,
+      "runnable_wait_ms": 7.984,
+      "max_runnable_wait_ms": 5.478,
+      "slices": []
+    },
+    {
+      "tid": 8417,
+      "pid": 8375,
+      "name": "RenderThread",
+      "running_ms": 3.076,
+      "runnable_wait_ms": 1.48,
+      "max_runnable_wait_ms": 0.926,
+      "slices": [
+        {
+          "name": "allocateBuffers",
+          "count": 1,
+          "inclusive_ms": 41.44,
+          "p50_ms": 41.44,
+          "p95_ms": 41.44
+        },
+        {
+          "name": "allocateHelper",
+          "count": 2,
+          "inclusive_ms": 40.784,
+          "p50_ms": 19.171,
+          "p95_ms": 21.613
+        },
+        {
+          "name": "waitWhileAllocatingLocked",
+          "count": 3,
+          "inclusive_ms": 0.055,
+          "p50_ms": 0.018,
+          "p95_ms": 0.025
+        }
+      ]
+    },
+    {
+      "tid": 8388,
+      "pid": 8375,
+      "name": "FinalizerWatchd",
+      "running_ms": 1.799,
+      "runnable_wait_ms": 22.143,
+      "max_runnable_wait_ms": 8.619,
+      "slices": []
+    },
+    {
+      "tid": 8387,
+      "pid": 8375,
+      "name": "FinalizerDaemon",
+      "running_ms": 1.753,
+      "runnable_wait_ms": 11.728,
+      "max_runnable_wait_ms": 6.176,
+      "slices": []
+    },
+    {
+      "tid": 8559,
+      "pid": 8375,
+      "name": "DefaultExecutor",
+      "running_ms": 1.329,
+      "runnable_wait_ms": 8.089,
+      "max_runnable_wait_ms": 5.292,
+      "slices": []
+    },
+    {
+      "tid": 8611,
+      "pid": 8375,
+      "name": "DefaultExecutor",
+      "running_ms": 1.305,
+      "runnable_wait_ms": 4.105,
+      "max_runnable_wait_ms": 3.808,
+      "slices": []
+    },
+    {
+      "tid": 8415,
+      "pid": 8375,
+      "name": "SurfaceSyncGrou",
+      "running_ms": 1.301,
+      "runnable_wait_ms": 1.154,
+      "max_runnable_wait_ms": 0.716,
+      "slices": []
+    },
+    {
+      "tid": 8399,
+      "pid": 8375,
+      "name": "m.acp.snakemath",
+      "running_ms": 0.875,
+      "runnable_wait_ms": 0.143,
+      "max_runnable_wait_ms": 0.143,
+      "slices": []
+    },
+    {
+      "tid": 8380,
+      "pid": 8375,
+      "name": "Runtime worker ",
+      "running_ms": 0.668,
+      "runnable_wait_ms": 3.272,
+      "max_runnable_wait_ms": 2.939,
+      "slices": []
+    },
+    {
+      "tid": 8418,
+      "pid": 8375,
+      "name": "hwuiTask0",
+      "running_ms": 0.523,
+      "runnable_wait_ms": 0.379,
+      "max_runnable_wait_ms": 0.207,
+      "slices": []
+    },
+    {
+      "tid": 8419,
+      "pid": 8375,
+      "name": "hwuiTask1",
+      "running_ms": 0.442,
+      "runnable_wait_ms": 0.729,
+      "max_runnable_wait_ms": 0.574,
+      "slices": []
+    },
+    {
+      "tid": 8378,
+      "pid": 8375,
+      "name": "Runtime worker ",
+      "running_ms": 0.383,
+      "runnable_wait_ms": 3.068,
+      "max_runnable_wait_ms": 3.022,
+      "slices": []
+    },
+    {
+      "tid": 8377,
+      "pid": 8375,
+      "name": "Runtime worker ",
+      "running_ms": 0.359,
+      "runnable_wait_ms": 0.652,
+      "max_runnable_wait_ms": 0.637,
+      "slices": []
+    },
+    {
+      "tid": 8381,
+      "pid": 8375,
+      "name": "Signal Catcher",
+      "running_ms": 0.304,
+      "runnable_wait_ms": 2.79,
+      "max_runnable_wait_ms": 2.79,
+      "slices": []
+    },
+    {
+      "tid": 8379,
+      "pid": 8375,
+      "name": "Runtime worker ",
+      "running_ms": 0.218,
+      "runnable_wait_ms": 12.188,
+      "max_runnable_wait_ms": 11.931,
+      "slices": []
+    },
+    {
+      "tid": 8382,
+      "pid": 8375,
+      "name": "perfetto_hprof_",
+      "running_ms": 0.193,
+      "runnable_wait_ms": 10.929,
+      "max_runnable_wait_ms": 10.929,
+      "slices": []
+    }
+  ],
+  "limitation": "Retained complete switch pairs / synchronous atrace slices only. Not allocation, method-call, GPU, or host scheduling attribution. Nested slice durations are inclusive and overlap; missing boundaries excluded."
+}

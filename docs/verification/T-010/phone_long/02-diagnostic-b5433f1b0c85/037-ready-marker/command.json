@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "C:/Users/ThinkPad/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "emulator-5554",
+    "exec-out",
+    "run-as",
+    "com.acp.snakemath",
+    "cat",
+    "files/t009/measurement-start.json"
+  ],
+  "utc": "2026-11-30T03:03:55.610171+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.061999999976251274,
+  "stdout_path": "docs\\verification\\T-010\\phone_long\\02-diagnostic-b5433f1b0c85\\037-ready-marker\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_long\\02-diagnostic-b5433f1b0c85\\037-ready-marker\\stderr"
+}

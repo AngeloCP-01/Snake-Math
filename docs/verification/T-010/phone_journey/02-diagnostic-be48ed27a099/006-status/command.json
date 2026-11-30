@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "git",
+    "status",
+    "--short"
+  ],
+  "utc": "2026-11-30T03:06:27.736907+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.0779999999795109,
+  "stdout_path": "docs\\verification\\T-010\\phone_journey\\02-diagnostic-be48ed27a099\\006-status\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\phone_journey\\02-diagnostic-be48ed27a099\\006-status\\stderr"
+}

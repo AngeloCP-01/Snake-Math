@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\.pyenv\\pyenv-win\\versions\\3.12.7\\python.exe",
+    "docs/verification/T-008/summarize_frames.py",
+    "docs\\verification\\T-010\\phone_long\\02-diagnostic-b5433f1b0c85\\045-gfx-framestats\\stdout"
+  ],
+  "utc": "2026-11-30T03:07:43.678357+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.1559999999590218,
+  "stdout_path": "docs\\verification\\T-010\\analyze-frames-long\\stdout",
+  "stderr_path": "docs\\verification\\T-010\\analyze-frames-long\\stderr"
+}

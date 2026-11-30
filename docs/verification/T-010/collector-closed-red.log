@@ -1,0 +1,14 @@
+F.............
+======================================================================
+FAIL: test_closed_matrix_refuses_collection_without_spending_an_attempt (test_collect.AttemptTest.test_closed_matrix_refuses_collection_without_spending_an_attempt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\test_collect.py", line 144, in test_closed_matrix_refuses_collection_without_spending_an_attempt
+    with self.assertRaises(collect.CollectionStop):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CollectionStop not raised
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.680s
+
+FAILED (failures=1)

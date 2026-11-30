@@ -1,0 +1,125 @@
+{
+  "loss": "lost",
+  "loss_channels": {
+    "central_observed": true,
+    "kernel_deltas_observed": true
+  },
+  "buffers": [
+    {
+      "abi_violations": 0,
+      "buffer_size": 8388608,
+      "bytes_overwritten": 12582912,
+      "bytes_read": 8388608,
+      "bytes_written": 20971520,
+      "chunks_committed_out_of_order": 0,
+      "chunks_discarded": 0,
+      "chunks_overwritten": 384,
+      "chunks_read": 256,
+      "chunks_relocated": 0,
+      "chunks_rewritten": 0,
+      "chunks_written": 640,
+      "data_loss_chunk_corrupted": 0,
+      "data_loss_orphan_continuation": 0,
+      "data_loss_overwrite": 0,
+      "data_loss_read_gap": 0,
+      "data_loss_reassembly_broken_chain": 0,
+      "data_loss_reassembly_gap": 0,
+      "data_loss_smb_full": 0,
+      "data_loss_writer_abort": 0,
+      "incremental_sequences_dropped": 0,
+      "padding_bytes_cleared": 0,
+      "padding_bytes_written": 0,
+      "patches_failed": 0,
+      "patches_succeeded": 1486,
+      "readaheads_failed": 0,
+      "readaheads_succeeded": 248,
+      "sequence_packet_loss": 0,
+      "trace_writer_packet_loss": 0,
+      "write_wrap_count": 2
+    },
+    {
+      "abi_violations": 0,
+      "buffer_size": 1048576,
+      "bytes_overwritten": 0,
+      "bytes_read": 32768,
+      "bytes_written": 32768,
+      "chunks_committed_out_of_order": 0,
+      "chunks_discarded": 0,
+      "chunks_overwritten": 0,
+      "chunks_read": 1,
+      "chunks_relocated": 0,
+      "chunks_rewritten": 0,
+      "chunks_written": 1,
+      "padding_bytes_cleared": 0,
+      "padding_bytes_written": 0,
+      "patches_failed": 0,
+      "patches_succeeded": 0,
+      "readaheads_failed": 0,
+      "readaheads_succeeded": 0,
+      "trace_writer_packet_loss": 0,
+      "write_wrap_count": 0
+    }
+  ],
+  "ftrace_loss": {
+    "ftrace_cpu_commit_overrun_begin": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ftrace_cpu_commit_overrun_delta": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ftrace_cpu_commit_overrun_end": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ftrace_cpu_dropped_events_begin": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ftrace_cpu_dropped_events_delta": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ftrace_cpu_dropped_events_end": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ftrace_cpu_overrun_begin": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ftrace_cpu_overrun_delta": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ftrace_cpu_overrun_end": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "metatrace_overruns": 0
+  },
+  "setup_errors": 35,
+  "observed_start_seconds": 3862.202077,
+  "observed_end_seconds": 3895.825122,
+  "app_threads": [],
+  "limitation": "Retained complete switch pairs / synchronous atrace slices only. Not allocation, method-call, GPU, or host scheduling attribution. Nested slice durations are inclusive and overlap; missing boundaries excluded."
+}
