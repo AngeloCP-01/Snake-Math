@@ -1,0 +1,15 @@
+ M app/src/androidTest/java/com/acp/snakemath/core/ui/drawing/GameBoardTest.kt
+ M app/src/androidTest/java/com/acp/snakemath/feature/classic/ClassicGameLifecycleTest.kt
+ M app/src/androidTest/java/com/acp/snakemath/feature/classic/ClassicGameScreenTest.kt
+ M app/src/test/java/com/acp/snakemath/core/model/ClassicConfigTest.kt
+ M app/src/test/java/com/acp/snakemath/feature/game/GameViewModelTest.kt
+ M docs/android-prototype-handoff.md
+ M docs/decisions/DD-019-classic-session-lifecycle-and-back.md
+ M docs/issues/ISS-013-renderer-dense-frame-cost.md
+ M docs/snake-math-prd.md
+ M docs/task-tracker.md
+?? docs/decisions/DD-021-three-cell-classic-start.md
+?? docs/decisions/DD-022-targeted-renderer-follow-up-boundary.md
+?? docs/requirements/P-011-targeted-renderer-performance.md
+?? docs/requirements/T-011-targeted-renderer-performance.md
+?? docs/verification/T-011/

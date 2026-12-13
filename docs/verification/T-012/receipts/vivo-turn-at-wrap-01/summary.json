@@ -1,0 +1,102 @@
+{
+  "case": "turn_at_wrap",
+  "runId": "vivo-turn-at-wrap-01",
+  "attempt": 1,
+  "status": "captured",
+  "elapsedSeconds": 22.81,
+  "configuredTraceSeconds": 17,
+  "captureBytes": 8830724,
+  "captureSha256": "81b5680daf853a2c23f4e9f3bf5a21b66e0df23abed89d5b24acf04c90e483e1",
+  "expectedTargetCopies": 2,
+  "measuredTargetCopies": 2,
+  "replayReceipts": 4,
+  "qualifyingTargets": 4,
+  "targetMeasuredDraws": 41,
+  "targetDisplayJoined": 41,
+  "target": {
+    "targets": 4,
+    "planToCommitMs": 1099.54,
+    "displayed": 41,
+    "insideGaps": 37,
+    "insideOver100ms": 0,
+    "insideOver500ms": 0,
+    "maxInsideMs": 33.74,
+    "maxEntryMs": 99.84,
+    "maxExitMs": 49.8,
+    "boundaryOver100ms": 0,
+    "boundaryOver500ms": 0
+  },
+  "crossingControl": {
+    "targets": 4,
+    "planToCommitMs": 1025.67,
+    "displayed": 51,
+    "insideGaps": 47,
+    "insideOver100ms": 0,
+    "insideOver500ms": 0,
+    "maxInsideMs": 33.45,
+    "maxEntryMs": 83.17,
+    "maxExitMs": 99.84,
+    "boundaryOver100ms": 0,
+    "boundaryOver500ms": 0
+  },
+  "traceHealth": {
+    "lmkd_prints": 4,
+    "companion_process_prints": 1,
+    "prints_during_play": 0,
+    "companion_prints_during_play": 0,
+    "parse_errors": 4,
+    "reported_loss_stats": 0
+  },
+  "waitsWithinLongestTargetGaps": {
+    "main": {
+      "section": "longest-gap-overlap",
+      "run_id": "vivo-turn-at-wrap-01",
+      "replay": "3",
+      "control": "0",
+      "boundary": "entry",
+      "gap_ms": "66.540000",
+      "thread": "m.acp.snakemath",
+      "slice": "postAndWait",
+      "slice_ms": "15.290000",
+      "overlap_ms": "15.290000"
+    },
+    "render": {
+      "section": "longest-gap-overlap",
+      "run_id": "vivo-turn-at-wrap-01",
+      "replay": "1",
+      "control": "0",
+      "boundary": "entry",
+      "gap_ms": "99.840000",
+      "thread": "RenderThread",
+      "slice": "flush commands",
+      "slice_ms": "23.460000",
+      "overlap_ms": "23.460000"
+    }
+  },
+  "waitsWithinLongestCrossingGaps": {
+    "main": {
+      "section": "longest-gap-overlap",
+      "run_id": "vivo-turn-at-wrap-01",
+      "replay": "3",
+      "control": "1",
+      "boundary": "exit",
+      "gap_ms": "66.540000",
+      "thread": "m.acp.snakemath",
+      "slice": "postAndWait",
+      "slice_ms": "15.290000",
+      "overlap_ms": "15.290000"
+    },
+    "render": {
+      "section": "longest-gap-overlap",
+      "run_id": "vivo-turn-at-wrap-01",
+      "replay": "1",
+      "control": "1",
+      "boundary": "exit",
+      "gap_ms": "99.840000",
+      "thread": "RenderThread",
+      "slice": "flush commands",
+      "slice_ms": "23.460000",
+      "overlap_ms": "23.460000"
+    }
+  }
+}

@@ -1,0 +1,480 @@
+{
+  "serial": "emulator-5554",
+  "case": "short_frames",
+  "phase": "before",
+  "run_id": "8ab7d4403a744224b2dea195012f3de6",
+  "commands": [
+    {
+      "name": "before-state",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.030999999959021807,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\001-before-state\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\001-before-state\\stderr"
+    },
+    {
+      "name": "before-echo",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\002-before-echo\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\002-before-echo\\stderr"
+    },
+    {
+      "name": "before-boot",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.045999999972991645,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\003-before-boot\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\003-before-boot\\stderr"
+    },
+    {
+      "name": "before-api",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\004-before-api\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\004-before-api\\stderr"
+    },
+    {
+      "name": "head",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\005-head\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\005-head\\stderr"
+    },
+    {
+      "name": "status",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0779999999795109,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\006-status\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\006-status\\stderr"
+    },
+    {
+      "name": "dirty-patch",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0940000000409782,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\007-dirty-patch\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\007-dirty-patch\\stderr"
+    },
+    {
+      "name": "runtime-source",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06299999996554106,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\008-runtime-source\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\008-runtime-source\\stderr"
+    },
+    {
+      "name": "package",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.375,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\009-package\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\009-package\\stderr"
+    },
+    {
+      "name": "display",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06299999996554106,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\010-display\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\010-display\\stderr"
+    },
+    {
+      "name": "size",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.062000000034458935,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\011-size\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\011-size\\stderr"
+    },
+    {
+      "name": "density",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.062000000034458935,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\012-density\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\012-density\\stderr"
+    },
+    {
+      "name": "font-scale",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06299999996554106,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\013-font-scale\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\013-font-scale\\stderr"
+    },
+    {
+      "name": "avd",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.03100000007543713,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\014-avd\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\014-avd\\stderr"
+    },
+    {
+      "name": "active-instrumentation",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.10900000005494803,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\015-active-instrumentation\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\015-active-instrumentation\\stderr"
+    },
+    {
+      "name": "fixture-folder",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.09299999999348074,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\016-fixture-folder\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\016-fixture-folder\\stderr"
+    },
+    {
+      "name": "existing-fixture-files",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06300000008195639,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\017-existing-fixture-files\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\017-existing-fixture-files\\stderr"
+    },
+    {
+      "name": "clear-generated-fixture-only",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.062000000034458935,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\018-clear-generated-fixture-only\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\018-clear-generated-fixture-only\\stderr"
+    },
+    {
+      "name": "fixture-absence",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06299999996554106,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\019-fixture-absence\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\019-fixture-absence\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06299999996554106,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\021-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\021-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06299999996554106,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\022-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\022-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06300000008195639,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\023-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\023-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06199999991804361,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\024-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\024-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.07900000002700835,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\025-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\025-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0779999999795109,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\026-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\026-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.125,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\027-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\027-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.10899999993853271,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\028-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\028-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.2029999999795109,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\029-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\029-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.15600000007543713,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\030-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\030-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.10899999993853271,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\031-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\031-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.10899999993853271,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\032-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\032-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.3119999999180436,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\033-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\033-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.3130000000819564,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\034-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\034-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.25,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\035-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\035-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.2029999999795109,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\036-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\036-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.10999999998603016,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\037-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\037-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-focus",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.1720000000204891,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\038-ready-focus\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\038-ready-focus\\stderr"
+    },
+    {
+      "name": "gfx-reset",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.375,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\039-gfx-reset\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\039-gfx-reset\\stderr"
+    },
+    {
+      "name": "gfx-framestats",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.2190000000409782,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\040-gfx-framestats\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\040-gfx-framestats\\stderr"
+    },
+    {
+      "name": "instrumentation",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 73.76500000001397,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\020-instrumentation\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\020-instrumentation\\stderr"
+    },
+    {
+      "name": "final-fixture-metadata",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.1720000000204891,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\041-final-fixture-metadata\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\041-final-fixture-metadata\\stderr"
+    },
+    {
+      "name": "final-fixture-screenshot",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.2339999999385327,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\042-final-fixture-screenshot\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\042-final-fixture-screenshot\\stderr"
+    },
+    {
+      "name": "after-state",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.046999999904073775,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\043-after-state\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\043-after-state\\stderr"
+    },
+    {
+      "name": "after-echo",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0940000000409782,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\044-after-echo\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\044-after-echo\\stderr"
+    },
+    {
+      "name": "after-boot",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.18700000003445894,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\045-after-boot\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\045-after-boot\\stderr"
+    },
+    {
+      "name": "after-api",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.17199999990407377,
+      "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\046-after-api\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\046-after-api\\stderr"
+    }
+  ],
+  "started_utc": "2026-11-30T13:29:37.904665+00:00",
+  "attempt": 1,
+  "initial_host_usable": true,
+  "health_before": true,
+  "source_commit": "ac44a7dd088e1546ea3b9fb935df0ed3cc75be51",
+  "apk_sha256": {
+    "app": "cb8cb5de6c94c05faf008d5095c4736ae60e27d5609c7362dfbca6d2e63a6663",
+    "test": "2369eeb2c4d5769060c6d65829fecc5b078dab41cfa61fe31627f66b4f01dab7"
+  },
+  "controls": {
+    "serial": "emulator-5554",
+    "api": 34,
+    "dimensions": "Physical size: 1440x3120",
+    "refresh": 60.000004,
+    "density": "Physical density: 560",
+    "font_scale": "1.0",
+    "build": "debug",
+    "seed": 9,
+    "route": "classicCycle",
+    "warmup_seconds": 3,
+    "window_seconds": 30,
+    "probes": "gfxinfo-only",
+    "initialLength": 6
+  },
+  "freshness": {
+    "one_writer": true,
+    "archived_files": [],
+    "absence_confirmed": true,
+    "start_run_id": "8ab7d4403a744224b2dea195012f3de6",
+    "final_present": true
+  },
+  "start_metadata": {
+    "runId": "8ab7d4403a744224b2dea195012f3de6",
+    "startedAtMillis": 14808712,
+    "initialLength": 6
+  },
+  "readiness": {
+    "running": true,
+    "foreground": true,
+    "initial_length": 6
+  },
+  "counters": {
+    "valid": true,
+    "available_fields": {
+      "app_pid": true,
+      "positive_frames": true,
+      "jank": true,
+      "p50": true,
+      "p95": true,
+      "histogram": true,
+      "matching_pid": true
+    },
+    "app_pid": 12472,
+    "expected_pid": 12472,
+    "total_frames": 1232,
+    "path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\040-gfx-framestats\\stdout",
+    "host_window_seconds": 30.23499999998603
+  },
+  "instrumentation": {
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_seconds": 73.76500000001397,
+    "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\020-instrumentation\\stdout",
+    "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\020-instrumentation\\stderr",
+    "passed": true
+  },
+  "fixture": {
+    "initialLength": 6,
+    "finalLength": 9,
+    "columns": 12,
+    "rows": 16,
+    "tickMillis": 240,
+    "elapsedMillis": 60046,
+    "committedMoves": 220
+  },
+  "screenshot": {
+    "valid": true,
+    "path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\042-final-fixture-screenshot\\stdout",
+    "kind": "fixture-after-pause"
+  },
+  "health_after": true,
+  "frames": {
+    "valid_count": 119,
+    "p50_ms": 53.026382,
+    "p95_ms": 71.397288
+  },
+  "window_valid": true,
+  "fixture_passed": true,
+  "fields": {
+    "health": "valid",
+    "instrumentation": "passed",
+    "readiness": "valid",
+    "movement": "valid",
+    "counters": "valid",
+    "trace": "unknown",
+    "screenshot": "valid",
+    "home_arrival": "unknown",
+    "trace_loss": "unknown",
+    "trace_coverage": "unknown",
+    "outcome": "partial",
+    "stop_reason": null
+  },
+  "metadata_sane": true,
+  "ended_utc": "2026-11-30T13:30:54.305877+00:00"
+}

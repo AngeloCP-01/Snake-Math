@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "screenrecord",
+    "--time-limit",
+    "12",
+    "--size",
+    "720x1560",
+    "/sdcard/t011-moving-9958bd0cd77449a9bea581a436430b45.mp4"
+  ],
+  "utc": "2026-11-30T13:48:48.287805+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 13.140999999945052,
+  "stdout_path": "docs\\verification\\T-011\\native-moving\\12-screenrecord\\stdout",
+  "stderr_path": "docs\\verification\\T-011\\native-moving\\12-screenrecord\\stderr"
+}

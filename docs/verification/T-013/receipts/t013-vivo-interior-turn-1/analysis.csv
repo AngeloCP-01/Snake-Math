@@ -1,0 +1,102 @@
+"section","name","idx","value"
+
+"section","event","samples"
+"markers","SM.board.draw",146
+"markers","SM.classic.commit",12
+"markers","SM.classic.plan",16
+"markers","SM.fixture.after",4
+"markers","SM.fixture.case",1
+"markers","SM.fixture.setup",4
+"markers","SM.fixture.target",4
+
+"section","run_id","case_name","replay","control","head","qualified_move","qualified_lead_in","interval_ms","finished","displayed_next_pose","draws","wrong_draws","displayed_all","displayed","dropped_draws","unjoined_draws","min_copies","max_copies","inside_gaps","inside_over_100ms","inside_over_500ms","max_inside_ms","entry_ms","exit_ms"
+"window","t013-vivo-interior-turn-1","interior_turn",1,0,12,1,1,264.260000,1,1,12,0,12,12,0,0,1,1,11,0,0,33.210000,66.500000,50.130000
+"window","t013-vivo-interior-turn-1","interior_turn",2,0,12,1,1,244.010000,1,1,13,0,13,13,0,0,1,1,12,0,0,16.970000,49.850000,49.420000
+"window","t013-vivo-interior-turn-1","interior_turn",3,0,12,1,1,250.580000,1,1,14,0,14,14,0,0,1,1,13,0,0,16.900000,17.110000,49.560000
+"window","t013-vivo-interior-turn-1","interior_turn",4,0,12,1,1,247.630000,1,1,14,0,14,14,0,0,1,1,13,0,0,17.060000,33.280000,33.210000
+
+"section","run_id","replay","control","boundary","gap_ms","thread","slice","slice_ms","overlap_ms"
+"longest-gap-overlap","t013-vivo-interior-turn-1",1,0,"entry",66.500000,"RenderThread","flush commands",2.900000,2.900000
+"longest-gap-overlap","t013-vivo-interior-turn-1",1,0,"entry",66.500000,"RenderThread","flush commands",2.810000,2.810000
+"longest-gap-overlap","t013-vivo-interior-turn-1",1,0,"entry",66.500000,"RenderThread","eglSwapBuffersWithDamageKHR",2.100000,2.100000
+"longest-gap-overlap","t013-vivo-interior-turn-1",1,0,"entry",66.500000,"m.acp.snakemath","Record View#draw()",35.890000,20.790000
+"longest-gap-overlap","t013-vivo-interior-turn-1",1,0,"entry",66.500000,"m.acp.snakemath","Record View#draw()",14.570000,14.570000
+"longest-gap-overlap","t013-vivo-interior-turn-1",1,0,"entry",66.500000,"m.acp.snakemath","Record View#draw()",14.170000,14.170000
+"longest-gap-overlap","t013-vivo-interior-turn-1",1,0,"exit",50.130000,"RenderThread","flush commands",2.320000,2.320000
+"longest-gap-overlap","t013-vivo-interior-turn-1",1,0,"exit",50.130000,"RenderThread","flush commands",2.310000,2.310000
+"longest-gap-overlap","t013-vivo-interior-turn-1",1,0,"exit",50.130000,"RenderThread","eglSwapBuffersWithDamageKHR",1.340000,1.340000
+"longest-gap-overlap","t013-vivo-interior-turn-1",1,0,"exit",50.130000,"m.acp.snakemath","Record View#draw()",12.570000,12.570000
+"longest-gap-overlap","t013-vivo-interior-turn-1",1,0,"exit",50.130000,"m.acp.snakemath","Record View#draw()",12.280000,12.280000
+"longest-gap-overlap","t013-vivo-interior-turn-1",1,0,"exit",50.130000,"m.acp.snakemath","Record View#draw()",27.280000,10.820000
+"longest-gap-overlap","t013-vivo-interior-turn-1",1,0,"inside",33.210000,"RenderThread","flush commands",2.600000,2.600000
+"longest-gap-overlap","t013-vivo-interior-turn-1",1,0,"inside",33.210000,"RenderThread","flush commands",2.580000,2.580000
+"longest-gap-overlap","t013-vivo-interior-turn-1",1,0,"inside",33.210000,"RenderThread","eglSwapBuffersWithDamageKHR",1.300000,1.300000
+"longest-gap-overlap","t013-vivo-interior-turn-1",1,0,"inside",33.210000,"m.acp.snakemath","Record View#draw()",12.170000,12.170000
+"longest-gap-overlap","t013-vivo-interior-turn-1",1,0,"inside",33.210000,"m.acp.snakemath","Record View#draw()",12.740000,8.480000
+"longest-gap-overlap","t013-vivo-interior-turn-1",1,0,"inside",33.210000,"m.acp.snakemath","SM.board.draw",7.100000,7.100000
+"longest-gap-overlap","t013-vivo-interior-turn-1",2,0,"entry",49.850000,"RenderThread","flush commands",2.840000,2.840000
+"longest-gap-overlap","t013-vivo-interior-turn-1",2,0,"entry",49.850000,"RenderThread","flush commands",2.790000,2.790000
+"longest-gap-overlap","t013-vivo-interior-turn-1",2,0,"entry",49.850000,"RenderThread","eglSwapBuffersWithDamageKHR",1.380000,1.380000
+"longest-gap-overlap","t013-vivo-interior-turn-1",2,0,"entry",49.850000,"m.acp.snakemath","Record View#draw()",25.630000,19.080000
+"longest-gap-overlap","t013-vivo-interior-turn-1",2,0,"entry",49.850000,"m.acp.snakemath","Record View#draw()",10.180000,10.180000
+"longest-gap-overlap","t013-vivo-interior-turn-1",2,0,"entry",49.850000,"m.acp.snakemath","Record View#draw()",10.310000,7.730000
+"longest-gap-overlap","t013-vivo-interior-turn-1",2,0,"exit",49.420000,"RenderThread","dequeueBuffer",2.510000,2.510000
+"longest-gap-overlap","t013-vivo-interior-turn-1",2,0,"exit",49.420000,"RenderThread","flush commands",2.250000,2.250000
+"longest-gap-overlap","t013-vivo-interior-turn-1",2,0,"exit",49.420000,"RenderThread","flush commands",2.190000,2.190000
+"longest-gap-overlap","t013-vivo-interior-turn-1",2,0,"exit",49.420000,"m.acp.snakemath","Record View#draw()",10.210000,10.210000
+"longest-gap-overlap","t013-vivo-interior-turn-1",2,0,"exit",49.420000,"m.acp.snakemath","Record View#draw()",9.790000,9.790000
+"longest-gap-overlap","t013-vivo-interior-turn-1",2,0,"exit",49.420000,"m.acp.snakemath","Record View#draw()",23.760000,9.640000
+"longest-gap-overlap","t013-vivo-interior-turn-1",2,0,"inside",16.970000,"RenderThread","flush commands",2.650000,2.650000
+"longest-gap-overlap","t013-vivo-interior-turn-1",2,0,"inside",16.970000,"RenderThread","eglSwapBuffersWithDamageKHR",1.030000,1.030000
+"longest-gap-overlap","t013-vivo-interior-turn-1",3,0,"entry",17.110000,"RenderThread","flush commands",2.620000,2.620000
+"longest-gap-overlap","t013-vivo-interior-turn-1",3,0,"entry",17.110000,"RenderThread","eglSwapBuffersWithDamageKHR",1.380000,1.380000
+"longest-gap-overlap","t013-vivo-interior-turn-1",3,0,"entry",17.110000,"RenderThread","dequeueBuffer",0.030000,0.030000
+"longest-gap-overlap","t013-vivo-interior-turn-1",3,0,"entry",17.110000,"m.acp.snakemath","Record View#draw()",8.900000,8.900000
+"longest-gap-overlap","t013-vivo-interior-turn-1",3,0,"entry",17.110000,"m.acp.snakemath","SM.board.draw",4.390000,4.390000
+"longest-gap-overlap","t013-vivo-interior-turn-1",3,0,"entry",17.110000,"m.acp.snakemath","SM.board.prepare",3.690000,3.690000
+"longest-gap-overlap","t013-vivo-interior-turn-1",3,0,"exit",49.560000,"RenderThread","dequeueBuffer",9.430000,9.430000
+"longest-gap-overlap","t013-vivo-interior-turn-1",3,0,"exit",49.560000,"RenderThread","flush commands",2.360000,2.360000
+"longest-gap-overlap","t013-vivo-interior-turn-1",3,0,"exit",49.560000,"RenderThread","flush commands",2.170000,2.170000
+"longest-gap-overlap","t013-vivo-interior-turn-1",3,0,"exit",49.560000,"m.acp.snakemath","Record View#draw()",8.900000,8.900000
+"longest-gap-overlap","t013-vivo-interior-turn-1",3,0,"exit",49.560000,"m.acp.snakemath","Record View#draw()",8.440000,8.440000
+"longest-gap-overlap","t013-vivo-interior-turn-1",3,0,"exit",49.560000,"m.acp.snakemath","SM.board.draw",4.490000,4.490000
+"longest-gap-overlap","t013-vivo-interior-turn-1",3,0,"inside",16.900000,"RenderThread","flush commands",2.530000,2.530000
+"longest-gap-overlap","t013-vivo-interior-turn-1",3,0,"inside",16.900000,"RenderThread","eglSwapBuffersWithDamageKHR",1.130000,1.130000
+"longest-gap-overlap","t013-vivo-interior-turn-1",3,0,"inside",16.900000,"RenderThread","dequeueBuffer",0.030000,0.030000
+"longest-gap-overlap","t013-vivo-interior-turn-1",3,0,"inside",16.900000,"m.acp.snakemath","Record View#draw()",8.890000,8.890000
+"longest-gap-overlap","t013-vivo-interior-turn-1",3,0,"inside",16.900000,"m.acp.snakemath","SM.board.draw",4.470000,4.470000
+"longest-gap-overlap","t013-vivo-interior-turn-1",3,0,"inside",16.900000,"m.acp.snakemath","SM.board.prepare",3.730000,3.730000
+"longest-gap-overlap","t013-vivo-interior-turn-1",4,0,"entry",33.280000,"RenderThread","dequeueBuffer",7.790000,7.790000
+"longest-gap-overlap","t013-vivo-interior-turn-1",4,0,"entry",33.280000,"RenderThread","flush commands",2.810000,2.810000
+"longest-gap-overlap","t013-vivo-interior-turn-1",4,0,"entry",33.280000,"RenderThread","flush commands",2.650000,2.650000
+"longest-gap-overlap","t013-vivo-interior-turn-1",4,0,"entry",33.280000,"m.acp.snakemath","Record View#draw()",8.660000,8.660000
+"longest-gap-overlap","t013-vivo-interior-turn-1",4,0,"entry",33.280000,"m.acp.snakemath","Record View#draw()",8.580000,8.580000
+"longest-gap-overlap","t013-vivo-interior-turn-1",4,0,"entry",33.280000,"m.acp.snakemath","Record View#draw()",8.670000,5.790000
+"longest-gap-overlap","t013-vivo-interior-turn-1",4,0,"exit",33.210000,"RenderThread","dequeueBuffer",12.160000,12.160000
+"longest-gap-overlap","t013-vivo-interior-turn-1",4,0,"exit",33.210000,"RenderThread","flush commands",1.910000,1.910000
+"longest-gap-overlap","t013-vivo-interior-turn-1",4,0,"exit",33.210000,"RenderThread","flush commands",1.890000,1.890000
+"longest-gap-overlap","t013-vivo-interior-turn-1",4,0,"exit",33.210000,"m.acp.snakemath","Record View#draw()",7.930000,7.930000
+"longest-gap-overlap","t013-vivo-interior-turn-1",4,0,"exit",33.210000,"m.acp.snakemath","SM.board.draw",3.920000,3.920000
+"longest-gap-overlap","t013-vivo-interior-turn-1",4,0,"exit",33.210000,"m.acp.snakemath","SM.board.prepare",3.250000,3.250000
+"longest-gap-overlap","t013-vivo-interior-turn-1",4,0,"inside",17.060000,"RenderThread","dequeueBuffer",6.910000,6.910000
+"longest-gap-overlap","t013-vivo-interior-turn-1",4,0,"inside",17.060000,"RenderThread","flush commands",2.550000,2.550000
+"longest-gap-overlap","t013-vivo-interior-turn-1",4,0,"inside",17.060000,"RenderThread","eglSwapBuffersWithDamageKHR",1.470000,1.470000
+"longest-gap-overlap","t013-vivo-interior-turn-1",4,0,"inside",17.060000,"m.acp.snakemath","Record View#draw()",8.410000,8.310000
+"longest-gap-overlap","t013-vivo-interior-turn-1",4,0,"inside",17.060000,"m.acp.snakemath","SM.board.draw",3.910000,3.910000
+"longest-gap-overlap","t013-vivo-interior-turn-1",4,0,"inside",17.060000,"m.acp.snakemath","postAndWait",5.290000,3.360000
+
+"section","run_id","case_name","replay","control","session","head","draws","missing_app_tokens","ambiguous_presentations"
+"frame-associations","t013-vivo-interior-turn-1","interior_turn",1,0,1,12,12,0,0
+"frame-associations","t013-vivo-interior-turn-1","interior_turn",2,0,2,12,13,0,0
+"frame-associations","t013-vivo-interior-turn-1","interior_turn",3,0,3,12,14,0,0
+"frame-associations","t013-vivo-interior-turn-1","interior_turn",4,0,4,12,14,0,0
+
+"section","run_id","replay","control","boundary","thread","slice","slice_ms","overlap_ms","gap_ms"
+"associated-waits","t013-vivo-interior-turn-1",1,0,"inside","RenderThread","flush commands",3.130000,3.130000,17.050000
+"associated-waits","t013-vivo-interior-turn-1",1,0,"exit","main","postAndWait",0.490000,0.490000,50.130000
+"associated-waits","t013-vivo-interior-turn-1",2,0,"inside","RenderThread","flush commands",3.090000,3.090000,16.590000
+"associated-waits","t013-vivo-interior-turn-1",2,0,"entry","main","postAndWait",0.480000,0.480000,49.850000
+"associated-waits","t013-vivo-interior-turn-1",3,0,"exit","RenderThread","dequeueBuffer",9.430000,9.430000,49.560000
+"associated-waits","t013-vivo-interior-turn-1",3,0,"inside","main","postAndWait",0.460000,0.460000,16.900000
+"associated-waits","t013-vivo-interior-turn-1",4,0,"exit","RenderThread","dequeueBuffer",12.160000,12.160000,33.210000
+"associated-waits","t013-vivo-interior-turn-1",4,0,"inside","main","postAndWait",5.290000,3.360000,17.060000

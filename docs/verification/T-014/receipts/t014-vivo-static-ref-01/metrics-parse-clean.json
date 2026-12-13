@@ -1,0 +1,374 @@
+{
+  "runId": "t014-vivo-static-ref-01",
+  "mode": "reference",
+  "scenario": "replay",
+  "replayRoute": "straight_down",
+  "eligibleSeconds": 174.768756682,
+  "uncoveredReplaySeconds": 30.251243318000007,
+  "exposureByStratumSeconds": {
+    "1_copy": 9.496588573,
+    "2_copy": 152.865763267,
+    "copy_transition": 1.578626346,
+    "head_crossing": 10.827778496
+  },
+  "gapsByStratum": {
+    "1_copy": {
+      "count": 559,
+      "p50Ms": 16.633038,
+      "p95Ms": 17.035038,
+      "p99Ms": 33.221231,
+      "maxMs": 66.714653,
+      "over100": 0,
+      "over500": 0
+    },
+    "2_copy": {
+      "count": 9123,
+      "p50Ms": 16.630538,
+      "p95Ms": 16.987885,
+      "p99Ms": 17.204,
+      "maxMs": 50.112345,
+      "over100": 0,
+      "over500": 0
+    },
+    "copy_transition": {
+      "count": 91,
+      "p50Ms": 16.643846,
+      "p95Ms": 17.125808,
+      "p99Ms": 33.481654,
+      "maxMs": 33.481654,
+      "over100": 0,
+      "over500": 0
+    },
+    "head_crossing": {
+      "count": 645,
+      "p50Ms": 16.6295,
+      "p95Ms": 16.981346,
+      "p99Ms": 17.181962,
+      "maxMs": 49.931347,
+      "over100": 0,
+      "over500": 0
+    }
+  },
+  "dispositions": {
+    "presented": 10447,
+    "missing_app_token": 73,
+    "missing_frame_token": 22
+  },
+  "chunks": [
+    {
+      "chunk": 1,
+      "drawCandidates": 357,
+      "healthy": true,
+      "exposureNs": 6519101649,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 2,
+      "drawCandidates": 403,
+      "healthy": true,
+      "exposureNs": 6868224110,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 3,
+      "drawCandidates": 407,
+      "healthy": true,
+      "exposureNs": 6851619841,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 4,
+      "drawCandidates": 413,
+      "healthy": true,
+      "exposureNs": 6869071496,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 5,
+      "drawCandidates": 411,
+      "healthy": true,
+      "exposureNs": 6835029803,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 6,
+      "drawCandidates": 415,
+      "healthy": true,
+      "exposureNs": 6851481649,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 7,
+      "drawCandidates": 416,
+      "healthy": false,
+      "exposureNs": 0,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 2
+    },
+    {
+      "chunk": 8,
+      "drawCandidates": 414,
+      "healthy": true,
+      "exposureNs": 6851687687,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 9,
+      "drawCandidates": 413,
+      "healthy": true,
+      "exposureNs": 6851513033,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 10,
+      "drawCandidates": 415,
+      "healthy": true,
+      "exposureNs": 6868282071,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 11,
+      "drawCandidates": 412,
+      "healthy": true,
+      "exposureNs": 6851755111,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 12,
+      "drawCandidates": 415,
+      "healthy": true,
+      "exposureNs": 6851395457,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 13,
+      "drawCandidates": 416,
+      "healthy": true,
+      "exposureNs": 6835639957,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 14,
+      "drawCandidates": 417,
+      "healthy": true,
+      "exposureNs": 6851712456,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 15,
+      "drawCandidates": 416,
+      "healthy": true,
+      "exposureNs": 6834967764,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 16,
+      "drawCandidates": 416,
+      "healthy": true,
+      "exposureNs": 6835117495,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 17,
+      "drawCandidates": 417,
+      "healthy": true,
+      "exposureNs": 6852171725,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 18,
+      "drawCandidates": 417,
+      "healthy": true,
+      "exposureNs": 6834783265,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 19,
+      "drawCandidates": 415,
+      "healthy": true,
+      "exposureNs": 6834888303,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 20,
+      "drawCandidates": 417,
+      "healthy": true,
+      "exposureNs": 6851626071,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 21,
+      "drawCandidates": 417,
+      "healthy": true,
+      "exposureNs": 6868682265,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 22,
+      "drawCandidates": 417,
+      "healthy": false,
+      "exposureNs": 0,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 99
+    },
+    {
+      "chunk": 23,
+      "drawCandidates": 417,
+      "healthy": true,
+      "exposureNs": 6851927302,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 24,
+      "drawCandidates": 417,
+      "healthy": true,
+      "exposureNs": 6851636611,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 25,
+      "drawCandidates": 418,
+      "healthy": true,
+      "exposureNs": 6868270918,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 26,
+      "drawCandidates": 417,
+      "healthy": true,
+      "exposureNs": 6835053457,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 27,
+      "drawCandidates": 417,
+      "healthy": true,
+      "exposureNs": 6867810342,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 28,
+      "drawCandidates": 235,
+      "healthy": true,
+      "exposureNs": 3825306844,
+      "frameImportNotices": 2,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    }
+  ],
+  "unmatchedPreviousPresentations": 0,
+  "missingIdentityDraws": 1,
+  "presentationsAfterReplayEnd": 3,
+  "firstBoardPresentation": null,
+  "gaps": {
+    "count": 10418,
+    "p50Ms": 16.630768,
+    "p95Ms": 16.989847,
+    "p99Ms": 17.218962,
+    "maxMs": 66.714653,
+    "over100": 0,
+    "over500": 0,
+    "over100PerMinute": 0.0,
+    "over500PerMinute": 0.0
+  },
+  "uploadSignatureCount": 0,
+  "unattributedOver500": 0,
+  "longGaps": [],
+  "recording": {
+    "count": 10536,
+    "p50Ms": 4.227461,
+    "p95Ms": 10.571269,
+    "p99Ms": 12.394193,
+    "maxMs": 66.022654
+  },
+  "staticRecords": 10546,
+  "staticRecordsInActiveDraws": 10542,
+  "deadlineSamples": 10444,
+  "deadlineOverruns": {
+    "count": 10443,
+    "p50Ms": 23.330896,
+    "p95Ms": 26.457569,
+    "p99Ms": 30.030603,
+    "maxMs": 112.027491
+  }
+}

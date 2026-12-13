@@ -5,11 +5,13 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
+import com.acp.snakemath.core.model.BoardSize
 import com.acp.snakemath.core.ui.theme.GameDrawingTokens as Tokens
 import kotlin.math.*
 
 /** Reusable paths/paint, scoped to one board cache. Geometry is shared across every copy/layer. */
-internal class SnakeDrawing(private val head: Bitmap, pose: SnakeRenderPose) {
+internal class SnakeDrawing(private val head: Bitmap, pose: SnakeRenderPose, options: ClassicRendererOptions,
+    probe: BoardProbe? = null) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val silhouette = Path()
     private val ribbons = Array(Tokens.RIBBONS) { Path() }
@@ -17,6 +19,7 @@ internal class SnakeDrawing(private val head: Bitmap, pose: SnakeRenderPose) {
     private val fixedRibbons = Array(Tokens.RIBBONS) { Path() }
     private val temporary = Path()
     private val sectionCache = SnakeBodySections(pose)
+    private val shadingVisibility = createShadingVisibility(options, sectionCache.middle, probe)
     private val headRect = RectF()
     private var sections = FloatArray(0)
     private var count = 0
@@ -40,6 +43,7 @@ internal class SnakeDrawing(private val head: Bitmap, pose: SnakeRenderPose) {
         start = geometry.tailDistance - width * .5
         end = geometry.headDistance - width * .2
         val frame = sectionCache.at(geometry)
+        shadingVisibility?.prepare(frame.head, frame.tail)
         silhouette.rewind()
         silhouette.addPath(fixedSilhouette)
         ribbons.forEach { it.rewind() }
@@ -89,16 +93,22 @@ internal class SnakeDrawing(private val head: Bitmap, pose: SnakeRenderPose) {
         canvas.restore()
     }
 
-    fun body(canvas: Canvas, geometry: SnakeGeometry) {
-        if (end <= start) return
+    fun body(canvas: Canvas, geometry: SnakeGeometry, options: ClassicRendererOptions,
+        translation: RoutePoint, board: BoardSize, cellPx: Double): Int {
+        if (end <= start) return 0
+        val groups = if (options.shadeBody) shadingVisibility?.groups(translation, board, cellPx) ?: 3 else 0
         paint.color = Tokens.SNAKE_BASE
         canvas.drawPath(silhouette, paint)
-        canvas.save()
-        canvas.clipPath(silhouette)
-        for (k in ribbons.indices) {
-            paint.color = Tokens.ribbonColors[k]
-            canvas.drawPath(fixedRibbons[k], paint)
-            canvas.drawPath(ribbons[k], paint)
+        if (options.clipBody) {
+            canvas.save()
+            canvas.clipPath(silhouette)
+        }
+        if (options.shadeBody) {
+            for (k in ribbons.indices) {
+                paint.color = Tokens.ribbonColors[k]
+                if (groups and 1 != 0) canvas.drawPath(fixedRibbons[k], paint)
+                if (groups and 2 != 0) canvas.drawPath(ribbons[k], paint)
+            }
         }
         var distance = end - width * .75
         var index = 0
@@ -117,10 +127,11 @@ internal class SnakeDrawing(private val head: Bitmap, pose: SnakeRenderPose) {
             distance -= width * .9
             index++
         }
-        canvas.restore()
+        if (options.clipBody) canvas.restore()
+        return groups
     }
 
-    fun head(canvas: Canvas, geometry: SnakeGeometry) {
+    fun head(canvas: Canvas, geometry: SnakeGeometry, options: ClassicRendererOptions) {
         val p = sampleRoute(geometry, geometry.headDistance).point
         val height = (width * Tokens.HEAD_HEIGHT).toFloat()
         val headWidth = height * head.width / head.height
@@ -130,7 +141,7 @@ internal class SnakeDrawing(private val head: Bitmap, pose: SnakeRenderPose) {
         headRect.set((-headWidth * Tokens.HEAD_ANCHOR).toFloat(), -height / 2,
             (headWidth * (1 - Tokens.HEAD_ANCHOR)).toFloat(), height / 2)
         paint.color = android.graphics.Color.WHITE
-        canvas.drawBitmap(head, null, headRect, paint)
+        if (options.drawHead) canvas.drawBitmap(head, null, headRect, paint)
         canvas.restore()
     }
 

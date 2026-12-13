@@ -1,0 +1,15 @@
+{
+  "before": [
+    "Physical size: 1440x3120",
+    "Physical density: 560"
+  ],
+  "results": {},
+  "traceDisplay": [
+    "Physical size: 1440x3120\nOverride size: 720x1560",
+    "Physical density: 560\nOverride density: 280"
+  ],
+  "after": [
+    "Physical size: 1440x3120",
+    "Physical density: 560"
+  ]
+}

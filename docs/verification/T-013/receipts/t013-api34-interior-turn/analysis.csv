@@ -1,0 +1,104 @@
+"section","name","idx","value"
+
+"section","event","samples"
+"markers","SM.board.draw",53
+"markers","SM.classic.commit",14
+"markers","SM.classic.plan",18
+"markers","SM.fixture.after",4
+"markers","SM.fixture.case",1
+"markers","SM.fixture.setup",4
+"markers","SM.fixture.target",4
+
+"section","run_id","case_name","replay","control","head","qualified_move","qualified_lead_in","interval_ms","finished","displayed_next_pose","draws","wrong_draws","displayed_all","displayed","dropped_draws","unjoined_draws","min_copies","max_copies","inside_gaps","inside_over_100ms","inside_over_500ms","max_inside_ms","entry_ms","exit_ms"
+"window","t013-api34-interior-turn","interior_turn",1,0,12,1,1,330.710000,1,1,3,0,3,3,0,0,1,1,2,1,0,105.100000,112.860000,148.300000
+"window","t013-api34-interior-turn","interior_turn",2,0,12,1,1,444.480000,1,1,3,0,3,3,0,0,1,1,2,2,0,191.960000,145.050000,174.870000
+"window","t013-api34-interior-turn","interior_turn",3,0,12,1,1,301.940000,1,1,3,0,3,3,0,0,1,1,2,0,0,79.770000,114.580000,115.460000
+"window","t013-api34-interior-turn","interior_turn",4,0,12,1,1,335.720000,1,1,4,0,4,4,0,0,1,1,3,0,0,80.690000,97.970000,113.970000
+
+"section","run_id","replay","control","boundary","gap_ms","thread","slice","slice_ms","overlap_ms"
+"longest-gap-overlap","t013-api34-interior-turn",1,0,"entry",112.860000,"RenderThread","flush commands",107.880000,76.740000
+"longest-gap-overlap","t013-api34-interior-turn",1,0,"entry",112.860000,"RenderThread","flush commands",65.970000,29.710000
+"longest-gap-overlap","t013-api34-interior-turn",1,0,"entry",112.860000,"RenderThread","eglSwapBuffersWithDamageKHR",3.790000,3.790000
+"longest-gap-overlap","t013-api34-interior-turn",1,0,"entry",112.860000,"m.acp.snakemath","postAndWait",72.170000,72.170000
+"longest-gap-overlap","t013-api34-interior-turn",1,0,"entry",112.860000,"m.acp.snakemath","Record View#draw()",13.810000,13.810000
+"longest-gap-overlap","t013-api34-interior-turn",1,0,"entry",112.860000,"m.acp.snakemath","SM.board.draw",9.990000,9.990000
+"longest-gap-overlap","t013-api34-interior-turn",1,0,"exit",148.300000,"RenderThread","flush commands",128.630000,90.530000
+"longest-gap-overlap","t013-api34-interior-turn",1,0,"exit",148.300000,"RenderThread","flush commands",104.560000,35.980000
+"longest-gap-overlap","t013-api34-interior-turn",1,0,"exit",148.300000,"RenderThread","Texture upload(1342) 91x939",5.060000,5.060000
+"longest-gap-overlap","t013-api34-interior-turn",1,0,"exit",148.300000,"m.acp.snakemath","postAndWait",110.650000,98.570000
+"longest-gap-overlap","t013-api34-interior-turn",1,0,"exit",148.300000,"m.acp.snakemath","Record View#draw()",21.240000,21.240000
+"longest-gap-overlap","t013-api34-interior-turn",1,0,"exit",148.300000,"m.acp.snakemath","postAndWait",86.580000,13.430000
+"longest-gap-overlap","t013-api34-interior-turn",1,0,"inside",105.100000,"RenderThread","flush commands",97.740000,59.110000
+"longest-gap-overlap","t013-api34-interior-turn",1,0,"inside",105.100000,"RenderThread","flush commands",128.630000,38.110000
+"longest-gap-overlap","t013-api34-interior-turn",1,0,"inside",105.100000,"RenderThread","eglSwapBuffersWithDamageKHR",2.880000,2.880000
+"longest-gap-overlap","t013-api34-interior-turn",1,0,"inside",105.100000,"m.acp.snakemath","Record View#draw()",52.100000,35.280000
+"longest-gap-overlap","t013-api34-interior-turn",1,0,"inside",105.100000,"m.acp.snakemath","postAndWait",28.420000,28.420000
+"longest-gap-overlap","t013-api34-interior-turn",1,0,"inside",105.100000,"m.acp.snakemath","Record View#draw()",20.220000,20.220000
+"longest-gap-overlap","t013-api34-interior-turn",2,0,"entry",145.050000,"RenderThread","flush commands",145.030000,101.110000
+"longest-gap-overlap","t013-api34-interior-turn",2,0,"entry",145.050000,"RenderThread","flush commands",108.490000,29.530000
+"longest-gap-overlap","t013-api34-interior-turn",2,0,"entry",145.050000,"RenderThread","eglSwapBuffersWithDamageKHR",3.370000,3.370000
+"longest-gap-overlap","t013-api34-interior-turn",2,0,"entry",145.050000,"m.acp.snakemath","postAndWait",115.040000,107.560000
+"longest-gap-overlap","t013-api34-interior-turn",2,0,"entry",145.050000,"m.acp.snakemath","Record View#draw()",42.070000,28.010000
+"longest-gap-overlap","t013-api34-interior-turn",2,0,"entry",145.050000,"m.acp.snakemath","SM.board.draw",34.140000,20.730000
+"longest-gap-overlap","t013-api34-interior-turn",2,0,"exit",174.870000,"RenderThread","flush commands",157.740000,128.970000
+"longest-gap-overlap","t013-api34-interior-turn",2,0,"exit",174.870000,"RenderThread","flush commands",182.960000,31.910000
+"longest-gap-overlap","t013-api34-interior-turn",2,0,"exit",174.870000,"RenderThread","eglSwapBuffersWithDamageKHR",6.480000,6.480000
+"longest-gap-overlap","t013-api34-interior-turn",2,0,"exit",174.870000,"m.acp.snakemath","postAndWait",119.030000,119.030000
+"longest-gap-overlap","t013-api34-interior-turn",2,0,"exit",174.870000,"m.acp.snakemath","Record View#draw()",32.490000,20.070000
+"longest-gap-overlap","t013-api34-interior-turn",2,0,"exit",174.870000,"m.acp.snakemath","SM.board.draw",19.180000,19.180000
+"longest-gap-overlap","t013-api34-interior-turn",2,0,"inside",191.960000,"RenderThread","flush commands",172.720000,149.470000
+"longest-gap-overlap","t013-api34-interior-turn",2,0,"inside",191.960000,"RenderThread","flush commands",157.740000,28.770000
+"longest-gap-overlap","t013-api34-interior-turn",2,0,"inside",191.960000,"RenderThread","eglSwapBuffersWithDamageKHR",3.620000,3.620000
+"longest-gap-overlap","t013-api34-interior-turn",2,0,"inside",191.960000,"m.acp.snakemath","postAndWait",87.170000,87.170000
+"longest-gap-overlap","t013-api34-interior-turn",2,0,"inside",191.960000,"m.acp.snakemath","Record View#draw()",45.070000,45.070000
+"longest-gap-overlap","t013-api34-interior-turn",2,0,"inside",191.960000,"m.acp.snakemath","Record View#draw()",32.490000,12.430000
+"longest-gap-overlap","t013-api34-interior-turn",3,0,"entry",114.580000,"RenderThread","flush commands",106.800000,75.940000
+"longest-gap-overlap","t013-api34-interior-turn",3,0,"entry",114.580000,"RenderThread","flush commands",65.640000,33.360000
+"longest-gap-overlap","t013-api34-interior-turn",3,0,"entry",114.580000,"RenderThread","eglSwapBuffersWithDamageKHR",2.800000,2.800000
+"longest-gap-overlap","t013-api34-interior-turn",3,0,"entry",114.580000,"m.acp.snakemath","postAndWait",73.570000,73.570000
+"longest-gap-overlap","t013-api34-interior-turn",3,0,"entry",114.580000,"m.acp.snakemath","Record View#draw()",25.390000,22.360000
+"longest-gap-overlap","t013-api34-interior-turn",3,0,"entry",114.580000,"m.acp.snakemath","SM.board.draw",15.490000,12.830000
+"longest-gap-overlap","t013-api34-interior-turn",3,0,"exit",115.460000,"RenderThread","flush commands",96.300000,74.260000
+"longest-gap-overlap","t013-api34-interior-turn",3,0,"exit",115.460000,"RenderThread","flush commands",104.510000,15.630000
+"longest-gap-overlap","t013-api34-interior-turn",3,0,"exit",115.460000,"RenderThread","eglSwapBuffersWithDamageKHR",5.360000,5.360000
+"longest-gap-overlap","t013-api34-interior-turn",3,0,"exit",115.460000,"m.acp.snakemath","postAndWait",77.020000,77.020000
+"longest-gap-overlap","t013-api34-interior-turn",3,0,"exit",115.460000,"m.acp.snakemath","Record View#draw()",21.530000,21.530000
+"longest-gap-overlap","t013-api34-interior-turn",3,0,"exit",115.460000,"m.acp.snakemath","SM.board.draw",10.870000,10.870000
+"longest-gap-overlap","t013-api34-interior-turn",3,0,"inside",79.770000,"RenderThread","flush commands",80.300000,39.700000
+"longest-gap-overlap","t013-api34-interior-turn",3,0,"inside",79.770000,"RenderThread","flush commands",65.640000,32.280000
+"longest-gap-overlap","t013-api34-interior-turn",3,0,"inside",79.770000,"RenderThread","eglSwapBuffersWithDamageKHR",2.590000,2.590000
+"longest-gap-overlap","t013-api34-interior-turn",3,0,"inside",79.770000,"m.acp.snakemath","postAndWait",34.300000,34.300000
+"longest-gap-overlap","t013-api34-interior-turn",3,0,"inside",79.770000,"m.acp.snakemath","Record View#draw()",33.570000,16.220000
+"longest-gap-overlap","t013-api34-interior-turn",3,0,"inside",79.770000,"m.acp.snakemath","Record View#draw()",25.390000,3.020000
+"longest-gap-overlap","t013-api34-interior-turn",4,0,"entry",97.970000,"RenderThread","flush commands",86.120000,58.770000
+"longest-gap-overlap","t013-api34-interior-turn",4,0,"entry",97.970000,"RenderThread","flush commands",70.100000,33.330000
+"longest-gap-overlap","t013-api34-interior-turn",4,0,"entry",97.970000,"RenderThread","eglSwapBuffersWithDamageKHR",3.010000,3.010000
+"longest-gap-overlap","t013-api34-interior-turn",4,0,"entry",97.970000,"m.acp.snakemath","postAndWait",64.750000,63.760000
+"longest-gap-overlap","t013-api34-interior-turn",4,0,"entry",97.970000,"m.acp.snakemath","Record View#draw()",16.700000,16.700000
+"longest-gap-overlap","t013-api34-interior-turn",4,0,"entry",97.970000,"m.acp.snakemath","postAndWait",55.610000,12.480000
+"longest-gap-overlap","t013-api34-interior-turn",4,0,"exit",113.970000,"RenderThread","flush commands",99.550000,58.720000
+"longest-gap-overlap","t013-api34-interior-turn",4,0,"exit",113.970000,"RenderThread","flush commands",108.090000,47.770000
+"longest-gap-overlap","t013-api34-interior-turn",4,0,"exit",113.970000,"RenderThread","Texture upload(4681) 125x976",3.630000,3.630000
+"longest-gap-overlap","t013-api34-interior-turn",4,0,"exit",113.970000,"m.acp.snakemath","postAndWait",74.060000,64.590000
+"longest-gap-overlap","t013-api34-interior-turn",4,0,"exit",113.970000,"m.acp.snakemath","Record View#draw()",25.370000,25.370000
+"longest-gap-overlap","t013-api34-interior-turn",4,0,"exit",113.970000,"m.acp.snakemath","SM.board.draw",15.180000,15.180000
+"longest-gap-overlap","t013-api34-interior-turn",4,0,"inside",80.690000,"RenderThread","flush commands",62.360000,37.000000
+"longest-gap-overlap","t013-api34-interior-turn",4,0,"inside",80.690000,"RenderThread","flush commands",65.210000,35.300000
+"longest-gap-overlap","t013-api34-interior-turn",4,0,"inside",80.690000,"RenderThread","Texture upload(1279) 89x955",5.100000,5.100000
+"longest-gap-overlap","t013-api34-interior-turn",4,0,"inside",80.690000,"m.acp.snakemath","postAndWait",53.560000,44.450000
+
+"section","run_id","case_name","replay","control","session","head","draws","missing_app_tokens","ambiguous_presentations"
+"frame-associations","t013-api34-interior-turn","interior_turn",1,0,1,12,3,0,0
+"frame-associations","t013-api34-interior-turn","interior_turn",2,0,2,12,3,0,0
+"frame-associations","t013-api34-interior-turn","interior_turn",3,0,3,12,3,0,0
+"frame-associations","t013-api34-interior-turn","interior_turn",4,0,4,12,4,0,0
+
+"section","run_id","replay","control","boundary","thread","slice","slice_ms","overlap_ms","gap_ms"
+"associated-waits","t013-api34-interior-turn",1,0,"exit","RenderThread","flush commands",128.630000,90.530000,148.300000
+"associated-waits","t013-api34-interior-turn",1,0,"exit","main","postAndWait",110.650000,98.570000,148.300000
+"associated-waits","t013-api34-interior-turn",2,0,"exit","RenderThread","flush commands",182.960000,31.910000,174.870000
+"associated-waits","t013-api34-interior-turn",2,0,"exit","main","postAndWait",119.030000,119.030000,174.870000
+"associated-waits","t013-api34-interior-turn",3,0,"entry","RenderThread","flush commands",106.800000,75.940000,114.580000
+"associated-waits","t013-api34-interior-turn",3,0,"exit","main","postAndWait",99.340000,4.620000,115.460000
+"associated-waits","t013-api34-interior-turn",4,0,"exit","RenderThread","flush commands",108.090000,47.770000,113.970000
+"associated-waits","t013-api34-interior-turn",4,0,"exit","main","postAndWait",77.770000,12.830000,113.970000

@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "dumpsys",
+    "display"
+  ],
+  "utc": "2026-11-30T13:29:38.841918+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.06299999996554106,
+  "stdout_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\010-display\\stdout",
+  "stderr_path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\010-display\\stderr"
+}

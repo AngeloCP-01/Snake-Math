@@ -1,0 +1,41 @@
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicRendererExperimentTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.acp.snakemath.feature.classic.ClassicRendererExperimentTest:
+INSTRUMENTATION_STATUS: test=visibleShadingMatchesReferenceAcrossSeams
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicRendererExperimentTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Pixel mismatch at width=268.0.dp head=50 phase=0.0
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.feature.classic.ClassicRendererExperimentTest.visibleShadingMatchesReferenceAcrossSeams(ClassicRendererExperimentTest.kt:176)
+
+INSTRUMENTATION_STATUS: stream=
+Error in visibleShadingMatchesReferenceAcrossSeams(com.acp.snakemath.feature.classic.ClassicRendererExperimentTest):
+java.lang.AssertionError: Pixel mismatch at width=268.0.dp head=50 phase=0.0
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.feature.classic.ClassicRendererExperimentTest.visibleShadingMatchesReferenceAcrossSeams(ClassicRendererExperimentTest.kt:176)
+
+INSTRUMENTATION_STATUS: test=visibleShadingMatchesReferenceAcrossSeams
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 37.853
+There was 1 failure:
+1) visibleShadingMatchesReferenceAcrossSeams(com.acp.snakemath.feature.classic.ClassicRendererExperimentTest)
+java.lang.AssertionError: Pixel mismatch at width=268.0.dp head=50 phase=0.0
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.feature.classic.ClassicRendererExperimentTest.visibleShadingMatchesReferenceAcrossSeams(ClassicRendererExperimentTest.kt:176)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

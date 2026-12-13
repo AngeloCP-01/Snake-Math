@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "am",
+    "profile",
+    "start",
+    "--sampling",
+    "1000",
+    "com.acp.snakemath",
+    "/data/local/tmp/t011-469dd0db0ae449c8bb6933af121fdc45.trace"
+  ],
+  "utc": "2026-11-30T13:38:38.316096+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.125,
+  "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\045-cpu-profile-start\\stdout",
+  "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\045-cpu-profile-start\\stderr"
+}

@@ -33,6 +33,11 @@ class GameViewModelTest {
         for (config in listOf(ClassicConfig.phone(), ClassicConfig.tablet())) {
             val vm = owner(config)
             val initial = vm.uiState.value
+            val headX = if (config.board.columns == 12) 7 else 11
+            assertEquals(listOf(GridPoint(headX, 8), GridPoint(headX - 1, 8), GridPoint(headX - 2, 8)), initial.classic.snake)
+            assertEquals(GamePhase.READY, initial.phase)
+            assertNull(initial.interval.startedAtMillis)
+            assertNull(initial.classic.plannedMove)
             vm.start(Direction.LEFT)
             advanceTimeBy(1000); runCurrent()
             assertSame(initial, vm.uiState.value)
@@ -88,7 +93,7 @@ class GameViewModelTest {
         var clock = 0L
         var selections = 0
         val vm = owner(clock = { clock }, choose = {
-            if (selections++ == 0) 98 else { clock = 1000L; 0 }
+            if (selections++ == 0) 101 else { clock = 1000L; 0 }
         })
         vm.start(); runCurrent()
         clock = 240L; advanceTimeBy(240); runCurrent()
@@ -115,6 +120,75 @@ class GameViewModelTest {
         assertTrue(fresh.firstInterval); assertEquals(0, fresh.classic.score)
         assertTrue(fresh.classic.pendingTurns.isEmpty())
         assertEquals(fresh.sessionId, fresh.history.sessionId)
+    }
+    @Test fun restartAfterGrowthRestoresThreeCellsAndNewHistoryOnBothProfiles() = gameTest {
+        for (config in listOf(ClassicConfig.phone(), ClassicConfig.tablet())) {
+            // Row-major free-cell ordinal of the cell immediately right of the
+            // default head, independently pinned for each three-cell profile.
+            var selections = 0
+            val vm = owner(config, choose = { if (selections++ == 0) {
+                if (config.board.columns == 12) 101 else 169
+            } else 0 })
+            val original = vm.uiState.value
+            vm.start(); advanceTimeBy(240); runCurrent()
+            val grown = vm.uiState.value
+            assertEquals(10, grown.classic.score)
+            assertEquals(4, grown.classic.snake.size)
+            vm.start(Direction.UP)
+            vm.pause(grown.sessionId)
+            vm.restart(grown.sessionId)
+            val fresh = vm.uiState.value
+            assertEquals(original.classic.snake, fresh.classic.snake)
+            assertEquals(3, fresh.classic.snake.size)
+            assertEquals(0, fresh.classic.score)
+            assertEquals(GamePhase.READY, fresh.phase)
+            assertTrue(fresh.classic.pendingTurns.isEmpty())
+            assertNotEquals(grown.sessionId, fresh.sessionId)
+            assertNotSame(grown.history, fresh.history)
+            assertEquals(fresh.sessionId, fresh.history.sessionId)
+            assertEquals(2L, fresh.history.headOrdinal)
+            assertEquals(0L, fresh.history.tailOrdinal)
+            assertTrue(fresh.firstInterval)
+            assertEquals(0L, fresh.interval.elapsedAt(currentTime))
+            assertNull(fresh.interval.startedAtMillis)
+            vm.restart(grown.sessionId); vm.turn(Direction.DOWN, grown.sessionId)
+            advanceTimeBy(1000); runCurrent()
+            assertSame(fresh, vm.uiState.value)
+            vm.leave(fresh.sessionId)
+        }
+    }
+    @Test fun resultsRetryAfterGrowthRestoresDefaultPoseOnBothProfiles() = gameTest {
+        for (config in listOf(ClassicConfig.phone(), ClassicConfig.tablet())) {
+            val choices = if (config.board.columns == 12) listOf(101, 92, 91, 0) else listOf(169, 152, 151, 0)
+            var selection = 0
+            val vm = owner(config, choose = { choices.getOrElse(selection++) { 0 } })
+            val original = vm.uiState.value
+            vm.start(); vm.start(Direction.UP)
+            advanceTimeBy(240); runCurrent(); vm.start(Direction.LEFT)
+            advanceTimeBy(240); runCurrent(); vm.start(Direction.DOWN)
+            advanceTimeBy(480); runCurrent()
+            val terminal = vm.uiState.value
+            assertEquals(GamePhase.GAME_OVER, terminal.phase)
+            assertEquals(30, terminal.classic.score)
+            assertEquals(6, terminal.classic.snake.size)
+            vm.restart(terminal.sessionId)
+            val fresh = vm.uiState.value
+            assertEquals(original.classic.snake, fresh.classic.snake)
+            assertEquals(3, fresh.classic.snake.size)
+            assertEquals(GamePhase.READY, fresh.phase)
+            assertEquals(0, fresh.classic.score)
+            assertTrue(fresh.classic.pendingTurns.isEmpty())
+            assertNull(fresh.classic.plannedMove)
+            assertNull(fresh.interval.startedAtMillis)
+            assertTrue(fresh.firstInterval)
+            assertNotEquals(terminal.sessionId, fresh.sessionId)
+            assertNotSame(terminal.history, fresh.history)
+            assertEquals(2L, fresh.history.headOrdinal)
+            vm.restart(terminal.sessionId)
+            advanceTimeBy(1000); runCurrent()
+            assertSame(fresh, vm.uiState.value)
+            vm.leave(fresh.sessionId)
+        }
     }
     @Test fun leaveRejectsQueuedTicksAndActions() = gameTest {
         val vm = owner(); vm.start(); runCurrent()
@@ -157,11 +231,11 @@ class GameViewModelTest {
         assertEquals(0L, after.interval.elapsedAt(currentTime))
     }
     @Test fun growthMovesHeadAndHoldsTail() = gameTest {
-        val vm = owner(choose = { 98 }); vm.start()
+        val vm = owner(choose = { 101 }); vm.start()
         val before = vm.uiState.value.history
         advanceTimeBy(240); runCurrent()
         val after = vm.uiState.value
-        assertEquals(10, after.classic.score); assertEquals(7, after.classic.snake.size)
+        assertEquals(10, after.classic.score); assertEquals(4, after.classic.snake.size)
         assertEquals(before.tailOrdinal, after.history.tailOrdinal)
         assertEquals(before.headOrdinal + 1, after.history.headOrdinal)
     }
@@ -191,7 +265,7 @@ class GameViewModelTest {
         val after = vm.uiState.value
         assertEquals(GridPoint(0, 8), after.classic.snake.first())
         assertEquals(RoutePoint(12.5, 8.5), after.history.visits.last().point)
-        assertEquals(10L, after.history.headOrdinal)
+        assertEquals(7L, after.history.headOrdinal)
     }
     @Test fun obsoleteLifecycleAttachmentCannotPauseReplacement() = gameTest {
         val vm = owner()

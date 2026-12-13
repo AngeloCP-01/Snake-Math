@@ -20,3 +20,7 @@ __pycache__/
 # Large diagnostic originals are published as lossless, hash-verified gzip files
 /docs/verification/T-009/diagnostics/phone-measurement-logcat.txt
 /docs/verification/T-009/diagnostics/measurement-thread-diagnostic.txt
+
+# Raw system traces stay on the collection machine.
+/docs/trace/*.trace
+/docs/verification/T-011/long_cpu/*/*.trace

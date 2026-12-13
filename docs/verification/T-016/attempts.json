@@ -1,0 +1,64 @@
+{
+  "device": "Studio-visible API 34 emulator-5554 confirmed by Dev",
+  "receipts": "receipts/<id>/installed.json and runner.log unless noted",
+  "api34": [
+    [
+      "ApiArchive01",
+      "T-015 installed hashes matched. Unchanged parity 1/1 passed."
+    ],
+    [
+      "ApiEvidenceRed",
+      "3/3 failed with the initial comparison and guard stubs."
+    ],
+    [
+      "ApiProbeRed",
+      "Missing draw probe assertion failed as expected."
+    ],
+    [
+      "ApiEvidenceGreen",
+      "3/3 passed."
+    ],
+    [
+      "ApiProbeGreen",
+      "Real reference draw and observer counts passed."
+    ],
+    [
+      "ApiHistoriesSkip",
+      "Without a run ID, diagnostic reported -4 as expected."
+    ],
+    [
+      "ApiHistoriesRed",
+      "Missing sequenceRC1R target as expected."
+    ],
+    [
+      "ApiTrial01",
+      "Host timed out at 240 s. No runner summary. Board archive recovered. 87/395 invalid samples including 3 targets. Superseded pair retained in the attempt folder."
+    ],
+    [
+      "ApiSuite01",
+      "Same superseded pair. One Compose forceRedraw timeout during unchanged parity test. One expected opt-in skip."
+    ],
+    [
+      "ApiSuite02",
+      "Revised pair. 15 active tests passed and one opt-in skip. No concurrent build."
+    ],
+    [
+      "ApiParity02",
+      "Fresh diagnostic on the revised pair. See installed hashes and runner output."
+    ]
+  ],
+  "host": {
+    "baseline": "Gradle sandbox lock failed before test execution. Reran with user cache access.",
+    "focused": "visibility-red, mask-red/green, evidence-red, evidence-initial/implemented, probe-implemented, histories-initial/build, full-build (focused visibility rerun)",
+    "build": "qualification-build covers superseded pair. association-build covers revised pair.",
+    "guards": "ledger-red/green, recovery-red, controls-red/green. Recovery checks use simulated ADB only."
+  },
+  "vivo": {
+    "id": "Vivof0a3f12f56c0",
+    "ledger": "receipts/vivo-ledger.json",
+    "activeSeconds": 216.25,
+    "archived": "1 test, 1 pixel assertion failure at 268 dp ordinal 50 phase 0",
+    "diagnostic": "1 test passed collection. 410 valid samples. One differing pixel in all eight target pairs.",
+    "restored": true
+  }
+}

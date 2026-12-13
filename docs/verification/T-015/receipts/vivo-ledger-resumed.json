@@ -1,0 +1,144 @@
+{
+  "serial": "VIVO_Y04_SERIAL",
+  "startUtc": "2026-12-12T10:14:42.267686+00:00",
+  "stopUtc": "2026-12-12T11:13:07.751686+00:00",
+  "priorActiveSeconds": 94.516,
+  "previousLedger": "vivo-ledger.json",
+  "reserveSeconds": 720,
+  "events": [
+    {
+      "step": "device setup",
+      "elapsedSeconds": 0.0,
+      "utc": "2026-12-12T10:14:42.271216+00:00"
+    },
+    {
+      "step": "device ready",
+      "elapsedSeconds": 0.172,
+      "utc": "2026-12-12T10:14:42.435825+00:00",
+      "model": "V2430"
+    },
+    {
+      "step": "installed",
+      "elapsedSeconds": 6.625,
+      "utc": "2026-12-12T10:14:48.886159+00:00",
+      "pair": "measured",
+      "package": "com.acp.snakemath",
+      "sha256": "6fb6ec3160277e8e5648491e12f2a914406a76241f8fb509f9732a75dff36f89"
+    },
+    {
+      "step": "installed",
+      "elapsedSeconds": 9.516,
+      "utc": "2026-12-12T10:14:51.786778+00:00",
+      "pair": "measured",
+      "package": "com.acp.snakemath.test",
+      "sha256": "f23350dca9207d007a7cbc37ab054d25fa80240986d81ea9d8741554e4f97ef3"
+    },
+    {
+      "step": "attempt start",
+      "elapsedSeconds": 9.516,
+      "utc": "2026-12-12T10:14:51.789525+00:00",
+      "role": "clip-reference",
+      "mode": "reference",
+      "pair": "measured",
+      "runId": "t015-y04-35f894-1"
+    },
+    {
+      "step": "attempt end",
+      "elapsedSeconds": 251.172,
+      "utc": "2026-12-12T10:18:53.439459+00:00",
+      "role": "clip-reference",
+      "runId": "t015-y04-35f894-1",
+      "code": 0
+    },
+    {
+      "step": "attempt start",
+      "elapsedSeconds": 251.187,
+      "utc": "2026-12-12T10:18:53.454108+00:00",
+      "role": "clip-probe",
+      "mode": "shaded_unclipped",
+      "pair": "measured",
+      "runId": "t015-y04-35f894-2"
+    },
+    {
+      "step": "attempt end",
+      "elapsedSeconds": 490.187,
+      "utc": "2026-12-12T10:22:52.460908+00:00",
+      "role": "clip-probe",
+      "runId": "t015-y04-35f894-2",
+      "code": 0
+    },
+    {
+      "step": "attempt start",
+      "elapsedSeconds": 490.203,
+      "utc": "2026-12-12T10:22:52.477312+00:00",
+      "role": "clip-restored",
+      "mode": "reference",
+      "pair": "measured",
+      "runId": "t015-y04-35f894-3"
+    },
+    {
+      "step": "attempt end",
+      "elapsedSeconds": 729.547,
+      "utc": "2026-12-12T10:26:51.813652+00:00",
+      "role": "clip-restored",
+      "runId": "t015-y04-35f894-3",
+      "code": 0
+    },
+    {
+      "step": "installed",
+      "elapsedSeconds": 735.656,
+      "utc": "2026-12-12T10:26:57.916865+00:00",
+      "pair": "t015",
+      "package": "com.acp.snakemath",
+      "sha256": "4041c018c1340c0275b2e654054eac6ff457cf72ffc00df62b1f27a1adccaef9"
+    },
+    {
+      "step": "installed",
+      "elapsedSeconds": 738.625,
+      "utc": "2026-12-12T10:27:00.898631+00:00",
+      "pair": "t015",
+      "package": "com.acp.snakemath.test",
+      "sha256": "880e31c7e2996be6ca78e0a087930c3f4c568ed5dbfb6c874100be0fdca9f47b"
+    },
+    {
+      "step": "Vivo parity start",
+      "elapsedSeconds": 738.625,
+      "utc": "2026-12-12T10:27:00.900145+00:00"
+    },
+    {
+      "step": "blocked",
+      "elapsedSeconds": 777.437,
+      "utc": "2026-12-12T10:27:39.699386+00:00",
+      "error": "Vivo fixed-board parity or shading count failed",
+      "output": null,
+      "stderr": null
+    },
+    {
+      "step": "controlled device work ended",
+      "elapsedSeconds": 777.437,
+      "utc": "2026-12-12T10:27:39.701382+00:00",
+      "ordinarySecondsAvailable": 2728
+    },
+    {
+      "step": "analysis ended",
+      "elapsedSeconds": 777.437,
+      "utc": "2026-12-12T10:27:39.703599+00:00",
+      "runId": "t015-y04-35f894-1",
+      "code": 0
+    },
+    {
+      "step": "analysis ended",
+      "elapsedSeconds": 777.437,
+      "utc": "2026-12-12T10:27:39.704610+00:00",
+      "runId": "t015-y04-35f894-2",
+      "code": 0
+    },
+    {
+      "step": "analysis ended",
+      "elapsedSeconds": 834.922,
+      "utc": "2026-12-12T10:28:37.185376+00:00",
+      "runId": "t015-y04-35f894-3",
+      "code": 0
+    }
+  ]
+}

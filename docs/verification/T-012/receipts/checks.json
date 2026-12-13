@@ -1,0 +1,85 @@
+{
+  "build": {
+    "status": "passed",
+    "command": ".\\gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintDebug :app:assembleRelease --console=plain",
+    "wallSeconds": 66.77,
+    "outerLimitSeconds": 900,
+    "log": "receipts/build.log"
+  },
+  "jvm": {
+    "passed": 100,
+    "failures": 0,
+    "traceFactsPassed": 6,
+    "red": "Missing ClassicTraceFacts before implementation"
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 29
+  },
+  "releaseIsolation": {
+    "status": "passed",
+    "receipt": "receipts/release-isolation.json"
+  },
+  "nativeFull": {
+    "api": 34,
+    "passed": 90,
+    "optInAssumptions": 3,
+    "failures": 0,
+    "seconds": 403.924,
+    "log": "local/api34-regression.log",
+    "appSha256": "fea9a39082049cc5e6178c6412b5a403f9695f82c9fe3f5cdfc9c1fdc5cec6c3",
+    "stage": "initial marker build before final trace scope pairing"
+  },
+  "nativeFinalClassic": {
+    "api": 34,
+    "passed": 21,
+    "optInAssumptions": 2,
+    "failures": 0,
+    "seconds": 102.114,
+    "log": "local/api34-final-classic.log",
+    "appSha256": "00f68ac06190bcca0afd037c1e024b8a72927a4e9e141a5abfb1340fd2e85165"
+  },
+  "nativeFinalMarkerSmoke": {
+    "api": 34,
+    "method": "ADB Perfetto",
+    "targetWindows": 4,
+    "crossingControls": 4,
+    "renderedCopies": 2,
+    "unjoinedTargetDraws": 0,
+    "reportedTraceErrorsOrLoss": 0,
+    "receipt": "receipts/emulator-final-edge/analysis.csv"
+  },
+  "vivo": {
+    "api": 35,
+    "initialSetupWindowMinutes": 10,
+    "foreground": "unlocked in continuation",
+    "finalInstalledHashes": "verified",
+    "firstInstallTime": "2026-11-30 18:25:09",
+    "startedAttempts": 4,
+    "receipt": "receipts/install-vivo.log",
+    "qualifyingTargets": {
+      "interior_straight": 0,
+      "interior_turn": 0,
+      "straight_wrap": 4,
+      "turn_at_wrap": 4
+    },
+    "elapsedCaptureWallSeconds": 95.02,
+    "analysis": "receipts/vivo-comparison.json"
+  },
+  "review": {
+    "requestedProfile": "gpt-6.2-sol high",
+    "mode": "independent read-only",
+    "actions": [
+      "record entry, inside and exit gaps separately",
+      "retain ready and result receipts independently during bounded cleanup"
+    ],
+    "failureRetentionProbe": "passed with a synthetic recorder failure after readiness"
+  },
+  "preservedArtifactsSha256": {
+    "docs/trace/cpu-perfetto-20261202T205529.trace": "af68baa288f28c4354f972e584ee8516d8fe0f2482a485ec6a8d665c843dbd8d",
+    "docs/trace/cpu-perfetto-20261202T210918.trace": "41addc8f9b85b0af901282579373c031306f950f8b452ba432c51bd363c032d4",
+    "docs/verification/T-011/apk/snake-math-t011-debug.apk": "2376d2fbee526717758aebcfd4767f35c3091e1db68306e8c3bd3394f35f0962",
+    "docs/verification/T-011/apk/snake-math-t011-debug-test.apk": "3b666160e64473756cd75d09d1de5a57d65728b1f3eb0ef8f00178617302b567"
+  },
+  "preservedPendingT011AppDiff": "matched recorded session baseline"
+}

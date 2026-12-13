@@ -1,0 +1,51 @@
+{
+  "cases": {
+    "short_frames": [
+      {
+        "attempt": 1,
+        "phase": "before",
+        "case": "short_frames",
+        "directory": "short_frames/01-before-d5dfa68c3186",
+        "started_utc": "2026-11-30T13:29:37.901127+00:00",
+        "outcome": "ended",
+        "receipt": "short_frames/01-before-d5dfa68c3186/receipt.json"
+      }
+    ],
+    "long_frames": [
+      {
+        "attempt": 1,
+        "phase": "before",
+        "case": "long_frames",
+        "directory": "long_frames/01-before-7f17d90c5a05",
+        "started_utc": "2026-11-30T13:31:19.451456+00:00",
+        "outcome": "ended",
+        "receipt": "long_frames/01-before-7f17d90c5a05/receipt.json"
+      }
+    ],
+    "long_cpu": [
+      {
+        "attempt": 1,
+        "phase": "diagnostic",
+        "case": "long_cpu",
+        "directory": "long_cpu/01-diagnostic-20c1ca518995",
+        "started_utc": "2026-11-30T13:34:03.547818+00:00",
+        "outcome": "ended",
+        "receipt": "long_cpu/01-diagnostic-20c1ca518995/receipt.json"
+      },
+      {
+        "attempt": 2,
+        "phase": "diagnostic",
+        "case": "long_cpu",
+        "directory": "long_cpu/02-diagnostic-62bcf1125a79",
+        "started_utc": "2026-11-30T13:38:24.075447+00:00",
+        "outcome": "ended",
+        "receipt": "long_cpu/02-diagnostic-62bcf1125a79/receipt.json"
+      }
+    ]
+  },
+  "closed": true,
+  "closed_utc": "2026-11-30T13:40:39.250198+00:00",
+  "stop_reason": "Informative short/long baselines; two CPU attempts lack usable method/native capture; no supported correction. Matrix complete; allocation unused.",
+  "unused_allocation": "No available Studio allocation control; not useful without method/native attribution",
+  "correction_count": 0
+}

@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "-s",
+    "emulator-5554",
+    "pull",
+    "/sdcard/t011-moving-9958bd0cd77449a9bea581a436430b45.mp4",
+    "C:\\Users\\ThinkPad\\StudioProjects\\Snake-Math\\docs\\verification\\T-011\\native-moving\\three-cell-production.mp4"
+  ],
+  "utc": "2026-11-30T13:48:48.446431+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.15600000007543713,
+  "stdout_path": "docs\\verification\\T-011\\native-moving\\21-pull-movie\\stdout",
+  "stderr_path": "docs\\verification\\T-011\\native-moving\\21-pull-movie\\stderr"
+}

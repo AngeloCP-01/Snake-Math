@@ -1,0 +1,76 @@
+{
+  "serial": "SAMSUNG_SERIAL",
+  "attempts": [
+    {
+      "series": "7e7d36c79c06",
+      "runId": "t017-7e7d36c79c06-1",
+      "role": "candidate-reference",
+      "mode": "reference",
+      "pair": "t017"
+    },
+    {
+      "series": "7e7d36c79c06",
+      "runId": "t017-7e7d36c79c06-2",
+      "role": "candidate-first",
+      "mode": "visible_shading",
+      "pair": "t017"
+    },
+    {
+      "series": "7e7d36c79c06",
+      "runId": "t017-7e7d36c79c06-3",
+      "role": "candidate-repeat",
+      "mode": "visible_shading",
+      "pair": "t017"
+    },
+    {
+      "series": "7e7d36c79c06",
+      "runId": "t017-7e7d36c79c06-4",
+      "role": "candidate-restored",
+      "mode": "reference",
+      "pair": "t017"
+    },
+    {
+      "series": "7e7d36c79c06",
+      "runId": "t017-7e7d36c79c06-5",
+      "role": "play-reference",
+      "mode": "reference",
+      "pair": "t017"
+    },
+    {
+      "series": "7e7d36c79c06",
+      "runId": "t017-7e7d36c79c06-6",
+      "role": "play-corrected",
+      "mode": "visible_shading",
+      "pair": "t017"
+    }
+  ],
+  "selectedSeries": "7e7d36c79c06",
+  "retries": [
+    {
+      "series": "7e7d36c79c06",
+      "runId": "t017-7e7d36c79c06-4-r2",
+      "role": "candidate-restored",
+      "mode": "reference",
+      "pair": "t017",
+      "replaces": "t017-7e7d36c79c06-4"
+    }
+  ],
+  "playRetries": [
+    {
+      "series": "7e7d36c79c06",
+      "runId": "t017-7e7d36c79c06-5-r2",
+      "role": "play-reference",
+      "mode": "reference",
+      "pair": "t017",
+      "replaces": "t017-7e7d36c79c06-5"
+    },
+    {
+      "series": "7e7d36c79c06",
+      "runId": "t017-7e7d36c79c06-6-r2",
+      "role": "play-corrected",
+      "mode": "visible_shading",
+      "pair": "t017",
+      "replaces": "t017-7e7d36c79c06-6"
+    }
+  ]
+}

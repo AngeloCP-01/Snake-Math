@@ -1,0 +1,107 @@
+{
+  "serial": "emulator-5554",
+  "runId": "t015-api34-gesture-short",
+  "mode": "visible_shading",
+  "scenario": "ordinary",
+  "seconds": 50,
+  "chunkSeconds": 7,
+  "startedUtc": "2026-12-12T05:58:37.442993+00:00",
+  "status": "captured",
+  "chunks": [
+    {
+      "directory": "chunk-01",
+      "remote": "/data/misc/perfetto-traces/snakemath-t015-t015-api34-gesture-short-01.pftrace",
+      "recorderPid": 13219,
+      "durationSeconds": 7,
+      "requestedSeconds": 1.359,
+      "acknowledgedSeconds": 1.937,
+      "closedSeconds": 9.328,
+      "bytes": 4129965,
+      "sha256": "8dfe5c1f49feb5ae68a41205458f7a09ab154a65d1cc605583ec670a8a3d8dbc"
+    },
+    {
+      "directory": "chunk-02",
+      "remote": "/data/misc/perfetto-traces/snakemath-t015-t015-api34-gesture-short-02.pftrace",
+      "recorderPid": 13292,
+      "durationSeconds": 7,
+      "requestedSeconds": 9.422,
+      "acknowledgedSeconds": 9.922,
+      "closedSeconds": 16.859,
+      "bytes": 3445507,
+      "sha256": "849bcd1b385a3911392f87ae1c21418ace7f473c8757c017908f080368c98688"
+    },
+    {
+      "directory": "chunk-03",
+      "remote": "/data/misc/perfetto-traces/snakemath-t015-t015-api34-gesture-short-03.pftrace",
+      "recorderPid": 13364,
+      "durationSeconds": 7,
+      "requestedSeconds": 16.906,
+      "acknowledgedSeconds": 17.328,
+      "closedSeconds": 24.687,
+      "bytes": 9284569,
+      "sha256": "927cb0405ced1ab9564978e6a749263368f8f264757a4c046d3e6e40116de1fd"
+    },
+    {
+      "directory": "chunk-04",
+      "remote": "/data/misc/perfetto-traces/snakemath-t015-t015-api34-gesture-short-04.pftrace",
+      "recorderPid": 13434,
+      "durationSeconds": 7,
+      "requestedSeconds": 24.75,
+      "acknowledgedSeconds": 25.25,
+      "closedSeconds": 32.453,
+      "bytes": 9624900,
+      "sha256": "f348cc6b3b8f4ae8143c4a99ad9888793bdf47c2506a46c0207cb6435ab2d2bd"
+    },
+    {
+      "directory": "chunk-05",
+      "remote": "/data/misc/perfetto-traces/snakemath-t015-t015-api34-gesture-short-05.pftrace",
+      "recorderPid": 13503,
+      "durationSeconds": 7,
+      "requestedSeconds": 32.547,
+      "acknowledgedSeconds": 32.984,
+      "closedSeconds": 40.89,
+      "bytes": 8679120,
+      "sha256": "7b7cd05de2afd68e5557e1f434cc971e16f550c0f0632b97f1c9ab3c3d6fced3"
+    },
+    {
+      "directory": "chunk-06",
+      "remote": "/data/misc/perfetto-traces/snakemath-t015-t015-api34-gesture-short-06.pftrace",
+      "recorderPid": 13524,
+      "durationSeconds": 7,
+      "requestedSeconds": 41.062,
+      "acknowledgedSeconds": 42.187,
+      "closedSeconds": 49.172,
+      "bytes": 8612515,
+      "sha256": "d9a78d99dd4a92b3c18bd76467415a4600c3c7fb827452bf1e6fe0cb3eeb23b9"
+    },
+    {
+      "directory": "chunk-07",
+      "remote": "/data/misc/perfetto-traces/snakemath-t015-t015-api34-gesture-short-07.pftrace",
+      "recorderPid": 13539,
+      "durationSeconds": 7,
+      "requestedSeconds": 49.265,
+      "acknowledgedSeconds": 49.781,
+      "closedSeconds": 57.203,
+      "bytes": 9564792,
+      "sha256": "09f43e3f6b70d6f723ea64c9caff2bd823b778f9cae159398e0b203f3f73f1c8"
+    },
+    {
+      "directory": "chunk-08",
+      "remote": "/data/misc/perfetto-traces/snakemath-t015-t015-api34-gesture-short-08.pftrace",
+      "recorderPid": 13552,
+      "durationSeconds": 5,
+      "requestedSeconds": 57.281,
+      "acknowledgedSeconds": 57.781,
+      "closedSeconds": 63.187,
+      "bytes": 10029390,
+      "sha256": "a8090d1189ba2db8a24196dd07eb92a2637a837731abd1c0398aa2294bdc3284"
+    }
+  ],
+  "manifestSha256": "906815ce40dcaf24a10871d88a641897144bd199a83d4b33890704078a168bea",
+  "installed": {
+    "app": "4041c018c1340c0275b2e654054eac6ff457cf72ffc00df62b1f27a1adccaef9",
+    "companion": "880e31c7e2996be6ca78e0a087930c3f4c568ed5dbfb6c874100be0fdca9f47b"
+  },
+  "gateSeconds": 7.656,
+  "elapsedSeconds": 65.031
+}

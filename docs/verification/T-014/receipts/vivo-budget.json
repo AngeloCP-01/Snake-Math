@@ -1,0 +1,15 @@
+﻿{
+    "setupStartedUtc":  "2026-12-08T02:35:36.9450922+00:00",
+    "staticStartedUtc":  "2026-12-08T02:59:33.6226067+00:00",
+    "staticDeadlineUtc":  "2026-12-08T03:24:33.6226067+00:00",
+    "baselineMinutes":  23.945,
+    "staticMinutes":  23.22,
+    "totalActiveWallMinutes":  71.075,
+    "staticCaptureFinishedUtc":  "2026-12-08T03:22:46.7982078+00:00",
+    "supplementalStartedUtc":  "2026-12-08T03:22:49.4795903+00:00",
+    "supplementalCaptureFinishedUtc":  "2026-12-08T03:28:16.3078191+00:00",
+    "supplementalMinutes":  5.447,
+    "resumedStartedUtc":  "2026-12-12T04:42:54.5010930+00:00",
+    "resumedCaptureFinishedUtc":  "2026-12-12T05:01:19.6458318+00:00",
+    "resumedMinutes":  18.419
+}

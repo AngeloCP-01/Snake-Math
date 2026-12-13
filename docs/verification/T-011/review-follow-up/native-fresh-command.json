@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "gradlew.bat",
+    ":app:connectedDebugAndroidTest",
+    "--console=plain",
+    "--no-daemon"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 757.4396080970764,
+  "serial": "emulator-5554",
+  "api": 34,
+  "finished_utc": "2026-12-02T01:57:47.570912+00:00"
+}

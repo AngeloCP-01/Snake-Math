@@ -1,0 +1,60 @@
+.\gradlew.bat :app:testDebugUnitTest --tests '*ShadingVisibilityTest' --console=plain
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+
+e: file:///C:/Users/ThinkPad/StudioProjects/Snake-Math/app/src/testDebug/java/com/acp/snakemath/core/ui/drawing/ShadingVisibilityTest.kt:16:21 Unresolved reference 'ShadingParityProbe'.> Task :app:compileDebugUnitTestKotlin FAILED
+
+e: file:///C:/Users/ThinkPad/StudioProjects/Snake-Math/app/src/testDebug/java/com/acp/snakemath/core/ui/drawing/ShadingVisibilityTest.kt:17:52 Too many arguments for 'constructor(middle: List<BodySection>): ShadingVisibility'.
+e: file:///C:/Users/ThinkPad/StudioProjects/Snake-Math/app/src/testDebug/java/com/acp/snakemath/core/ui/drawing/ShadingVisibilityTest.kt:21:25 Unresolved reference 'RestoreGroup'.
+e: file:///C:/Users/ThinkPad/StudioProjects/Snake-Math/app/src/testDebug/java/com/acp/snakemath/core/ui/drawing/ShadingVisibilityTest.kt:24:25 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///C:/Users/ThinkPad/StudioProjects/Snake-Math/app/src/testDebug/java/com/acp/snakemath/core/ui/drawing/ShadingVisibilityTest.kt:24:41 Unresolved reference 'original'.
+e: file:///C:/Users/ThinkPad/StudioProjects/Snake-Math/app/src/testDebug/java/com/acp/snakemath/core/ui/drawing/ShadingVisibilityTest.kt:25:25 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///C:/Users/ThinkPad/StudioProjects/Snake-Math/app/src/testDebug/java/com/acp/snakemath/core/ui/drawing/ShadingVisibilityTest.kt:25:41 Unresolved reference 'returned'.
+e: file:///C:/Users/ThinkPad/StudioProjects/Snake-Math/app/src/testDebug/java/com/acp/snakemath/core/ui/drawing/ShadingVisibilityTest.kt:26:48 Unresolved reference 'translated'.
+e: file:///C:/Users/ThinkPad/StudioProjects/Snake-Math/app/src/testDebug/java/com/acp/snakemath/core/ui/drawing/ShadingVisibilityTest.kt:26:68 Unresolved reference 'left'.
+e: file:///C:/Users/ThinkPad/StudioProjects/Snake-Math/app/src/testDebug/java/com/acp/snakemath/core/ui/drawing/ShadingVisibilityTest.kt:27:48 Unresolved reference 'cellPx'.
+e: file:///C:/Users/ThinkPad/StudioProjects/Snake-Math/app/src/testDebug/java/com/acp/snakemath/core/ui/drawing/ShadingVisibilityTest.kt:30:25 Unresolved reference 'RestoreGroup'.
+e: file:///C:/Users/ThinkPad/StudioProjects/Snake-Math/app/src/testDebug/java/com/acp/snakemath/core/ui/drawing/ShadingVisibilityTest.kt:32:25 Unresolved reference 'RestoreGroup'.
+e: file:///C:/Users/ThinkPad/StudioProjects/Snake-Math/app/src/testDebug/java/com/acp/snakemath/core/ui/drawing/ShadingVisibilityTest.kt:38:71 Too many arguments for 'fun createShadingVisibility(options: ClassicRendererOptions, middle: List<BodySection>): ShadingVisibility?'.
+e: file:///C:/Users/ThinkPad/StudioProjects/Snake-Math/app/src/testDebug/java/com/acp/snakemath/core/ui/drawing/ShadingVisibilityTest.kt:39:76 Too many arguments for 'fun createShadingVisibility(options: ClassicRendererOptions, middle: List<BodySection>): ShadingVisibility?'.
+e: file:///C:/Users/ThinkPad/StudioProjects/Snake-Math/app/src/testDebug/java/com/acp/snakemath/core/ui/drawing/ShadingVisibilityTest.kt:42:45 Unresolved reference 'original'.
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugUnitTestKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 9s
+22 actionable tasks: 1 executed, 21 up-to-date
+exit 1

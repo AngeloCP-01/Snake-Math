@@ -12,7 +12,7 @@ class ClassicEngineTest {
             var calls = 0
             val state = ClassicEngine.create(config) { count ->
                 calls++
-                assertEquals(config.board.columns * 16 - 6, count)
+                assertEquals(config.board.columns * 16 - 3, count)
                 0
             }
             assertSame(config, state.config)
@@ -125,11 +125,10 @@ class ClassicEngineTest {
         val third = ClassicEngine.tick(second, noAppleNeeded)
         assertEquals(GridPoint(7, 7), third.snake.first())
         assertEquals(Direction.LEFT, third.plannedMove?.direction)
-        assertEquals(listOf(GridPoint(7, 8), GridPoint(6, 8), GridPoint(5, 8),
-            GridPoint(4, 8), GridPoint(3, 8), GridPoint(2, 8)), ready.snake)
+        assertEquals(listOf(GridPoint(7, 8), GridPoint(6, 8), GridPoint(5, 8)), ready.snake)
         assertTrue(running.pendingTurns.isEmpty())
         assertEquals(listOf(Direction.UP, Direction.LEFT), queued.pendingTurns)
-        assertEquals(6, third.snake.size)
+        assertEquals(3, third.snake.size)
         assertEquals(0, third.score)
         assertEquals(GridPoint(0, 0), third.apple)
     }
@@ -186,7 +185,7 @@ class ClassicEngineTest {
             var calls = 0
             val grown = ClassicEngine.tick(queued) { count ->
                 calls++
-                assertEquals(config.board.columns * 16 - 7, count)
+                assertEquals(config.board.columns * 16 - 4, count)
                 count - 1
             }
             assertEquals(listOf(apple) + ready.snake, grown.snake)
@@ -197,7 +196,7 @@ class ClassicEngineTest {
             assertEquals(GridPoint(config.board.columns - 1, 15), grown.apple)
             assertEquals(1, calls)
             val next = ClassicEngine.tick(grown, noAppleNeeded)
-            assertEquals(7, next.snake.size)
+            assertEquals(4, next.snake.size)
             assertEquals(10, next.score)
             assertEquals(grown.apple, next.apple)
             assertEquals(config.initialSnake, ready.snake)
@@ -322,7 +321,11 @@ class ClassicEngineTest {
     }
 
     @Test fun scriptedRoundsPreserveInvariantsThroughGrowthWrapAndTerminal() {
-        for (config in listOf(ClassicConfig.phone(), ClassicConfig.tablet())) {
+        // This script's terminal turn requires the original six-cell body.
+        // Keep it as an explicit engine fixture, independent of round defaults.
+        for ((columns, headX) in listOf(12 to 7, 20 to 11)) {
+            val config = ClassicConfig(BoardSize(columns, 16),
+                (headX downTo headX - 5).map { GridPoint(it, 8) }, Direction.RIGHT)
             var state = createWithApple(config, GridPoint(config.initialSnake.first().x + 1, 8))
             state = ClassicEngine.turn(state, Direction.RIGHT)
             fun commit() {

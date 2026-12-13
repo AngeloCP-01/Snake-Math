@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "-s",
+    "emulator-5554",
+    "install",
+    "-r",
+    "-t",
+    "C:\\Users\\ThinkPad\\StudioProjects\\Snake-Math\\app\\build\\outputs\\apk\\debug\\app-debug.apk"
+  ],
+  "utc": "2026-11-30T13:38:01.437603+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 1.0929999999934807,
+  "stdout_path": "docs\\verification\\T-011\\diagnostic2-install-app\\stdout",
+  "stderr_path": "docs\\verification\\T-011\\diagnostic2-install-app\\stderr"
+}

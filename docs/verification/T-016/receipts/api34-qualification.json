@@ -1,0 +1,38 @@
+{
+  "serial": "emulator-5554",
+  "api": 34,
+  "studioVisibleConfirmedBy": "Dev",
+  "archived": "ApiArchive01",
+  "suite": "ApiSuite02",
+  "run": "ApiParity02",
+  "verified": {
+    "run": "ApiParity02",
+    "pngs": 621,
+    "samples": 395,
+    "draws": 395,
+    "targets": 16,
+    "comparisons": 226,
+    "differences": [],
+    "invalid": [],
+    "outcomes": {
+      "sequence": "not reproduced",
+      "isolated": "not reproduced",
+      "plumbing": "verified RestoreGroup(offset=RoutePoint(x=12.0, y=0.0), bits=2)"
+    },
+    "manifestSHA256": "f069167c466179a8ed88355ea3b027c263dee6d6ec11979e2aa54651e7e5fc49"
+  },
+  "variants": {
+    "debug": {
+      "path": "docs/verification/T-016/local/apk/c5e281648cf6/app-debug.apk",
+      "sha256": "c5e281648cf6d7c96824021ec836f967a4220be6259cec61d84025d04f7379bf"
+    },
+    "companion": {
+      "path": "docs/verification/T-016/local/apk/49942896c230/app-debug-androidTest.apk",
+      "sha256": "49942896c230310ba156ab64b37022b26c0e514d93aa9322a3dabc0ff6419fd0"
+    },
+    "release": {
+      "path": "docs/verification/T-016/local/apk/fccf41d46efb/app-release-unsigned.apk",
+      "sha256": "fccf41d46efb846df4dcc73d6eafeda88d7de935032eb8e76635e52967512f08"
+    }
+  }
+}

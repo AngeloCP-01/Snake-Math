@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "-s",
+    "emulator-5554",
+    "logcat",
+    "-d",
+    "-s",
+    "TestRunner:I",
+    "AndroidRuntime:E"
+  ],
+  "utc": "2026-11-30T13:46:39.336324+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.5470000000204891,
+  "stdout_path": "docs\\verification\\T-011\\native-progress-2\\stdout",
+  "stderr_path": "docs\\verification\\T-011\\native-progress-2\\stderr"
+}

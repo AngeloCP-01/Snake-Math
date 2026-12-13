@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "gradlew.bat",
+    ":app:connectedDebugAndroidTest",
+    "--console=plain"
+  ],
+  "utc": "2026-11-30T13:47:19.067564+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 395.125,
+  "stdout_path": "docs\\verification\\T-011\\connected-final\\stdout",
+  "stderr_path": "docs\\verification\\T-011\\connected-final\\stderr"
+}

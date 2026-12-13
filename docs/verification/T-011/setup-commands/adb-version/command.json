@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "version"
+  ],
+  "utc": "2026-11-30T13:47:23.502009+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.03100000007543713,
+  "stdout_path": "docs\\verification\\T-011\\setup-commands\\adb-version\\stdout",
+  "stderr_path": "docs\\verification\\T-011\\setup-commands\\adb-version\\stderr"
+}

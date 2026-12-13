@@ -1,0 +1,16 @@
+{
+  "path": "docs/verification/T-013/local/apk/snake-math-t013-debug-test.apk",
+  "sha256": "76c740c199a0e2837f5ae4f25d07f8e9c3ee2ebcf84e399a67cc2ca032c630b5",
+  "definedClasses": 3543,
+  "debugStrings": [
+    "SM.fixture."
+  ],
+  "projectTraceCalls": 6,
+  "debugFactsDefined": false,
+  "fixtureDefined": true,
+  "fixtureMethodPresent": true,
+  "instrumentationManifest": true,
+  "minimumApi23": true,
+  "viewerManifest": false,
+  "viewerClassesOrAssets": true
+}

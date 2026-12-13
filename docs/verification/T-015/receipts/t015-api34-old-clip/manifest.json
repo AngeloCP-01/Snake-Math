@@ -1,0 +1,14 @@
+{
+  "serial": "emulator-5554",
+  "runId": "t015-api34-old-clip",
+  "mode": "shaded_unclipped",
+  "scenario": "replay",
+  "seconds": 30,
+  "chunkSeconds": 30,
+  "startedUtc": "2026-12-12T05:55:29.967260+00:00",
+  "replayRoute": "two_axis_wrap",
+  "pair": "measured",
+  "role": "qualification",
+  "appSha256": "6fb6ec3160277e8e5648491e12f2a914406a76241f8fb509f9732a75dff36f89",
+  "companionSha256": "f23350dca9207d007a7cbc37ab054d25fa80240986d81ea9d8741554e4f97ef3"
+}

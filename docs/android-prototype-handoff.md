@@ -26,6 +26,8 @@ A [mascot loading animation](design-system/loading-prototype.html), with [motion
 
 ## Gameplay baseline to port
 
+**Classic initial-length update, 2026-11-30:** Dev agreed to three-cell fresh Classic starts and Restart/Retry on both profiles (head, one body cell, tail), preserving the head position, READY state and 240ms interval. [DD-021](decisions/DD-021-three-cell-classic-start.md) supersedes DD-019's six-cell start only. Dev separately approved [T-011](requirements/T-011-targeted-renderer-performance.md) for `sol-high` inline execution in a new Session B; implementation has not started here. Six cells in the historical browser table below describe the earlier baseline, not the newly agreed native requirement.
+
 **Native movement update, 2026-11-20:** the user confirmed wrap-around borders in both modes. Classic ends only on self-collision; MDAS passes through its own body with no pause/reset/penalty, and loses lives only on incorrect answers. These rules supersede the historical collision rows below. The browser HTML remains unchanged; use the PRD and architecture for native rules and wrap rendering.
 
 **Native arithmetic update, 2026-11-20:** [PRD Section 2.2](snake-math-prd.md#22-mathematical-question-generation) now defines selectable Easy (ages 6–7), Medium (8–9) and Hard (10–12) skill profiles. This supersedes the browser's single question pool for native generation. Numeric bounds and selection UI still need definition; the baseline below continues to describe the reviewed browser behavior.

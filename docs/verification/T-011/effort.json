@@ -1,0 +1,169 @@
+{
+  "cap_active_minutes": 120,
+  "started_utc": "2026-11-30T13:17:00Z",
+  "setup_request_utc": "2026-11-30T13:21:00Z",
+  "setup_deadline_utc": "2026-11-30T13:31:00Z",
+  "intervals": [],
+  "status": "complete; no further code/collection experiments",
+  "active_code_verification_stop_utc": "2026-11-30T13:51:21.875245+00:00",
+  "charged_active_minutes_upper_bound": 34.365,
+  "charge_method": "Conservative continuous wall window including source audit, collector/probe preparation, three-cell tests/development, collection/analysis and offline final-review fixes. All overlapping waits charged; final record writing afterward excluded.",
+  "performance_collection_closed_utc": "2026-11-30T13:40:39.250198+00:00",
+  "final_record_writing": "after active_code_verification_stop_utc",
+  "setup_window": {
+    "requested_utc": "2026-11-30T13:21:00Z",
+    "confirmed_utc": "2026-11-30T13:25:34.878805+00:00",
+    "deadline_utc": "2026-11-30T13:31:00Z",
+    "independent_work_continued": true
+  },
+  "wait_receipts": [
+    {
+      "path": "docs\\verification\\T-011\\baseline-build\\command.json",
+      "duration_seconds": 32.936999999918044,
+      "exit_code": 0,
+      "timed_out": false,
+      "kind": "Gradle build/JVM/lint"
+    },
+    {
+      "path": "docs\\verification\\T-011\\collector-cap-frames-green\\command.json",
+      "duration_seconds": 0.7660000000614673,
+      "exit_code": 0,
+      "timed_out": false,
+      "kind": "collector tests"
+    },
+    {
+      "path": "docs\\verification\\T-011\\collector-cap-frames-red\\command.json",
+      "duration_seconds": 1.1570000000065193,
+      "exit_code": 1,
+      "timed_out": false,
+      "kind": "collector tests"
+    },
+    {
+      "path": "docs\\verification\\T-011\\collector-cpu-green\\command.json",
+      "duration_seconds": 0.8900000000139698,
+      "exit_code": 0,
+      "timed_out": false,
+      "kind": "collector tests"
+    },
+    {
+      "path": "docs\\verification\\T-011\\collector-cpu-red\\command.json",
+      "duration_seconds": 0.75,
+      "exit_code": 1,
+      "timed_out": false,
+      "kind": "collector tests"
+    },
+    {
+      "path": "docs\\verification\\T-011\\collector-final-green\\command.json",
+      "duration_seconds": 1.187000000034459,
+      "exit_code": 0,
+      "timed_out": false,
+      "kind": "collector tests"
+    },
+    {
+      "path": "docs\\verification\\T-011\\collector-final-id-red\\command.json",
+      "duration_seconds": 1.202999999979511,
+      "exit_code": 1,
+      "timed_out": false,
+      "kind": "collector tests"
+    },
+    {
+      "path": "docs\\verification\\T-011\\collector-frames-red\\command.json",
+      "duration_seconds": 0.7030000000959262,
+      "exit_code": 1,
+      "timed_out": false,
+      "kind": "collector tests"
+    },
+    {
+      "path": "docs\\verification\\T-011\\collector-green\\command.json",
+      "duration_seconds": 0.7969999999040738,
+      "exit_code": 0,
+      "timed_out": false,
+      "kind": "collector tests"
+    },
+    {
+      "path": "docs\\verification\\T-011\\collector-help-green\\command.json",
+      "duration_seconds": 0.6720000000204891,
+      "exit_code": 0,
+      "timed_out": false,
+      "kind": "collector tests"
+    },
+    {
+      "path": "docs\\verification\\T-011\\collector-help-red\\command.json",
+      "duration_seconds": 1.0,
+      "exit_code": 1,
+      "timed_out": false,
+      "kind": "collector tests"
+    },
+    {
+      "path": "docs\\verification\\T-011\\collector-red\\command.json",
+      "duration_seconds": 1.187000000034459,
+      "exit_code": 1,
+      "timed_out": false,
+      "kind": "collector tests"
+    },
+    {
+      "path": "docs\\verification\\T-011\\connected-final\\command.json",
+      "duration_seconds": 395.125,
+      "exit_code": 0,
+      "timed_out": false,
+      "kind": "connected regression"
+    },
+    {
+      "path": "docs\\verification\\T-011\\required-build-1\\command.json",
+      "duration_seconds": 9.906000000075437,
+      "exit_code": 1,
+      "timed_out": false,
+      "kind": "Gradle build/JVM/lint"
+    },
+    {
+      "path": "docs\\verification\\T-011\\required-build-2\\command.json",
+      "duration_seconds": 58.28099999995902,
+      "exit_code": 0,
+      "timed_out": false,
+      "kind": "Gradle build/JVM/lint"
+    },
+    {
+      "path": "docs\\verification\\T-011\\required-build-final\\command.json",
+      "duration_seconds": 31.17200000002049,
+      "exit_code": 0,
+      "timed_out": false,
+      "kind": "Gradle build/JVM/lint"
+    },
+    {
+      "path": "docs\\verification\\T-011\\review-fixes-assertion-red\\command.json",
+      "duration_seconds": 0.75,
+      "exit_code": 1,
+      "timed_out": false,
+      "kind": "collector tests"
+    },
+    {
+      "path": "docs\\verification\\T-011\\review-fixes-green\\command.json",
+      "duration_seconds": 1.75,
+      "exit_code": 0,
+      "timed_out": false,
+      "kind": "collector tests"
+    },
+    {
+      "path": "docs\\verification\\T-011\\review-fixes-red\\command.json",
+      "duration_seconds": 0.7809999999590218,
+      "exit_code": 1,
+      "timed_out": false,
+      "kind": "collector tests"
+    },
+    {
+      "path": "docs\\verification\\T-011\\three-cell-green\\command.json",
+      "duration_seconds": 18.765999999945052,
+      "exit_code": 0,
+      "timed_out": false,
+      "kind": "Gradle build/JVM/lint"
+    },
+    {
+      "path": "docs\\verification\\T-011\\three-cell-red\\command.json",
+      "duration_seconds": 19.780999999959022,
+      "exit_code": 1,
+      "timed_out": false,
+      "kind": "Gradle build/JVM/lint"
+    }
+  ],
+  "origin_note": "13:17Z is a conservative rounded accounting anchor, not an observed exact session-start timestamp. Setup-request minute is conservatively rounded; Dev confirmation is recorded at receipt time. No exclusive setup wait is inferred."
+}

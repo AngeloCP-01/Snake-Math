@@ -1,0 +1,92 @@
+{
+  "t014-vivo-32-flat-01": {
+    "mode": "flat_clipped",
+    "eligibleSeconds": 157.95626858,
+    "uploadSignatureCount": 0,
+    "matchedDown": {
+      "seconds": 25.012653131,
+      "qualified": true,
+      "uploadCount": 0,
+      "over100": 0,
+      "over500": 0,
+      "uploadPerMinute": 0.0
+    },
+    "dispositions": {
+      "presented": 8917,
+      "missing_app_token": 65,
+      "missing_frame_token": 17
+    }
+  },
+  "t014-vivo-32-flat-02": {
+    "mode": "flat_clipped",
+    "eligibleSeconds": 161.945944269,
+    "uploadSignatureCount": 0,
+    "matchedDown": {
+      "seconds": 26.12630021,
+      "qualified": true,
+      "uploadCount": 0,
+      "over100": 1,
+      "over500": 1,
+      "uploadPerMinute": 0.0
+    },
+    "dispositions": {
+      "presented": 9129,
+      "missing_app_token": 63,
+      "missing_frame_token": 15
+    }
+  },
+  "t014-vivo-32-ref-01": {
+    "mode": "reference",
+    "eligibleSeconds": 124.194014796,
+    "uploadSignatureCount": 3,
+    "matchedDown": {
+      "seconds": 25.028202564,
+      "qualified": true,
+      "uploadCount": 2,
+      "over100": 9,
+      "over500": 2,
+      "uploadPerMinute": 4.794591209382542
+    },
+    "dispositions": {
+      "missing_frame_token": 16,
+      "presented": 2378,
+      "missing_app_token": 50
+    }
+  },
+  "t014-vivo-32-ref-03": {
+    "mode": "reference",
+    "eligibleSeconds": 144.865635934,
+    "uploadSignatureCount": 2,
+    "matchedDown": {
+      "seconds": 25.710578173,
+      "qualified": true,
+      "uploadCount": 2,
+      "over100": 7,
+      "over500": 2,
+      "uploadPerMinute": 4.667339613778821
+    },
+    "dispositions": {
+      "presented": 2822,
+      "missing_app_token": 62,
+      "missing_frame_token": 21
+    }
+  },
+  "t014-vivo-32-ref-restored": {
+    "mode": "reference",
+    "eligibleSeconds": 117.708470958,
+    "uploadSignatureCount": 3,
+    "matchedDown": {
+      "seconds": 25.04760433,
+      "qualified": true,
+      "uploadCount": 0,
+      "over100": 9,
+      "over500": 0,
+      "uploadPerMinute": 0.0
+    },
+    "dispositions": {
+      "presented": 2220,
+      "missing_app_token": 47,
+      "missing_frame_token": 16
+    }
+  }
+}

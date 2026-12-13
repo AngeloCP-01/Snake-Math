@@ -5,12 +5,14 @@ import org.junit.Test
 
 class ClassicConfigTest {
     @Test fun profilesHaveExactValidStartingPoses() {
+        assertEquals(listOf(GridPoint(7, 8), GridPoint(6, 8), GridPoint(5, 8)), ClassicConfig.phone().initialSnake)
+        assertEquals(listOf(GridPoint(11, 8), GridPoint(10, 8), GridPoint(9, 8)), ClassicConfig.tablet().initialSnake)
         for ((config, headX) in listOf(ClassicConfig.phone() to 7, ClassicConfig.tablet() to 11)) {
             assertEquals(if (headX == 7) 12 else 20, config.board.columns)
             assertEquals(16, config.board.rows)
-            assertEquals((headX downTo headX - 5).map { GridPoint(it, 8) }, config.initialSnake)
+            assertEquals((headX downTo headX - 2).map { GridPoint(it, 8) }, config.initialSnake)
             assertEquals(Direction.RIGHT, config.initialDirection)
-            assertEquals(6, config.initialSnake.toSet().size)
+            assertEquals(3, config.initialSnake.toSet().size)
             assertTrue(config.initialSnake.all(config.board::contains))
             assertTrue(config.initialSnake.zipWithNext().all { (cell, nextBodyCell) ->
                 Direction.entries.any { direction -> config.board.neighbor(nextBodyCell, direction) == cell }

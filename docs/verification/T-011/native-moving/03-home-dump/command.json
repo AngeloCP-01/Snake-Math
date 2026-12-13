@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "uiautomator",
+    "dump",
+    "/sdcard/t011-dfb1a069aa9641bb8aeb4d1abdc9f608.xml"
+  ],
+  "utc": "2026-11-30T13:48:28.683074+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 4.420999999972992,
+  "stdout_path": "docs\\verification\\T-011\\native-moving\\03-home-dump\\stdout",
+  "stderr_path": "docs\\verification\\T-011\\native-moving\\03-home-dump\\stderr"
+}

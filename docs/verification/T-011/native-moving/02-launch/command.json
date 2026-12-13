@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "am",
+    "start",
+    "-W",
+    "-n",
+    "com.acp.snakemath/.app.MainActivity"
+  ],
+  "utc": "2026-11-30T13:48:24.257504+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 5.204000000027008,
+  "stdout_path": "docs\\verification\\T-011\\native-moving\\02-launch\\stdout",
+  "stderr_path": "docs\\verification\\T-011\\native-moving\\02-launch\\stderr"
+}

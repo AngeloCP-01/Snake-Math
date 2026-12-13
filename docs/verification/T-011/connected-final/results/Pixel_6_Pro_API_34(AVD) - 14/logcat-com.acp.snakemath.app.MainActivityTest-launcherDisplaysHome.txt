@@ -1,0 +1,122 @@
+11-30 21:40:52.246 13649 13671 I TestRunner: started: launcherDisplaysHome(com.acp.snakemath.app.MainActivityTest)
+11-30 21:40:52.677   978   978 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+11-30 21:40:52.724 13649 13671 W FileTestStorage: Output properties is not supported.
+11-30 21:40:52.729 13649 13671 I Tracing : Tracer added: class androidx.test.platform.tracing.AndroidXTracer
+11-30 21:40:52.769 13649 13649 D EventInjectionStrategy: Creating injection strategy with input manager.
+11-30 21:40:52.771 13649 13649 W m.acp.snakemath: Accessing hidden method Landroid/hardware/input/InputManager;->getInstance()Landroid/hardware/input/InputManager; (unsupported, reflection, allowed)
+11-30 21:40:52.778 13649 13649 W m.acp.snakemath: Accessing hidden method Landroid/hardware/input/InputManager;->injectInputEvent(Landroid/view/InputEvent;I)Z (unsupported, reflection, allowed)
+11-30 21:40:52.779 13649 13649 W m.acp.snakemath: Accessing hidden field Landroid/hardware/input/InputManager;->INJECT_INPUT_EVENT_MODE_WAIT_FOR_FINISH:I (unsupported, reflection, allowed)
+11-30 21:40:52.801 13649 13649 W m.acp.snakemath: Accessing hidden method Landroid/os/MessageQueue;->next()Landroid/os/Message; (unsupported, reflection, allowed)
+11-30 21:40:52.802 13649 13649 W m.acp.snakemath: Accessing hidden field Landroid/os/MessageQueue;->mMessages:Landroid/os/Message; (unsupported, reflection, allowed)
+11-30 21:40:52.805 13649 13649 W m.acp.snakemath: Accessing hidden method Landroid/os/Message;->recycleUnchecked()V (unsupported, reflection, allowed)
+11-30 21:40:52.811 13649 13671 D IdlingRegistry: Registering idling resources: [androidx.compose.ui.test.EspressoLink@4ecdc4b]
+11-30 21:40:52.867 13649 13671 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+11-30 21:40:52.915   978  1040 D SplashScreenView: Build android.window.SplashScreenView{7c4e194 V.E...... ......ID 0,0-0,0}
+11-30 21:40:52.915   978  1040 D SplashScreenView: Icon: view: null drawable: null size: 0
+11-30 21:40:52.915   978  1040 D SplashScreenView: Branding: view: android.view.View{807543d G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+11-30 21:40:52.925   421   421 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+11-30 21:40:52.969 13649 13674 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+11-30 21:40:52.971 13649 13674 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+11-30 21:40:53.022   978  1083 E OpenGLRenderer: Unable to match the desired swap behavior.
+11-30 21:40:53.066  1267  1986 D EGL_emulation: app_time_stats: avg=3660.75ms min=3660.75ms max=3660.75ms count=1
+11-30 21:40:53.113 13649 13674 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+11-30 21:40:53.128 13649 13649 D LifecycleMonitor: Lifecycle status change: com.acp.snakemath.app.MainActivity@2a7cab1 in: PRE_ON_CREATE
+11-30 21:40:53.140 13649 13649 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+11-30 21:40:53.211   656  5076 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+11-30 21:40:53.212   656  5076 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+11-30 21:40:53.337 13649 13649 D LifecycleMonitor: Lifecycle status change: com.acp.snakemath.app.MainActivity@2a7cab1 in: CREATED
+11-30 21:40:53.340 13649 13649 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.acp.snakemath.app.MainActivity@2a7cab1
+11-30 21:40:53.345 13649 13649 D LifecycleMonitor: Lifecycle status change: com.acp.snakemath.app.MainActivity@2a7cab1 in: STARTED
+11-30 21:40:53.346 13649 13649 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.acp.snakemath.app.MainActivity@2a7cab1
+11-30 21:40:53.356 13649 13649 D LifecycleMonitor: Lifecycle status change: com.acp.snakemath.app.MainActivity@2a7cab1 in: RESUMED
+11-30 21:40:53.356 13649 13649 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.acp.snakemath.app.MainActivity@2a7cab1
+11-30 21:40:53.377 13649 13649 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10250; state: DISABLED
+11-30 21:40:53.385 13649 13649 W OpenGLRenderer: Unknown dataspace 0
+11-30 21:40:53.464  1267  1267 D AutofillManager: view is not autofillable - activity denied for autofill
+11-30 21:40:53.737   978   992 I ndroid.systemui: Background young concurrent copying GC freed 382478(17MB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 17MB/35MB, paused 5.768ms,91us total 25.532ms
+11-30 21:40:54.028 13649 13649 W m.acp.snakemath: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (unsupported, reflection, allowed)
+11-30 21:40:55.110 13649 13673 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+11-30 21:40:55.110 13649 13673 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+11-30 21:40:55.172   164   164 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+11-30 21:40:55.173 13649 13673 I Gralloc4: mapper 4.x is not supported
+11-30 21:40:55.208 13649 13673 E OpenGLRenderer: Unable to match the desired swap behavior.
+11-30 21:40:55.495 13649 13649 I Choreographer: Skipped 122 frames!  The application may be doing too much work on its main thread.
+11-30 21:40:55.499   656   693 W ziparchive: Unable to open '/data/app/~~RW--ml45D2044lgXoyzbYA==/com.acp.snakemath-4UHD3OdPNtGRbGB56LiWmg==/base.dm': No such file or directory
+11-30 21:40:55.505   656   693 I ActivityTaskManager: Displayed com.acp.snakemath/.app.MainActivity for user 0: +2s613ms
+11-30 21:40:55.516 13649 13665 I OpenGLRenderer: Davey! duration=2099ms; Flags=1, FrameTimelineVsyncId=6593477, IntendedVsync=15476166036922, Vsync=15476166036922, InputEventId=0, HandleInputStart=15476167598300, AnimationStart=15476167640300, PerformTraversalsStart=15476167680700, DrawStart=15477969548500, FrameDeadline=15476182703588, FrameInterval=15476167573100, FrameStartTime=16666666, SyncQueued=15478008154800, SyncStart=15478009874500, IssueDrawCommandsStart=15478011451400, SwapBuffers=15478246417300, FrameCompleted=15478267685000, DequeueBufferDuration=269200, QueueBufferDuration=262000, GpuCompleted=15478267685000, SwapBuffersCompleted=15478250806400, DisplayPresentTime=0, CommandSubmissionCompleted=15478246417300, 
+11-30 21:40:55.532   656  2406 I ImeTracker: com.acp.snakemath:8c596682: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+11-30 21:40:55.533   656  2406 I ImeTracker: com.acp.snakemath:8c596682: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 21:40:55.538  1267  2163 D OneSearchSuggestProvider: Shut down the binder channel
+11-30 21:40:55.548  1267  1364 I ImeTracker: com.google.android.apps.nexuslauncher:6ffda473: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+11-30 21:40:55.553   656  2406 I ImeTracker: com.google.android.apps.nexuslauncher:6ffda473: onCancelled at PHASE_SERVER_CLIENT_FOCUSED
+11-30 21:40:55.559  1267  1281 I IPCThreadState: oneway function results for code 2 on binder at 0x7ab2e1baeea0 will be dropped but finished with status UNKNOWN_TRANSACTION
+11-30 21:40:55.564  1173  1446 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+11-30 21:40:55.580  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+11-30 21:40:55.588  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+11-30 21:40:55.588  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.acp.snakemath fieldId=0 fieldName=null extras=null}, false)
+11-30 21:40:55.591  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+11-30 21:40:55.593  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+11-30 21:40:55.635  1173  1446 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+11-30 21:40:55.643 11109 11135 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+11-30 21:40:55.643 11109 11135 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+11-30 21:40:55.646 11109 11135 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+11-30 21:40:55.664   978  1083 D EGL_emulation: app_time_stats: avg=22995.05ms min=22995.05ms max=22995.05ms count=1
+11-30 21:40:55.700 11109 11592 I FontLog : Pulling font file for id = 13, cache size = 5 [CONTEXT service_id=132 ]
+11-30 21:40:55.730 11109 11592 I FontLog : Pulling font file for id = 13, cache size = 5 [CONTEXT service_id=132 ]
+11-30 21:40:55.820   978  1039 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@25cc41c
+11-30 21:40:55.823   656  2372 W InputManager-JNI: Input channel object 'b77da3c Splash Screen com.acp.snakemath (client)' was disposed without first being removed with the input manager!
+11-30 21:40:55.898   978  1083 D EGL_emulation: app_time_stats: avg=8272.72ms min=7.35ms max=82041.73ms count=10
+11-30 21:40:55.904   978  1040 D SplashScreenView: Build android.window.SplashScreenView{7990123 V.E...... ......ID 0,0-0,0}
+11-30 21:40:55.904   978  1040 D SplashScreenView: Icon: view: null drawable: null size: 0
+11-30 21:40:55.904   978  1040 D SplashScreenView: Branding: view: android.view.View{e905620 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+11-30 21:40:55.928 13649 13649 D LifecycleMonitor: Lifecycle status change: com.acp.snakemath.app.MainActivity@2a7cab1 in: PAUSED
+11-30 21:40:55.929 13649 13649 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.acp.snakemath.app.MainActivity@2a7cab1
+11-30 21:40:55.959   421   421 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+11-30 21:40:55.966   354   354 D Zygote  : Forked child process 13683
+11-30 21:40:56.019   978  1083 E OpenGLRenderer: Unable to match the desired swap behavior.
+11-30 21:40:56.121 13683 13683 I .snakemath.test: Late-enabling -Xcheck:jni
+11-30 21:40:56.170 13683 13683 I .snakemath.test: Using CollectorTypeCC GC.
+11-30 21:40:56.183 13683 13683 W .snakemath.test: Unexpected CPU variant for x86: x86_64.
+11-30 21:40:56.183 13683 13683 W .snakemath.test: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+11-30 21:40:56.207   437   450 I adbd    : jdwp connection from 13683
+11-30 21:40:56.309 13683 13683 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10251; state: ENABLED
+11-30 21:40:56.309 13683 13683 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10251; state: ENABLED
+11-30 21:40:56.324 13683 13683 W ziparchive: Unable to open '/data/app/~~M-tukNQHNgFkvqfMvo9u-w==/com.acp.snakemath.test-QbUsZ8dCWhxEknEXztHp7g==/base.dm': No such file or directory
+11-30 21:40:56.324 13683 13683 W ziparchive: Unable to open '/data/app/~~M-tukNQHNgFkvqfMvo9u-w==/com.acp.snakemath.test-QbUsZ8dCWhxEknEXztHp7g==/base.dm': No such file or directory
+11-30 21:40:56.378 13683 13683 D nativeloader: Configuring clns-6 for other apk /data/app/~~M-tukNQHNgFkvqfMvo9u-w==/com.acp.snakemath.test-QbUsZ8dCWhxEknEXztHp7g==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~M-tukNQHNgFkvqfMvo9u-w==/com.acp.snakemath.test-QbUsZ8dCWhxEknEXztHp7g==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.acp.snakemath.test
+11-30 21:40:56.397 13683 13683 V GraphicsEnvironment: Currently set values for:
+11-30 21:40:56.399 13683 13683 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-30 21:40:56.399 13683 13683 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-30 21:40:56.407 13683 13683 V GraphicsEnvironment: ANGLE GameManagerService for com.acp.snakemath.test: false
+11-30 21:40:56.407 13683 13683 V GraphicsEnvironment: com.acp.snakemath.test is not listed in per-application setting
+11-30 21:40:56.408 13683 13683 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-30 21:40:56.521 13683 13705 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+11-30 21:40:56.541 13683 13705 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+11-30 21:40:56.581 13683 13683 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10251; state: DISABLED
+11-30 21:40:56.589 13683 13705 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+11-30 21:40:56.600 13683 13683 W OpenGLRenderer: Unknown dataspace 0
+11-30 21:40:56.602 13649 13707 D ProfileInstaller: Installing profile for com.acp.snakemath
+11-30 21:40:56.613  1173  1446 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+11-30 21:40:56.717 13683 13703 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+11-30 21:40:56.720 13683 13703 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+11-30 21:40:56.793   164   164 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+11-30 21:40:56.795 13683 13703 I Gralloc4: mapper 4.x is not supported
+11-30 21:40:56.878 13683 13703 E OpenGLRenderer: Unable to match the desired swap behavior.
+11-30 21:40:56.929   978  1083 D EGL_emulation: app_time_stats: avg=36.76ms min=2.81ms max=208.58ms count=25
+11-30 21:40:57.104  1173  1446 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+11-30 21:40:57.115 13649 13649 D LifecycleMonitor: Lifecycle status change: com.acp.snakemath.app.MainActivity@2a7cab1 in: STOPPED
+11-30 21:40:57.115 13649 13649 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.acp.snakemath.app.MainActivity@2a7cab1
+11-30 21:40:57.132  1267  1267 D AutofillManager: view is not autofillable - activity denied for autofill
+11-30 21:40:57.140   656  1821 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+11-30 21:40:57.143  1267  2163 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=z1{delegate=s1{logId=745, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=X1.T@642a839
+11-30 21:40:57.228  1708  1945 I AiAiEcho: Predicting[0]: 
+11-30 21:40:57.228  1708  1945 I AiAiEcho: EchoTargets: 
+11-30 21:40:57.228  1708  1945 I AiAiEcho: Filtered by AiAi flag check: 
+11-30 21:40:57.229  1708  1945 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+11-30 21:40:57.239  1708  1945 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-30 21:40:57.249 13649 13649 D LifecycleMonitor: Lifecycle status change: com.acp.snakemath.app.MainActivity@2a7cab1 in: DESTROYED
+11-30 21:40:57.249 13649 13649 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+11-30 21:40:57.267 13649 13671 D IdlingRegistry: Unregistering idling resources: [androidx.compose.ui.test.EspressoLink@4ecdc4b]
+11-30 21:40:57.269 13649 13649 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@507bc01
+11-30 21:40:57.281   656  2372 W InputManager-JNI: Input channel object '8a1a158 com.acp.snakemath/com.acp.snakemath.app.MainActivity (client)' was disposed without first being removed with the input manager!
+11-30 21:40:57.296 13649 13671 I TestRunner: finished: launcherDisplaysHome(com.acp.snakemath.app.MainActivityTest)

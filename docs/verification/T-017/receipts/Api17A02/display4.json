@@ -1,0 +1,74 @@
+{
+  "before": [
+    "Physical size: 1440x3120",
+    "Physical density: 560"
+  ],
+  "results": {
+    "Api17A02Ref4": {
+      "mode": "reference",
+      "eligibleSeconds": 21.4238077,
+      "shading": {
+        "draws": 117,
+        "eligibleDraws": 117,
+        "missingDraws": 0,
+        "a": 13104,
+        "f": 13104,
+        "m": 13104,
+        "fs": 0,
+        "ms": 0
+      },
+      "strata": {
+        "DOWN:straight:4_copy": 4.3600753,
+        "DOWN:straight:head_crossing": 0.6402092,
+        "DOWN:straight:unknown_crossing": 0.2564531,
+        "LEFT:straight:4_copy": 1.8386533,
+        "LEFT:straight:unknown_crossing": 0.4377778,
+        "LEFT:turn:head_crossing": 0.3646399,
+        "RIGHT:straight:4_copy": 7.3989349,
+        "RIGHT:turn:4_copy": 1.1947368,
+        "UP:straight:4_copy": 3.8767082,
+        "UP:straight:unknown_crossing": 0.4758831,
+        "UP:turn:head_crossing": 0.5797361
+      }
+    },
+    "Api17A02Cull4": {
+      "mode": "visible_shading",
+      "eligibleSeconds": 20.698925,
+      "shading": {
+        "draws": 108,
+        "eligibleDraws": 108,
+        "missingDraws": 0,
+        "a": 12096,
+        "f": 12096,
+        "m": 6300,
+        "fs": 0,
+        "ms": 5796
+      },
+      "strata": {
+        "DOWN:straight:4_copy": 3.6908254,
+        "DOWN:turn:unknown_crossing": 0.3254487,
+        "LEFT:straight:4_copy": 3.6405549,
+        "LEFT:straight:unknown_crossing": 0.1845141,
+        "RIGHT:straight:4_copy": 5.9465397,
+        "RIGHT:straight:head_crossing": 0.623007,
+        "RIGHT:turn:4_copy": 1.2976341,
+        "UP:straight:4_copy": 3.5301773,
+        "UP:straight:unknown_crossing": 0.317238,
+        "UP:turn:head_crossing": 1.1429858
+      }
+    },
+    "Api17A02Input4": {
+      "recognized": 40,
+      "matchedQueued": 14,
+      "rejected": 25
+    }
+  },
+  "traceDisplay": [
+    "Physical size: 1440x3120\nOverride size: 720x1560",
+    "Physical density: 560\nOverride density: 280"
+  ],
+  "after": [
+    "Physical size: 1440x3120",
+    "Physical density: 560"
+  ]
+}

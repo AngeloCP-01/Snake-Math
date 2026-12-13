@@ -1,0 +1,13 @@
+..F..........
+======================================================================
+FAIL: test_cpu_fallback_is_sampled_bounded_and_separate_from_frames (test_collect.CollectionTest.test_cpu_fallback_is_sampled_bounded_and_separate_from_frames)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-011\test_collect.py", line 47, in test_cpu_fallback_is_sampled_bounded_and_separate_from_frames
+    self.assertTrue(fake.receipt['profiler']['exported'])
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.239s
+
+FAILED (failures=1)

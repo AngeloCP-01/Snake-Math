@@ -1,0 +1,48 @@
+{
+  "serial": "emulator-5554",
+  "runId": "t014-api34-32-flat-01",
+  "mode": "flat_clipped",
+  "scenario": "replay",
+  "seconds": 45,
+  "chunkSeconds": 20,
+  "startedUtc": "2026-12-12T04:50:06.607508+00:00",
+  "status": "captured",
+  "chunks": [
+    {
+      "directory": "chunk-01",
+      "remote": "/data/misc/perfetto-traces/snakemath-t014-t014-api34-32-flat-01-01.pftrace",
+      "recorderPid": 10761,
+      "durationSeconds": 20,
+      "requestedSeconds": 17.828,
+      "acknowledgedSeconds": 19.187,
+      "closedSeconds": 38.89,
+      "bytes": 16390546,
+      "sha256": "0b1cf897d2112048cf3aea2468bbfc66ef333176890a130cac44b87eb9d5416e"
+    },
+    {
+      "directory": "chunk-02",
+      "remote": "/data/misc/perfetto-traces/snakemath-t014-t014-api34-32-flat-01-02.pftrace",
+      "recorderPid": 10782,
+      "durationSeconds": 20,
+      "requestedSeconds": 38.984,
+      "acknowledgedSeconds": 39.64,
+      "closedSeconds": 60.484,
+      "bytes": 18660913,
+      "sha256": "8267c090452f3764d2bbe84e199d11a44999176267ef49e32bfb43abe01ad852"
+    },
+    {
+      "directory": "chunk-03",
+      "remote": "/data/misc/perfetto-traces/snakemath-t014-t014-api34-32-flat-01-03.pftrace",
+      "recorderPid": 10795,
+      "durationSeconds": 8,
+      "requestedSeconds": 60.625,
+      "acknowledgedSeconds": 61.281,
+      "closedSeconds": 70.109,
+      "bytes": 6206553,
+      "sha256": "b9d079b5614e506cb5ae11b45252aefe2003b6c821b2a61b57202e5059e85d63"
+    }
+  ],
+  "replayRoute": "two_axis_wrap",
+  "gateSeconds": 19.312,
+  "elapsedSeconds": 72.062
+}

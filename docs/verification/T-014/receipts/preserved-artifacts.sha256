@@ -1,0 +1,15 @@
+af68baa288f28c4354f972e584ee8516d8fe0f2482a485ec6a8d665c843dbd8d  docs/trace/cpu-perfetto-20261202T205529.trace
+41addc8f9b85b0af901282579373c031306f950f8b452ba432c51bd363c032d4  docs/trace/cpu-perfetto-20261202T210918.trace
+2376d2fbee526717758aebcfd4767f35c3091e1db68306e8c3bd3394f35f0962  docs/verification/T-011/apk/snake-math-t011-debug.apk
+3b666160e64473756cd75d09d1de5a57d65728b1f3eb0ef8f00178617302b567  docs/verification/T-011/apk/snake-math-t011-debug-test.apk
+00f68ac06190bcca0afd037c1e024b8a72927a4e9e141a5abfb1340fd2e85165  docs/verification/T-012/local/apk/snake-math-t012-debug.apk
+76386cc3e64ca55dbca16c5af596ff89ddb3ece19fde44c7267243819bf4bce5  docs/verification/T-012/local/apk/snake-math-t012-debug-test.apk
+3df1070beafeb2479cd32d8d042837109083d99ac1cd31dc40305d8352a5c2f0  docs/verification/T-012/local/apk/snake-math-t012-release-unsigned.apk
+afb72b5e34a76e911346733cdd5f68beeffc466e9d866495a9710ef83555a682  docs/verification/T-012/local/vivo-interior-straight-01/capture.pftrace
+058943801989bdd8396acb5051a74904865e3cfd4e97dcc2869b82dd2654562e  docs/verification/T-012/local/vivo-interior-turn-01/capture.pftrace
+340c038b5091cd6279c6f14fe619288bb3bbb8009748f66deab8066ff5b1bb63  docs/verification/T-012/local/vivo-straight-wrap-01/capture.pftrace
+81b5680daf853a2c23f4e9f3bf5a21b66e0df23abed89d5b24acf04c90e483e1  docs/verification/T-012/local/vivo-turn-at-wrap-01/capture.pftrace
+3a6880aaebbc2de9440eb1258ac1c3ddff70ce38ec4f97779c74f2927c27cebc  docs/verification/T-012/receipts/build-inputs.sha256
+76c740c199a0e2837f5ae4f25d07f8e9c3ee2ebcf84e399a67cc2ca032c630b5  docs/verification/T-013/local/apk/snake-math-t013-debug-test.apk
+4af941c08f737b7564ea673637bdcf7f6d13eedefe693cd504cf315f443943a1  docs/verification/T-013/receipts/build-inputs.sha256
+bf8ac72ffc0eee5b97aa75d34de239c77d83ef11f7fa8b5768791a02a1a5aa7e  docs/trace/cpu-perfetto-20261205T212407.trace

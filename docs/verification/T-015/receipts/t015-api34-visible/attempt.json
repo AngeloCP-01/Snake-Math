@@ -1,0 +1,31 @@
+{
+  "serial": "emulator-5554",
+  "runId": "t015-api34-visible",
+  "mode": "visible_shading",
+  "scenario": "replay",
+  "seconds": 30,
+  "chunkSeconds": 30,
+  "startedUtc": "2026-12-12T05:53:51.930132+00:00",
+  "status": "captured",
+  "chunks": [
+    {
+      "directory": "chunk-01",
+      "remote": "/data/misc/perfetto-traces/snakemath-t015-t015-api34-visible-01.pftrace",
+      "recorderPid": 12472,
+      "durationSeconds": 30,
+      "requestedSeconds": 9.391,
+      "acknowledgedSeconds": 9.75,
+      "closedSeconds": 39.922,
+      "bytes": 45143416,
+      "sha256": "8e569535eceb3121c639cd6ddc935de81032ff31a5b2f16ab240ca9362ea6e24"
+    }
+  ],
+  "replayRoute": "two_axis_wrap",
+  "manifestSha256": "4d57644091100d12bc88c9d433540e16076b7205cda487f722d97dc52a260b21",
+  "installed": {
+    "app": "4041c018c1340c0275b2e654054eac6ff457cf72ffc00df62b1f27a1adccaef9",
+    "companion": "880e31c7e2996be6ca78e0a087930c3f4c568ed5dbfb6c874100be0fdca9f47b"
+  },
+  "gateSeconds": 9.797,
+  "elapsedSeconds": 42.469
+}

@@ -1,0 +1,53 @@
+......E..FE......
+======================================================================
+ERROR: test_finalization_cannot_erase_interleaved_reservation (test_collect.CollectionTest.test_finalization_cannot_erase_interleaved_reservation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-011\test_collect.py", line 55, in test_finalization_cannot_erase_interleaved_reservation
+    c.main()
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-011\collect.py", line 239, in main
+    collector = Collector(args.adb, args.serial, args.case, args.phase, args.output, entry)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\.pyenv\pyenv-win\versions\3.12.7\Lib\unittest\mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\.pyenv\pyenv-win\versions\3.12.7\Lib\unittest\mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\.pyenv\pyenv-win\versions\3.12.7\Lib\unittest\mock.py", line 1204, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-011\test_collect.py", line 50, in fake_collector
+    target=root/args[-1]['directory'];target.mkdir()
+                                      ^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\.pyenv\pyenv-win\versions\3.12.7\Lib\pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\ThinkPad\\AppData\\Local\\Temp\\tmp2spvqg_0\\short_frames\\01-before-cd14dae38640'
+
+======================================================================
+ERROR: test_malformed_metadata_returns_invalid_instead_of_throwing (test_collect.CollectionTest.test_malformed_metadata_returns_invalid_instead_of_throwing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-011\test_collect.py", line 66, in test_malformed_metadata_returns_invalid_instead_of_throwing
+    result=c.validate_playback(receipt,{})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-011\collect.py", line 64, in validate_playback
+    classified = historical.classify_sample(mapped)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-010\collect.py", line 196, in classify_sample
+    if associated and profile and isinstance(fixture.get('committedMoves'), int):
+                                             ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+
+======================================================================
+FAIL: test_live_host_drift_and_unknown_window_growth_refuse_comparison (test_collect.CollectionTest.test_live_host_drift_and_unknown_window_growth_refuse_comparison)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-011\test_collect.py", line 74, in test_live_host_drift_and_unknown_window_growth_refuse_comparison
+    self.assertFalse(c.compare_windows(before,after)['accepted'],key)
+AssertionError: True is not false : dimensions
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.294s
+
+FAILED (failures=1, errors=2)

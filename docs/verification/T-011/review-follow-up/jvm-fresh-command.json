@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "gradlew.bat",
+    ":app:testDebugUnitTest",
+    "--rerun-tasks",
+    "--console=plain",
+    "--no-daemon"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 74.53820562362671
+}

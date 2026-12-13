@@ -84,6 +84,8 @@ A small instructional hint such as "SWIPE TO MOVE" can be displayed when the pla
 
 Traditional Snake gameplay.
 
+**Initial length:** Fresh Classic rounds and Restart/Retry start with three cells: one head, one body cell and one tail, on both phone and tablet. Dev agreed to this change on 2026-11-30 in [P-011](requirements/P-011-targeted-renderer-performance.md); [DD-021](decisions/DD-021-three-cell-classic-start.md) supersedes the earlier six-cell start. Movement stays at 240ms per cell with unchanged growth rules. Dev separately approved [T-011](requirements/T-011-targeted-renderer-performance.md) for `sol-high` inline execution in a new Session B; implementation has not started here, and this requirement change is not a performance-fix claim.
+
 **Gameplay:**
 
 1. The snake moves continuously on a grid.

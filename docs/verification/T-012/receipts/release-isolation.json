@@ -1,0 +1,51 @@
+{
+  "release": {
+    "path": "app/build/outputs/apk/release/app-release-unsigned.apk",
+    "sha256": "3df1070beafeb2479cd32d8d042837109083d99ac1cd31dc40305d8352a5c2f0",
+    "definedClasses": 12366,
+    "debugStrings": [],
+    "projectTraceCalls": 0,
+    "debugFactsDefined": false,
+    "fixtureDefined": false,
+    "fixtureMethodPresent": false,
+    "instrumentationManifest": false,
+    "minimumApi23": true,
+    "viewerManifest": false,
+    "viewerClassesOrAssets": false
+  },
+  "debug": {
+    "path": "app/build/outputs/apk/debug/app-debug.apk",
+    "sha256": "00f68ac06190bcca0afd037c1e024b8a72927a4e9e141a5abfb1340fd2e85165",
+    "definedClasses": 14486,
+    "debugStrings": [
+      "SM.board.",
+      "SM.classic.",
+      "SM.move.facts",
+      "SM.plan.facts"
+    ],
+    "projectTraceCalls": 22,
+    "debugFactsDefined": true,
+    "fixtureDefined": false,
+    "fixtureMethodPresent": false,
+    "instrumentationManifest": false,
+    "minimumApi23": true,
+    "viewerManifest": true,
+    "viewerClassesOrAssets": true
+  },
+  "androidTest": {
+    "path": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+    "sha256": "76386cc3e64ca55dbca16c5af596ff89ddb3ece19fde44c7267243819bf4bce5",
+    "definedClasses": 3543,
+    "debugStrings": [
+      "SM.fixture."
+    ],
+    "projectTraceCalls": 6,
+    "debugFactsDefined": false,
+    "fixtureDefined": true,
+    "fixtureMethodPresent": true,
+    "instrumentationManifest": true,
+    "minimumApi23": true,
+    "viewerManifest": false,
+    "viewerClassesOrAssets": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "before": {
+    "debug": {
+      "path": "/data/app/~~C_EmH9TZXB_UFpeyDflzNA==/com.acp.snakemath-vz1T8-tX38uCfNKUU9Vi1Q==/base.apk",
+      "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+    },
+    "companion": {
+      "path": "/data/app/~~-1-UU3ap3Mz87aNKPX0lng==/com.acp.snakemath.test-K_sB1Kj0-1ZpMatCZHNo5w==/base.apk",
+      "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+    }
+  },
+  "verified": {
+    "debug": {
+      "path": "/data/app/~~C_EmH9TZXB_UFpeyDflzNA==/com.acp.snakemath-vz1T8-tX38uCfNKUU9Vi1Q==/base.apk",
+      "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+    },
+    "companion": {
+      "path": "/data/app/~~-1-UU3ap3Mz87aNKPX0lng==/com.acp.snakemath.test-K_sB1Kj0-1ZpMatCZHNo5w==/base.apk",
+      "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+    }
+  }
+}

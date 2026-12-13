@@ -1,0 +1,18 @@
+{
+  "serial": "emulator-5554",
+  "case": "interior_straight",
+  "runId": "t013-api34-interior-straight",
+  "startedUtc": "2026-12-05T13:03:17.793691+00:00",
+  "status": "captured",
+  "elapsedSeconds": 40.12
+}
+t013-api34-interior-straight qualifying replay IDs: [1, 2, 3, 4] excluded: []
+{
+  "serial": "emulator-5554",
+  "case": "interior_turn",
+  "runId": "t013-api34-interior-turn",
+  "startedUtc": "2026-12-05T13:03:59.773882+00:00",
+  "status": "captured",
+  "elapsedSeconds": 32.47
+}
+t013-api34-interior-turn qualifying replay IDs: [1, 2, 3, 4] excluded: []

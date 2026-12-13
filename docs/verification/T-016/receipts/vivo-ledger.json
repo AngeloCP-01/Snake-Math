@@ -1,0 +1,396 @@
+{
+  "serial": "VIVO_Y04_SERIAL",
+  "activeSeconds": 216.25,
+  "attempts": [
+    {
+      "run": "Vivof0a3f12f56c0",
+      "reserve": 180,
+      "events": [
+        {
+          "utc": "2026-12-12T15:31:31.953529+00:00",
+          "elapsed": 0.0,
+          "action": "start",
+          "priorSeconds": 0,
+          "serial": "VIVO_Y04_SERIAL"
+        },
+        {
+          "utc": "2026-12-12T15:31:31.955534+00:00",
+          "elapsed": 0.0,
+          "action": "command",
+          "args": [
+            "get-state"
+          ],
+          "restoring": false
+        },
+        {
+          "utc": "2026-12-12T15:31:31.987548+00:00",
+          "elapsed": 0.032,
+          "action": "command",
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ],
+          "restoring": false
+        },
+        {
+          "utc": "2026-12-12T15:31:32.078836+00:00",
+          "elapsed": 0.125,
+          "action": "command",
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.manufacturer"
+          ],
+          "restoring": false
+        },
+        {
+          "utc": "2026-12-12T15:31:32.158179+00:00",
+          "elapsed": 0.204,
+          "action": "command",
+          "args": [
+            "shell",
+            "getprop",
+            "ro.build.version.sdk"
+          ],
+          "restoring": false
+        },
+        {
+          "utc": "2026-12-12T15:31:32.238366+00:00",
+          "elapsed": 0.282,
+          "action": "command",
+          "args": [
+            "get-serialno"
+          ],
+          "restoring": false
+        },
+        {
+          "utc": "2026-12-12T15:31:32.268767+00:00",
+          "elapsed": 0.314,
+          "action": "identity",
+          "device": {
+            "model": "V2430",
+            "manufacturer": "vivo",
+            "sdk": "35",
+            "serial": "VIVO_Y04_SERIAL"
+          }
+        },
+        {
+          "utc": "2026-12-12T15:31:32.271757+00:00",
+          "elapsed": 0.314,
+          "action": "command",
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "restoring": false
+        },
+        {
+          "utc": "2026-12-12T15:31:32.439662+00:00",
+          "elapsed": 0.484,
+          "action": "command",
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~PxXCA-m7rJ9cRoh0aBzQcw==/com.acp.snakemath-JgskHlhQx_DTHLT4VpLSpg==/base.apk"
+          ],
+          "restoring": false
+        },
+        {
+          "utc": "2026-12-12T15:31:32.685631+00:00",
+          "elapsed": 0.734,
+          "action": "command",
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath.test"
+          ],
+          "restoring": false
+        },
+        {
+          "utc": "2026-12-12T15:31:32.810428+00:00",
+          "elapsed": 0.859,
+          "action": "command",
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~3s4bwlK9ayxTIewlKecr2Q==/com.acp.snakemath.test-G1ufn3loHwxuhbrLqFJVxg==/base.apk"
+          ],
+          "restoring": false
+        },
+        {
+          "utc": "2026-12-12T15:31:32.933012+00:00",
+          "elapsed": 0.984,
+          "action": "initial",
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~PxXCA-m7rJ9cRoh0aBzQcw==/com.acp.snakemath-JgskHlhQx_DTHLT4VpLSpg==/base.apk",
+              "sha256": "4041c018c1340c0275b2e654054eac6ff457cf72ffc00df62b1f27a1adccaef9"
+            },
+            "companion": {
+              "path": "/data/app/~~3s4bwlK9ayxTIewlKecr2Q==/com.acp.snakemath.test-G1ufn3loHwxuhbrLqFJVxg==/base.apk",
+              "sha256": "880e31c7e2996be6ca78e0a087930c3f4c568ed5dbfb6c874100be0fdca9f47b"
+            }
+          }
+        },
+        {
+          "utc": "2026-12-12T15:31:32.935103+00:00",
+          "elapsed": 0.984,
+          "action": "command",
+          "args": [
+            "shell",
+            "am",
+            "instrument",
+            "-w",
+            "-r",
+            "-e",
+            "class",
+            "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest#visibleShadingMatchesReferenceAcrossSeams",
+            "com.acp.snakemath.test/androidx.test.runner.AndroidJUnitRunner"
+          ],
+          "restoring": false
+        },
+        {
+          "utc": "2026-12-12T15:32:14.574156+00:00",
+          "elapsed": 42.625,
+          "action": "visibleShadingMatchesReferenceAcrossSeams",
+          "verdict": "pixel mismatch",
+          "summary": "p.snakemath.feature.classic.ClassicRendererExperimentTest.visibleShadingMatchesReferenceAcrossSeams(ClassicRendererExperimentTest.kt:176)\n\nINSTRUMENTATION_STATUS: test=visibleShadingMatchesReferenceAcrossSeams\nINSTRUMENTATION_STATUS_CODE: -2\nINSTRUMENTATION_RESULT: stream=\n\nTime: 37.853\nThere was 1 failure:\n1) visibleShadingMatchesReferenceAcrossSeams(com.acp.snakemath.feature.classic.ClassicRendererExperimentTest)\njava.lang.AssertionError: Pixel mismatch at width=268.0.dp head=50 phase=0.0\n\tat org.junit.Assert.fail(Assert.java:89)\n\tat org.junit.Assert.assertTrue(Assert.java:42)\n\tat com.acp.snakemath.feature.classic.ClassicRendererExperimentTest.visibleShadingMatchesReferenceAcrossSeams(ClassicRendererExperimentTest.kt:176)\n\nFAILURES!!!\nTests run: 1,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1"
+        },
+        {
+          "utc": "2026-12-12T15:32:14.589974+00:00",
+          "elapsed": 42.642,
+          "action": "command",
+          "args": [
+            "install",
+            "-r",
+            "docs/verification/T-016/local/apk/c5e281648cf6/app-debug.apk"
+          ],
+          "restoring": false
+        },
+        {
+          "utc": "2026-12-12T15:32:19.968916+00:00",
+          "elapsed": 48.017,
+          "action": "command",
+          "args": [
+            "install",
+            "-r",
+            "docs/verification/T-016/local/apk/49942896c230/app-debug-androidTest.apk"
+          ],
+          "restoring": false
+        },
+        {
+          "utc": "2026-12-12T15:32:23.251814+00:00",
+          "elapsed": 51.298,
+          "action": "command",
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "restoring": false
+        },
+        {
+          "utc": "2026-12-12T15:32:23.446245+00:00",
+          "elapsed": 51.484,
+          "action": "command",
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~HcD2U1dPhmI59MHmSohbmg==/com.acp.snakemath-wkS19ZvtbwbJOjmVUDHj3Q==/base.apk"
+          ],
+          "restoring": false
+        },
+        {
+          "utc": "2026-12-12T15:32:23.585077+00:00",
+          "elapsed": 51.625,
+          "action": "command",
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath.test"
+          ],
+          "restoring": false
+        },
+        {
+          "utc": "2026-12-12T15:32:23.739339+00:00",
+          "elapsed": 51.782,
+          "action": "command",
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~TjYIxpLLgMFb-o1GKmp7_w==/com.acp.snakemath.test--dkrMHDqx0-XDT77mcci-w==/base.apk"
+          ],
+          "restoring": false
+        },
+        {
+          "utc": "2026-12-12T15:32:23.845605+00:00",
+          "elapsed": 51.892,
+          "action": "diagnostic",
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~HcD2U1dPhmI59MHmSohbmg==/com.acp.snakemath-wkS19ZvtbwbJOjmVUDHj3Q==/base.apk",
+              "sha256": "c5e281648cf6d7c96824021ec836f967a4220be6259cec61d84025d04f7379bf"
+            },
+            "companion": {
+              "path": "/data/app/~~TjYIxpLLgMFb-o1GKmp7_w==/com.acp.snakemath.test--dkrMHDqx0-XDT77mcci-w==/base.apk",
+              "sha256": "49942896c230310ba156ab64b37022b26c0e514d93aa9322a3dabc0ff6419fd0"
+            }
+          }
+        },
+        {
+          "utc": "2026-12-12T15:32:23.847470+00:00",
+          "elapsed": 51.892,
+          "action": "command",
+          "args": [
+            "shell",
+            "am",
+            "instrument",
+            "-w",
+            "-r",
+            "-e",
+            "class",
+            "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest#diagnoseVisibleShadingParity",
+            "-e",
+            "parityRunId",
+            "Vivof0a3f12f56c0",
+            "com.acp.snakemath.test/androidx.test.runner.AndroidJUnitRunner"
+          ],
+          "restoring": false
+        },
+        {
+          "utc": "2026-12-12T15:34:57.434443+00:00",
+          "elapsed": 205.484,
+          "action": "diagnoseVisibleShadingParity",
+          "verdict": "passed",
+          "summary": "ION_STATUS: class=com.acp.snakemath.feature.classic.ClassicRendererExperimentTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=1\nINSTRUMENTATION_STATUS: stream=\ncom.acp.snakemath.feature.classic.ClassicRendererExperimentTest:\nINSTRUMENTATION_STATUS: test=diagnoseVisibleShadingParity\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicRendererExperimentTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=1\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=diagnoseVisibleShadingParity\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 149.563\n\nOK (1 test)\n\n\nINSTRUMENTATION_CODE: -1"
+        },
+        {
+          "utc": "2026-12-12T15:34:57.436728+00:00",
+          "elapsed": 205.484,
+          "action": "command",
+          "args": [
+            "exec-out",
+            "run-as",
+            "com.acp.snakemath",
+            "tar",
+            "-cf",
+            "-",
+            "-C",
+            "files/t016",
+            "Vivof0a3f12f56c0"
+          ],
+          "restoring": false
+        },
+        {
+          "utc": "2026-12-12T15:34:59.224097+00:00",
+          "elapsed": 207.267,
+          "action": "transfer complete",
+          "size": 12187648
+        },
+        {
+          "utc": "2026-12-12T15:34:59.227104+00:00",
+          "elapsed": 207.267,
+          "action": "restoration started"
+        },
+        {
+          "utc": "2026-12-12T15:34:59.245740+00:00",
+          "elapsed": 207.298,
+          "action": "command",
+          "args": [
+            "install",
+            "-r",
+            "docs/verification/T-015/local/apk/app-debug.apk"
+          ],
+          "restoring": true
+        },
+        {
+          "utc": "2026-12-12T15:35:04.432031+00:00",
+          "elapsed": 212.484,
+          "action": "command",
+          "args": [
+            "install",
+            "-r",
+            "docs/verification/T-015/local/apk/app-debug-androidTest.apk"
+          ],
+          "restoring": true
+        },
+        {
+          "utc": "2026-12-12T15:35:07.441875+00:00",
+          "elapsed": 215.484,
+          "action": "command",
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "restoring": true
+        },
+        {
+          "utc": "2026-12-12T15:35:07.614462+00:00",
+          "elapsed": 215.657,
+          "action": "command",
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~MxJ3aJ0MGIGOQdzRXXjHeA==/com.acp.snakemath-uq3YI6-HTsFv_dyXdhG-Rg==/base.apk"
+          ],
+          "restoring": true
+        },
+        {
+          "utc": "2026-12-12T15:35:07.814649+00:00",
+          "elapsed": 215.859,
+          "action": "command",
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath.test"
+          ],
+          "restoring": true
+        },
+        {
+          "utc": "2026-12-12T15:35:08.043780+00:00",
+          "elapsed": 216.095,
+          "action": "command",
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~Mk1M__aEH8FN8UCzACcCqA==/com.acp.snakemath.test-1oYHn6219k-5FZm02OWTqA==/base.apk"
+          ],
+          "restoring": true
+        },
+        {
+          "utc": "2026-12-12T15:35:08.203543+00:00",
+          "elapsed": 216.25,
+          "action": "restored",
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~MxJ3aJ0MGIGOQdzRXXjHeA==/com.acp.snakemath-uq3YI6-HTsFv_dyXdhG-Rg==/base.apk",
+              "sha256": "4041c018c1340c0275b2e654054eac6ff457cf72ffc00df62b1f27a1adccaef9"
+            },
+            "companion": {
+              "path": "/data/app/~~Mk1M__aEH8FN8UCzACcCqA==/com.acp.snakemath.test-1oYHn6219k-5FZm02OWTqA==/base.apk",
+              "sha256": "880e31c7e2996be6ca78e0a087930c3f4c568ed5dbfb6c874100be0fdca9f47b"
+            }
+          }
+        },
+        {
+          "utc": "2026-12-12T15:35:08.205545+00:00",
+          "elapsed": 216.25,
+          "action": "end",
+          "restored": true
+        }
+      ],
+      "mutated": true,
+      "restored": true,
+      "endUtc": "2026-12-12T15:35:08.205545+00:00"
+    }
+  ]
+}

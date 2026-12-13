@@ -1,0 +1,13 @@
+{
+  "serial": "emulator-5554",
+  "runId": "t015-api34-gesture-short",
+  "mode": "visible_shading",
+  "scenario": "ordinary",
+  "seconds": 50,
+  "chunkSeconds": 7,
+  "startedUtc": "2026-12-12T05:58:37.442993+00:00",
+  "pair": "t015",
+  "role": "qualification",
+  "appSha256": "4041c018c1340c0275b2e654054eac6ff457cf72ffc00df62b1f27a1adccaef9",
+  "companionSha256": "880e31c7e2996be6ca78e0a087930c3f4c568ed5dbfb6c874100be0fdca9f47b"
+}

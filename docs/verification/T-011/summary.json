@@ -1,0 +1,189 @@
+[
+  {
+    "path": "docs\\verification\\T-011\\long_cpu\\01-diagnostic-20c1ca518995\\receipt.json",
+    "case": "long_cpu",
+    "attempt": 1,
+    "fixture": {
+      "initialLength": 96,
+      "finalLength": 99,
+      "columns": 12,
+      "rows": 16,
+      "tickMillis": 240,
+      "elapsedMillis": 60176,
+      "committedMoves": 137
+    },
+    "validation": {
+      "window_valid": true,
+      "fixture_passed": true,
+      "fields": {
+        "health": "valid",
+        "instrumentation": "passed",
+        "readiness": "valid",
+        "movement": "valid",
+        "counters": "valid",
+        "trace": "unknown",
+        "screenshot": "valid",
+        "home_arrival": "unknown",
+        "trace_loss": "unknown",
+        "trace_coverage": "unknown",
+        "outcome": "partial",
+        "stop_reason": null
+      },
+      "metadata_sane": true
+    },
+    "frames": {
+      "valid_count": 119,
+      "p50_ms": 482.982232,
+      "p95_ms": 783.863964
+    },
+    "profiler": {
+      "available": false,
+      "requested": "Studio sampled callstack, 10s",
+      "reason": "No desktop/Studio control tool exposed; native/method/allocation capture unavailable",
+      "exported": false,
+      "interval": "unknown",
+      "overhead": "not enabled"
+    },
+    "receipt_sha256": "aa485042726c24f3d6583b99d6cc23dc7e33be2b87ca46fc5b0ee121ab356523",
+    "comparison_eligible": false,
+    "comparison_limitation": "No timestamped measured-window growth endpoints; no optimization comparison made"
+  },
+  {
+    "path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\receipt.json",
+    "case": "long_cpu",
+    "attempt": 2,
+    "fixture": {
+      "initialLength": 96,
+      "finalLength": 99,
+      "columns": 12,
+      "rows": 16,
+      "tickMillis": 240,
+      "elapsedMillis": 60128,
+      "committedMoves": 142
+    },
+    "validation": {
+      "window_valid": true,
+      "fixture_passed": true,
+      "fields": {
+        "health": "valid",
+        "instrumentation": "passed",
+        "readiness": "valid",
+        "movement": "valid",
+        "counters": "valid",
+        "trace": "unknown",
+        "screenshot": "valid",
+        "home_arrival": "unknown",
+        "trace_loss": "unknown",
+        "trace_coverage": "unknown",
+        "outcome": "partial",
+        "stop_reason": null
+      },
+      "metadata_sane": true
+    },
+    "frames": {
+      "valid_count": 119,
+      "p50_ms": 420.033222,
+      "p95_ms": 861.626158
+    },
+    "profiler": {
+      "available": true,
+      "requested": "Studio sampled callstack, 10s",
+      "reason": "No desktop/Studio control tool exposed; native/method/allocation capture unavailable",
+      "exported": false,
+      "interval": "unknown",
+      "overhead": "diagnostic sampled run; excluded from unprobed comparisons",
+      "tool": "API34 am profile (ART sampled Java/Kotlin fallback)",
+      "interval_us": 1000,
+      "target_seconds": 10,
+      "native_frames": "unavailable",
+      "path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\sampled-methods.trace"
+    },
+    "receipt_sha256": "29691ff8072d197c4782c304f724bb7183d395da2bbb7132c9abc45a10e90d99",
+    "comparison_eligible": false,
+    "comparison_limitation": "No timestamped measured-window growth endpoints; no optimization comparison made"
+  },
+  {
+    "path": "docs\\verification\\T-011\\long_frames\\01-before-7f17d90c5a05\\receipt.json",
+    "case": "long_frames",
+    "attempt": 1,
+    "fixture": {
+      "initialLength": 96,
+      "finalLength": 99,
+      "columns": 12,
+      "rows": 16,
+      "tickMillis": 240,
+      "elapsedMillis": 60184,
+      "committedMoves": 167
+    },
+    "validation": {
+      "window_valid": true,
+      "fixture_passed": true,
+      "fields": {
+        "health": "valid",
+        "instrumentation": "passed",
+        "readiness": "valid",
+        "movement": "valid",
+        "counters": "valid",
+        "trace": "unknown",
+        "screenshot": "valid",
+        "home_arrival": "unknown",
+        "trace_loss": "unknown",
+        "trace_coverage": "unknown",
+        "outcome": "partial",
+        "stop_reason": null
+      },
+      "metadata_sane": true
+    },
+    "frames": {
+      "valid_count": 119,
+      "p50_ms": 333.186762,
+      "p95_ms": 489.679438
+    },
+    "profiler": null,
+    "receipt_sha256": "bbe5bd01439896adf27bcb8fa38a4976113cee114dab340805b0e1365f2d8cd5",
+    "comparison_eligible": false,
+    "comparison_limitation": "No timestamped measured-window growth endpoints; no optimization comparison made"
+  },
+  {
+    "path": "docs\\verification\\T-011\\short_frames\\01-before-d5dfa68c3186\\receipt.json",
+    "case": "short_frames",
+    "attempt": 1,
+    "fixture": {
+      "initialLength": 6,
+      "finalLength": 9,
+      "columns": 12,
+      "rows": 16,
+      "tickMillis": 240,
+      "elapsedMillis": 60046,
+      "committedMoves": 220
+    },
+    "validation": {
+      "window_valid": true,
+      "fixture_passed": true,
+      "fields": {
+        "health": "valid",
+        "instrumentation": "passed",
+        "readiness": "valid",
+        "movement": "valid",
+        "counters": "valid",
+        "trace": "unknown",
+        "screenshot": "valid",
+        "home_arrival": "unknown",
+        "trace_loss": "unknown",
+        "trace_coverage": "unknown",
+        "outcome": "partial",
+        "stop_reason": null
+      },
+      "metadata_sane": true
+    },
+    "frames": {
+      "valid_count": 119,
+      "p50_ms": 53.026382,
+      "p95_ms": 71.397288
+    },
+    "profiler": null,
+    "receipt_sha256": "f9cb961dbef09393f985e67bebec2a667d3509469ef75b6039af17c771695ed0",
+    "comparison_eligible": false,
+    "comparison_limitation": "No timestamped measured-window growth endpoints; no optimization comparison made"
+  }
+]

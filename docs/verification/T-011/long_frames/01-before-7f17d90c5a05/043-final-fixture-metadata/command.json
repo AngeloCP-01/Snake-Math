@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "-s",
+    "emulator-5554",
+    "exec-out",
+    "run-as",
+    "com.acp.snakemath",
+    "cat",
+    "files/t009/measurement.json"
+  ],
+  "utc": "2026-11-30T13:32:31.677008+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.23499999998603016,
+  "stdout_path": "docs\\verification\\T-011\\long_frames\\01-before-7f17d90c5a05\\043-final-fixture-metadata\\stdout",
+  "stderr_path": "docs\\verification\\T-011\\long_frames\\01-before-7f17d90c5a05\\043-final-fixture-metadata\\stderr"
+}

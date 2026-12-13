@@ -1,6 +1,6 @@
 # DD-019 Classic session lifecycle and Back
 
-**Decided by:** Dev, selecting Back behavior and agreeing P-009 · **Date:** 2026-11-29 · **Status:** accepted
+**Decided by:** Dev, selecting Back behavior and agreeing P-009 · **Date:** 2026-11-29 · **Status:** accepted — six-cell initial-length clause superseded by [DD-021](DD-021-three-cell-classic-start.md) on 2026-11-30; other clauses remain accepted
 **Satisfies:** [P-009](../requirements/P-009-playable-classic-gameplay.md), M4.1–M4.5; [T-009](../requirements/T-009-playable-classic-gameplay.md), separately approved by Dev on 2026-11-29. Separate Session B implementation and partial acceptance are recorded in the [worklog](../worklog/T-009-2026-11-29.md).
 
 ## Question

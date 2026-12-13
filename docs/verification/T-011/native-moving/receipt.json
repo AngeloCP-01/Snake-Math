@@ -1,0 +1,222 @@
+{
+  "kind": "functional appearance evidence; not a performance case",
+  "commands": [
+    {
+      "name": "install",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.6559999999590218,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\01-install\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\01-install\\stderr"
+    },
+    {
+      "name": "launch",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 5.204000000027008,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\02-launch\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\02-launch\\stderr"
+    },
+    {
+      "name": "home-dump",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 4.420999999972992,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\03-home-dump\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\03-home-dump\\stderr"
+    },
+    {
+      "name": "home-xml",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\04-home-xml\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\04-home-xml\\stderr"
+    },
+    {
+      "name": "play",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.125,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\05-play\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\05-play\\stderr"
+    },
+    {
+      "name": "modes-dump",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 2.359000000054948,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\06-modes-dump\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\06-modes-dump\\stderr"
+    },
+    {
+      "name": "modes-xml",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.062000000034458935,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\07-modes-xml\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\07-modes-xml\\stderr"
+    },
+    {
+      "name": "classic",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.062000000034458935,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\08-classic\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\08-classic\\stderr"
+    },
+    {
+      "name": "ready-dump",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 2.437999999965541,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\09-ready-dump\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\09-ready-dump\\stderr"
+    },
+    {
+      "name": "ready-xml",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0779999999795109,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\10-ready-xml\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\10-ready-xml\\stderr"
+    },
+    {
+      "name": "ready-three",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 1.202999999979511,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\11-ready-three\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\11-ready-three\\stderr"
+    },
+    {
+      "name": "swipe-0",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.26500000001396984,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\13-swipe-0\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\13-swipe-0\\stderr"
+    },
+    {
+      "name": "moving-0",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 1.4059999999590218,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\14-moving-0\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\14-moving-0\\stderr"
+    },
+    {
+      "name": "swipe-1",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.28100000007543713,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\15-swipe-1\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\15-swipe-1\\stderr"
+    },
+    {
+      "name": "moving-1",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 1.515999999945052,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\16-moving-1\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\16-moving-1\\stderr"
+    },
+    {
+      "name": "swipe-2",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.2809999999590218,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\17-swipe-2\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\17-swipe-2\\stderr"
+    },
+    {
+      "name": "moving-2",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 1.6089999999385327,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\18-moving-2\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\18-moving-2\\stderr"
+    },
+    {
+      "name": "swipe-3",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.375,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\19-swipe-3\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\19-swipe-3\\stderr"
+    },
+    {
+      "name": "moving-3",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 1.375,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\20-moving-3\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\20-moving-3\\stderr"
+    },
+    {
+      "name": "screenrecord",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 13.140999999945052,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\12-screenrecord\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\12-screenrecord\\stderr"
+    },
+    {
+      "name": "pull-movie",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.15600000007543713,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\21-pull-movie\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\21-pull-movie\\stderr"
+    },
+    {
+      "name": "pause",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.14099999994505197,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\22-pause\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\22-pause\\stderr"
+    },
+    {
+      "name": "paused",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 1.0929999999934807,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\23-paused\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\23-paused\\stderr"
+    },
+    {
+      "name": "pause-dump",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 2.172000000020489,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\24-pause-dump\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\24-pause-dump\\stderr"
+    },
+    {
+      "name": "pause-xml",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.062000000034458935,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\25-pause-xml\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\25-pause-xml\\stderr"
+    },
+    {
+      "name": "restart",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.09399999992456287,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\26-restart\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\26-restart\\stderr"
+    },
+    {
+      "name": "restart-three",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.9220000000204891,
+      "stdout_path": "docs\\verification\\T-011\\native-moving\\27-restart-three\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\native-moving\\27-restart-three\\stderr"
+    }
+  ],
+  "outcome": "captured; ready/real-clock motion/pause/restart"
+}

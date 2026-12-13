@@ -1,0 +1,80 @@
+diff --git a/app/src/test/java/com/acp/snakemath/core/model/ClassicConfigTest.kt b/app/src/test/java/com/acp/snakemath/core/model/ClassicConfigTest.kt
+index 571d541..bd0818c 100644
+--- a/app/src/test/java/com/acp/snakemath/core/model/ClassicConfigTest.kt
++++ b/app/src/test/java/com/acp/snakemath/core/model/ClassicConfigTest.kt
+@@ -5,12 +5,14 @@ import org.junit.Test
+ 
+ class ClassicConfigTest {
+     @Test fun profilesHaveExactValidStartingPoses() {
++        assertEquals(listOf(GridPoint(7, 8), GridPoint(6, 8), GridPoint(5, 8)), ClassicConfig.phone().initialSnake)
++        assertEquals(listOf(GridPoint(11, 8), GridPoint(10, 8), GridPoint(9, 8)), ClassicConfig.tablet().initialSnake)
+         for ((config, headX) in listOf(ClassicConfig.phone() to 7, ClassicConfig.tablet() to 11)) {
+             assertEquals(if (headX == 7) 12 else 20, config.board.columns)
+             assertEquals(16, config.board.rows)
+-            assertEquals((headX downTo headX - 5).map { GridPoint(it, 8) }, config.initialSnake)
++            assertEquals((headX downTo headX - 2).map { GridPoint(it, 8) }, config.initialSnake)
+             assertEquals(Direction.RIGHT, config.initialDirection)
+-            assertEquals(6, config.initialSnake.toSet().size)
++            assertEquals(3, config.initialSnake.toSet().size)
+             assertTrue(config.initialSnake.all(config.board::contains))
+             assertTrue(config.initialSnake.zipWithNext().all { (cell, nextBodyCell) ->
+                 Direction.entries.any { direction -> config.board.neighbor(nextBodyCell, direction) == cell }
+diff --git a/app/src/test/java/com/acp/snakemath/feature/game/GameViewModelTest.kt b/app/src/test/java/com/acp/snakemath/feature/game/GameViewModelTest.kt
+index 3d11c55..97f19a7 100644
+--- a/app/src/test/java/com/acp/snakemath/feature/game/GameViewModelTest.kt
++++ b/app/src/test/java/com/acp/snakemath/feature/game/GameViewModelTest.kt
+@@ -33,6 +33,11 @@ class GameViewModelTest {
+         for (config in listOf(ClassicConfig.phone(), ClassicConfig.tablet())) {
+             val vm = owner(config)
+             val initial = vm.uiState.value
++            val headX = if (config.board.columns == 12) 7 else 11
++            assertEquals(listOf(GridPoint(headX, 8), GridPoint(headX - 1, 8), GridPoint(headX - 2, 8)), initial.classic.snake)
++            assertEquals(GamePhase.READY, initial.phase)
++            assertNull(initial.interval.startedAtMillis)
++            assertNull(initial.classic.plannedMove)
+             vm.start(Direction.LEFT)
+             advanceTimeBy(1000); runCurrent()
+             assertSame(initial, vm.uiState.value)
+@@ -116,6 +121,42 @@ class GameViewModelTest {
+         assertTrue(fresh.classic.pendingTurns.isEmpty())
+         assertEquals(fresh.sessionId, fresh.history.sessionId)
+     }
++    @Test fun restartAfterGrowthRestoresThreeCellsAndNewHistoryOnBothProfiles() = gameTest {
++        for (config in listOf(ClassicConfig.phone(), ClassicConfig.tablet())) {
++            // Row-major free-cell ordinal of the cell immediately right of the
++            // default head, independently pinned for each three-cell profile.
++            var selections = 0
++            val vm = owner(config, choose = { if (selections++ == 0) {
++                if (config.board.columns == 12) 101 else 169
++            } else 0 })
++            val original = vm.uiState.value
++            vm.start(); advanceTimeBy(240); runCurrent()
++            val grown = vm.uiState.value
++            assertEquals(10, grown.classic.score)
++            assertEquals(4, grown.classic.snake.size)
++            vm.start(Direction.UP)
++            vm.pause(grown.sessionId)
++            vm.restart(grown.sessionId)
++            val fresh = vm.uiState.value
++            assertEquals(original.classic.snake, fresh.classic.snake)
++            assertEquals(3, fresh.classic.snake.size)
++            assertEquals(0, fresh.classic.score)
++            assertEquals(GamePhase.READY, fresh.phase)
++            assertTrue(fresh.classic.pendingTurns.isEmpty())
++            assertNotEquals(grown.sessionId, fresh.sessionId)
++            assertNotSame(grown.history, fresh.history)
++            assertEquals(fresh.sessionId, fresh.history.sessionId)
++            assertEquals(2L, fresh.history.headOrdinal)
++            assertEquals(0L, fresh.history.tailOrdinal)
++            assertTrue(fresh.firstInterval)
++            assertEquals(0L, fresh.interval.elapsedAt(currentTime))
++            assertNull(fresh.interval.startedAtMillis)
++            vm.restart(grown.sessionId); vm.turn(Direction.DOWN, grown.sessionId)
++            advanceTimeBy(1000); runCurrent()
++            assertSame(fresh, vm.uiState.value)
++            vm.leave(fresh.sessionId)
++        }
++    }
+     @Test fun leaveRejectsQueuedTicksAndActions() = gameTest {
+         val vm = owner(); vm.start(); runCurrent()
+         val id = vm.uiState.value.sessionId

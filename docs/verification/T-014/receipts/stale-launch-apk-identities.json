@@ -1,0 +1,20 @@
+﻿{
+    "head":  "ac44a7dd088e1546ea3b9fb935df0ed3cc75be51",
+    "sourceSha256":  "8413aac8667aada35672fe86f9db7751428bfdf748c16141af0a8653cbbf0f5f",
+    "variants":  {
+                     "debug":  {
+                                   "sha256":  "8b94bb6b059e1582fab4efd1711d9c0107d6f30d903223f9a50ba4edc5f01e82",
+                                   "path":  "docs/verification/T-014/local/apk-stale-guard/app-debug.apk"
+                               },
+                     "companion":  {
+                                       "sha256":  "63b7d4296f1a1d53b95956415c4d31960712107b65fdb185d7f478cf2c7f5aac",
+                                       "path":  "docs/verification/T-014/local/apk-stale-guard/app-debug-androidTest.apk"
+                                   },
+                     "release":  {
+                                     "sha256":  "7beecc11f80934e83140bb07f970dc87c1b893581a6e906bf04105cf29e2c997",
+                                     "path":  "docs/verification/T-014/local/apk-stale-guard/app-release-unsigned.apk"
+                                 }
+                 },
+    "releaseMatchesMeasured":  true,
+    "vivoMeasurementsUse":  "two-axis-apk-identities.json"
+}

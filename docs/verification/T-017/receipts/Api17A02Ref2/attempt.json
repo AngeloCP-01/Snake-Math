@@ -1,0 +1,65 @@
+{
+  "serial": "emulator-5554",
+  "runId": "Api17A02Ref2",
+  "mode": "reference",
+  "scenario": "replay",
+  "seconds": 30,
+  "chunkSeconds": 7,
+  "startedUtc": "2026-12-13T09:39:51.093728+00:00",
+  "status": "failed",
+  "chunks": [
+    {
+      "directory": "chunk-01",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-Api17A02Ref2-01.pftrace",
+      "recorderPid": 19409,
+      "durationSeconds": 7,
+      "requestedSeconds": 10.953,
+      "acknowledgedSeconds": 11.375,
+      "closedSeconds": 19.031,
+      "bytes": 6392853,
+      "sha256": "7672d8a56de8f8aa5f4b00fef733fde58926ac7bde9b15d52b2d17bcd07b75de"
+    },
+    {
+      "directory": "chunk-02",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-Api17A02Ref2-02.pftrace",
+      "recorderPid": 19424,
+      "durationSeconds": 7,
+      "requestedSeconds": 19.125,
+      "acknowledgedSeconds": 19.812,
+      "closedSeconds": 27.203,
+      "bytes": 5643838,
+      "sha256": "03ba451fa822d70cfb532b61252a26faea3910a494bb027a045a192ee2a824c2"
+    },
+    {
+      "directory": "chunk-03",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-Api17A02Ref2-03.pftrace",
+      "recorderPid": 19437,
+      "durationSeconds": 7,
+      "requestedSeconds": 27.297,
+      "acknowledgedSeconds": 28.125,
+      "closedSeconds": 35.718,
+      "bytes": 6038575,
+      "sha256": "c2a8f4e408038603ae7efcc509271f999fa6ad71521d5cea505f12490cab906d"
+    },
+    {
+      "directory": "chunk-04",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-Api17A02Ref2-04.pftrace",
+      "recorderPid": 19450,
+      "durationSeconds": 7,
+      "requestedSeconds": 35.828,
+      "acknowledgedSeconds": 36.281,
+      "closedSeconds": 43.718,
+      "bytes": 8886547,
+      "sha256": "6f58b3c9640ef9952a0d00d130e1966bbd2ef920ee18c1024d4b227802dc1392"
+    }
+  ],
+  "replayRoute": "two_axis_wrap",
+  "manifestSha256": "a301a278fd33aafe818f5d3b890766a4a93202f754c97e05ce8797b3fbac1c92",
+  "installed": {
+    "app": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9",
+    "companion": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+  },
+  "gateSeconds": 11.468,
+  "error": "Fixture reported failure",
+  "elapsedSeconds": 49.562
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.acp.snakemath.feature.game.GameViewModelTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-11-30T13:35:46.010Z" hostname="ANGELO" time="0.457">
+  <properties/>
+  <testcase name="restartRejectsOldSessionCommands" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.343"/>
+  <testcase name="pausePreservesRemainingIntervalAndQueue" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.008"/>
+  <testcase name="slowCollectionCommitStartsNextIntervalAfterTransitionWork" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.007"/>
+  <testcase name="pauseReadyResumesWithoutClock" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.003"/>
+  <testcase name="lethalMoveKeepsLastValidBoard" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.004"/>
+  <testcase name="clearingOwnerCancelsLoop" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.004"/>
+  <testcase name="obsoleteLifecycleAttachmentCannotPauseReplacement" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.016"/>
+  <testcase name="readyWaitsForAcceptedSwipeOnBothProfiles" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.008"/>
+  <testcase name="repeatedResumeHasOneLoop" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.006"/>
+  <testcase name="lateTurnKeepsCurrentPlanAndHistory" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.005"/>
+  <testcase name="growthMovesHeadAndHoldsTail" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.007"/>
+  <testcase name="leaveRejectsQueuedTicksAndActions" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.005"/>
+  <testcase name="lateWakeDoesNotCatchUp" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.008"/>
+  <testcase name="restartAfterGrowthRestoresThreeCellsAndNewHistoryOnBothProfiles" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.01"/>
+  <testcase name="wrapHistoryAdvancesWithoutReset" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.006"/>
+  <testcase name="resultsRetryAfterGrowthRestoresDefaultPoseOnBothProfiles" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.007"/>
+  <testcase name="completionPublishesResultsWithoutApple" classname="com.acp.snakemath.feature.game.GameViewModelTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

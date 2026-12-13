@@ -1,0 +1,20 @@
+{
+  "run": "Samsung36226ad41f10",
+  "samples": 392,
+  "draws": 392,
+  "comparisons": 224,
+  "targets": 16,
+  "pngs": 616,
+  "differences": [],
+  "invalid": [],
+  "outcomes": {},
+  "manifestSHA256": "66fc25c39b8ee5fdb44cc07ca1f970d4e8eb0007d7eda9bcaeaced293818ffa4",
+  "reference": [
+    112,
+    112
+  ],
+  "candidate": [
+    56,
+    112
+  ]
+}

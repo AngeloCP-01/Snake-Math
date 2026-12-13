@@ -1,0 +1,477 @@
+{
+  "pairedExecutionOrder": [
+    [
+      "t014-vivo-static-ref-01",
+      "t014-vivo-static-retained-01"
+    ],
+    [
+      "t014-vivo-static-ref-02",
+      "t014-vivo-static-retained-02"
+    ],
+    [
+      "t014-vivo-static-retained-03",
+      "t014-vivo-static-ref-03"
+    ]
+  ],
+  "referenceRecordingP95VariationMs": 0.0445379999999993,
+  "runs": {
+    "t014-vivo-static-ref-01": {
+      "mode": "reference",
+      "exposureSeconds": 188.52210471,
+      "uncoveredSeconds": 16.497895290000002,
+      "recording": {
+        "count": 11369,
+        "p50Ms": 4.221538,
+        "p95Ms": 10.528423,
+        "p99Ms": 12.378384,
+        "maxMs": 66.022654
+      },
+      "displayGaps": {
+        "count": 11242,
+        "p50Ms": 16.630808,
+        "p95Ms": 16.980963,
+        "p99Ms": 17.211076,
+        "maxMs": 66.714653,
+        "over100": 0,
+        "over500": 0,
+        "over100PerMinute": 0.0,
+        "over500PerMinute": 0.0
+      },
+      "deadlineSamples": 11270,
+      "deadlineOverruns": {
+        "count": 11269,
+        "p50Ms": 23.243045,
+        "p95Ms": 26.435525,
+        "p99Ms": 29.91459,
+        "maxMs": 112.027491
+      },
+      "missingIdentityDraws": 1,
+      "frameDispositions": {
+        "presented": 11273,
+        "missing_app_token": 78,
+        "missing_frame_token": 24
+      },
+      "device": "t014-vivo-static-ref-01-device.log",
+      "metrics": "t014-vivo-static-ref-01/metrics.json",
+      "staticRecordsInHealthyCaptureChunks": 11379,
+      "parseClean": {
+        "exposureSeconds": 174.768756682,
+        "staticRecords": 10546,
+        "recording": {
+          "count": 10536,
+          "p50Ms": 4.227461,
+          "p95Ms": 10.571269,
+          "p99Ms": 12.394193,
+          "maxMs": 66.022654
+        },
+        "displayGaps": {
+          "count": 10418,
+          "p50Ms": 16.630768,
+          "p95Ms": 16.989847,
+          "p99Ms": 17.218962,
+          "maxMs": 66.714653,
+          "over100": 0,
+          "over500": 0,
+          "over100PerMinute": 0.0,
+          "over500PerMinute": 0.0
+        },
+        "deadlineSamples": 10444,
+        "deadlineOverruns": {
+          "count": 10443,
+          "p50Ms": 23.330896,
+          "p95Ms": 26.457569,
+          "p99Ms": 30.030603,
+          "maxMs": 112.027491
+        },
+        "metrics": "t014-vivo-static-ref-01/metrics-parse-clean.json"
+      }
+    },
+    "t014-vivo-static-retained-01": {
+      "mode": "retained_board",
+      "exposureSeconds": 188.421411372,
+      "uncoveredSeconds": 16.593588627999992,
+      "recording": {
+        "count": 11304,
+        "p50Ms": 4.186654,
+        "p95Ms": 10.394885,
+        "p99Ms": 12.293192,
+        "maxMs": 66.727847
+      },
+      "displayGaps": {
+        "count": 11181,
+        "p50Ms": 16.631078,
+        "p95Ms": 16.990847,
+        "p99Ms": 33.034539,
+        "maxMs": 66.805193,
+        "over100": 0,
+        "over500": 0,
+        "over100PerMinute": 0.0,
+        "over500PerMinute": 0.0
+      },
+      "deadlineSamples": 11209,
+      "deadlineOverruns": {
+        "count": 11203,
+        "p50Ms": 23.288717,
+        "p95Ms": 26.820953,
+        "p99Ms": 36.835943,
+        "maxMs": 112.975455
+      },
+      "missingIdentityDraws": 1,
+      "frameDispositions": {
+        "presented": 11212,
+        "missing_app_token": 80,
+        "dropped": 1,
+        "missing_frame_token": 15
+      },
+      "device": "t014-vivo-static-retained-01-device.log",
+      "metrics": "t014-vivo-static-retained-01/metrics.json",
+      "staticRecordsInHealthyCaptureChunks": 0,
+      "parseClean": {
+        "exposureSeconds": 143.585496557,
+        "staticRecords": 0,
+        "recording": {
+          "count": 8645,
+          "p50Ms": 4.174038,
+          "p95Ms": 10.382808,
+          "p99Ms": 12.302692,
+          "maxMs": 66.727847
+        },
+        "displayGaps": {
+          "count": 8554,
+          "p50Ms": 16.631,
+          "p95Ms": 16.989577,
+          "p99Ms": 17.250884,
+          "maxMs": 66.805193,
+          "over100": 0,
+          "over500": 0,
+          "over100PerMinute": 0.0,
+          "over500PerMinute": 0.0
+        },
+        "deadlineSamples": 8575,
+        "deadlineOverruns": {
+          "count": 8575,
+          "p50Ms": 23.569743,
+          "p95Ms": 26.541493,
+          "p99Ms": 30.087595,
+          "maxMs": 112.975455
+        },
+        "metrics": "t014-vivo-static-retained-01/metrics-parse-clean.json"
+      }
+    },
+    "t014-vivo-static-ref-02": {
+      "mode": "reference",
+      "exposureSeconds": 187.690267093,
+      "uncoveredSeconds": 17.319732907000002,
+      "recording": {
+        "count": 11297,
+        "p50Ms": 4.149538,
+        "p95Ms": 10.529154,
+        "p99Ms": 12.435308,
+        "maxMs": 77.138884
+      },
+      "displayGaps": {
+        "count": 11165,
+        "p50Ms": 16.630539,
+        "p95Ms": 16.999001,
+        "p99Ms": 17.235962,
+        "maxMs": 116.406924,
+        "over100": 1,
+        "over500": 0,
+        "over100PerMinute": 0.3196756066752794,
+        "over500PerMinute": 0.0
+      },
+      "deadlineSamples": 11193,
+      "deadlineOverruns": {
+        "count": 11192,
+        "p50Ms": 23.496273,
+        "p95Ms": 26.716701,
+        "p99Ms": 34.624755,
+        "maxMs": 151.789946
+      },
+      "missingIdentityDraws": 1,
+      "frameDispositions": {
+        "presented": 11196,
+        "missing_app_token": 79,
+        "missing_frame_token": 24,
+        "dropped": 1
+      },
+      "device": "t014-vivo-static-ref-02-device.log",
+      "metrics": "t014-vivo-static-ref-02/metrics.json",
+      "staticRecordsInHealthyCaptureChunks": 11303,
+      "parseClean": {
+        "exposureSeconds": 167.467200146,
+        "staticRecords": 10157,
+        "recording": {
+          "count": 10151,
+          "p50Ms": 4.121769,
+          "p95Ms": 10.102308,
+          "p99Ms": 11.786884,
+          "maxMs": 15.184654
+        },
+        "displayGaps": {
+          "count": 10034,
+          "p50Ms": 16.630115,
+          "p95Ms": 16.989346,
+          "p99Ms": 17.173114,
+          "maxMs": 33.667924,
+          "over100": 0,
+          "over500": 0,
+          "over100PerMinute": 0.0,
+          "over500PerMinute": 0.0
+        },
+        "deadlineSamples": 10059,
+        "deadlineOverruns": {
+          "count": 10058,
+          "p50Ms": 23.555068,
+          "p95Ms": 26.538093,
+          "p99Ms": 28.17478,
+          "maxMs": 41.71655
+        },
+        "metrics": "t014-vivo-static-ref-02/metrics-parse-clean.json"
+      }
+    },
+    "t014-vivo-static-retained-02": {
+      "mode": "retained_board",
+      "exposureSeconds": 187.088820173,
+      "uncoveredSeconds": 17.965179827000014,
+      "recording": {
+        "count": 11028,
+        "p50Ms": 4.31477,
+        "p95Ms": 10.633,
+        "p99Ms": 12.624962,
+        "maxMs": 67.384692
+      },
+      "displayGaps": {
+        "count": 10896,
+        "p50Ms": 16.632846,
+        "p95Ms": 17.040576,
+        "p99Ms": 33.274847,
+        "maxMs": 382.52927,
+        "over100": 7,
+        "over500": 0,
+        "over100PerMinute": 2.2449230243241063,
+        "over500PerMinute": 0.0
+      },
+      "deadlineSamples": 10924,
+      "deadlineOverruns": {
+        "count": 10921,
+        "p50Ms": 23.296669,
+        "p95Ms": 28.286178,
+        "p99Ms": 48.759233,
+        "maxMs": 844.781538
+      },
+      "missingIdentityDraws": 5,
+      "frameDispositions": {
+        "presented": 10926,
+        "missing_app_token": 84,
+        "missing_frame_token": 19
+      },
+      "device": "t014-vivo-static-retained-02-device.log",
+      "metrics": "t014-vivo-static-retained-02/metrics.json",
+      "staticRecordsInHealthyCaptureChunks": 0,
+      "parseClean": {
+        "exposureSeconds": 129.947770212,
+        "staticRecords": 0,
+        "recording": {
+          "count": 7795,
+          "p50Ms": 4.426346,
+          "p95Ms": 10.684269,
+          "p99Ms": 12.479808,
+          "maxMs": 67.384692
+        },
+        "displayGaps": {
+          "count": 7704,
+          "p50Ms": 16.631616,
+          "p95Ms": 17.004308,
+          "p99Ms": 33.173346,
+          "maxMs": 66.287038,
+          "over100": 0,
+          "over500": 0,
+          "over100PerMinute": 0.0,
+          "over500PerMinute": 0.0
+        },
+        "deadlineSamples": 7723,
+        "deadlineOverruns": {
+          "count": 7723,
+          "p50Ms": 23.274757,
+          "p95Ms": 26.805301,
+          "p99Ms": 31.515131,
+          "maxMs": 145.187017
+        },
+        "metrics": "t014-vivo-static-retained-02/metrics-parse-clean.json"
+      }
+    },
+    "t014-vivo-static-ref-03": {
+      "mode": "reference",
+      "exposureSeconds": 188.50368359,
+      "uncoveredSeconds": 16.511316409999978,
+      "recording": {
+        "count": 11375,
+        "p50Ms": 4.194653,
+        "p95Ms": 10.484616,
+        "p99Ms": 12.2395,
+        "maxMs": 65.873308
+      },
+      "displayGaps": {
+        "count": 11241,
+        "p50Ms": 16.631192,
+        "p95Ms": 16.984692,
+        "p99Ms": 17.212231,
+        "maxMs": 66.49746,
+        "over100": 0,
+        "over500": 0,
+        "over100PerMinute": 0.0,
+        "over500PerMinute": 0.0
+      },
+      "deadlineSamples": 11269,
+      "deadlineOverruns": {
+        "count": 11269,
+        "p50Ms": 23.795569,
+        "p95Ms": 26.529022,
+        "p99Ms": 29.692995,
+        "maxMs": 127.183467
+      },
+      "missingIdentityDraws": 4,
+      "frameDispositions": {
+        "presented": 11272,
+        "missing_app_token": 81,
+        "missing_frame_token": 26,
+        "dropped": 1
+      },
+      "device": "t014-vivo-static-ref-03-device.log",
+      "metrics": "t014-vivo-static-ref-03/metrics.json",
+      "staticRecordsInHealthyCaptureChunks": 11384,
+      "parseClean": {
+        "exposureSeconds": 184.595815016,
+        "staticRecords": 11144,
+        "recording": {
+          "count": 11136,
+          "p50Ms": 4.199308,
+          "p95Ms": 10.49627,
+          "p99Ms": 12.276923,
+          "maxMs": 65.873308
+        },
+        "displayGaps": {
+          "count": 11006,
+          "p50Ms": 16.631154,
+          "p95Ms": 16.985307,
+          "p99Ms": 17.217538,
+          "maxMs": 66.49746,
+          "over100": 0,
+          "over500": 0,
+          "over100PerMinute": 0.0,
+          "over500PerMinute": 0.0
+        },
+        "deadlineSamples": 11033,
+        "deadlineOverruns": {
+          "count": 11033,
+          "p50Ms": 23.78436,
+          "p95Ms": 26.530184,
+          "p99Ms": 29.704413,
+          "maxMs": 127.183467
+        },
+        "metrics": "t014-vivo-static-ref-03/metrics-parse-clean.json"
+      }
+    },
+    "t014-vivo-static-retained-03": {
+      "mode": "retained_board",
+      "exposureSeconds": 187.740413328,
+      "uncoveredSeconds": 17.263586672000002,
+      "recording": {
+        "count": 11304,
+        "p50Ms": 4.184576,
+        "p95Ms": 10.412885,
+        "p99Ms": 12.385808,
+        "maxMs": 66.591192
+      },
+      "displayGaps": {
+        "count": 11183,
+        "p50Ms": 16.630845,
+        "p95Ms": 16.988885,
+        "p99Ms": 17.230153,
+        "maxMs": 66.708538,
+        "over100": 0,
+        "over500": 0,
+        "over100PerMinute": 0.0,
+        "over500PerMinute": 0.0
+      },
+      "deadlineSamples": 11211,
+      "deadlineOverruns": {
+        "count": 11211,
+        "p50Ms": 23.195234,
+        "p95Ms": 26.606808,
+        "p99Ms": 29.92867,
+        "maxMs": 130.25683
+      },
+      "missingIdentityDraws": 5,
+      "frameDispositions": {
+        "presented": 11214,
+        "missing_app_token": 74,
+        "missing_frame_token": 18
+      },
+      "device": "t014-vivo-static-retained-03-device.log",
+      "metrics": "t014-vivo-static-retained-03/metrics.json",
+      "staticRecordsInHealthyCaptureChunks": 0,
+      "parseClean": {
+        "exposureSeconds": 157.806084464,
+        "staticRecords": 0,
+        "recording": {
+          "count": 9547,
+          "p50Ms": 4.136769,
+          "p95Ms": 10.156654,
+          "p99Ms": 11.7515,
+          "maxMs": 13.746654
+        },
+        "displayGaps": {
+          "count": 9444,
+          "p50Ms": 16.630577,
+          "p95Ms": 16.978385,
+          "p99Ms": 17.175576,
+          "maxMs": 33.772231,
+          "over100": 0,
+          "over500": 0,
+          "over100PerMinute": 0.0,
+          "over500PerMinute": 0.0
+        },
+        "deadlineSamples": 9467,
+        "deadlineOverruns": {
+          "count": 9467,
+          "p50Ms": 23.55777,
+          "p95Ms": 26.512501,
+          "p99Ms": 28.075914,
+          "maxMs": 36.201361
+        },
+        "metrics": "t014-vivo-static-retained-03/metrics-parse-clean.json"
+      }
+    }
+  },
+  "pairs": [
+    {
+      "reference": "t014-vivo-static-ref-01",
+      "retained": "t014-vivo-static-retained-01",
+      "recordingP95ImprovementMs": 0.1335379999999997,
+      "displayGapP99IncreaseMs": 15.823463000000004
+    },
+    {
+      "reference": "t014-vivo-static-ref-02",
+      "retained": "t014-vivo-static-retained-02",
+      "recordingP95ImprovementMs": -0.103845999999999,
+      "displayGapP99IncreaseMs": 16.038885
+    },
+    {
+      "reference": "t014-vivo-static-ref-03",
+      "retained": "t014-vivo-static-retained-03",
+      "recordingP95ImprovementMs": 0.07173100000000154,
+      "displayGapP99IncreaseMs": 0.017922000000002214
+    }
+  ],
+  "budget": {
+    "setupStartedUtc": "2026-12-08T02:35:36.9450922+00:00",
+    "staticStartedUtc": "2026-12-08T02:59:33.6226067+00:00",
+    "staticDeadlineUtc": "2026-12-08T03:24:33.6226067+00:00",
+    "baselineMinutes": 23.945,
+    "staticMinutes": 23.22,
+    "totalActiveWallMinutes": 47.164,
+    "staticCaptureFinishedUtc": "2026-12-08T03:22:46.7982078+00:00"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "serial": "SAMSUNG_SERIAL",
+  "runId": "t017-7e7d36c79c06-5-r2",
+  "mode": "reference",
+  "scenario": "ordinary",
+  "seconds": 100,
+  "chunkSeconds": 7,
+  "startedUtc": "2026-12-13T13:31:42.550839+00:00",
+  "status": "captured",
+  "chunks": [
+    {
+      "directory": "chunk-01",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-5-r2-01.pftrace",
+      "recorderPid": 14963,
+      "durationSeconds": 7,
+      "requestedSeconds": 1.015,
+      "acknowledgedSeconds": 1.203,
+      "closedSeconds": 8.187,
+      "bytes": 7130451,
+      "sha256": "345a0d6522b29108df125e853640d6d50cd735d3671547c8e2d6dda59e0be0b9"
+    },
+    {
+      "directory": "chunk-02",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-5-r2-02.pftrace",
+      "recorderPid": 15104,
+      "durationSeconds": 7,
+      "requestedSeconds": 8.375,
+      "acknowledgedSeconds": 8.594,
+      "closedSeconds": 15.687,
+      "bytes": 18455320,
+      "sha256": "456224131d760e6c491252e173232d4028b74dac4f158e3f090e69b56f743078"
+    },
+    {
+      "directory": "chunk-03",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-5-r2-03.pftrace",
+      "recorderPid": 15130,
+      "durationSeconds": 7,
+      "requestedSeconds": 15.75,
+      "acknowledgedSeconds": 15.89,
+      "closedSeconds": 23.14,
+      "bytes": 20115356,
+      "sha256": "eae252543024d8fc5dead95f85b55c5a9c6bcb205557edde1af90ccab14353a9"
+    },
+    {
+      "directory": "chunk-04",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-5-r2-04.pftrace",
+      "recorderPid": 15154,
+      "durationSeconds": 7,
+      "requestedSeconds": 23.219,
+      "acknowledgedSeconds": 23.406,
+      "closedSeconds": 30.547,
+      "bytes": 20077531,
+      "sha256": "e9091dc83b0d23d9c5b5c9c2b7eba53221eb0698c2628cb5bb18d38931dd7b1a"
+    },
+    {
+      "directory": "chunk-05",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-5-r2-05.pftrace",
+      "recorderPid": 15185,
+      "durationSeconds": 7,
+      "requestedSeconds": 30.609,
+      "acknowledgedSeconds": 30.765,
+      "closedSeconds": 37.953,
+      "bytes": 23412307,
+      "sha256": "e5bd0b84c2a379684642aaefe17a5bb725037b28f39d41cc4b58f71818b6937a"
+    },
+    {
+      "directory": "chunk-06",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-5-r2-06.pftrace",
+      "recorderPid": 15219,
+      "durationSeconds": 7,
+      "requestedSeconds": 38.156,
+      "acknowledgedSeconds": 38.359,
+      "closedSeconds": 45.5,
+      "bytes": 26001133,
+      "sha256": "8d3e46677981b2264947c199870d302e939ec99c8b4fca34a4180c85483edd16"
+    },
+    {
+      "directory": "chunk-07",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-5-r2-07.pftrace",
+      "recorderPid": 15259,
+      "durationSeconds": 7,
+      "requestedSeconds": 45.562,
+      "acknowledgedSeconds": 45.734,
+      "closedSeconds": 52.953,
+      "bytes": 25637326,
+      "sha256": "a45d9aa7e5682f4448a1003791a5e8bb8c72289b8a0cf1ecd1a704d2ea77a99f"
+    },
+    {
+      "directory": "chunk-08",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-5-r2-08.pftrace",
+      "recorderPid": 15318,
+      "durationSeconds": 7,
+      "requestedSeconds": 53.047,
+      "acknowledgedSeconds": 53.297,
+      "closedSeconds": 60.39,
+      "bytes": 24696738,
+      "sha256": "487c109c778b4cb48eef21e838af4d8e067ce34d34a2cd45610eee9d3805469b"
+    },
+    {
+      "directory": "chunk-09",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-5-r2-09.pftrace",
+      "recorderPid": 15373,
+      "durationSeconds": 7,
+      "requestedSeconds": 60.453,
+      "acknowledgedSeconds": 60.625,
+      "closedSeconds": 67.828,
+      "bytes": 22917722,
+      "sha256": "6a80f2d7971bad189ae9069147b05b5a56b7a1f49e25ca69862770a999e2fa41"
+    },
+    {
+      "directory": "chunk-10",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-5-r2-10.pftrace",
+      "recorderPid": 15406,
+      "durationSeconds": 7,
+      "requestedSeconds": 67.89,
+      "acknowledgedSeconds": 68.094,
+      "closedSeconds": 75.234,
+      "bytes": 12688794,
+      "sha256": "da4da809091bf593130b4598e3ce372e8a21ba3295f43484a72e8b43a87e5f87"
+    },
+    {
+      "directory": "chunk-11",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-5-r2-11.pftrace",
+      "recorderPid": 15454,
+      "durationSeconds": 7,
+      "requestedSeconds": 75.297,
+      "acknowledgedSeconds": 75.515,
+      "closedSeconds": 82.672,
+      "bytes": 12787712,
+      "sha256": "439892ab0f850cd8bc5455096066b67b42c735c24e369879db00391bc6709002"
+    },
+    {
+      "directory": "chunk-12",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-5-r2-12.pftrace",
+      "recorderPid": 15501,
+      "durationSeconds": 7,
+      "requestedSeconds": 82.75,
+      "acknowledgedSeconds": 82.969,
+      "closedSeconds": 90.125,
+      "bytes": 10258909,
+      "sha256": "6626513c060b8b60b8dfc3d4d70b3975e5ee6d29e23b112acb5a9c3d82730148"
+    },
+    {
+      "directory": "chunk-13",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-5-r2-13.pftrace",
+      "recorderPid": 15573,
+      "durationSeconds": 7,
+      "requestedSeconds": 90.172,
+      "acknowledgedSeconds": 90.375,
+      "closedSeconds": 97.531,
+      "bytes": 12952835,
+      "sha256": "44917ffd07eb375a4f1f67052c7307555ccecea05b9957483aa4d60d971df642"
+    },
+    {
+      "directory": "chunk-14",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-5-r2-14.pftrace",
+      "recorderPid": 15692,
+      "durationSeconds": 7,
+      "requestedSeconds": 97.594,
+      "acknowledgedSeconds": 97.781,
+      "closedSeconds": 104.937,
+      "bytes": 10716336,
+      "sha256": "0af9c454e97f6b2285469fdd196c298efe09445f144edab8d48fa01e28dcf146"
+    }
+  ],
+  "manifestSha256": "7aeb886c11c07877c318a8f143222df552b9a79171ff1b9605007b5192c49d00",
+  "installed": {
+    "app": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9",
+    "companion": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+  },
+  "gateSeconds": 2.594,
+  "elapsedSeconds": 112.656
+}

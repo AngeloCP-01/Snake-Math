@@ -114,7 +114,8 @@ private fun ClassicBoard(state: GameUiState, fraction: () -> Float, enabled: Boo
         GameBoard(pose, apples, fraction,
             Modifier.size(cell * classic.config.board.columns + margin, cell * classic.config.board.rows + margin)
                 .testTag("classic_board")
-                .boardSwipeInput(state.sessionId, enabled, dims.gameSwipeThreshold, onTurn))
+                .boardSwipeInput(state.sessionId, enabled, dims.gameSwipeThreshold, onTurn),
+            classicRunning = state.foregroundEligible && state.phase == GamePhase.RUNNING)
     }
 }
 

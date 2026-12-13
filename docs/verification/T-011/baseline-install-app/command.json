@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "-s",
+    "emulator-5554",
+    "install",
+    "-r",
+    "-t",
+    "C:\\Users\\ThinkPad\\StudioProjects\\Snake-Math\\app\\build\\outputs\\apk\\debug\\app-debug.apk"
+  ],
+  "utc": "2026-11-30T13:29:24.491620+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 1.3130000000819564,
+  "stdout_path": "docs\\verification\\T-011\\baseline-install-app\\stdout",
+  "stderr_path": "docs\\verification\\T-011\\baseline-install-app\\stderr"
+}

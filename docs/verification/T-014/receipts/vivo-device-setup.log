@@ -1,0 +1,43 @@
+﻿Started Vivo setup UTC 2026-12-08T02:35:36.9450922+00:00; 95-minute setup/reference/upload ceiling and 25-minute static reservation
+Vivo model V2430; API 35; serial VIVO_Y04_SERIAL
+  mWakefulness=Awake
+
+      showing=false
+        mIsShowing=false
+
+
+
+    mActiveModeId=2
+    mActiveSfDisplayMode=DisplayMode{id=1, width=720, height=1600, xDpi=261.257, yDpi=260.512, peakRefreshRate=60.0, 
+vsyncRate=60.0, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=16666667, supportedHdrTypes=[], group=0}
+    mDesiredDisplayModeSpecs={baseModeId=0 allowGroupSwitching=false primary=physical: (0.0 0.0) render:  (0.0 0.0) 
+appRequest=physical: (0.0 0.0) render:  (0.0 0.0) idleScreenRefreshRateConfig=null}
+
+
+
+Thermal Status: 0
+, mStatus=0}
+, mStatus=0}
+, mStatus=1}
+, mStatus=0}
+, mStatus=0}
+, mStatus=0}
+, mStatus=1}
+
+
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-59  45G  35G  9.4G  79% /data/user/0
+
+Tracing sessions: 0 (started: 0)
+android.surfaceflinger.frametimeline     /system/bin/surfaceflinger (4) 
+TRACING SESSIONS:
+
+
+Prior install timestamp firstInstallTime=2026-11-30 18:25:09
+Performing Streamed Install
+Success
+6fb6ec3160277e8e5648491e12f2a914406a76241f8fb509f9732a75dff36f89  /data/app/~~pe7xIOEcSKsEecj50hNdXA==/com.acp.snakemath-hDnnnsBJ0zg5Z8hYeYzGkQ==/base.apk
+Performing Streamed Install
+Success
+3408f4fb3b34e99493e33cebc947aa3e9e3fa2fd60ecfec41d8dd8c6e525ec0b  /data/app/~~pt8KtZmvxELd--aRQ7kLXA==/com.acp.snakemath.test-TCs44vAKb4xWYEVHcGPCaw==/base.apk
+Post-install timestamp firstInstallTime=2026-11-30 18:25:09

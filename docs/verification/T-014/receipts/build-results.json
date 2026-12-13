@@ -1,0 +1,13 @@
+﻿{
+    "command":  ".\\gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintDebug :app:assembleRelease --console=plain",
+    "outcome":  "BUILD SUCCESSFUL",
+    "log":  "build.log",
+    "jvm":  {
+                "tests":  102,
+                "failures":  0,
+                "errors":  0,
+                "skipped":  0
+            },
+    "lint":  "0 errors, 30 warnings",
+    "apkIdentities":  "apk-identities.json"
+}

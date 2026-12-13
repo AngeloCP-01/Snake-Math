@@ -1,0 +1,15 @@
+﻿"process","thread","slice","ts","dur","overlap_ns"
+"com.acp.snakemath","m.acp.snakemath","Choreographer#doFrame 52203775",453733906637925,1719719537,1694050922
+"com.acp.snakemath","m.acp.snakemath","traversal",453733907407887,1718838422,1693939769
+"com.acp.snakemath","m.acp.snakemath","draw-VRI[MainActivity]",453733907493425,1718624961,1693811846
+"com.acp.snakemath","m.acp.snakemath","postAndWait",453733913706194,1712383807,1693783461
+"com.acp.snakemath","RenderThread","DrawFrames 52203767",453733905319771,1720230653,1693243884
+"com.acp.snakemath","RenderThread","Drawing  0.00  0.00 720.00 1600.00",453733908341656,1717204460,1693239576
+"com.acp.snakemath","RenderThread","eglSwapBuffersWithDamageKHR",453733916839233,1708445576,1692978269
+"com.acp.snakemath","RenderThread","DrawFrames 52203775",453735625597309,25787769,25787769
+"com.acp.snakemath","m.acp.snakemath","Choreographer#doFrame 52203783",453735627659155,24242269,24242269
+"com.acp.snakemath","m.acp.snakemath","Choreographer#doFrame - resynced to 52203908 in 22.1ms",453735630735347,21112962,21112962
+"com.acp.snakemath","RenderThread","flush commands",453735629160078,20439154,20439154
+"com.acp.snakemath","RenderThread","DrawFrames 52203783",453735651424962,24764539,10163269
+"com.acp.snakemath","m.acp.snakemath","Record View#draw()",453735632412232,9654500,9654500
+"com.acp.snakemath","RenderThread","dequeueBuffer",453735651627270,4677923,4677923

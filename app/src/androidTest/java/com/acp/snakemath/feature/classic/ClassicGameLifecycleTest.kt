@@ -21,14 +21,74 @@ class ClassicGameLifecycleTest {
     private lateinit var vm: GameViewModel
     private var now = 0L
     private var exits = 0
-    private fun host(config: ClassicConfig = ClassicConfig.phone()) {
+    private fun host(config: ClassicConfig = ClassicConfig.phone(), choose: (Int) -> Int = { 0 }) {
         rule.mainClock.autoAdvance = false
         rule.runOnUiThread {
-            vm = GameViewModel(config, { now }, { 0 })
+            vm = GameViewModel(config, { now }, choose)
             rule.activity.viewModelStore.put("clock-game",vm)
             install(rule.activity)
         }
         rule.mainClock.advanceTimeByFrame(); rule.waitForIdle()
+    }
+    @Test fun grownDefaultPauseRestartAndResultsRetryRestoreThreeCellsOnBothProfiles() {
+        for (config in listOf(ClassicConfig.phone(), ClassicConfig.tablet())) {
+            val choices = if (config.board.columns == 12) listOf(101, 92, 91, 0) else listOf(169, 152, 151, 0)
+            var selection = 0
+            now = 0L
+            host(config) { choices.getOrElse(selection++) { 0 } }
+            val initial = vm.uiState.value
+            assertEquals(3, initial.classic.snake.size)
+            rule.runOnUiThread {
+                vm.turn(Direction.RIGHT, initial.sessionId)
+                vm.turn(Direction.UP, initial.sessionId)
+                now = 240
+            }
+            rule.waitUntil(10_000) { vm.uiState.value.classic.score == 10 }
+            rule.runOnUiThread { vm.pause(vm.uiState.value.sessionId) }
+            rule.mainClock.advanceTimeBy(32); rule.waitForIdle()
+            val grown = vm.uiState.value
+            assertEquals(4, grown.classic.snake.size)
+            rule.onNodeWithText("RESTART").performClick()
+            rule.mainClock.advanceTimeBy(32); rule.waitForIdle()
+            assertFreshThreeCellRestart(initial, grown)
+            // Grow through a three-apple square, then hit the retained body.
+            // Start another seeded round for a deterministic results Retry.
+            selection = 0
+            rule.runOnUiThread { vm.restart(vm.uiState.value.sessionId) }
+            rule.mainClock.advanceTimeBy(32)
+            val fresh = vm.uiState.value
+            rule.runOnUiThread {
+                vm.turn(Direction.RIGHT, fresh.sessionId)
+                vm.turn(Direction.UP, fresh.sessionId)
+                now += 240
+            }
+            rule.waitUntil(10_000) { vm.uiState.value.classic.score == 10 }
+            rule.runOnUiThread { vm.turn(Direction.LEFT, fresh.sessionId); now += 240 }
+            rule.waitUntil(10_000) { vm.uiState.value.classic.score == 20 }
+            rule.runOnUiThread { vm.turn(Direction.DOWN, fresh.sessionId); now += 240 }
+            rule.waitUntil(10_000) { vm.uiState.value.classic.score == 30 }
+            rule.runOnUiThread { now += 240 }
+            rule.waitUntil(10_000) { vm.uiState.value.phase == GamePhase.GAME_OVER }
+            rule.mainClock.advanceTimeBy(32); rule.waitForIdle()
+            val terminal = vm.uiState.value
+            rule.onNodeWithText("TRY AGAIN").performClick()
+            rule.mainClock.advanceTimeBy(32); rule.waitForIdle()
+            assertFreshThreeCellRestart(initial, terminal)
+        }
+    }
+    private fun assertFreshThreeCellRestart(initial: GameUiState, previous: GameUiState) {
+        val state = vm.uiState.value
+        assertEquals(initial.classic.snake, state.classic.snake)
+        assertEquals(3, state.classic.snake.size)
+        assertEquals(0, state.classic.score)
+        assertEquals(GamePhase.READY, state.phase)
+        assertTrue(state.classic.pendingTurns.isEmpty())
+        assertTrue(state.firstInterval)
+        assertNull(state.interval.startedAtMillis)
+        assertNotEquals(previous.sessionId, state.sessionId)
+        assertNotSame(previous.history, state.history)
+        assertEquals(state.sessionId, state.history.sessionId)
+        rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
     }
     private fun install(activity: MainActivity) {
         activity.setContent { SnakeMathTheme { ClassicGameRoute(vm,{ exits++ },{ true }) } }

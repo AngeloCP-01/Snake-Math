@@ -1,0 +1,14 @@
+{
+  "serial": "VIVO_Y04_SERIAL",
+  "runId": "t015-y04-4956cb-3",
+  "mode": "reference",
+  "scenario": "replay",
+  "seconds": 215,
+  "chunkSeconds": 7,
+  "startedUtc": "2026-12-12T06:01:34.747452+00:00",
+  "status": "failed",
+  "chunks": [],
+  "replayRoute": "two_axis_wrap",
+  "error": "Command '['adb', '-s', 'VIVO_Y04_SERIAL', 'get-state']' returned non-zero exit status 1.",
+  "elapsedSeconds": 0.032
+}

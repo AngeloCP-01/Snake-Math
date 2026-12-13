@@ -1,0 +1,120 @@
+{
+  "serial": "SAMSUNG_SERIAL",
+  "runId": "t017-7e7d36c79c06-4",
+  "mode": "reference",
+  "scenario": "replay",
+  "seconds": 215,
+  "chunkSeconds": 7,
+  "startedUtc": "2026-12-13T13:08:29.645736+00:00",
+  "status": "failed",
+  "chunks": [
+    {
+      "directory": "chunk-01",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-4-01.pftrace",
+      "recorderPid": 399,
+      "durationSeconds": 7,
+      "requestedSeconds": 4.218,
+      "acknowledgedSeconds": 4.375,
+      "closedSeconds": 11.562,
+      "bytes": 23468698,
+      "sha256": "575fc9e4578761ea3c6c65af6198494b53022e21d277a50a3ca067065e0fa944"
+    },
+    {
+      "directory": "chunk-02",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-4-02.pftrace",
+      "recorderPid": 431,
+      "durationSeconds": 7,
+      "requestedSeconds": 11.64,
+      "acknowledgedSeconds": 11.812,
+      "closedSeconds": 19.0,
+      "bytes": 26322684,
+      "sha256": "0822d8ebc1f209d68df8841433b5f4373a6b9d6275affa7eef935a0330968d0c"
+    },
+    {
+      "directory": "chunk-03",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-4-03.pftrace",
+      "recorderPid": 469,
+      "durationSeconds": 7,
+      "requestedSeconds": 19.062,
+      "acknowledgedSeconds": 19.234,
+      "closedSeconds": 26.421,
+      "bytes": 24180879,
+      "sha256": "8173d7ef83f461b2beee32db09fd8ea6f88dd80a8a16ebc58345177d6a91fcbe"
+    },
+    {
+      "directory": "chunk-04",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-4-04.pftrace",
+      "recorderPid": 485,
+      "durationSeconds": 7,
+      "requestedSeconds": 26.484,
+      "acknowledgedSeconds": 26.687,
+      "closedSeconds": 33.921,
+      "bytes": 21614912,
+      "sha256": "528bdb9010517cae22829f8259e651646e37dc603d2252188ba1ed7589dc8913"
+    },
+    {
+      "directory": "chunk-05",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-4-05.pftrace",
+      "recorderPid": 504,
+      "durationSeconds": 7,
+      "requestedSeconds": 33.984,
+      "acknowledgedSeconds": 34.156,
+      "closedSeconds": 41.343,
+      "bytes": 22620345,
+      "sha256": "556244d046425cab7b1940391b163d035a0ce9d21dc4344b46d8e99027f28544"
+    },
+    {
+      "directory": "chunk-06",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-4-06.pftrace",
+      "recorderPid": 535,
+      "durationSeconds": 7,
+      "requestedSeconds": 41.406,
+      "acknowledgedSeconds": 41.609,
+      "closedSeconds": 48.859,
+      "bytes": 22814820,
+      "sha256": "01ec4c7270b7acd854dbbe17eaf0486ed91c868b87296841fbbf64a21c2449d1"
+    },
+    {
+      "directory": "chunk-07",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-4-07.pftrace",
+      "recorderPid": 552,
+      "durationSeconds": 7,
+      "requestedSeconds": 48.937,
+      "acknowledgedSeconds": 49.171,
+      "closedSeconds": 56.281,
+      "bytes": 22189650,
+      "sha256": "6aa9233fc488fc7f25a15005b372ec21a3022c8d92b41be78434d1b9a4f1c59a"
+    },
+    {
+      "directory": "chunk-08",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-4-08.pftrace",
+      "recorderPid": 582,
+      "durationSeconds": 7,
+      "requestedSeconds": 56.343,
+      "acknowledgedSeconds": 56.562,
+      "closedSeconds": 63.75,
+      "bytes": 21924175,
+      "sha256": "c142a1810c7dfb175570d72bce34944d462b8e6ba2d1605c217d212fd421dd94"
+    },
+    {
+      "directory": "chunk-09",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-t017-7e7d36c79c06-4-09.pftrace",
+      "recorderPid": 602,
+      "durationSeconds": 7,
+      "requestedSeconds": 63.812,
+      "acknowledgedSeconds": 64.0,
+      "closedSeconds": 71.14,
+      "bytes": 23139858,
+      "sha256": "028f2073e3d68d44492bcef9cb259ad1ba62fda0f7d8db8f329de75302478abf"
+    }
+  ],
+  "replayRoute": "two_axis_wrap",
+  "manifestSha256": "51dd3777054dc5e52a39d1f0fdaf9c8d1e13c500e8b5b35feca8b281fe402deb",
+  "installed": {
+    "app": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9",
+    "companion": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+  },
+  "gateSeconds": 4.437,
+  "error": "Fixture reported failure",
+  "elapsedSeconds": 77.046
+}

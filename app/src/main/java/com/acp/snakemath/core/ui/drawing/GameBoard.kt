@@ -1,14 +1,15 @@
 package com.acp.snakemath.core.ui.drawing
 
+import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.draw.CacheDrawScope
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
@@ -18,11 +19,16 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.core.content.res.ResourcesCompat
 import com.acp.snakemath.R
+import com.acp.snakemath.core.model.BoardSize
+import com.acp.snakemath.core.ui.theme.SnakeMathColors
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
+import com.acp.snakemath.core.ui.theme.GameDrawingTokens
+import androidx.compose.ui.unit.Dp
 
 /** Stateless board. The owner supplies committed history, collectibles and visual phase. */
 @Composable
-fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> Float, modifier: Modifier = Modifier) {
+fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> Float,
+    modifier: Modifier = Modifier, classicRunning: Boolean? = null) {
     val head = rememberPreparedSnakeHead().asAndroidBitmap()
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -30,62 +36,149 @@ fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> 
     val colors = SnakeMathTheme.colors
     val dims = SnakeMathTheme.dimens
     val description = stringResource(R.string.game_board_description)
-    Spacer(modifier.semantics { contentDescription = description }.drawWithCache {
-        val layout = fitBoard(pose.history.board, size.width.toDouble(), size.height.toDouble(),
-            dims.boardFrame.toPx().toDouble(), dims.boardClearance.toPx().toDouble())
-        val snake = SnakeDrawing(head, pose)
-        val appleDrawing = AppleDrawing(font)
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        val board = pose.history.board
-        val fieldRadius = dims.boardFieldRadius.toPx()
-        val frameRadius = dims.boardFrameRadius.toPx()
-        val gridStroke = dims.boardGridStroke.toPx()
-        val frameRect = layout?.frame?.asRectF()
-        val fieldRect = layout?.field?.asRectF()
-        onDrawBehind {
-            if (layout != null && frameRect != null && fieldRect != null) drawIntoCanvas { composeCanvas ->
-                val canvas = composeCanvas.nativeCanvas
-                paint.color = colors.boardHighlight.toArgb()
-                canvas.drawRoundRect(frameRect, frameRadius, frameRadius, paint)
-                paint.color = colors.boardFrame.toArgb()
-                canvas.save(); canvas.clipRect(frameRect.left, frameRect.top + gridStroke * 2, frameRect.right, frameRect.bottom)
-                canvas.drawRoundRect(frameRect, frameRadius, frameRadius, paint); canvas.restore()
-                paint.color = colors.boardField.toArgb()
-                canvas.drawRoundRect(fieldRect, fieldRadius, fieldRadius, paint)
-                val grid = layout.playable
-                val cell = layout.cellPx.toFloat()
-                canvas.save()
-                canvas.clipRect(grid.left.toFloat(), grid.top.toFloat(), grid.right.toFloat(), grid.bottom.toFloat())
-                paint.color = colors.boardGrid.toArgb()
-                paint.strokeWidth = gridStroke
-                for (x in 0..board.columns) {
-                    val px = grid.left.toFloat() + x * cell
-                    canvas.drawLine(px, grid.top.toFloat(), px, grid.bottom.toFloat(), paint)
+    val isClassic = classicRunning != null
+    val session = classicRendererSession(isClassic)
+    val board = pose.history.board
+    val observer = staticBoardRecordObserver()
+    val shadingObserver = shadingDrawObserver()
+    val probe = boardProbe()
+    val style = remember(colors, dims) {
+        StaticBoardStyle(colors, dims.boardFrame, dims.boardClearance, dims.boardFrameRadius,
+            dims.boardFieldRadius, dims.boardGridStroke)
+    }
+    val static = if (session.options.retainBoard) remember(board, style, isClassic, observer) {
+        Modifier.drawWithCache {
+            val layout = style.fit(this, board)
+            val drawing = layout?.let { style.drawing(this, it, board) }
+            onDrawBehind {
+                if (drawing != null) drawIntoCanvas {
+                    recordClassicStaticBoard(isClassic) { drawing.draw(it.nativeCanvas) }
+                    observer?.invoke()
                 }
-                for (y in 0..board.rows) {
-                    val py = grid.top.toFloat() + y * cell
-                    canvas.drawLine(grid.left.toFloat(), py, grid.right.toFloat(), py, paint)
-                }
-                canvas.translate(grid.left.toFloat(), grid.top.toFloat())
-                canvas.scale(cell, cell)
-                // Phase is read only in drawing; immutable resources remain cached.
-                val geometry = buildSnakeGeometry(pose, fraction())
-                snake.prepare(geometry)
-                val translations = wrapTranslations(snake.artBounds(geometry), board)
-                fun copies(draw: () -> Unit) {
-                    for (translation in translations) {
-                        canvas.save(); canvas.translate(translation.x.toFloat(), translation.y.toFloat())
-                        draw(); canvas.restore()
-                    }
-                }
-                copies { snake.shadow(canvas) }
-                copies { snake.body(canvas, geometry) }
-                apples.forEach { appleDrawing.draw(canvas, it) }
-                copies { snake.head(canvas, geometry) }
-                canvas.restore()
             }
         }
-    })
+    } else Modifier
+    val moving = Modifier.drawWithCache {
+        val layout = style.fit(this, board)
+        val snake = SnakeDrawing(head, pose, session.options, probe)
+        val appleDrawing = AppleDrawing(font)
+        val drawing = layout?.takeUnless { session.options.retainBoard }?.let { style.drawing(this, it, board) }
+        onDrawBehind {
+            if (layout != null) drawIntoCanvas { composeCanvas ->
+                ClassicTrace.draw(classicRunning) { tracing ->
+                    probe?.begin()
+                    val canvas = composeCanvas.nativeCanvas
+                    recordClassicRendererIdentity(session, tracing)
+                    if (drawing != null) {
+                        recordClassicStaticBoard(isClassic) { drawing.draw(canvas) }
+                        observer?.invoke()
+                    }
+                    val grid = layout.playable
+                    val cell = layout.cellPx.toFloat()
+                    canvas.save()
+                    canvas.clipRect(grid.left.toFloat(), grid.top.toFloat(), grid.right.toFloat(), grid.bottom.toFloat())
+                    canvas.translate(grid.left.toFloat(), grid.top.toFloat())
+                    canvas.scale(cell, cell)
+                    // Phase is read only in drawing; immutable resources remain cached.
+                    val phase = fraction()
+                    val geometry = ClassicTrace.prepare(tracing) {
+                        val geometry = buildSnakeGeometry(pose, phase)
+                        snake.prepare(geometry)
+                        geometry
+                    }
+                    val translations = wrapTranslations(snake.artBounds(geometry), board)
+                    ClassicTrace.pose(tracing, pose, classicRunning == true, translations.size)
+                    fun copies(draw: (RoutePoint) -> Unit) {
+                        for (translation in translations) {
+                            canvas.save(); canvas.translate(translation.x.toFloat(), translation.y.toFloat())
+                            draw(translation); canvas.restore()
+                        }
+                    }
+                    copies { snake.shadow(canvas) }
+                    var fixed = 0
+                    var moving = 0
+                    val countShading = tracing || shadingObserver != null
+                    copies { translation ->
+                        val groups = snake.body(canvas, geometry, session.options, translation, board, cell.toDouble())
+                        if (countShading) {
+                            if (groups and 1 != 0) fixed += GameDrawingTokens.RIBBONS
+                            if (groups and 2 != 0) moving += GameDrawingTokens.RIBBONS
+                        }
+                    }
+                    if (countShading) {
+                        ClassicTrace.shading(tracing, session.options, translations.size, fixed, moving)
+                        shadingObserver?.invoke(translations.size, fixed, moving)
+                    }
+                    apples.forEach { appleDrawing.draw(canvas, it) }
+                    copies { snake.head(canvas, geometry, session.options) }
+                    canvas.restore()
+                    probe?.finish(session, pose, apples, size.width, size.height, layout, phase, translations)
+                }
+            }
+        }
+    }
+    ClassicBoardSurface(
+        modifier.semantics { contentDescription = description },
+        session, isClassic, reference = moving, static = static, moving = moving,
+    )
+}
+
+private data class StaticBoardStyle(
+    val colors: SnakeMathColors,
+    val frame: Dp,
+    val clearance: Dp,
+    val frameRadius: Dp,
+    val fieldRadius: Dp,
+    val gridStroke: Dp,
+) {
+    fun fit(scope: CacheDrawScope, board: BoardSize) = with(scope) {
+        fitBoard(board, size.width.toDouble(), size.height.toDouble(),
+            frame.toPx().toDouble(), clearance.toPx().toDouble())
+    }
+
+    fun drawing(scope: CacheDrawScope, layout: BoardLayout, board: BoardSize) = with(scope) {
+        StaticBoardDrawing(layout, board, colors, frameRadius.toPx(), fieldRadius.toPx(), gridStroke.toPx())
+    }
+}
+
+private class StaticBoardDrawing(
+    layout: BoardLayout,
+    private val board: BoardSize,
+    private val colors: SnakeMathColors,
+    private val frameRadius: Float,
+    private val fieldRadius: Float,
+    private val gridStroke: Float,
+) {
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val frame = layout.frame.asRectF()
+    private val field = layout.field.asRectF()
+    private val grid = layout.playable.asRectF()
+    private val cell = layout.cellPx.toFloat()
+
+    fun draw(canvas: Canvas) {
+        paint.color = colors.boardHighlight.toArgb()
+        canvas.drawRoundRect(frame, frameRadius, frameRadius, paint)
+        paint.color = colors.boardFrame.toArgb()
+        canvas.save()
+        canvas.clipRect(frame.left, frame.top + gridStroke * 2, frame.right, frame.bottom)
+        canvas.drawRoundRect(frame, frameRadius, frameRadius, paint)
+        canvas.restore()
+        paint.color = colors.boardField.toArgb()
+        canvas.drawRoundRect(field, fieldRadius, fieldRadius, paint)
+        canvas.save()
+        canvas.clipRect(grid)
+        paint.color = colors.boardGrid.toArgb()
+        paint.strokeWidth = gridStroke
+        for (x in 0..board.columns) {
+            val px = grid.left + x * cell
+            canvas.drawLine(px, grid.top, px, grid.bottom, paint)
+        }
+        for (y in 0..board.rows) {
+            val py = grid.top + y * cell
+            canvas.drawLine(grid.left, py, grid.right, py, paint)
+        }
+        canvas.restore()
+    }
 }
 
 private fun BoardRect.asRectF() = RectF(left.toFloat(), top.toFloat(), right.toFloat(), bottom.toFloat())

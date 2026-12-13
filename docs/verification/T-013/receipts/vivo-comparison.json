@@ -1,0 +1,328 @@
+{
+  "interior_straight": {
+    "target": {
+      "replays": 4,
+      "exposureMs": "991.400000",
+      "copies": [
+        1,
+        1
+      ],
+      "draws": 57,
+      "displayed": 57,
+      "droppedDraws": 0,
+      "insideGaps": 53,
+      "insideOver100Ms": 0,
+      "insideOver500Ms": 0,
+      "maxInsideMs": "17.060000",
+      "entry": {
+        "measured": 4,
+        "over100Ms": 0,
+        "over500Ms": 0,
+        "maxMs": "33.470000"
+      },
+      "exit": {
+        "measured": 4,
+        "over100Ms": 0,
+        "over500Ms": 0,
+        "maxMs": "32.960000"
+      },
+      "longestAssociatedWait": {
+        "main": {
+          "section": "associated-waits",
+          "run_id": "t013-vivo-interior-straight-1",
+          "replay": "4",
+          "control": "0",
+          "boundary": "inside",
+          "thread": "main",
+          "slice": "postAndWait",
+          "slice_ms": "8.520000",
+          "overlap_ms": "4.800000",
+          "gap_ms": "16.440000"
+        },
+        "RenderThread": {
+          "section": "associated-waits",
+          "run_id": "t013-vivo-interior-straight-1",
+          "replay": "4",
+          "control": "0",
+          "boundary": "inside",
+          "thread": "RenderThread",
+          "slice": "dequeueBuffer",
+          "slice_ms": "13.380000",
+          "overlap_ms": "11.980000",
+          "gap_ms": "16.780000"
+        }
+      }
+    }
+  },
+  "interior_turn": {
+    "target": {
+      "replays": 4,
+      "exposureMs": "1006.480000",
+      "copies": [
+        1,
+        1
+      ],
+      "draws": 53,
+      "displayed": 53,
+      "droppedDraws": 0,
+      "insideGaps": 49,
+      "insideOver100Ms": 0,
+      "insideOver500Ms": 0,
+      "maxInsideMs": "33.210000",
+      "entry": {
+        "measured": 4,
+        "over100Ms": 0,
+        "over500Ms": 0,
+        "maxMs": "66.500000"
+      },
+      "exit": {
+        "measured": 4,
+        "over100Ms": 0,
+        "over500Ms": 0,
+        "maxMs": "50.130000"
+      },
+      "longestAssociatedWait": {
+        "main": {
+          "section": "associated-waits",
+          "run_id": "t013-vivo-interior-turn-1",
+          "replay": "4",
+          "control": "0",
+          "boundary": "inside",
+          "thread": "main",
+          "slice": "postAndWait",
+          "slice_ms": "5.290000",
+          "overlap_ms": "3.360000",
+          "gap_ms": "17.060000"
+        },
+        "RenderThread": {
+          "section": "associated-waits",
+          "run_id": "t013-vivo-interior-turn-1",
+          "replay": "4",
+          "control": "0",
+          "boundary": "exit",
+          "thread": "RenderThread",
+          "slice": "dequeueBuffer",
+          "slice_ms": "12.160000",
+          "overlap_ms": "12.160000",
+          "gap_ms": "33.210000"
+        }
+      }
+    }
+  },
+  "straight_wrap": {
+    "target": {
+      "replays": 4,
+      "exposureMs": "1063.310000",
+      "copies": [
+        2,
+        2
+      ],
+      "draws": 38,
+      "displayed": 38,
+      "droppedDraws": 0,
+      "insideGaps": 34,
+      "insideOver100Ms": 0,
+      "insideOver500Ms": 0,
+      "maxInsideMs": "50.100000",
+      "entry": {
+        "measured": 4,
+        "over100Ms": 0,
+        "over500Ms": 0,
+        "maxMs": "83.200000"
+      },
+      "exit": {
+        "measured": 4,
+        "over100Ms": 0,
+        "over500Ms": 0,
+        "maxMs": "32.990000"
+      },
+      "longestAssociatedWait": {
+        "main": {
+          "section": "associated-waits",
+          "run_id": "t013-vivo-straight-wrap-1",
+          "replay": "3",
+          "control": "0",
+          "boundary": "inside",
+          "thread": "main",
+          "slice": "postAndWait",
+          "slice_ms": "20.110000",
+          "overlap_ms": "14.000000",
+          "gap_ms": "16.450000"
+        },
+        "RenderThread": {
+          "section": "associated-waits",
+          "run_id": "t013-vivo-straight-wrap-1",
+          "replay": "2",
+          "control": "0",
+          "boundary": "entry",
+          "thread": "RenderThread",
+          "slice": "flush commands",
+          "slice_ms": "26.020000",
+          "overlap_ms": "26.020000",
+          "gap_ms": "66.530000"
+        }
+      }
+    },
+    "crossing": {
+      "replays": 4,
+      "exposureMs": "1014.430000",
+      "copies": [
+        2,
+        2
+      ],
+      "draws": 49,
+      "displayed": 49,
+      "droppedDraws": 0,
+      "insideGaps": 45,
+      "insideOver100Ms": 0,
+      "insideOver500Ms": 0,
+      "maxInsideMs": "33.470000",
+      "entry": {
+        "measured": 4,
+        "over100Ms": 0,
+        "over500Ms": 0,
+        "maxMs": "83.160000"
+      },
+      "exit": {
+        "measured": 4,
+        "over100Ms": 0,
+        "over500Ms": 0,
+        "maxMs": "83.200000"
+      },
+      "longestAssociatedWait": {
+        "main": {
+          "section": "associated-waits",
+          "run_id": "t013-vivo-straight-wrap-1",
+          "replay": "2",
+          "control": "1",
+          "boundary": "exit",
+          "thread": "main",
+          "slice": "postAndWait",
+          "slice_ms": "10.280000",
+          "overlap_ms": "10.280000",
+          "gap_ms": "66.530000"
+        },
+        "RenderThread": {
+          "section": "associated-waits",
+          "run_id": "t013-vivo-straight-wrap-1",
+          "replay": "2",
+          "control": "1",
+          "boundary": "exit",
+          "thread": "RenderThread",
+          "slice": "flush commands",
+          "slice_ms": "26.020000",
+          "overlap_ms": "26.020000",
+          "gap_ms": "66.530000"
+        }
+      }
+    }
+  },
+  "turn_at_wrap": {
+    "target": {
+      "replays": 4,
+      "exposureMs": "1065.300000",
+      "copies": [
+        2,
+        2
+      ],
+      "draws": 40,
+      "displayed": 40,
+      "droppedDraws": 0,
+      "insideGaps": 36,
+      "insideOver100Ms": 0,
+      "insideOver500Ms": 0,
+      "maxInsideMs": "33.490000",
+      "entry": {
+        "measured": 4,
+        "over100Ms": 0,
+        "over500Ms": 0,
+        "maxMs": "99.620000"
+      },
+      "exit": {
+        "measured": 4,
+        "over100Ms": 0,
+        "over500Ms": 0,
+        "maxMs": "50.150000"
+      },
+      "longestAssociatedWait": {
+        "main": {
+          "section": "associated-waits",
+          "run_id": "t013-vivo-turn-at-wrap-1",
+          "replay": "4",
+          "control": "0",
+          "boundary": "inside",
+          "thread": "main",
+          "slice": "postAndWait",
+          "slice_ms": "20.550000",
+          "overlap_ms": "14.510000",
+          "gap_ms": "16.570000"
+        },
+        "RenderThread": {
+          "section": "associated-waits",
+          "run_id": "t013-vivo-turn-at-wrap-1",
+          "replay": "4",
+          "control": "0",
+          "boundary": "exit",
+          "thread": "RenderThread",
+          "slice": "dequeueBuffer",
+          "slice_ms": "29.080000",
+          "overlap_ms": "29.080000",
+          "gap_ms": "49.890000"
+        }
+      }
+    },
+    "crossing": {
+      "replays": 4,
+      "exposureMs": "1014.290000",
+      "copies": [
+        2,
+        2
+      ],
+      "draws": 50,
+      "displayed": 50,
+      "droppedDraws": 0,
+      "insideGaps": 46,
+      "insideOver100Ms": 0,
+      "insideOver500Ms": 0,
+      "maxInsideMs": "33.260000",
+      "entry": {
+        "measured": 4,
+        "over100Ms": 0,
+        "over500Ms": 0,
+        "maxMs": "66.540000"
+      },
+      "exit": {
+        "measured": 4,
+        "over100Ms": 0,
+        "over500Ms": 0,
+        "maxMs": "99.620000"
+      },
+      "longestAssociatedWait": {
+        "main": {
+          "section": "associated-waits",
+          "run_id": "t013-vivo-turn-at-wrap-1",
+          "replay": "4",
+          "control": "1",
+          "boundary": "exit",
+          "thread": "main",
+          "slice": "postAndWait",
+          "slice_ms": "10.270000",
+          "overlap_ms": "10.270000",
+          "gap_ms": "49.950000"
+        },
+        "RenderThread": {
+          "section": "associated-waits",
+          "run_id": "t013-vivo-turn-at-wrap-1",
+          "replay": "1",
+          "control": "1",
+          "boundary": "exit",
+          "thread": "RenderThread",
+          "slice": "flush commands",
+          "slice_ms": "27.460000",
+          "overlap_ms": "27.460000",
+          "gap_ms": "99.620000"
+        }
+      }
+    }
+  }
+}

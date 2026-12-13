@@ -1,0 +1,19 @@
+{
+  "boardSize": [
+    503,
+    653
+  ],
+  "changedPixelsXYReferenceCandidateRGBA": [
+    [
+      166,
+      51,
+      "457317ff",
+      "4c7916ff"
+    ]
+  ],
+  "maskExact": true,
+  "verifiedTargetsAndControls": 34,
+  "allOtherCopyDecisionsUnchanged": true,
+  "referenceSHA256": "4efc51f2c263fbd981cee7ad9c62b18e55e2b738e1a389720b713fbacd5d7d42",
+  "candidateSHA256": "b5c2249a7d74248fd68c373e536f0908c4217a5686cbf54488bb672449dda856"
+}

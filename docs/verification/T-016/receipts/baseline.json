@@ -1,0 +1,25 @@
+{
+  "branch": "feature/t011-renderer-performance",
+  "head": "ac44a7dd088e1546ea3b9fb935df0ed3cc75be51",
+  "tracked": 2647,
+  "untracked": 1723,
+  "modified": 20,
+  "staged": 0,
+  "verifiedZipMembers": 4370,
+  "snapshotSHA256": {
+    "checkout.sha256": "ee7eb3e84fe79152309dd4344182f847556d719f5d3b2909bd4094c560685d66",
+    "checkout.zip": "45aae887859d6f054bdb2f512cf7e25b4e616b9b48fe1229266049eeab25e371",
+    "index.txt": "8eed1703d72c3d19d88a4d88d6f8eb137ecbf6f7e39871e8ca7bb12b30e1cd6c",
+    "pending.patch": "78bf5a03f5a5168c03efd8cb02fbb7ef8f93b9a0d4e90b31d469e045f5e0175d",
+    "status.txt": "c0a36542743670f423768f7ea046fd41d4d5c45a5cb2a0f5114e0d0e06da8b27"
+  },
+  "verifiedT015": {
+    "docs/verification/T-015/local/apk/app-debug.apk": "4041c018c1340c0275b2e654054eac6ff457cf72ffc00df62b1f27a1adccaef9",
+    "docs/verification/T-015/local/apk/app-debug-androidTest.apk": "880e31c7e2996be6ca78e0a087930c3f4c568ed5dbfb6c874100be0fdca9f47b",
+    "docs/verification/T-015/local/apk/app-release-unsigned.apk": "e5c1e49586547beb2119f222108b15fe6feb3e27db89b0db7225fbd7e1b1474c",
+    "docs/verification/T-015/receipts/build-inputs.sha256": "e439efd94a95e16603aa9886f2e3a13d367d03b5e420b8789fa4e55037daba71"
+  },
+  "inputs": 138,
+  "inputDrift": [],
+  "priorPreservationSHA256": "b921a638a33a1f7c9ecd9a2055cd0b6417366b5612d28005832106c123fd0aad"
+}

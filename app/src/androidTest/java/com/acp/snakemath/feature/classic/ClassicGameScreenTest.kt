@@ -1,6 +1,13 @@
 package com.acp.snakemath.feature.classic
 
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import androidx.navigation.compose.ComposeNavigator
+import androidx.navigation.testing.TestNavHostController
+import androidx.lifecycle.ViewModelProvider
+import com.acp.snakemath.app.navigation.SnakeMathNavHost
+import com.acp.snakemath.feature.game.GameViewModel
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import com.acp.snakemath.app.MainActivity
@@ -20,6 +27,29 @@ import org.junit.Test
 class ClassicGameScreenTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
     private val actions = mutableListOf<String>()
+    @Test fun freshHomePlayClassicCreatesThreeCellReadyOwner() {
+        lateinit var controller: TestNavHostController
+        rule.activity.setContent {
+            val context = LocalContext.current
+            controller = remember { TestNavHostController(context).apply {
+                navigatorProvider.addNavigator(ComposeNavigator())
+            } }
+            SnakeMathTheme { SnakeMathNavHost(controller) }
+        }
+        rule.onNodeWithText("PLAY").performClick()
+        rule.onNodeWithText("CLASSIC").performClick()
+        rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
+        rule.runOnIdle {
+            val owner = ViewModelProvider(controller.currentBackStackEntry!!)[GameViewModel::class.java]
+            val state = owner.uiState.value
+            val headX = if (state.classic.config.board.columns == 12) 7 else 11
+            assertEquals(listOf(GridPoint(headX, 8), GridPoint(headX-1, 8), GridPoint(headX-2, 8)), state.classic.snake)
+            assertEquals(GamePhase.READY, state.phase)
+            assertEquals(Direction.RIGHT, state.classic.direction)
+            assertNull(state.interval.startedAtMillis)
+            assertEquals(0, state.classic.score)
+        }
+    }
     private fun show(phase: GamePhase = GamePhase.READY) {
         rule.activity.setContent { SnakeMathTheme {
             ClassicGameScreen(classicFixture(phase), { 0f }, {}, { actions += "pause" },

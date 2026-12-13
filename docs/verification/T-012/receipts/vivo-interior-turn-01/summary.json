@@ -1,0 +1,27 @@
+{
+  "case": "interior_turn",
+  "runId": "vivo-interior-turn-01",
+  "attempt": 1,
+  "status": "captured",
+  "elapsedSeconds": 23.17,
+  "configuredTraceSeconds": 17,
+  "captureBytes": 8783077,
+  "captureSha256": "058943801989bdd8396acb5051a74904865e3cfd4e97dcc2869b82dd2654562e",
+  "expectedTargetCopies": 1,
+  "measuredTargetCopies": 2,
+  "replayReceipts": 4,
+  "qualifyingTargets": 0,
+  "targetMeasuredDraws": 52,
+  "targetDisplayJoined": 52,
+  "target": null,
+  "crossingControl": null,
+  "traceHealth": {
+    "lmkd_prints": 3,
+    "companion_process_prints": 1,
+    "prints_during_play": 0,
+    "companion_prints_during_play": 0,
+    "parse_errors": 3,
+    "reported_loss_stats": 0
+  },
+  "exclusion": "Every target draw submitted two translations, expected one"
+}

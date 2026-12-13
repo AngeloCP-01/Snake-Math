@@ -1,0 +1,19 @@
+{
+  "serial": "emulator-5554",
+  "runId": "Api17A02Ref3",
+  "mode": "reference",
+  "scenario": "replay",
+  "seconds": 30,
+  "chunkSeconds": 7,
+  "startedUtc": "2026-12-13T09:41:32.323094+00:00",
+  "status": "failed",
+  "chunks": [],
+  "replayRoute": "two_axis_wrap",
+  "manifestSha256": "06f7fd3a293ad1d4f52c1b0ac325484ada4fa3bd153583406b0e05f986d7a1b9",
+  "installed": {
+    "app": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9",
+    "companion": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+  },
+  "error": "Fixture did not report readiness",
+  "elapsedSeconds": 75.016
+}

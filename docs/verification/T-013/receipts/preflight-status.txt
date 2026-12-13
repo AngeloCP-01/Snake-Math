@@ -1,0 +1,41 @@
+﻿## feature/t011-renderer-performance
+ M app/src/androidTest/java/com/acp/snakemath/core/ui/drawing/GameBoardTest.kt
+ M app/src/androidTest/java/com/acp/snakemath/feature/classic/ClassicGameLifecycleTest.kt
+ M app/src/androidTest/java/com/acp/snakemath/feature/classic/ClassicGameScreenTest.kt
+ M app/src/main/java/com/acp/snakemath/core/model/ClassicConfig.kt
+ M app/src/main/java/com/acp/snakemath/core/ui/drawing/GameBoard.kt
+ M app/src/main/java/com/acp/snakemath/feature/classic/ClassicGameScreen.kt
+ M app/src/main/java/com/acp/snakemath/feature/game/GameViewModel.kt
+ M app/src/test/java/com/acp/snakemath/core/game/ClassicEngineTest.kt
+ M app/src/test/java/com/acp/snakemath/core/model/ClassicConfigTest.kt
+ M app/src/test/java/com/acp/snakemath/feature/game/GameViewModelTest.kt
+ M docs/android-prototype-handoff.md
+ M docs/architecture.md
+ M docs/decisions/DD-019-classic-session-lifecycle-and-back.md
+ M docs/issues/ISS-013-renderer-dense-frame-cost.md
+ M docs/snake-math-prd.md
+ M docs/task-tracker.md
+?? app/src/androidTest/java/com/acp/snakemath/feature/classic/ClassicEdgeTraceTest.kt
+?? app/src/debug/java/com/acp/snakemath/core/
+?? app/src/release/
+?? app/src/testDebug/java/com/acp/snakemath/core/
+?? docs/decisions/DD-021-three-cell-classic-start.md
+?? docs/decisions/DD-022-targeted-renderer-follow-up-boundary.md
+?? docs/decisions/DD-023-vivo-wrap-comparison.md
+?? docs/decisions/DD-024-vivo-shared-fixture-shape.md
+?? docs/issues/ISS-017-three-cell-wrap-negative-probe.md
+?? docs/issues/ISS-018-t011-collector-stop-guards.md
+?? docs/issues/ISS-019-t011-counter-reset-freshness.md
+?? docs/issues/ISS-020-vivo-interior-fixture-copy-count.md
+?? docs/requirements/P-011-targeted-renderer-performance.md
+?? docs/requirements/P-012-vivo-edge-wrap-diagnostics.md
+?? docs/requirements/P-013-vivo-single-copy-controls.md
+?? docs/requirements/T-011-targeted-renderer-performance.md
+?? docs/requirements/T-012-vivo-edge-wrap-diagnostics.md
+?? docs/requirements/T-013-vivo-single-copy-comparison.md
+?? docs/trace/
+?? docs/verification/T-011/
+?? docs/verification/T-012/
+?? docs/worklog/T-011-2026-11-30.md
+?? docs/worklog/T-012-2026-12-02.md
+ac44a7dd088e1546ea3b9fb935df0ed3cc75be51

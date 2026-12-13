@@ -1,0 +1,646 @@
+{
+  "runId": "t017-7e7d36c79c06-4-r2",
+  "mode": "reference",
+  "scenario": "replay",
+  "replayRoute": "two_axis_wrap",
+  "matchedDown": {
+    "seconds": 25.014097387,
+    "qualified": true,
+    "uploadCount": 0,
+    "count": 1007,
+    "p50Ms": 16.666927,
+    "p95Ms": 49.992813,
+    "p99Ms": 50.007396,
+    "maxMs": 83.334011,
+    "over100": 0,
+    "over500": 0,
+    "over100PerMinute": 0.0,
+    "over500PerMinute": 0.0,
+    "uploadPerMinute": 0.0
+  },
+  "eligibleSeconds": 196.666032482,
+  "uncoveredReplaySeconds": 18.358967518000014,
+  "uncoveredCaptureSeconds": null,
+  "exposureByStratumSeconds": {
+    "DOWN:straight:4_copy": 48.295093367,
+    "DOWN:straight:head_crossing": 4.483058434,
+    "DOWN:straight:unknown_crossing": 0.999926512,
+    "DOWN:straight:unmatched_pose": 0.033334011,
+    "DOWN:turn:4_copy": 4.0828701,
+    "DOWN:turn:unknown_crossing": 0.249969531,
+    "LEFT:straight:4_copy": 35.097540204,
+    "LEFT:straight:unknown_crossing": 1.099865259,
+    "LEFT:turn:head_crossing": 4.19971364,
+    "RIGHT:straight:4_copy": 34.397089988,
+    "RIGHT:straight:head_crossing": 4.299581726,
+    "RIGHT:straight:unknown_crossing": 0.416609323,
+    "RIGHT:turn:4_copy": 4.849519572,
+    "UP:straight:4_copy": 48.695728526,
+    "UP:straight:unknown_crossing": 0.916535628,
+    "UP:straight:unmatched_pose": 0.033324062,
+    "UP:turn:head_crossing": 4.332966766,
+    "UP:turn:unknown_crossing": 0.183305833
+  },
+  "gapsByStratum": {
+    "DOWN:straight:4_copy": {
+      "count": 1899,
+      "p50Ms": 16.667343,
+      "p95Ms": 49.994272,
+      "p99Ms": 66.647864,
+      "maxMs": 99.995677,
+      "over100": 0,
+      "over500": 0
+    },
+    "DOWN:straight:head_crossing": {
+      "count": 224,
+      "p50Ms": 16.665728,
+      "p95Ms": 49.995573,
+      "p99Ms": 66.650051,
+      "maxMs": 66.673542,
+      "over100": 0,
+      "over500": 0
+    },
+    "DOWN:straight:unknown_crossing": {
+      "count": 37,
+      "p50Ms": 16.668801,
+      "p95Ms": 49.998125,
+      "p99Ms": 50.001822,
+      "maxMs": 50.001822,
+      "over100": 0,
+      "over500": 0
+    },
+    "DOWN:straight:unmatched_pose": {
+      "count": 2,
+      "p50Ms": 16.666719,
+      "p95Ms": 16.667292,
+      "p99Ms": 16.667292,
+      "maxMs": 16.667292,
+      "over100": 0,
+      "over500": 0
+    },
+    "DOWN:turn:4_copy": {
+      "count": 169,
+      "p50Ms": 16.665991,
+      "p95Ms": 49.993853,
+      "p99Ms": 50.00177,
+      "maxMs": 66.670156,
+      "over100": 0,
+      "over500": 0
+    },
+    "DOWN:turn:unknown_crossing": {
+      "count": 10,
+      "p50Ms": 16.666042,
+      "p95Ms": 49.997031,
+      "p99Ms": 49.997031,
+      "maxMs": 49.997031,
+      "over100": 0,
+      "over500": 0
+    },
+    "LEFT:straight:4_copy": {
+      "count": 1480,
+      "p50Ms": 16.666876,
+      "p95Ms": 49.995573,
+      "p99Ms": 50.007188,
+      "maxMs": 83.337084,
+      "over100": 0,
+      "over500": 0
+    },
+    "LEFT:straight:unknown_crossing": {
+      "count": 40,
+      "p50Ms": 16.666405,
+      "p95Ms": 49.995625,
+      "p99Ms": 83.328541,
+      "maxMs": 83.328541,
+      "over100": 0,
+      "over500": 0
+    },
+    "LEFT:turn:head_crossing": {
+      "count": 172,
+      "p50Ms": 16.667084,
+      "p95Ms": 49.998958,
+      "p99Ms": 66.654688,
+      "maxMs": 83.329323,
+      "over100": 0,
+      "over500": 0
+    },
+    "RIGHT:straight:4_copy": {
+      "count": 1428,
+      "p50Ms": 16.666771,
+      "p95Ms": 49.995311,
+      "p99Ms": 66.65953,
+      "maxMs": 83.344792,
+      "over100": 0,
+      "over500": 0
+    },
+    "RIGHT:straight:head_crossing": {
+      "count": 171,
+      "p50Ms": 16.666146,
+      "p95Ms": 66.655052,
+      "p99Ms": 66.669167,
+      "maxMs": 66.670886,
+      "over100": 0,
+      "over500": 0
+    },
+    "RIGHT:straight:unknown_crossing": {
+      "count": 14,
+      "p50Ms": 16.665781,
+      "p95Ms": 49.996824,
+      "p99Ms": 49.996824,
+      "maxMs": 49.996824,
+      "over100": 0,
+      "over500": 0
+    },
+    "RIGHT:turn:4_copy": {
+      "count": 199,
+      "p50Ms": 16.666511,
+      "p95Ms": 49.995469,
+      "p99Ms": 66.663228,
+      "maxMs": 66.665521,
+      "over100": 0,
+      "over500": 0
+    },
+    "UP:straight:4_copy": {
+      "count": 2251,
+      "p50Ms": 16.666145,
+      "p95Ms": 33.339738,
+      "p99Ms": 50.001874,
+      "maxMs": 83.329271,
+      "over100": 0,
+      "over500": 0
+    },
+    "UP:straight:unknown_crossing": {
+      "count": 37,
+      "p50Ms": 16.664426,
+      "p95Ms": 49.997501,
+      "p99Ms": 50.005626,
+      "maxMs": 50.005626,
+      "over100": 0,
+      "over500": 0
+    },
+    "UP:straight:unmatched_pose": {
+      "count": 1,
+      "p50Ms": 33.324062,
+      "p95Ms": 33.324062,
+      "p99Ms": 33.324062,
+      "maxMs": 33.324062,
+      "over100": 0,
+      "over500": 0
+    },
+    "UP:turn:head_crossing": {
+      "count": 209,
+      "p50Ms": 16.66573,
+      "p95Ms": 49.98776,
+      "p99Ms": 50.004843,
+      "maxMs": 83.329375,
+      "over100": 0,
+      "over500": 0
+    },
+    "UP:turn:unknown_crossing": {
+      "count": 9,
+      "p50Ms": 16.664687,
+      "p95Ms": 49.992343,
+      "p99Ms": 49.992343,
+      "maxMs": 49.992343,
+      "over100": 0,
+      "over500": 0
+    }
+  },
+  "dispositions": {
+    "presented": 8383,
+    "dropped": 3,
+    "duplicate_token": 3,
+    "missing_app_token": 68,
+    "missing_frame_token": 26
+  },
+  "chunks": [
+    {
+      "chunk": 1,
+      "drawCandidates": 306,
+      "healthy": true,
+      "exposureNs": 6566178955,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 2,
+      "drawCandidates": 330,
+      "healthy": true,
+      "exposureNs": 6832499788,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 3,
+      "drawCandidates": 318,
+      "healthy": true,
+      "exposureNs": 6816156977,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 4,
+      "drawCandidates": 293,
+      "healthy": true,
+      "exposureNs": 6799397029,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 5,
+      "drawCandidates": 318,
+      "healthy": true,
+      "exposureNs": 6849166820,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 6,
+      "drawCandidates": 323,
+      "healthy": true,
+      "exposureNs": 6849389894,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 7,
+      "drawCandidates": 298,
+      "healthy": true,
+      "exposureNs": 6849319633,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 8,
+      "drawCandidates": 288,
+      "healthy": true,
+      "exposureNs": 6832288694,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 9,
+      "drawCandidates": 291,
+      "healthy": true,
+      "exposureNs": 6866274529,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 10,
+      "drawCandidates": 283,
+      "healthy": true,
+      "exposureNs": 6799565623,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 11,
+      "drawCandidates": 280,
+      "healthy": true,
+      "exposureNs": 6849285884,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 12,
+      "drawCandidates": 296,
+      "healthy": true,
+      "exposureNs": 6832743122,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 13,
+      "drawCandidates": 290,
+      "healthy": true,
+      "exposureNs": 6882944842,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 14,
+      "drawCandidates": 280,
+      "healthy": true,
+      "exposureNs": 6866050987,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 15,
+      "drawCandidates": 299,
+      "healthy": true,
+      "exposureNs": 6866075883,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 16,
+      "drawCandidates": 300,
+      "healthy": true,
+      "exposureNs": 6832881455,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 17,
+      "drawCandidates": 281,
+      "healthy": true,
+      "exposureNs": 6848986663,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 18,
+      "drawCandidates": 304,
+      "healthy": true,
+      "exposureNs": 6849582653,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 19,
+      "drawCandidates": 294,
+      "healthy": true,
+      "exposureNs": 6832764217,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 20,
+      "drawCandidates": 269,
+      "healthy": true,
+      "exposureNs": 6833008697,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 21,
+      "drawCandidates": 301,
+      "healthy": true,
+      "exposureNs": 6832688331,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 22,
+      "drawCandidates": 293,
+      "healthy": true,
+      "exposureNs": 6866040988,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 23,
+      "drawCandidates": 279,
+      "healthy": true,
+      "exposureNs": 6849184165,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 24,
+      "drawCandidates": 295,
+      "healthy": true,
+      "exposureNs": 6749432446,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 25,
+      "drawCandidates": 294,
+      "healthy": true,
+      "exposureNs": 6832855206,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 26,
+      "drawCandidates": 275,
+      "healthy": true,
+      "exposureNs": 6832783436,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 27,
+      "drawCandidates": 299,
+      "healthy": true,
+      "exposureNs": 6832714580,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 28,
+      "drawCandidates": 293,
+      "healthy": true,
+      "exposureNs": 6849600362,
+      "frameImportNotices": 0,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    },
+    {
+      "chunk": 29,
+      "drawCandidates": 215,
+      "healthy": true,
+      "exposureNs": 5466170623,
+      "frameImportNotices": 3,
+      "depthLimitNs": null,
+      "depthErrors": 0,
+      "systraceParseErrors": 0
+    }
+  ],
+  "unmatchedPreviousPresentations": 3,
+  "missingIdentityDraws": 1,
+  "presentationsAfterReplayEnd": 2,
+  "firstBoardPresentation": null,
+  "gaps": {
+    "count": 8352,
+    "p50Ms": 16.666615,
+    "p95Ms": 49.994011,
+    "p99Ms": 50.011146,
+    "maxMs": 99.995677,
+    "over100": 0,
+    "over500": 0,
+    "over100PerMinute": 0.0,
+    "over500PerMinute": 0.0
+  },
+  "uploadSignatureCount": 0,
+  "unattributedOver500": 0,
+  "longGapWaits": {},
+  "longGaps": [],
+  "recording": {
+    "count": 8478,
+    "p50Ms": 4.80875,
+    "p95Ms": 14.121146,
+    "p99Ms": 15.271823,
+    "maxMs": 50.106718
+  },
+  "staticRecords": 8485,
+  "staticRecordsInActiveDraws": 8483,
+  "deadlineSamples": 8381,
+  "deadlineOverruns": {
+    "count": 8381,
+    "p50Ms": 56.335178,
+    "p95Ms": 88.341796,
+    "p99Ms": 98.462467,
+    "maxMs": 136.942511
+  },
+  "response": {
+    "recognized": 0,
+    "unmatchedRecognition": 0,
+    "queued": 0,
+    "ready": 0,
+    "orphanOutcomes": 0,
+    "unknownLengthRecognitions": 0,
+    "rejected": 0,
+    "blocked": 0,
+    "unmatchedAccepted": 0,
+    "ambiguousFirstDisplay": 0,
+    "matchedQueued": 0,
+    "matchedReady": 0,
+    "queuedSamples": [],
+    "readySamples": [],
+    "queuedTiming": {
+      "recognitionToAcceptance": {
+        "count": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maxMs": null
+      },
+      "acceptanceToPlan": {
+        "count": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maxMs": null
+      },
+      "recognitionToPlan": {
+        "count": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maxMs": null
+      },
+      "recognitionToDisplay": {
+        "count": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maxMs": null
+      }
+    },
+    "readyTiming": {
+      "recognitionToAcceptance": {
+        "count": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maxMs": null
+      },
+      "acceptanceToPlan": {
+        "count": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maxMs": null
+      },
+      "recognitionToPlan": {
+        "count": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maxMs": null
+      },
+      "recognitionToDisplay": {
+        "count": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maxMs": null
+      }
+    },
+    "commitToFirstPresentation": {
+      "count": 740,
+      "p50Ms": 93.16802,
+      "p95Ms": 114.885155,
+      "p99Ms": 127.034167,
+      "maxMs": 145.642551
+    },
+    "unmatchedCommits": 20,
+    "consecutiveCommitIntervals": {
+      "count": 731,
+      "p50Ms": 263.204896,
+      "p95Ms": 277.597865,
+      "p99Ms": 284.062864,
+      "maxMs": 287.311614
+    },
+    "nominalTickMs": 240
+  },
+  "shading": {
+    "draws": 8481,
+    "eligibleDraws": 8483,
+    "missingDraws": 2,
+    "a": 949872,
+    "f": 949872,
+    "m": 949872,
+    "fs": 0,
+    "ms": 0
+  },
+  "manifestSha256": "e8febac448c3b4e9bd66cc548591351acde328c390cc4cf609689d1460288dfb"
+}

@@ -1,0 +1,22 @@
+F.......F.....
+======================================================================
+FAIL: test_active_cap_refuses_new_attempt (test_collect.CollectionTest.test_active_cap_refuses_new_attempt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-011\test_collect.py", line 83, in test_active_cap_refuses_new_attempt
+    with self.assertRaises(RuntimeError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_recent_frames_exclude_flagged_invalid_and_other_pid_rows (test_collect.CollectionTest.test_recent_frames_exclude_flagged_invalid_and_other_pid_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-011\test_collect.py", line 76, in test_recent_frames_exclude_flagged_invalid_and_other_pid_rows
+    self.assertEqual(2, result['valid_count'])
+AssertionError: 2 != 3
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.313s
+
+FAILED (failures=2)

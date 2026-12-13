@@ -1,0 +1,37 @@
+{
+  "serial": "VIVO_Y04_SERIAL",
+  "runId": "t014-vivo-ref-01",
+  "mode": "reference",
+  "scenario": "replay",
+  "seconds": 192,
+  "chunkSeconds": 60,
+  "startedUtc": "2026-12-08T02:35:50.000953+00:00",
+  "status": "failed",
+  "chunks": [
+    {
+      "directory": "chunk-01",
+      "remote": "/data/misc/perfetto-traces/snakemath-t014-t014-vivo-ref-01-01.pftrace",
+      "recorderPid": 29492,
+      "durationSeconds": 60,
+      "requestedSeconds": 7.532,
+      "acknowledgedSeconds": 7.907,
+      "closedSeconds": 68.094,
+      "bytes": 132659852,
+      "sha256": "fd0c2f832cd1f0f19ef71520a9df71a29711f452d20f1f5f2eeafb094140c951"
+    },
+    {
+      "directory": "chunk-02",
+      "remote": "/data/misc/perfetto-traces/snakemath-t014-t014-vivo-ref-01-02.pftrace",
+      "recorderPid": 29617,
+      "durationSeconds": 60,
+      "requestedSeconds": 68.235,
+      "acknowledgedSeconds": 68.5,
+      "closedSeconds": 128.735,
+      "bytes": 107511006,
+      "sha256": "a7a5a7f9dc00beeb41991a11b47792347b298dd31cfc7835fe6371c460bd2f64"
+    }
+  ],
+  "gateSeconds": 8.047,
+  "error": "Fixture reported failure",
+  "elapsedSeconds": 138.703
+}

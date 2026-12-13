@@ -1,0 +1,1 @@
+Host adb client timed out after 240 seconds waiting for diagnoseVisibleShadingParity with parityRunId=ApiTrial01 and parityPlumbing=true. No runner summary was received. The emulator continued producing files after timeout (377 files at 23:17:19 +08). This trial cannot qualify the pair.

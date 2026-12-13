@@ -1,0 +1,1 @@
+12-12 13:52:30.702 11586 11607 I System.out: Four-copy DOWN shading paths reference=224 candidate=196 fixed=112 moving=84
