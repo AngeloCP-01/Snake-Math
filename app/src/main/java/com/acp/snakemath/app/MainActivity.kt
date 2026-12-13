@@ -8,6 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.acp.snakemath.app.navigation.shellProcessId
 import com.acp.snakemath.app.navigation.shouldRestoreShell
+import com.acp.snakemath.core.ui.drawing.WithClassicRendererExperiment
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,7 +25,8 @@ class MainActivity : ComponentActivity() {
                 android.graphics.Color.rgb(2, 62, 33),
             ),
         )
-        setContent { SnakeMathApp() }
+        val launchIntent = intent
+        setContent { WithClassicRendererExperiment(launchIntent) { SnakeMathApp() } }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

@@ -6,6 +6,7 @@ import com.acp.snakemath.core.game.ClassicEngine
 import com.acp.snakemath.core.model.ClassicConfig
 import com.acp.snakemath.core.model.ClassicStatus
 import com.acp.snakemath.core.model.Direction
+import com.acp.snakemath.core.ui.drawing.ClassicTrace
 import com.acp.snakemath.core.ui.drawing.RenderHistoryReducer
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -44,14 +45,26 @@ class GameViewModel(private val config: ClassicConfig, private val nowMillis: ()
     fun turn(direction: Direction, expectedSessionId: Long) {
         if (!owns(expectedSessionId)) return
         val before = state.value
-        if (!before.foregroundEligible || before.phase !in listOf(GamePhase.READY, GamePhase.RUNNING)) return
+        if (!before.foregroundEligible || before.phase !in listOf(GamePhase.READY, GamePhase.RUNNING)) {
+            ClassicTrace.swipeOutcome(before, direction, null)
+            return
+        }
         val classic = ClassicEngine.turn(before.classic, direction)
-        if (classic === before.classic) return
+        if (classic === before.classic) {
+            ClassicTrace.swipeOutcome(before, direction, classic)
+            return
+        }
         if (before.phase == GamePhase.READY) {
-            state.value = before.copy(classic = classic, phase = GamePhase.RUNNING,
+            val running = before.copy(classic = classic, phase = GamePhase.RUNNING,
                 interval = before.interval.resume(nowMillis()))
+            state.value = running
+            ClassicTrace.swipeOutcome(before, direction, classic)
+            ClassicTrace.plan(running)
             startLoop()
-        } else state.value = before.copy(classic = classic)
+        } else {
+            state.value = before.copy(classic = classic)
+            ClassicTrace.swipeOutcome(before, direction, classic)
+        }
     }
     fun pause(expectedSessionId: Long) {
         if (!owns(expectedSessionId)) return
@@ -59,6 +72,7 @@ class GameViewModel(private val config: ClassicConfig, private val nowMillis: ()
         if (before.phase != GamePhase.READY && before.phase != GamePhase.RUNNING) return
         invalidateLoop()
         state.value = before.copy(phase = GamePhase.PAUSED, interval = before.interval.pause(nowMillis()))
+        ClassicTrace.paused(before)
     }
     fun resume(expectedSessionId: Long) {
         if (!owns(expectedSessionId)) return
@@ -116,10 +130,13 @@ class GameViewModel(private val config: ClassicConfig, private val nowMillis: ()
                 val history = RenderHistoryReducer.commit(before.history, plan)
                 // Transition work must not consume the following interval or trigger a catch-up commit.
                 val committedAt = nowMillis()
-                state.value = before.copy(classic = classic, phase = phase,
+                val after = before.copy(classic = classic, phase = phase,
                     history = history, firstInterval = false,
                     interval = if (phase == GamePhase.RUNNING) GameInterval(tickMillis, 0, committedAt)
                         else before.interval.pause(committedAt))
+                state.value = after
+                ClassicTrace.commit(before, after)
+                if (phase == GamePhase.RUNNING) ClassicTrace.plan(after)
                 if (phase != GamePhase.RUNNING) break
             }
         }

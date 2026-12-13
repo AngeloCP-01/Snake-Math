@@ -15,6 +15,8 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.lifecycle.ViewModelStore
 import com.acp.snakemath.app.MainActivity
 import com.acp.snakemath.core.model.*
+import com.acp.snakemath.core.ui.drawing.ClassicTrace
+import com.acp.snakemath.core.ui.drawing.ClassicTraceFacts
 import com.acp.snakemath.feature.game.*
 import org.junit.After
 import org.junit.Assert.*
@@ -28,7 +30,7 @@ class ClassicGestureTest {
     private val boardOffset = mutableStateOf(0.dp)
     private val boardSize = mutableStateOf(240.dp)
     private val gestureStep get() = 24f * rule.activity.resources.displayMetrics.density
-    @After fun clear() { rule.runOnUiThread { store.clear() } }
+    @After fun clear() { rule.runOnUiThread { ClassicTrace.swipeOutcomeObserver = null; store.clear() } }
     private fun host() {
         rule.runOnUiThread {
             vm = GameViewModel(ClassicConfig.phone(), { 0L }, { 0 })
@@ -59,6 +61,8 @@ class ClassicGestureTest {
     }
     @Test fun verticalTieAndQueueLimitUseEngineRules() {
         host()
+        val observed = mutableListOf<ClassicTraceFacts.SwipeOutcome>()
+        rule.runOnIdle { ClassicTrace.swipeOutcomeObserver = { observed.add(it) } }
         rule.onNodeWithTag("input").performTouchInput {
             down(center); moveBy(Offset(gestureStep,gestureStep)); moveBy(Offset(-gestureStep,0f))
             moveBy(Offset(gestureStep,0f)); moveBy(Offset(0f,-gestureStep)); moveBy(Offset(gestureStep,0f)); up()
@@ -66,6 +70,9 @@ class ClassicGestureTest {
         rule.runOnIdle {
             assertEquals(Direction.DOWN,vm.uiState.value.classic.plannedMove!!.direction)
             assertEquals(listOf(Direction.LEFT,Direction.UP),vm.uiState.value.classic.pendingTurns)
+            assertEquals(listOf("ready", "queued", "rejected", "queued", "rejected"),
+                observed.map { it.outcome })
+            assertEquals(listOf(2L, 3L, null, 4L, null), observed.map { it.affectedPlan })
         }
     }
     @Test fun secondaryPointerNeverTakesOwnership() {

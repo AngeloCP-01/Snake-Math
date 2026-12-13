@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -31,6 +32,68 @@ class GameBoardTest {
         val pixels = rule.onNodeWithTag("board").captureToImage().toPixelMap()
         val scale = pixels.width / 268.0
         return pixels[((14 + cellX * 20) * scale).toInt(), ((14 + cellY * 20) * scale).toInt()]
+    }
+    @Test fun threeCellPoseKeepsContinuousJoinsAcrossDirectionsAndWraps() {
+        // Both board inputs on this host; a synthetic 20x16 board is not a
+        // physical tablet/device classification check.
+        for (columns in listOf(12, 20)) {
+            val profile = BoardSize(columns, 16)
+            for (heading in Direction.entries) {
+                val head = GridPoint(columns / 2, 8)
+                val straight = (0..2).map { GridPoint(head.x - heading.dx * it, head.y - heading.dy * it) }
+                val edgeHead = when (heading) {
+                    Direction.RIGHT -> GridPoint(columns - 1, 8)
+                    Direction.LEFT -> GridPoint(0, 8)
+                    Direction.UP -> GridPoint(columns / 2, 0)
+                    Direction.DOWN -> GridPoint(columns / 2, 15)
+                }
+                val edge = (0..2).map { GridPoint(edgeHead.x - heading.dx * it, edgeHead.y - heading.dy * it) }
+                val turn = if (heading.dx == 0) Direction.RIGHT else Direction.UP
+                val scenarios = listOf(
+                    Triple(straight, heading, false), Triple(straight, turn, false),
+                    Triple(straight, turn, true), Triple(edge, heading, false))
+                for ((scene, scenario) in scenarios.withIndex()) {
+                    val (cells, direction, grows) = scenario
+                    val history = RenderHistoryReducer.reset(11, profile, cells)
+                    val pose = SnakeRenderPose(history, heading,
+                        PlannedMove(direction, profile.neighbor(cells.first(), direction), grows, false),
+                        direction == heading)
+                    for (fraction in listOf(0f, .35f, 1f)) {
+                        show(pose, emptyList(), fraction)
+                        val image = rule.onNodeWithTag("board").captureToImage()
+                        val pixels = image.toPixelMap()
+                        val output = java.io.File(rule.activity.filesDir, "t011").apply { mkdirs() }
+                        java.io.File(output, "three-$columns-${heading.name}-$scene-${(fraction * 100).toInt()}.png")
+                            .outputStream().use { stream ->
+                                assertTrue(image.asAndroidBitmap().compress(android.graphics.Bitmap.CompressFormat.PNG, 100, stream))
+                            }
+                        val density = rule.activity.resources.displayMetrics.density.toDouble()
+                        val layout = fitBoard(profile, pixels.width.toDouble(), pixels.height.toDouble(),
+                            6 * density, 8 * density)!!
+                        val geometry = buildSnakeGeometry(pose, fraction)
+                        // Check the centerline from visible tail through body/neck.
+                        // Wrap coordinates independently; no across-board diagonal.
+                        var distance = geometry.tailDistance + .20
+                        while (distance < geometry.headDistance - .40) {
+                            val point = sampleRoute(geometry, distance).point
+                            val x = ((point.x % columns) + columns) % columns
+                            val y = ((point.y % 16) + 16) % 16
+                            val px = (layout.playable.left + x * layout.cellPx).toInt().coerceIn(1, pixels.width-2)
+                            val py = (layout.playable.top + y * layout.cellPx).toInt().coerceIn(1, pixels.height-2)
+                            val visible = (-1..1).any { dx -> (-1..1).any { dy ->
+                                val color = pixels[px+dx, py+dy]
+                                color.green > .35f && color.green > color.red
+                            } }
+                            assertTrue("Continuous $columns $heading/$direction grow=$grows f=$fraction d=$distance", visible)
+                            distance += .12
+                        }
+                        val middle = pixels[(layout.playable.left + columns * .15 * layout.cellPx).toInt(),
+                            (layout.playable.top + 3.5 * layout.cellPx).toInt()]
+                        assertTrue("No diagonal wrap shortcut", middle.green < .35f)
+                    }
+                }
+            }
+        }
     }
     @Test fun allFourCornerApplesRemainInsideFullRectangularClip() {
         show(pose(listOf(GridPoint(5, 8), GridPoint(4, 8))),

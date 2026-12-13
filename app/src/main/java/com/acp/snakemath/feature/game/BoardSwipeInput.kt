@@ -14,10 +14,13 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.Dp
 import com.acp.snakemath.core.model.Direction
+import com.acp.snakemath.core.ui.drawing.ClassicTrace
+import com.acp.snakemath.core.ui.drawing.classicRendererSession
 
 fun Modifier.boardSwipeInput(sessionId: Long, enabled: Boolean, thresholdDp: Dp,
     onTurn: (Direction) -> Unit): Modifier = composed {
     val latestTurn by rememberUpdatedState(onTurn)
+    val traceRunId by rememberUpdatedState(classicRendererSession(true).runId)
     var coordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
     onGloballyPositioned { coordinates = it }.pointerInput(sessionId, enabled, thresholdDp) {
         if (!enabled) return@pointerInput
@@ -35,7 +38,9 @@ fun Modifier.boardSwipeInput(sessionId: Long, enabled: Boolean, thresholdDp: Dp,
                     if (!primary.pressed || primary.isConsumed) break
                     // A resize/recenter changes local coordinates without moving the finger.
                     val position = coordinates?.takeIf { it.isAttached }?.localToRoot(primary.position) ?: break
-                    tracker.move(position.x, position.y)?.let { latestTurn(it) }
+                    tracker.move(position.x, position.y)?.let { direction ->
+                        ClassicTrace.swipe(traceRunId, sessionId, direction) { latestTurn(direction) }
+                    }
                     primary.consume()
                 }
             } finally { tracker.cancel() }

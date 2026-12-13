@@ -27,7 +27,7 @@ class ClassicConfig(
 
         private fun horizontal(columns: Int, headX: Int): ClassicConfig = ClassicConfig(
             BoardSize(columns, 16),
-            (headX downTo headX - 5).map { GridPoint(it, 8) },
+            (headX downTo headX - 2).map { GridPoint(it, 8) },
             Direction.RIGHT,
         )
     }
