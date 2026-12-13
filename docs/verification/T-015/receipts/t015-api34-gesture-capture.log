@@ -1,0 +1,41 @@
+{
+  "serial": "emulator-5554",
+  "runId": "t015-api34-gesture",
+  "mode": "visible_shading",
+  "scenario": "ordinary",
+  "seconds": 45,
+  "chunkSeconds": 49,
+  "startedUtc": "2026-12-12T05:56:20.176440+00:00",
+  "status": "captured",
+  "chunks": [
+    {
+      "directory": "chunk-01",
+      "remote": "/data/misc/perfetto-traces/snakemath-t015-t015-api34-gesture-01.pftrace",
+      "recorderPid": 12989,
+      "durationSeconds": 49,
+      "requestedSeconds": 1.391,
+      "acknowledgedSeconds": 1.797,
+      "closedSeconds": 51.063,
+      "bytes": 66007573,
+      "sha256": "9e58e54b68f1f8f9041f67675de9b3ae5e2526f81d927bc630a434c4c6fc58cc"
+    },
+    {
+      "directory": "chunk-02",
+      "remote": "/data/misc/perfetto-traces/snakemath-t015-t015-api34-gesture-02.pftrace",
+      "recorderPid": 13165,
+      "durationSeconds": 5,
+      "requestedSeconds": 51.125,
+      "acknowledgedSeconds": 51.578,
+      "closedSeconds": 56.797,
+      "bytes": 7788122,
+      "sha256": "9cf0bafa0fe2f9a179c7149ea9725d057fda9d03ca505ba45007e3e5152f8784"
+    }
+  ],
+  "manifestSha256": "2488479d1fff4cb83f638eeba851678a209864af6fd704824a9a24194a782647",
+  "installed": {
+    "app": "4041c018c1340c0275b2e654054eac6ff457cf72ffc00df62b1f27a1adccaef9",
+    "companion": "880e31c7e2996be6ca78e0a087930c3f4c568ed5dbfb6c874100be0fdca9f47b"
+  },
+  "gateSeconds": 6.281,
+  "elapsedSeconds": 58.375
+}

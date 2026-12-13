@@ -1,0 +1,72 @@
+﻿{
+  "debug": {
+    "path": "docs/verification/T-014/local/apk-first/app-debug.apk",
+    "sha256": "6fb6ec3160277e8e5648491e12f2a914406a76241f8fb509f9732a75dff36f89",
+    "definedClasses": 14501,
+    "debugStrings": [
+      "SM.board.",
+      "SM.classic.",
+      "SM.move.facts",
+      "SM.plan.facts"
+    ],
+    "projectTraceCalls": 40,
+    "debugFactsDefined": true,
+    "fixtureDefined": false,
+    "fixtureMethodPresent": false,
+    "instrumentationManifest": false,
+    "minimumApi23": true,
+    "viewerManifest": true,
+    "viewerClassesOrAssets": true,
+    "markersT014": [
+      "smRendererMode",
+      "smRunId",
+      "flat_unclipped",
+      "retained_board",
+      "SM.renderer.identity",
+      "SM.board.static",
+      "RetainedClassicBoard",
+      "rendererLaunchSelection"
+    ]
+  },
+  "companion": {
+    "path": "docs/verification/T-014/local/apk-first/app-debug-androidTest.apk",
+    "sha256": "7661cf33638c936586633a69aef6e838c5e901e5bd091007db145c5872276de5",
+    "definedClasses": 3577,
+    "debugStrings": [
+      "SM.fixture."
+    ],
+    "projectTraceCalls": 9,
+    "debugFactsDefined": false,
+    "fixtureDefined": true,
+    "fixtureMethodPresent": true,
+    "instrumentationManifest": true,
+    "minimumApi23": true,
+    "viewerManifest": false,
+    "viewerClassesOrAssets": true,
+    "markersT014": [
+      "smRendererMode",
+      "smRunId",
+      "retained_board",
+      "rendererLaunchSelection",
+      "ClassicRendererTraceTest",
+      "productionRendererTraceFixture",
+      "SM.renderer.replay."
+    ]
+  },
+  "release": {
+    "path": "docs/verification/T-014/local/apk-first/app-release-unsigned.apk",
+    "sha256": "7beecc11f80934e83140bb07f970dc87c1b893581a6e906bf04105cf29e2c997",
+    "definedClasses": 12377,
+    "debugStrings": [],
+    "projectTraceCalls": 0,
+    "debugFactsDefined": false,
+    "fixtureDefined": false,
+    "fixtureMethodPresent": false,
+    "instrumentationManifest": false,
+    "minimumApi23": true,
+    "viewerManifest": false,
+    "viewerClassesOrAssets": false,
+    "markersT014": []
+  }
+}
+

@@ -1,0 +1,71 @@
+{
+  "clip-reference": {
+    "runId": "t015-y04-35f894-1",
+    "replayCommits": 673,
+    "turns": 65,
+    "rawCapturedChunks": 29,
+    "cleanSeconds": 157.12385351,
+    "uncoveredSeconds": 57.89414649,
+    "matched": {
+      "seconds": 25.045549063,
+      "qualified": true,
+      "uploadCount": 2,
+      "count": 395,
+      "p50Ms": 49.925308,
+      "p95Ms": 99.491154,
+      "p99Ms": 100.138769,
+      "maxMs": 1696.209462,
+      "over100": 5,
+      "over500": 2,
+      "over100PerMinute": 11.978176211883993,
+      "over500PerMinute": 4.791270484753597,
+      "uploadPerMinute": 4.791270484753597
+    }
+  },
+  "clip-probe": {
+    "runId": "t015-y04-35f894-2",
+    "replayCommits": 657,
+    "turns": 63,
+    "rawCapturedChunks": 29,
+    "cleanSeconds": 140.924729053,
+    "uncoveredSeconds": 74.10527094700001,
+    "matched": {
+      "seconds": 26.043068789,
+      "qualified": true,
+      "uploadCount": 5,
+      "count": 381,
+      "p50Ms": 49.671424,
+      "p95Ms": 83.238231,
+      "p99Ms": 1629.480268,
+      "maxMs": 1912.124653,
+      "over100": 8,
+      "over500": 5,
+      "over100PerMinute": 18.43100764694601,
+      "over500PerMinute": 11.519379779341257,
+      "uploadPerMinute": 11.519379779341257
+    }
+  },
+  "clip-restored": {
+    "runId": "t015-y04-35f894-3",
+    "replayCommits": 646,
+    "turns": 62,
+    "rawCapturedChunks": 29,
+    "cleanSeconds": 137.73247717,
+    "uncoveredSeconds": 78.32852283,
+    "matched": {
+      "seconds": 25.045708789,
+      "qualified": true,
+      "uploadCount": 3,
+      "count": 350,
+      "p50Ms": 49.946116,
+      "p95Ms": 99.562537,
+      "p99Ms": 100.380115,
+      "maxMs": 1995.389768,
+      "over100": 8,
+      "over500": 3,
+      "over100PerMinute": 19.164959716005903,
+      "over500PerMinute": 7.186859893502214,
+      "uploadPerMinute": 7.186859893502214
+    }
+  }
+}

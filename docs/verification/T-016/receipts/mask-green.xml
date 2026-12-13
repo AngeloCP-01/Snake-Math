@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.acp.snakemath.core.ui.drawing.ShadingVisibilityTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-12T15:02:05.639Z" hostname="ANGELO" time="0.057">
+  <properties/>
+  <testcase name="movingGroupNeedsTwoMisses" classname="com.acp.snakemath.core.ui.drawing.ShadingVisibilityTest" time="0.033"/>
+  <testcase name="restorationOnlyAddsTheRequestedGroupOnOneCopy" classname="com.acp.snakemath.core.ui.drawing.ShadingVisibilityTest" time="0.004"/>
+  <testcase name="boundsIncludeBandOverlapAndConnectingSegments" classname="com.acp.snakemath.core.ui.drawing.ShadingVisibilityTest" time="0.0"/>
+  <testcase name="uncertainOrChangingBoundsStaySafe" classname="com.acp.snakemath.core.ui.drawing.ShadingVisibilityTest" time="0.0"/>
+  <testcase name="translatedEdgeAndCornerRemainVisible" classname="com.acp.snakemath.core.ui.drawing.ShadingVisibilityTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

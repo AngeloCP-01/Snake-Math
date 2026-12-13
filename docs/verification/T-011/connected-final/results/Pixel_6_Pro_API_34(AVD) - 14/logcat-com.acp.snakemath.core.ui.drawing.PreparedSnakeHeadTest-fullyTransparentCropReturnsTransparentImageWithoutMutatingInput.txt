@@ -1,0 +1,2 @@
+11-30 21:43:28.416 13649 13671 I TestRunner: started: fullyTransparentCropReturnsTransparentImageWithoutMutatingInput(com.acp.snakemath.core.ui.drawing.PreparedSnakeHeadTest)
+11-30 21:43:28.431 13649 13671 I TestRunner: finished: fullyTransparentCropReturnsTransparentImageWithoutMutatingInput(com.acp.snakemath.core.ui.drawing.PreparedSnakeHeadTest)

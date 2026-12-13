@@ -1,0 +1,64 @@
+{
+  "pacing": "inconclusive",
+  "upload": "inconclusive",
+  "turns": {
+    "qualified": false,
+    "perBand": {},
+    "reference": {
+      "eligible": [],
+      "matched": [],
+      "timing": {
+        "recognitionToAcceptance": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null
+        },
+        "recognitionToPlan": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null
+        },
+        "recognitionToDisplay": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null
+        }
+      }
+    },
+    "corrected": {
+      "eligible": [],
+      "matched": [],
+      "timing": {
+        "recognitionToAcceptance": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null
+        },
+        "recognitionToPlan": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null
+        },
+        "recognitionToDisplay": {
+          "count": 0,
+          "p50Ms": null,
+          "p95Ms": null,
+          "p99Ms": null,
+          "maxMs": null
+        }
+      }
+    }
+  },
+  "arms": [],
+  "reason": "No qualified Vivo series registered"
+}

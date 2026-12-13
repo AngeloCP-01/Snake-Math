@@ -1,0 +1,26 @@
+{
+  "serial": "emulator-5554",
+  "runId": "t014-api34-reference",
+  "mode": "reference",
+  "scenario": "replay",
+  "seconds": 17,
+  "chunkSeconds": 60,
+  "startedUtc": "2026-12-08T02:26:25.599963+00:00",
+  "status": "failed",
+  "chunks": [
+    {
+      "directory": "chunk-01",
+      "remote": "/data/misc/perfetto-traces/snakemath-t014-t014-api34-reference-01.pftrace",
+      "recorderPid": 6768,
+      "durationSeconds": 21,
+      "acknowledgedSeconds": 16.688,
+      "closedSeconds": 16.984,
+      "bytes": 18533209,
+      "sha256": "421f4806b38dce7ce1362678e4817cfb8c9dfc9e5f2de80128195b897a414643"
+    }
+  ],
+  "gateSeconds": 16.813,
+  "error": "Perfetto recorder closed before the intended trace duration",
+  "recorderCloseError": "Perfetto recorder closed before the intended trace duration",
+  "elapsedSeconds": 38.266
+}

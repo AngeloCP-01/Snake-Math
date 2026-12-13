@@ -1,0 +1,29 @@
+{
+  "head": "ac44a7dd088e1546ea3b9fb935df0ed3cc75be51",
+  "branch": "feature/t011-renderer-performance",
+  "indexUnchanged": true,
+  "baselineFiles": 4370,
+  "verifiedT015Archives": 3,
+  "verifiedOriginalBuildInputs": 138,
+  "originalAssertionUnchanged": true,
+  "verifiedCurrentInputs": 141,
+  "verifiedT016Archives": 3,
+  "changes": [
+    "app/src/main/java/com/acp/snakemath/core/ui/drawing/GameBoard.kt",
+    "app/src/main/java/com/acp/snakemath/core/ui/drawing/SnakeDrawing.kt",
+    "docs/issues/ISS-013-renderer-dense-frame-cost.md",
+    "docs/task-tracker.md",
+    "app/src/androidTest/java/com/acp/snakemath/feature/classic/ClassicRendererExperimentTest.kt",
+    "app/src/debug/java/com/acp/snakemath/core/ui/drawing/ShadingVisibility.kt",
+    "app/src/release/java/com/acp/snakemath/core/ui/drawing/ShadingVisibility.kt",
+    "app/src/testDebug/java/com/acp/snakemath/core/ui/drawing/ShadingVisibilityTest.kt",
+    "docs/issues/ISS-023-vivo-visible-shading-pixel-parity.md",
+    "docs/requirements/T-016-vivo-shading-parity.md"
+  ],
+  "addedOutsideEvidence": [
+    "app/src/androidTest/java/com/acp/snakemath/feature/classic/ShadingParityEvidence.kt",
+    "app/src/androidTest/java/com/acp/snakemath/feature/classic/ShadingParityEvidenceTest.kt",
+    "app/src/debug/java/com/acp/snakemath/core/ui/drawing/ShadingParityProbe.kt",
+    "docs/worklog/T-016-2026-12-12.md"
+  ]
+}

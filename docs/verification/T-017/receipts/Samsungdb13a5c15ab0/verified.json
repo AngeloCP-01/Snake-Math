@@ -1,0 +1,20 @@
+{
+  "run": "Samsungdb13a5c15ab0",
+  "samples": 392,
+  "draws": 392,
+  "comparisons": 224,
+  "targets": 16,
+  "pngs": 616,
+  "differences": [],
+  "invalid": [],
+  "outcomes": {},
+  "manifestSHA256": "5b9fdfdf03baf1b2e598a69dfd14d71df6f43dd738d563d3440226744521a655",
+  "reference": [
+    112,
+    112
+  ],
+  "candidate": [
+    56,
+    112
+  ]
+}

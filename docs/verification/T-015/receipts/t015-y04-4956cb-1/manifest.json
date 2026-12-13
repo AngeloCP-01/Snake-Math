@@ -1,0 +1,15 @@
+{
+  "serial": "VIVO_Y04_SERIAL",
+  "runId": "t015-y04-4956cb-1",
+  "mode": "reference",
+  "scenario": "replay",
+  "seconds": 215,
+  "chunkSeconds": 7,
+  "startedUtc": "2026-12-12T06:00:13.632463+00:00",
+  "replayRoute": "two_axis_wrap",
+  "pair": "measured",
+  "role": "clip-reference",
+  "appSha256": "6fb6ec3160277e8e5648491e12f2a914406a76241f8fb509f9732a75dff36f89",
+  "companionSha256": "f23350dca9207d007a7cbc37ab054d25fa80240986d81ea9d8741554e4f97ef3",
+  "budgetEnd": "2026-12-12T06:47:56.379984+00:00"
+}

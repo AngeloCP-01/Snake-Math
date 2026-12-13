@@ -1,0 +1,20 @@
+{
+  "run": "Api17A02",
+  "samples": 392,
+  "draws": 392,
+  "comparisons": 224,
+  "targets": 16,
+  "pngs": 616,
+  "differences": [],
+  "invalid": [],
+  "outcomes": {},
+  "manifestSHA256": "89521709c398e833bccc8f8d0731692cc3ce977c4fdd9fbed5cf43cf83dba067",
+  "reference": [
+    112,
+    112
+  ],
+  "candidate": [
+    56,
+    112
+  ]
+}

@@ -1,0 +1,45 @@
+.F.....F..FFF......
+======================================================================
+FAIL: test_artifact_processing_failure_still_saves_invalid_receipt (test_collect.CollectionTest.test_artifact_processing_failure_still_saves_invalid_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-011\test_collect.py", line 93, in test_artifact_processing_failure_still_saves_invalid_receipt
+    self.assertTrue(target.exists(),'Artifact failure must not abandon final receipt')
+AssertionError: False is not true : Artifact failure must not abandon final receipt
+
+======================================================================
+FAIL: test_finalization_cannot_erase_interleaved_reservation (test_collect.CollectionTest.test_finalization_cannot_erase_interleaved_reservation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-011\test_collect.py", line 58, in test_finalization_cannot_erase_interleaved_reservation
+    self.assertEqual(2,len(entries))
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_live_host_drift_and_unknown_window_growth_refuse_comparison (test_collect.CollectionTest.test_live_host_drift_and_unknown_window_growth_refuse_comparison)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-011\test_collect.py", line 76, in test_live_host_drift_and_unknown_window_growth_refuse_comparison
+    self.assertFalse(c.compare_windows(before,after)['accepted'],key)
+AssertionError: True is not false : dimensions
+
+======================================================================
+FAIL: test_malformed_metadata_returns_invalid_instead_of_throwing (test_collect.CollectionTest.test_malformed_metadata_returns_invalid_instead_of_throwing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-011\test_collect.py", line 68, in test_malformed_metadata_returns_invalid_instead_of_throwing
+    self.assertIn('window_valid',result,'Malformed JSON must retain an explicit invalid result')
+AssertionError: 'window_valid' not found in {} : Malformed JSON must retain an explicit invalid result
+
+======================================================================
+FAIL: test_provenance_uses_live_settings_instead_of_setup_snapshot (test_collect.CollectionTest.test_provenance_uses_live_settings_instead_of_setup_snapshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-011\test_collect.py", line 108, in test_provenance_uses_live_settings_instead_of_setup_snapshot
+    self.assertEqual('2.0',collector.receipt.get('observed_controls',{}).get('font_scale'))
+AssertionError: '2.0' != None
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.316s
+
+FAILED (failures=5)

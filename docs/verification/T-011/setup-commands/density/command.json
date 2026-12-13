@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "wm",
+    "density"
+  ],
+  "utc": "2026-11-30T13:25:34.385759+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.07900000002700835,
+  "stdout_path": "docs\\verification\\T-011\\setup-commands\\density\\stdout",
+  "stderr_path": "docs\\verification\\T-011\\setup-commands\\density\\stderr"
+}

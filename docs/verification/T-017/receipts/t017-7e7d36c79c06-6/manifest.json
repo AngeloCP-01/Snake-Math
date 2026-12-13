@@ -1,0 +1,14 @@
+{
+  "serial": "SAMSUNG_SERIAL",
+  "runId": "t017-7e7d36c79c06-6",
+  "mode": "visible_shading",
+  "scenario": "ordinary",
+  "seconds": 295,
+  "chunkSeconds": 7,
+  "startedUtc": "2026-12-13T13:25:03.043797+00:00",
+  "pair": "t017",
+  "role": "play-corrected",
+  "appSha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9",
+  "companionSha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11",
+  "budgetEnd": "2026-12-13T13:31:00.036261+00:00"
+}

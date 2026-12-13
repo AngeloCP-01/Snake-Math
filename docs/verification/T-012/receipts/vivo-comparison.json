@@ -1,0 +1,260 @@
+[
+  {
+    "case": "interior_straight",
+    "runId": "vivo-interior-straight-01",
+    "attempt": 1,
+    "status": "captured",
+    "elapsedSeconds": 26.2,
+    "configuredTraceSeconds": 17,
+    "captureBytes": 10350733,
+    "captureSha256": "afb72b5e34a76e911346733cdd5f68beeffc466e9d866495a9710ef83555a682",
+    "expectedTargetCopies": 1,
+    "measuredTargetCopies": 2,
+    "replayReceipts": 4,
+    "qualifyingTargets": 0,
+    "targetMeasuredDraws": 59,
+    "targetDisplayJoined": 59,
+    "target": null,
+    "crossingControl": null,
+    "traceHealth": {
+      "lmkd_prints": 6,
+      "companion_process_prints": 0,
+      "prints_during_play": 4,
+      "companion_prints_during_play": 0,
+      "parse_errors": 6,
+      "reported_loss_stats": 0
+    },
+    "exclusion": "Every target draw submitted two translations, expected one"
+  },
+  {
+    "case": "interior_turn",
+    "runId": "vivo-interior-turn-01",
+    "attempt": 1,
+    "status": "captured",
+    "elapsedSeconds": 23.17,
+    "configuredTraceSeconds": 17,
+    "captureBytes": 8783077,
+    "captureSha256": "058943801989bdd8396acb5051a74904865e3cfd4e97dcc2869b82dd2654562e",
+    "expectedTargetCopies": 1,
+    "measuredTargetCopies": 2,
+    "replayReceipts": 4,
+    "qualifyingTargets": 0,
+    "targetMeasuredDraws": 52,
+    "targetDisplayJoined": 52,
+    "target": null,
+    "crossingControl": null,
+    "traceHealth": {
+      "lmkd_prints": 3,
+      "companion_process_prints": 1,
+      "prints_during_play": 0,
+      "companion_prints_during_play": 0,
+      "parse_errors": 3,
+      "reported_loss_stats": 0
+    },
+    "exclusion": "Every target draw submitted two translations, expected one"
+  },
+  {
+    "case": "straight_wrap",
+    "runId": "vivo-straight-wrap-01",
+    "attempt": 1,
+    "status": "captured",
+    "elapsedSeconds": 22.84,
+    "configuredTraceSeconds": 17,
+    "captureBytes": 9649289,
+    "captureSha256": "340c038b5091cd6279c6f14fe619288bb3bbb8009748f66deab8066ff5b1bb63",
+    "expectedTargetCopies": 2,
+    "measuredTargetCopies": 2,
+    "replayReceipts": 4,
+    "qualifyingTargets": 4,
+    "targetMeasuredDraws": 42,
+    "targetDisplayJoined": 42,
+    "target": {
+      "targets": 4,
+      "planToCommitMs": 1084.36,
+      "displayed": 42,
+      "insideGaps": 38,
+      "insideOver100ms": 0,
+      "insideOver500ms": 0,
+      "maxInsideMs": 33.91,
+      "maxEntryMs": 83.01,
+      "maxExitMs": 33.3,
+      "boundaryOver100ms": 0,
+      "boundaryOver500ms": 0
+    },
+    "crossingControl": {
+      "targets": 4,
+      "planToCommitMs": 1014.93,
+      "displayed": 51,
+      "insideGaps": 47,
+      "insideOver100ms": 0,
+      "insideOver500ms": 0,
+      "maxInsideMs": 33.7,
+      "maxEntryMs": 83.22,
+      "maxExitMs": 83.01,
+      "boundaryOver100ms": 0,
+      "boundaryOver500ms": 0
+    },
+    "traceHealth": {
+      "lmkd_prints": 0,
+      "companion_process_prints": 0,
+      "prints_during_play": 0,
+      "companion_prints_during_play": 0,
+      "parse_errors": 0,
+      "reported_loss_stats": 0
+    },
+    "waitsWithinLongestTargetGaps": {
+      "main": {
+        "section": "longest-gap-overlap",
+        "run_id": "vivo-straight-wrap-01",
+        "replay": "4",
+        "control": "0",
+        "boundary": "entry",
+        "gap_ms": "66.790000",
+        "thread": "m.acp.snakemath",
+        "slice": "postAndWait",
+        "slice_ms": "14.450000",
+        "overlap_ms": "14.450000"
+      },
+      "render": {
+        "section": "longest-gap-overlap",
+        "run_id": "vivo-straight-wrap-01",
+        "replay": "1",
+        "control": "0",
+        "boundary": "entry",
+        "gap_ms": "83.010000",
+        "thread": "RenderThread",
+        "slice": "flush commands",
+        "slice_ms": "24.590000",
+        "overlap_ms": "24.590000"
+      }
+    },
+    "waitsWithinLongestCrossingGaps": {
+      "main": {
+        "section": "longest-gap-overlap",
+        "run_id": "vivo-straight-wrap-01",
+        "replay": "4",
+        "control": "1",
+        "boundary": "exit",
+        "gap_ms": "66.790000",
+        "thread": "m.acp.snakemath",
+        "slice": "postAndWait",
+        "slice_ms": "14.450000",
+        "overlap_ms": "14.450000"
+      },
+      "render": {
+        "section": "longest-gap-overlap",
+        "run_id": "vivo-straight-wrap-01",
+        "replay": "1",
+        "control": "1",
+        "boundary": "exit",
+        "gap_ms": "83.010000",
+        "thread": "RenderThread",
+        "slice": "flush commands",
+        "slice_ms": "24.590000",
+        "overlap_ms": "24.590000"
+      }
+    }
+  },
+  {
+    "case": "turn_at_wrap",
+    "runId": "vivo-turn-at-wrap-01",
+    "attempt": 1,
+    "status": "captured",
+    "elapsedSeconds": 22.81,
+    "configuredTraceSeconds": 17,
+    "captureBytes": 8830724,
+    "captureSha256": "81b5680daf853a2c23f4e9f3bf5a21b66e0df23abed89d5b24acf04c90e483e1",
+    "expectedTargetCopies": 2,
+    "measuredTargetCopies": 2,
+    "replayReceipts": 4,
+    "qualifyingTargets": 4,
+    "targetMeasuredDraws": 41,
+    "targetDisplayJoined": 41,
+    "target": {
+      "targets": 4,
+      "planToCommitMs": 1099.54,
+      "displayed": 41,
+      "insideGaps": 37,
+      "insideOver100ms": 0,
+      "insideOver500ms": 0,
+      "maxInsideMs": 33.74,
+      "maxEntryMs": 99.84,
+      "maxExitMs": 49.8,
+      "boundaryOver100ms": 0,
+      "boundaryOver500ms": 0
+    },
+    "crossingControl": {
+      "targets": 4,
+      "planToCommitMs": 1025.67,
+      "displayed": 51,
+      "insideGaps": 47,
+      "insideOver100ms": 0,
+      "insideOver500ms": 0,
+      "maxInsideMs": 33.45,
+      "maxEntryMs": 83.17,
+      "maxExitMs": 99.84,
+      "boundaryOver100ms": 0,
+      "boundaryOver500ms": 0
+    },
+    "traceHealth": {
+      "lmkd_prints": 4,
+      "companion_process_prints": 1,
+      "prints_during_play": 0,
+      "companion_prints_during_play": 0,
+      "parse_errors": 4,
+      "reported_loss_stats": 0
+    },
+    "waitsWithinLongestTargetGaps": {
+      "main": {
+        "section": "longest-gap-overlap",
+        "run_id": "vivo-turn-at-wrap-01",
+        "replay": "3",
+        "control": "0",
+        "boundary": "entry",
+        "gap_ms": "66.540000",
+        "thread": "m.acp.snakemath",
+        "slice": "postAndWait",
+        "slice_ms": "15.290000",
+        "overlap_ms": "15.290000"
+      },
+      "render": {
+        "section": "longest-gap-overlap",
+        "run_id": "vivo-turn-at-wrap-01",
+        "replay": "1",
+        "control": "0",
+        "boundary": "entry",
+        "gap_ms": "99.840000",
+        "thread": "RenderThread",
+        "slice": "flush commands",
+        "slice_ms": "23.460000",
+        "overlap_ms": "23.460000"
+      }
+    },
+    "waitsWithinLongestCrossingGaps": {
+      "main": {
+        "section": "longest-gap-overlap",
+        "run_id": "vivo-turn-at-wrap-01",
+        "replay": "3",
+        "control": "1",
+        "boundary": "exit",
+        "gap_ms": "66.540000",
+        "thread": "m.acp.snakemath",
+        "slice": "postAndWait",
+        "slice_ms": "15.290000",
+        "overlap_ms": "15.290000"
+      },
+      "render": {
+        "section": "longest-gap-overlap",
+        "run_id": "vivo-turn-at-wrap-01",
+        "replay": "1",
+        "control": "1",
+        "boundary": "exit",
+        "gap_ms": "99.840000",
+        "thread": "RenderThread",
+        "slice": "flush commands",
+        "slice_ms": "23.460000",
+        "overlap_ms": "23.460000"
+      }
+    }
+  }
+]

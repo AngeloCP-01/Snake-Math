@@ -1,0 +1,134 @@
+[
+  {
+    "command": "gradlew.bat :app:testDebugUnitTest --tests *ShadingVisibilityTest --console=plain",
+    "receipt": "mask-red.log",
+    "exit": 1,
+    "sha256": "fca6c7f3847f46f38e0e7b6bf146e62ae2bd2ceab0bd920b44f6ee65796519db"
+  },
+  {
+    "command": "gradlew.bat :app:testDebugUnitTest --tests *ShadingVisibilityTest --console=plain",
+    "receipt": "mask-red-retry.log",
+    "exit": 1,
+    "sha256": "29990ece01770997387b46209c9dc696d7dc77745dd6097e7b2eff5b059a2f33"
+  },
+  {
+    "command": "gradlew.bat :app:testDebugUnitTest --tests *ShadingVisibilityTest --console=plain",
+    "receipt": "mask-probe-red.log",
+    "exit": 1,
+    "sha256": "3c9f7df0522a0afc7a2f408c97b90df1753acd2c9fa7fe5962c090e074a107a1"
+  },
+  {
+    "command": "gradlew.bat :app:testDebugUnitTest --tests *ShadingVisibilityTest --console=plain",
+    "receipt": "mask-green.log",
+    "exit": 0,
+    "sha256": "e53fdd93aed8f90378d4558bc29c7b39f74ec8d07de447d4e5d92e3dc7140f66"
+  },
+  {
+    "command": "gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest --console=plain",
+    "receipt": "native-red-build.log",
+    "exit": 0,
+    "sha256": "3c71321f7d1c76d85964ed787f5eb686b0f24458ae2084d7ed26d6f59dd85d1d"
+  },
+  {
+    "command": "gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintDebug :app:assembleRelease --console=plain",
+    "receipt": "build.log",
+    "exit": 0,
+    "sha256": "ee3ee1fe97cd8d5804d57fb92bffdd97da2504887000875b345bbe81c2312e27"
+  },
+  {
+    "command": "python docs/verification/T-017/inspect_release.py",
+    "receipt": "release-isolation.json",
+    "exit": 0,
+    "sha256": "271858ca9c78de65edb22d074c63a73b3041e17e4499bc07045e66d4a525514a"
+  },
+  {
+    "command": "python -m unittest discover -s docs/verification/T-017 -p test_*.py",
+    "receipt": "safety-red.log",
+    "exit": 1,
+    "sha256": "fb37ab96b34ea8e9709466b5b5cb1a3ed5f9d5eda54b7b5735f7791182547a60"
+  },
+  {
+    "command": "python -m unittest discover -s docs/verification/T-017 -p test_*.py",
+    "receipt": "safety-green.log",
+    "exit": 0,
+    "sha256": "ffc6897f841131643ef769ab73a865526461da2915840774479f8a7fafbb88ec"
+  },
+  {
+    "command": "python -m unittest discover -s docs/verification/T-017 -p test_*.py",
+    "receipt": "writer-green.log",
+    "exit": 0,
+    "sha256": "076332cd25dc0811062663fc510178ec157918f19ee1148421ce01113c6cc9b6"
+  },
+  {
+    "command": "python -m unittest discover -s docs/verification/T-017 -p test_*.py",
+    "receipt": "review-red.log",
+    "exit": 1,
+    "sha256": "c596494f1c501942ec3783b355baf8f7a90f08f0a827a3871a770e7506a9907e"
+  },
+  {
+    "command": "python -m unittest discover -s docs/verification/T-017 -p test_*.py",
+    "receipt": "review-green.log",
+    "exit": 0,
+    "sha256": "25cd228178bccea255b8ab0fda8edcbbfaaf69030c8e3092c815915a008dc1d7"
+  },
+  {
+    "command": "python -m unittest discover -s docs/verification/T-017 -p test_*.py",
+    "receipt": "offline-final.log",
+    "exit": 0,
+    "sha256": "e5f2110ae3f1295790a04ed7b6ba155df09e87459f797fd26a71e913da2bfd6e"
+  },
+  {
+    "command": "python -m unittest discover -s docs/verification/T-017 -p test_*.py",
+    "receipt": "empty-register-green.log",
+    "exit": 0,
+    "sha256": "558285e1a6de92a3fa4035b15a0031cc08c7f32ac367b9d6854586317d58a1c9"
+  },
+  {
+    "command": "python docs/verification/T-017/qualify.py --serial emulator-5554 --run-id Api17A01",
+    "receipt": "api34-A01.log",
+    "exit": null,
+    "sha256": "85e669f4c4b88f258fea940e0c504df56b4f33ab7a6c49ace9877b12621461fe"
+  },
+  {
+    "command": "python docs/verification/T-017/qualify.py --serial emulator-5554 --run-id Api17A02",
+    "receipt": "api34-A02.log",
+    "exit": 1,
+    "sha256": "15dbe895dfa9ef4542eba4526076e8726982005c388a47dec160a0a031b5dca3"
+  },
+  {
+    "command": "qualify.smoke on emulator-5554, same qualified APKs, fresh IDs",
+    "receipt": "Api17A02Ref2.log",
+    "exit": 1,
+    "sha256": "d90db40022669443e3e55d4359c208786ddca7291a4c2787e5423155b097be19"
+  },
+  {
+    "command": "qualify.smoke on emulator-5554, same qualified APKs, fresh IDs",
+    "receipt": "api34-traces3.log",
+    "exit": 1,
+    "sha256": "e421f0fcddc6e1d89aad2c929ab3aa2c06362343504154b1d7f72f672f02d9a1"
+  },
+  {
+    "command": "qualify.smoke on emulator-5554, same qualified APKs, fresh IDs",
+    "receipt": "api34-traces4.log",
+    "exit": 0,
+    "sha256": "42cea195509d613faa70f2acd8ac66bcf8860eb8bb761a51b07faee1da0b890f"
+  },
+  {
+    "command": "vivo.qualified with Api17A02 and display4.json",
+    "receipt": "qualification-final.log",
+    "exit": 0,
+    "sha256": "d226e6f417262183e5e27106c6ecf0f154b32a22333d16c2b835b4330615f932"
+  },
+  {
+    "command": "python docs/verification/T-017/vivo.py --serial VIVO_Y04_SERIAL --register docs/verification/T-017/attempts.json",
+    "receipt": "vivo-1.log",
+    "exit": 1,
+    "sha256": "132992859fddacc3b3fdaa7d8bf67e3c08bc976a7f842f329fa882d31ef60595"
+  },
+  {
+    "command": "python docs/verification/T-017/vivo.py --serial VIVO_Y04_SERIAL --register docs/verification/T-017/attempts.json",
+    "receipt": "vivo-2.log",
+    "exit": 1,
+    "sha256": "d4055ea5cb50be17b1d71487542722ee14029c75eb3a5a61a81c48db4a7f577e"
+  }
+]

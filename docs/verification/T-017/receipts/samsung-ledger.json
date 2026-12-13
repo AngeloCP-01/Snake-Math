@@ -1,0 +1,3912 @@
+{
+  "serial": "SAMSUNG_SERIAL",
+  "activeSeconds": 2420.694,
+  "attempts": [
+    {
+      "run": "SamsungPre01",
+      "events": [
+        {
+          "utc": "2026-12-13T12:46:29.157492+00:00",
+          "elapsed": 0.063,
+          "action": "start",
+          "deviceList": "SAMSUNG_SERIAL SM_A366U"
+        },
+        {
+          "utc": "2026-12-13T12:46:29.159477+00:00",
+          "elapsed": 0.063,
+          "action": "command",
+          "cmd": "get-serialno"
+        },
+        {
+          "utc": "2026-12-13T12:46:29.195535+00:00",
+          "elapsed": 0.094,
+          "action": "result",
+          "code": 0,
+          "out": "SAMSUNG_SERIAL"
+        },
+        {
+          "utc": "2026-12-13T12:46:29.198039+00:00",
+          "elapsed": 0.11,
+          "action": "command",
+          "cmd": "shell getprop ro.product.model"
+        },
+        {
+          "utc": "2026-12-13T12:46:29.270295+00:00",
+          "elapsed": 0.173,
+          "action": "result",
+          "code": 0,
+          "out": "SM-A366U"
+        },
+        {
+          "utc": "2026-12-13T12:46:29.271597+00:00",
+          "elapsed": 0.173,
+          "action": "command",
+          "cmd": "shell getprop ro.product.manufacturer"
+        },
+        {
+          "utc": "2026-12-13T12:46:29.335280+00:00",
+          "elapsed": 0.235,
+          "action": "result",
+          "code": 0,
+          "out": "samsung"
+        },
+        {
+          "utc": "2026-12-13T12:46:29.338025+00:00",
+          "elapsed": 0.251,
+          "action": "command",
+          "cmd": "shell getprop ro.build.version.sdk"
+        },
+        {
+          "utc": "2026-12-13T12:46:29.405413+00:00",
+          "elapsed": 0.313,
+          "action": "result",
+          "code": 0,
+          "out": "35"
+        },
+        {
+          "utc": "2026-12-13T12:46:29.407411+00:00",
+          "elapsed": 0.313,
+          "action": "command",
+          "cmd": "shell pm path com.acp.snakemath"
+        },
+        {
+          "utc": "2026-12-13T12:46:29.489396+00:00",
+          "elapsed": 0.391,
+          "action": "result",
+          "code": 0,
+          "out": "package:/data/app/~~mVoV8wiiUYZ59xyREC7oig==/com.acp.snakemath-301eoVJ7prL14r9iXHqkfw==/base.apk"
+        },
+        {
+          "utc": "2026-12-13T12:46:29.491421+00:00",
+          "elapsed": 0.391,
+          "action": "command",
+          "cmd": "shell pm path com.acp.snakemath.test"
+        },
+        {
+          "utc": "2026-12-13T12:46:29.570933+00:00",
+          "elapsed": 0.469,
+          "action": "result",
+          "code": 1,
+          "out": ""
+        },
+        {
+          "utc": "2026-12-13T12:46:29.572948+00:00",
+          "elapsed": 0.485,
+          "action": "command",
+          "cmd": "shell dumpsys display"
+        },
+        {
+          "utc": "2026-12-13T12:46:29.716630+00:00",
+          "elapsed": 0.626,
+          "action": "result",
+          "code": 0,
+          "out": [
+            "mActiveModeId=2",
+            "mActiveSfDisplayMode=DisplayMode{id=1, width=1080, height=2340, xDpi=386.366, yDpi=385.948, peakRefreshRate=60.000004, vsyncRate=60.000004, appVsyncOffsetNanos=0, presentationDeadlineNanos=17666666, supportedHdrTypes=[2, 3], group=1080}"
+          ]
+        },
+        {
+          "utc": "2026-12-13T12:46:29.718146+00:00",
+          "elapsed": 0.626,
+          "action": "command",
+          "cmd": "shell dumpsys power"
+        },
+        {
+          "utc": "2026-12-13T12:46:29.883836+00:00",
+          "elapsed": 0.782,
+          "action": "result",
+          "code": 0,
+          "out": [
+            "mWakefulness=Awake"
+          ]
+        },
+        {
+          "utc": "2026-12-13T12:46:29.885836+00:00",
+          "elapsed": 0.798,
+          "action": "command",
+          "cmd": "shell settings get system peak_refresh_rate"
+        },
+        {
+          "utc": "2026-12-13T12:46:29.983990+00:00",
+          "elapsed": 0.891,
+          "action": "result",
+          "code": 0,
+          "out": "null"
+        },
+        {
+          "utc": "2026-12-13T12:46:29.986374+00:00",
+          "elapsed": 0.891,
+          "action": "command",
+          "cmd": "shell settings get system min_refresh_rate"
+        },
+        {
+          "utc": "2026-12-13T12:46:30.058195+00:00",
+          "elapsed": 0.969,
+          "action": "result",
+          "code": 0,
+          "out": "null"
+        },
+        {
+          "utc": "2026-12-13T12:46:30.061244+00:00",
+          "elapsed": 0.969,
+          "action": "end",
+          "modified": false
+        }
+      ],
+      "priorSeconds": 0.063,
+      "discovery": true,
+      "endUtc": "2026-12-13T12:46:30.061244+00:00"
+    },
+    {
+      "run": "SamsungBackup01",
+      "events": [
+        {
+          "utc": "2026-12-13T12:47:05.941408+00:00",
+          "elapsed": 0.969,
+          "action": "start"
+        },
+        {
+          "utc": "2026-12-13T12:47:05.943447+00:00",
+          "elapsed": 0.969,
+          "action": "command",
+          "args": [
+            "get-serialno"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:47:05.976106+00:00",
+          "elapsed": 1.002,
+          "action": "command",
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:47:06.040492+00:00",
+          "elapsed": 1.08,
+          "action": "command",
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:47:06.118186+00:00",
+          "elapsed": 1.142,
+          "action": "command",
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~mVoV8wiiUYZ59xyREC7oig==/com.acp.snakemath-301eoVJ7prL14r9iXHqkfw==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:47:06.224346+00:00",
+          "elapsed": 1.252,
+          "action": "command",
+          "args": [
+            "pull",
+            "/data/app/~~mVoV8wiiUYZ59xyREC7oig==/com.acp.snakemath-301eoVJ7prL14r9iXHqkfw==/base.apk",
+            "C:\\Users\\ThinkPad\\StudioProjects\\Snake-Math\\docs\\verification\\T-017\\local\\samsung-original-2376d2fbee52.apk"
+          ],
+          "limit": 35
+        },
+        {
+          "utc": "2026-12-13T12:47:06.655852+00:00",
+          "elapsed": 1.689,
+          "action": "command",
+          "args": [
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "-u",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:47:06.747297+00:00",
+          "elapsed": 1.783,
+          "action": "verified",
+          "sha256": "2376d2fbee526717758aebcfd4767f35c3091e1db68306e8c3bd3394f35f0962",
+          "file": "samsung-original-2376d2fbee52.apk",
+          "packages": "package:com.acp.snakemath"
+        },
+        {
+          "utc": "2026-12-13T12:47:06.749301+00:00",
+          "elapsed": 1.783,
+          "action": "end",
+          "modified": false
+        }
+      ],
+      "priorSeconds": 0.969,
+      "discovery": true,
+      "endUtc": "2026-12-13T12:47:06.749301+00:00"
+    },
+    {
+      "run": "Samsung495c2edfb950",
+      "events": [
+        {
+          "utc": "2026-12-13T12:49:25.515187+00:00",
+          "elapsed": 1.783,
+          "action": "start",
+          "values": [],
+          "serial": "SAMSUNG_SERIAL"
+        },
+        {
+          "utc": "2026-12-13T12:49:25.530282+00:00",
+          "elapsed": 1.799,
+          "action": "command",
+          "values": [],
+          "args": [
+            "get-serialno"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:49:25.562939+00:00",
+          "elapsed": 1.829,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:49:25.614603+00:00",
+          "elapsed": 1.876,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.manufacturer"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:49:25.667460+00:00",
+          "elapsed": 1.94,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "getprop",
+            "ro.build.version.sdk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:49:25.722925+00:00",
+          "elapsed": 1.986,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "dumpsys",
+            "display"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:49:25.851854+00:00",
+          "elapsed": 2.111,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "dumpsys",
+            "battery"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:49:25.925661+00:00",
+          "elapsed": 2.19,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "dumpsys",
+            "thermalservice"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:49:25.998950+00:00",
+          "elapsed": 2.267,
+          "action": "interruption",
+          "values": [],
+          "error": "ValueError('60 Hz not confirmed')"
+        },
+        {
+          "utc": "2026-12-13T12:49:25.999950+00:00",
+          "elapsed": 2.267,
+          "action": "end",
+          "values": [],
+          "retained": null
+        }
+      ],
+      "priorSeconds": 1.783,
+      "reserve": 180,
+      "recovery": false,
+      "endUtc": "2026-12-13T12:49:25.999950+00:00"
+    },
+    {
+      "run": "SamsungInstall01",
+      "events": [
+        {
+          "utc": "2026-12-13T12:49:49.040304+00:00",
+          "elapsed": 2.267,
+          "action": "start"
+        },
+        {
+          "utc": "2026-12-13T12:49:49.043104+00:00",
+          "elapsed": 2.267,
+          "action": "command",
+          "args": [
+            "get-serialno"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:49:49.075090+00:00",
+          "elapsed": 2.298,
+          "action": "command",
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:49:49.139616+00:00",
+          "elapsed": 2.361,
+          "action": "command",
+          "args": [
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:49:49.229712+00:00",
+          "elapsed": 2.454,
+          "action": "initial",
+          "installed": {
+            "debug": {
+              "path": null,
+              "sha256": null
+            },
+            "companion": {
+              "path": null,
+              "sha256": null
+            }
+          }
+        },
+        {
+          "utc": "2026-12-13T12:49:49.233274+00:00",
+          "elapsed": 2.454,
+          "action": "Dev requested install and retain"
+        },
+        {
+          "utc": "2026-12-13T12:49:49.245868+00:00",
+          "elapsed": 2.47,
+          "action": "command",
+          "args": [
+            "install",
+            "-r",
+            "docs/verification/T-017/local/apk/0c441d6b67bc/app-debug.apk"
+          ],
+          "limit": 55
+        },
+        {
+          "utc": "2026-12-13T12:49:53.761390+00:00",
+          "elapsed": 6.986,
+          "action": "command",
+          "args": [
+            "install",
+            "-r",
+            "docs/verification/T-017/local/apk/bc45c6f55041/app-debug-androidTest.apk"
+          ],
+          "limit": 55
+        },
+        {
+          "utc": "2026-12-13T12:49:55.569076+00:00",
+          "elapsed": 8.782,
+          "action": "command",
+          "args": [
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:49:55.698705+00:00",
+          "elapsed": 8.923,
+          "action": "command",
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:49:55.791409+00:00",
+          "elapsed": 9.017,
+          "action": "command",
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:49:55.899670+00:00",
+          "elapsed": 9.126,
+          "action": "command",
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath.test"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:49:55.996842+00:00",
+          "elapsed": 9.22,
+          "action": "command",
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:49:56.108002+00:00",
+          "elapsed": 9.329,
+          "action": "installed",
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk",
+              "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+            },
+            "companion": {
+              "path": "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk",
+              "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+            }
+          },
+          "reserve": 180
+        },
+        {
+          "utc": "2026-12-13T12:49:56.113013+00:00",
+          "elapsed": 9.329,
+          "action": "retained",
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk",
+              "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+            },
+            "companion": {
+              "path": "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk",
+              "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+            }
+          }
+        },
+        {
+          "utc": "2026-12-13T12:49:56.117547+00:00",
+          "elapsed": 9.329,
+          "action": "end",
+          "retained": true
+        }
+      ],
+      "priorSeconds": 2.267,
+      "retainQualified": {
+        "debug": {
+          "path": "docs/verification/T-017/local/apk/0c441d6b67bc/app-debug.apk",
+          "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+        },
+        "companion": {
+          "path": "docs/verification/T-017/local/apk/bc45c6f55041/app-debug-androidTest.apk",
+          "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+        },
+        "release": {
+          "path": "docs/verification/T-017/local/apk/fccf41d46efb/app-release-unsigned.apk",
+          "sha256": "fccf41d46efb846df4dcc73d6eafeda88d7de935032eb8e76635e52967512f08"
+        }
+      },
+      "retained": true,
+      "endUtc": "2026-12-13T12:49:56.117547+00:00"
+    },
+    {
+      "run": "Samsungff0869948a39",
+      "events": [
+        {
+          "utc": "2026-12-13T12:50:53.493081+00:00",
+          "elapsed": 9.33,
+          "action": "start",
+          "values": [],
+          "serial": "SAMSUNG_SERIAL"
+        },
+        {
+          "utc": "2026-12-13T12:50:53.495075+00:00",
+          "elapsed": 9.346,
+          "action": "command",
+          "values": [],
+          "args": [
+            "get-serialno"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:53.526408+00:00",
+          "elapsed": 9.377,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:53.598091+00:00",
+          "elapsed": 9.44,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.manufacturer"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:53.660796+00:00",
+          "elapsed": 9.502,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "getprop",
+            "ro.build.version.sdk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:53.716785+00:00",
+          "elapsed": 9.565,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "peak_refresh_rate"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:53.809927+00:00",
+          "elapsed": 9.658,
+          "action": "before refresh cap",
+          "values": [],
+          "peak": "null"
+        },
+        {
+          "utc": "2026-12-13T12:50:53.812076+00:00",
+          "elapsed": 9.658,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "put",
+            "system",
+            "peak_refresh_rate",
+            "60.0"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:53.883722+00:00",
+          "elapsed": 9.721,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "peak_refresh_rate"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:53.953883+00:00",
+          "elapsed": 9.799,
+          "action": "peak verified",
+          "values": [],
+          "value": "60.0"
+        },
+        {
+          "utc": "2026-12-13T12:50:55.957386+00:00",
+          "elapsed": 11.799,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "dumpsys",
+            "display"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:56.080483+00:00",
+          "elapsed": 11.924,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "dumpsys",
+            "battery"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:56.154539+00:00",
+          "elapsed": 12.002,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "dumpsys",
+            "thermalservice"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:56.219062+00:00",
+          "elapsed": 12.065,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:56.299325+00:00",
+          "elapsed": 12.143,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:56.379048+00:00",
+          "elapsed": 12.221,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:56.474800+00:00",
+          "elapsed": 12.315,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath.test"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:56.548218+00:00",
+          "elapsed": 12.393,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:56.607416+00:00",
+          "elapsed": 12.455,
+          "action": "initial",
+          "values": [],
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk",
+              "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+            },
+            "companion": {
+              "path": "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk",
+              "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+            }
+          }
+        },
+        {
+          "utc": "2026-12-13T12:50:56.610916+00:00",
+          "elapsed": 12.455,
+          "action": "retain qualified pair on exit",
+          "values": []
+        },
+        {
+          "utc": "2026-12-13T12:50:56.614012+00:00",
+          "elapsed": 12.455,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:56.681629+00:00",
+          "elapsed": 12.533,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:56.754914+00:00",
+          "elapsed": 12.596,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:56.827348+00:00",
+          "elapsed": 12.674,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath.test"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:56.899903+00:00",
+          "elapsed": 12.752,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:50:56.964826+00:00",
+          "elapsed": 12.815,
+          "action": "installed",
+          "values": [],
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk",
+              "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+            },
+            "companion": {
+              "path": "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk",
+              "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+            }
+          },
+          "reserve": 180
+        },
+        {
+          "utc": "2026-12-13T12:50:56.967360+00:00",
+          "elapsed": 12.815,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "am",
+            "instrument",
+            "-w",
+            "-r",
+            "-e",
+            "class",
+            "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest#visibleShadingMatchesReferenceAcrossSeams",
+            "com.acp.snakemath.test/androidx.test.runner.AndroidJUnitRunner"
+          ],
+          "limit": 150
+        },
+        {
+          "utc": "2026-12-13T12:51:30.860952+00:00",
+          "elapsed": 46.705,
+          "action": "visibleShadingMatchesReferenceAcrossSeams",
+          "values": [],
+          "verdict": "passed",
+          "summary": "TATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=1\nINSTRUMENTATION_STATUS: stream=\ncom.acp.snakemath.feature.classic.ClassicRendererExperimentTest:\nINSTRUMENTATION_STATUS: test=visibleShadingMatchesReferenceAcrossSeams\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicRendererExperimentTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=1\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=visibleShadingMatchesReferenceAcrossSeams\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 31.228\n\nOK (1 test)\n\n\nINSTRUMENTATION_CODE: -1"
+        },
+        {
+          "utc": "2026-12-13T12:51:30.865469+00:00",
+          "elapsed": 46.705,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "am",
+            "instrument",
+            "-w",
+            "-r",
+            "-e",
+            "class",
+            "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest#fourCopyDownSkipsAtLeastOneGroup",
+            "com.acp.snakemath.test/androidx.test.runner.AndroidJUnitRunner"
+          ],
+          "limit": 70
+        },
+        {
+          "utc": "2026-12-13T12:51:35.474815+00:00",
+          "elapsed": 51.315,
+          "action": "fourCopyDownSkipsAtLeastOneGroup",
+          "values": [],
+          "verdict": "passed",
+          "summary": "current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=1\nINSTRUMENTATION_STATUS: stream=\ncom.acp.snakemath.feature.classic.ClassicRendererExperimentTest:\nINSTRUMENTATION_STATUS: test=fourCopyDownSkipsAtLeastOneGroup\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicRendererExperimentTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=1\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=fourCopyDownSkipsAtLeastOneGroup\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 2.206\n\nOK (1 test)\n\n\nINSTRUMENTATION_CODE: -1"
+        },
+        {
+          "utc": "2026-12-13T12:51:35.479352+00:00",
+          "elapsed": 51.33,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "am",
+            "instrument",
+            "-w",
+            "-r",
+            "-e",
+            "class",
+            "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest#verifyCorrectedShadingParity",
+            "-e",
+            "parityRunId",
+            "Samsungff0869948a39",
+            "com.acp.snakemath.test/androidx.test.runner.AndroidJUnitRunner"
+          ],
+          "limit": 490
+        },
+        {
+          "utc": "2026-12-13T12:52:21.580181+00:00",
+          "elapsed": 97.424,
+          "action": "verifyCorrectedShadingParity",
+          "values": [],
+          "verdict": "invalid",
+          "summary": ")\n\tat com.acp.snakemath.feature.classic.ClassicRendererExperimentTest$Diagnostic.take(ClassicRendererExperimentTest.kt:301)\n\tat com.acp.snakemath.feature.classic.ClassicRendererExperimentTest$Diagnostic.take$default(ClassicRendererExperimentTest.kt:291)\n\tat com.acp.snakemath.feature.classic.ClassicRendererExperimentTest$Diagnostic.leadIn(ClassicRendererExperimentTest.kt:325)\n\tat com.acp.snakemath.feature.classic.ClassicRendererExperimentTest$Diagnostic.run(ClassicRendererExperimentTest.kt:351)\n\tat com.acp.snakemath.feature.classic.ClassicRendererExperimentTest.verifyCorrectedShadingParity(ClassicRendererExperimentTest.kt:230)\n\nFAILURES!!!\nTests run: 1,  Failures: 1\n\n\nINSTRUMENTATION_CODE: -1"
+        },
+        {
+          "utc": "2026-12-13T12:52:21.584353+00:00",
+          "elapsed": 97.424,
+          "action": "command",
+          "values": [],
+          "args": [
+            "exec-out",
+            "run-as",
+            "com.acp.snakemath",
+            "tar",
+            "-cf",
+            "-",
+            "-C",
+            "files/t017",
+            "Samsungff0869948a39"
+          ],
+          "limit": 60
+        },
+        {
+          "utc": "2026-12-13T12:52:22.032310+00:00",
+          "elapsed": 97.877,
+          "action": "interruption",
+          "values": [],
+          "error": "ValueError('Runner failed: verifyCorrectedShadingParity')"
+        },
+        {
+          "utc": "2026-12-13T12:52:22.036515+00:00",
+          "elapsed": 97.877,
+          "action": "verify retained pair",
+          "values": []
+        },
+        {
+          "utc": "2026-12-13T12:52:22.039875+00:00",
+          "elapsed": 97.877,
+          "action": "command",
+          "values": [],
+          "args": [
+            "get-serialno"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:52:22.072098+00:00",
+          "elapsed": 97.924,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:52:22.121406+00:00",
+          "elapsed": 97.971,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "delete",
+            "system",
+            "peak_refresh_rate"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:52:22.188476+00:00",
+          "elapsed": 98.033,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "peak_refresh_rate"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:52:22.253850+00:00",
+          "elapsed": 98.096,
+          "action": "peak verified",
+          "values": [],
+          "value": "null"
+        },
+        {
+          "utc": "2026-12-13T12:52:22.257243+00:00",
+          "elapsed": 98.096,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:52:22.326040+00:00",
+          "elapsed": 98.174,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:52:22.386651+00:00",
+          "elapsed": 98.237,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:52:22.465351+00:00",
+          "elapsed": 98.315,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath.test"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:52:22.540773+00:00",
+          "elapsed": 98.393,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:52:22.607996+00:00",
+          "elapsed": 98.455,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:52:22.688449+00:00",
+          "elapsed": 98.533,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:52:22.776901+00:00",
+          "elapsed": 98.627,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:52:22.870344+00:00",
+          "elapsed": 98.721,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath.test"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:52:22.953004+00:00",
+          "elapsed": 98.799,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:52:23.023566+00:00",
+          "elapsed": 98.862,
+          "action": "installed",
+          "values": [],
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk",
+              "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+            },
+            "companion": {
+              "path": "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk",
+              "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+            }
+          },
+          "reserve": 180
+        },
+        {
+          "utc": "2026-12-13T12:52:23.026901+00:00",
+          "elapsed": 98.877,
+          "action": "retained",
+          "values": [],
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk",
+              "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+            },
+            "companion": {
+              "path": "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk",
+              "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+            }
+          }
+        },
+        {
+          "utc": "2026-12-13T12:52:23.030135+00:00",
+          "elapsed": 98.877,
+          "action": "end",
+          "values": [],
+          "retained": true
+        }
+      ],
+      "priorSeconds": 9.329,
+      "reserve": 180,
+      "recovery": false,
+      "retainQualified": {
+        "debug": {
+          "path": "docs/verification/T-017/local/apk/0c441d6b67bc/app-debug.apk",
+          "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+        },
+        "companion": {
+          "path": "docs/verification/T-017/local/apk/bc45c6f55041/app-debug-androidTest.apk",
+          "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+        },
+        "release": {
+          "path": "docs/verification/T-017/local/apk/fccf41d46efb/app-release-unsigned.apk",
+          "sha256": "fccf41d46efb846df4dcc73d6eafeda88d7de935032eb8e76635e52967512f08"
+        }
+      },
+      "peakBefore": "null",
+      "retained": true,
+      "endUtc": "2026-12-13T12:52:23.030135+00:00"
+    },
+    {
+      "run": "SamsungPower5",
+      "events": [
+        {
+          "utc": "2026-12-13T12:52:49.230310+00:00",
+          "elapsed": 98.877,
+          "action": "start"
+        },
+        {
+          "utc": "2026-12-13T12:52:49.233351+00:00",
+          "elapsed": 98.877,
+          "action": "command",
+          "args": [
+            "get-serialno"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:52:49.270348+00:00",
+          "elapsed": 98.91,
+          "action": "command",
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:52:49.337499+00:00",
+          "elapsed": 98.987,
+          "action": "command",
+          "args": [
+            "shell",
+            "dumpsys",
+            "power"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:52:49.482156+00:00",
+          "elapsed": 99.127,
+          "action": "command",
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "screen_off_timeout"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:52:49.558775+00:00",
+          "elapsed": 99.205,
+          "action": "power",
+          "info": [
+            "mWakefulness=Dozing",
+            "mStayOn=false",
+            "mLastSleepTime=87193025 (32577 ms ago)",
+            "mLastSleepReason=timeout",
+            "mScreenOffTimeoutSetting=120000",
+            "screen_off_timeout=120000"
+          ]
+        },
+        {
+          "utc": "2026-12-13T12:52:49.564833+00:00",
+          "elapsed": 99.205,
+          "action": "end"
+        }
+      ],
+      "priorSeconds": 98.877,
+      "endUtc": "2026-12-13T12:52:49.564833+00:00"
+    },
+    {
+      "run": "Samsungdb13a5c15ab0",
+      "events": [
+        {
+          "utc": "2026-12-13T12:53:42.256917+00:00",
+          "elapsed": 99.206,
+          "action": "start",
+          "values": [],
+          "serial": "SAMSUNG_SERIAL"
+        },
+        {
+          "utc": "2026-12-13T12:53:42.261179+00:00",
+          "elapsed": 99.222,
+          "action": "command",
+          "values": [],
+          "args": [
+            "get-serialno"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:42.295851+00:00",
+          "elapsed": 99.253,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:42.369791+00:00",
+          "elapsed": 99.331,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.manufacturer"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:42.433196+00:00",
+          "elapsed": 99.392,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "getprop",
+            "ro.build.version.sdk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:42.500374+00:00",
+          "elapsed": 99.456,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "dumpsys",
+            "power"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:42.652075+00:00",
+          "elapsed": 99.612,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "screen_off_timeout"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:42.727777+00:00",
+          "elapsed": 99.69,
+          "action": "before timeout extension",
+          "values": [],
+          "timeout": "120000"
+        },
+        {
+          "utc": "2026-12-13T12:53:42.730790+00:00",
+          "elapsed": 99.69,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "put",
+            "system",
+            "screen_off_timeout",
+            "1800000"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:42.807995+00:00",
+          "elapsed": 99.767,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "screen_off_timeout"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:42.880664+00:00",
+          "elapsed": 99.831,
+          "action": "timeout verified",
+          "values": [],
+          "value": "1800000"
+        },
+        {
+          "utc": "2026-12-13T12:53:42.884176+00:00",
+          "elapsed": 99.847,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "peak_refresh_rate"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:42.964443+00:00",
+          "elapsed": 99.924,
+          "action": "before refresh cap",
+          "values": [],
+          "peak": "null"
+        },
+        {
+          "utc": "2026-12-13T12:53:42.968059+00:00",
+          "elapsed": 99.924,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "put",
+            "system",
+            "peak_refresh_rate",
+            "60.0"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:43.047112+00:00",
+          "elapsed": 100.003,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "peak_refresh_rate"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:43.122035+00:00",
+          "elapsed": 100.081,
+          "action": "peak verified",
+          "values": [],
+          "value": "60.0"
+        },
+        {
+          "utc": "2026-12-13T12:53:45.126506+00:00",
+          "elapsed": 102.081,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "dumpsys",
+            "display"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:45.250550+00:00",
+          "elapsed": 102.206,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "dumpsys",
+            "battery"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:45.313055+00:00",
+          "elapsed": 102.267,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "dumpsys",
+            "thermalservice"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:45.376594+00:00",
+          "elapsed": 102.331,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:45.452979+00:00",
+          "elapsed": 102.408,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:45.521069+00:00",
+          "elapsed": 102.472,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:45.606908+00:00",
+          "elapsed": 102.565,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath.test"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:45.689914+00:00",
+          "elapsed": 102.642,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:45.752981+00:00",
+          "elapsed": 102.706,
+          "action": "initial",
+          "values": [],
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk",
+              "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+            },
+            "companion": {
+              "path": "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk",
+              "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+            }
+          }
+        },
+        {
+          "utc": "2026-12-13T12:53:45.756517+00:00",
+          "elapsed": 102.706,
+          "action": "retain qualified pair on exit",
+          "values": []
+        },
+        {
+          "utc": "2026-12-13T12:53:45.760911+00:00",
+          "elapsed": 102.722,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:45.828327+00:00",
+          "elapsed": 102.783,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:45.900967+00:00",
+          "elapsed": 102.862,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:45.980317+00:00",
+          "elapsed": 102.94,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath.test"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:46.052702+00:00",
+          "elapsed": 103.003,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T12:53:46.119255+00:00",
+          "elapsed": 103.081,
+          "action": "installed",
+          "values": [],
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk",
+              "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+            },
+            "companion": {
+              "path": "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk",
+              "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+            }
+          },
+          "reserve": 180
+        },
+        {
+          "utc": "2026-12-13T12:53:46.122606+00:00",
+          "elapsed": 103.081,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "am",
+            "instrument",
+            "-w",
+            "-r",
+            "-e",
+            "class",
+            "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest#visibleShadingMatchesReferenceAcrossSeams",
+            "com.acp.snakemath.test/androidx.test.runner.AndroidJUnitRunner"
+          ],
+          "limit": 150
+        },
+        {
+          "utc": "2026-12-13T12:54:18.729628+00:00",
+          "elapsed": 135.69,
+          "action": "visibleShadingMatchesReferenceAcrossSeams",
+          "values": [],
+          "verdict": "passed",
+          "summary": "NTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=1\nINSTRUMENTATION_STATUS: stream=\ncom.acp.snakemath.feature.classic.ClassicRendererExperimentTest:\nINSTRUMENTATION_STATUS: test=visibleShadingMatchesReferenceAcrossSeams\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicRendererExperimentTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=1\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=visibleShadingMatchesReferenceAcrossSeams\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 30.31\n\nOK (1 test)\n\n\nINSTRUMENTATION_CODE: -1"
+        },
+        {
+          "utc": "2026-12-13T12:54:18.734007+00:00",
+          "elapsed": 135.69,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "am",
+            "instrument",
+            "-w",
+            "-r",
+            "-e",
+            "class",
+            "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest#fourCopyDownSkipsAtLeastOneGroup",
+            "com.acp.snakemath.test/androidx.test.runner.AndroidJUnitRunner"
+          ],
+          "limit": 70
+        },
+        {
+          "utc": "2026-12-13T12:54:21.970204+00:00",
+          "elapsed": 138.924,
+          "action": "fourCopyDownSkipsAtLeastOneGroup",
+          "values": [],
+          "verdict": "passed",
+          "summary": "current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=1\nINSTRUMENTATION_STATUS: stream=\ncom.acp.snakemath.feature.classic.ClassicRendererExperimentTest:\nINSTRUMENTATION_STATUS: test=fourCopyDownSkipsAtLeastOneGroup\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicRendererExperimentTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=1\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=fourCopyDownSkipsAtLeastOneGroup\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 2.061\n\nOK (1 test)\n\n\nINSTRUMENTATION_CODE: -1"
+        },
+        {
+          "utc": "2026-12-13T12:54:21.974408+00:00",
+          "elapsed": 138.924,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "am",
+            "instrument",
+            "-w",
+            "-r",
+            "-e",
+            "class",
+            "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest#verifyCorrectedShadingParity",
+            "-e",
+            "parityRunId",
+            "Samsungdb13a5c15ab0",
+            "com.acp.snakemath.test/androidx.test.runner.AndroidJUnitRunner"
+          ],
+          "limit": 490
+        },
+        {
+          "utc": "2026-12-13T12:56:14.447948+00:00",
+          "elapsed": 251.408,
+          "action": "verifyCorrectedShadingParity",
+          "values": [],
+          "verdict": "passed",
+          "summary": "ATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=1\nINSTRUMENTATION_STATUS: stream=\ncom.acp.snakemath.feature.classic.ClassicRendererExperimentTest:\nINSTRUMENTATION_STATUS: test=verifyCorrectedShadingParity\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicRendererExperimentTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=1\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=verifyCorrectedShadingParity\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 110.317\n\nOK (1 test)\n\n\nINSTRUMENTATION_CODE: -1"
+        },
+        {
+          "utc": "2026-12-13T12:56:14.451960+00:00",
+          "elapsed": 251.408,
+          "action": "command",
+          "values": [],
+          "args": [
+            "exec-out",
+            "run-as",
+            "com.acp.snakemath",
+            "tar",
+            "-cf",
+            "-",
+            "-C",
+            "files/t017",
+            "Samsungdb13a5c15ab0"
+          ],
+          "limit": 60
+        },
+        {
+          "utc": "2026-12-13T12:56:19.338793+00:00",
+          "elapsed": 256.299,
+          "action": "visual gate passed",
+          "values": [],
+          "verified": {
+            "run": "Samsungdb13a5c15ab0",
+            "samples": 392,
+            "draws": 392,
+            "comparisons": 224,
+            "targets": 16,
+            "pngs": 616,
+            "differences": [],
+            "invalid": [],
+            "outcomes": {},
+            "manifestSHA256": "5b9fdfdf03baf1b2e598a69dfd14d71df6f43dd738d563d3440226744521a655",
+            "reference": [
+              112,
+              112
+            ],
+            "candidate": [
+              56,
+              112
+            ]
+          }
+        },
+        {
+          "utc": "2026-12-13T12:56:19.344857+00:00",
+          "elapsed": 256.299,
+          "action": "registered",
+          "values": [],
+          "series": "7e7d36c79c06"
+        },
+        {
+          "utc": "2026-12-13T12:56:19.350937+00:00",
+          "elapsed": 256.299,
+          "action": "capture",
+          "values": [],
+          "entry": {
+            "series": "7e7d36c79c06",
+            "runId": "t017-7e7d36c79c06-1",
+            "role": "candidate-reference",
+            "mode": "reference",
+            "pair": "t017"
+          },
+          "deadline": "2026-12-13T13:02:16.350937+00:00",
+          "seconds": 215
+        },
+        {
+          "utc": "2026-12-13T12:56:23.933763+00:00",
+          "elapsed": 260.892,
+          "action": "started",
+          "values": [
+            "t017-7e7d36c79c06-1"
+          ]
+        },
+        {
+          "utc": "2026-12-13T13:00:21.809425+00:00",
+          "elapsed": 498.767,
+          "action": "finished",
+          "values": [
+            "t017-7e7d36c79c06-1",
+            "captured"
+          ]
+        },
+        {
+          "utc": "2026-12-13T13:00:21.814434+00:00",
+          "elapsed": 498.767,
+          "action": "capture",
+          "values": [],
+          "entry": {
+            "series": "7e7d36c79c06",
+            "runId": "t017-7e7d36c79c06-2",
+            "role": "candidate-first",
+            "mode": "visible_shading",
+            "pair": "t017"
+          },
+          "deadline": "2026-12-13T13:06:18.814434+00:00",
+          "seconds": 215
+        },
+        {
+          "utc": "2026-12-13T13:00:26.405582+00:00",
+          "elapsed": 503.362,
+          "action": "started",
+          "values": [
+            "t017-7e7d36c79c06-2"
+          ]
+        },
+        {
+          "utc": "2026-12-13T13:04:28.596388+00:00",
+          "elapsed": 745.549,
+          "action": "finished",
+          "values": [
+            "t017-7e7d36c79c06-2",
+            "captured"
+          ]
+        },
+        {
+          "utc": "2026-12-13T13:04:28.601547+00:00",
+          "elapsed": 745.549,
+          "action": "capture",
+          "values": [],
+          "entry": {
+            "series": "7e7d36c79c06",
+            "runId": "t017-7e7d36c79c06-3",
+            "role": "candidate-repeat",
+            "mode": "visible_shading",
+            "pair": "t017"
+          },
+          "deadline": "2026-12-13T13:10:25.601547+00:00",
+          "seconds": 215
+        },
+        {
+          "utc": "2026-12-13T13:04:33.110967+00:00",
+          "elapsed": 750.065,
+          "action": "started",
+          "values": [
+            "t017-7e7d36c79c06-3"
+          ]
+        },
+        {
+          "utc": "2026-12-13T13:08:29.637259+00:00",
+          "elapsed": 986.597,
+          "action": "finished",
+          "values": [
+            "t017-7e7d36c79c06-3",
+            "captured"
+          ]
+        },
+        {
+          "utc": "2026-12-13T13:08:29.641248+00:00",
+          "elapsed": 986.597,
+          "action": "capture",
+          "values": [],
+          "entry": {
+            "series": "7e7d36c79c06",
+            "runId": "t017-7e7d36c79c06-4",
+            "role": "candidate-restored",
+            "mode": "reference",
+            "pair": "t017"
+          },
+          "deadline": "2026-12-13T13:14:26.641248+00:00",
+          "seconds": 215
+        },
+        {
+          "utc": "2026-12-13T13:08:34.085341+00:00",
+          "elapsed": 991.033,
+          "action": "started",
+          "values": [
+            "t017-7e7d36c79c06-4"
+          ]
+        },
+        {
+          "utc": "2026-12-13T13:09:46.724710+00:00",
+          "elapsed": 1063.674,
+          "action": "finished",
+          "values": [
+            "t017-7e7d36c79c06-4",
+            "failed"
+          ]
+        },
+        {
+          "utc": "2026-12-13T13:09:46.729259+00:00",
+          "elapsed": 1063.69,
+          "action": "interruption",
+          "values": [],
+          "error": "RuntimeError('Capture failed: t017-7e7d36c79c06-4')"
+        },
+        {
+          "utc": "2026-12-13T13:09:46.734263+00:00",
+          "elapsed": 1063.69,
+          "action": "verify retained pair",
+          "values": []
+        },
+        {
+          "utc": "2026-12-13T13:09:46.738360+00:00",
+          "elapsed": 1063.69,
+          "action": "command",
+          "values": [],
+          "args": [
+            "get-serialno"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:09:46.768902+00:00",
+          "elapsed": 1063.722,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:09:46.838572+00:00",
+          "elapsed": 1063.799,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "put",
+            "system",
+            "screen_off_timeout",
+            "120000"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:09:46.933306+00:00",
+          "elapsed": 1063.892,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "screen_off_timeout"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:09:47.012591+00:00",
+          "elapsed": 1063.972,
+          "action": "timeout verified",
+          "values": [],
+          "value": "120000"
+        },
+        {
+          "utc": "2026-12-13T13:09:47.017950+00:00",
+          "elapsed": 1063.972,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "delete",
+            "system",
+            "peak_refresh_rate"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:09:47.100739+00:00",
+          "elapsed": 1064.049,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "peak_refresh_rate"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:09:47.197359+00:00",
+          "elapsed": 1064.158,
+          "action": "peak verified",
+          "values": [],
+          "value": "null"
+        },
+        {
+          "utc": "2026-12-13T13:09:47.202361+00:00",
+          "elapsed": 1064.158,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:09:47.284739+00:00",
+          "elapsed": 1064.237,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:09:47.362747+00:00",
+          "elapsed": 1064.315,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:09:47.465780+00:00",
+          "elapsed": 1064.424,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath.test"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:09:47.561028+00:00",
+          "elapsed": 1064.517,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:09:47.644297+00:00",
+          "elapsed": 1064.597,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:09:47.798576+00:00",
+          "elapsed": 1064.753,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:09:47.890688+00:00",
+          "elapsed": 1064.847,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:09:47.977991+00:00",
+          "elapsed": 1064.94,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath.test"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:09:48.049118+00:00",
+          "elapsed": 1065.003,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:09:48.124914+00:00",
+          "elapsed": 1065.081,
+          "action": "installed",
+          "values": [],
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk",
+              "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+            },
+            "companion": {
+              "path": "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk",
+              "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+            }
+          },
+          "reserve": 180
+        },
+        {
+          "utc": "2026-12-13T13:09:48.129771+00:00",
+          "elapsed": 1065.081,
+          "action": "retained",
+          "values": [],
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk",
+              "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+            },
+            "companion": {
+              "path": "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk",
+              "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+            }
+          }
+        },
+        {
+          "utc": "2026-12-13T13:09:48.134666+00:00",
+          "elapsed": 1065.097,
+          "action": "end",
+          "values": [],
+          "retained": true
+        }
+      ],
+      "priorSeconds": 99.205,
+      "reserve": 180,
+      "recovery": false,
+      "retainQualified": {
+        "debug": {
+          "path": "docs/verification/T-017/local/apk/0c441d6b67bc/app-debug.apk",
+          "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+        },
+        "companion": {
+          "path": "docs/verification/T-017/local/apk/bc45c6f55041/app-debug-androidTest.apk",
+          "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+        },
+        "release": {
+          "path": "docs/verification/T-017/local/apk/fccf41d46efb/app-release-unsigned.apk",
+          "sha256": "fccf41d46efb846df4dcc73d6eafeda88d7de935032eb8e76635e52967512f08"
+        }
+      },
+      "timeoutBefore": "120000",
+      "peakBefore": "null",
+      "retained": true,
+      "endUtc": "2026-12-13T13:09:48.134666+00:00"
+    },
+    {
+      "run": "SamsungPower7",
+      "events": [
+        {
+          "utc": "2026-12-13T13:09:59.611889+00:00",
+          "elapsed": 1065.097,
+          "action": "start"
+        },
+        {
+          "utc": "2026-12-13T13:09:59.615563+00:00",
+          "elapsed": 1065.097,
+          "action": "command",
+          "args": [
+            "get-serialno"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:09:59.647633+00:00",
+          "elapsed": 1065.13,
+          "action": "command",
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:09:59.739596+00:00",
+          "elapsed": 1065.222,
+          "action": "command",
+          "args": [
+            "shell",
+            "dumpsys",
+            "power"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:10:00.033671+00:00",
+          "elapsed": 1065.52,
+          "action": "command",
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "screen_off_timeout"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:10:00.160230+00:00",
+          "elapsed": 1065.645,
+          "action": "power",
+          "info": [
+            "mWakefulness=Awake",
+            "mStayOn=false",
+            "mLastSleepTime=87193025 (1062996 ms ago)",
+            "mLastSleepReason=timeout",
+            "mScreenOffTimeoutSetting=120000",
+            "screen_off_timeout=120000"
+          ]
+        },
+        {
+          "utc": "2026-12-13T13:10:00.164981+00:00",
+          "elapsed": 1065.645,
+          "action": "end"
+        }
+      ],
+      "priorSeconds": 1065.097,
+      "endUtc": "2026-12-13T13:10:00.164981+00:00"
+    },
+    {
+      "run": "Samsung36226ad41f10",
+      "events": [
+        {
+          "utc": "2026-12-13T13:11:32.506002+00:00",
+          "elapsed": 1065.646,
+          "action": "start",
+          "values": [],
+          "serial": "SAMSUNG_SERIAL"
+        },
+        {
+          "utc": "2026-12-13T13:11:32.513105+00:00",
+          "elapsed": 1065.662,
+          "action": "command",
+          "values": [],
+          "args": [
+            "get-serialno"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:32.569869+00:00",
+          "elapsed": 1065.707,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:32.655830+00:00",
+          "elapsed": 1065.802,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.manufacturer"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:32.742829+00:00",
+          "elapsed": 1065.88,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "getprop",
+            "ro.build.version.sdk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:32.828543+00:00",
+          "elapsed": 1065.973,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "dumpsys",
+            "power"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:33.001682+00:00",
+          "elapsed": 1066.146,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "screen_off_timeout"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:33.120471+00:00",
+          "elapsed": 1066.271,
+          "action": "before timeout extension",
+          "values": [],
+          "timeout": "120000"
+        },
+        {
+          "utc": "2026-12-13T13:11:33.128355+00:00",
+          "elapsed": 1066.271,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "put",
+            "system",
+            "screen_off_timeout",
+            "1800000"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:33.240903+00:00",
+          "elapsed": 1066.38,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "screen_off_timeout"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:33.346349+00:00",
+          "elapsed": 1066.49,
+          "action": "timeout verified",
+          "values": [],
+          "value": "1800000"
+        },
+        {
+          "utc": "2026-12-13T13:11:33.353891+00:00",
+          "elapsed": 1066.505,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "peak_refresh_rate"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:33.443995+00:00",
+          "elapsed": 1066.582,
+          "action": "before refresh cap",
+          "values": [],
+          "peak": "null"
+        },
+        {
+          "utc": "2026-12-13T13:11:33.449526+00:00",
+          "elapsed": 1066.598,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "put",
+            "system",
+            "peak_refresh_rate",
+            "60.0"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:33.540451+00:00",
+          "elapsed": 1066.693,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "peak_refresh_rate"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:33.617853+00:00",
+          "elapsed": 1066.755,
+          "action": "peak verified",
+          "values": [],
+          "value": "60.0"
+        },
+        {
+          "utc": "2026-12-13T13:11:35.625302+00:00",
+          "elapsed": 1068.771,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "dumpsys",
+            "display"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:35.766101+00:00",
+          "elapsed": 1068.912,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "dumpsys",
+            "battery"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:35.856897+00:00",
+          "elapsed": 1069.005,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "dumpsys",
+            "thermalservice"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:35.948632+00:00",
+          "elapsed": 1069.098,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:36.056933+00:00",
+          "elapsed": 1069.207,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:36.180831+00:00",
+          "elapsed": 1069.332,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:36.326942+00:00",
+          "elapsed": 1069.473,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath.test"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:36.433832+00:00",
+          "elapsed": 1069.582,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:36.528815+00:00",
+          "elapsed": 1069.677,
+          "action": "initial",
+          "values": [],
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk",
+              "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+            },
+            "companion": {
+              "path": "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk",
+              "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+            }
+          }
+        },
+        {
+          "utc": "2026-12-13T13:11:36.536151+00:00",
+          "elapsed": 1069.677,
+          "action": "retain qualified pair on exit",
+          "values": []
+        },
+        {
+          "utc": "2026-12-13T13:11:36.543872+00:00",
+          "elapsed": 1069.693,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:36.637570+00:00",
+          "elapsed": 1069.787,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:36.743055+00:00",
+          "elapsed": 1069.88,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:36.857116+00:00",
+          "elapsed": 1070.005,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath.test"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:36.969325+00:00",
+          "elapsed": 1070.115,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:11:37.065362+00:00",
+          "elapsed": 1070.207,
+          "action": "installed",
+          "values": [],
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk",
+              "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+            },
+            "companion": {
+              "path": "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk",
+              "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+            }
+          },
+          "reserve": 180
+        },
+        {
+          "utc": "2026-12-13T13:11:37.072937+00:00",
+          "elapsed": 1070.223,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "am",
+            "instrument",
+            "-w",
+            "-r",
+            "-e",
+            "class",
+            "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest#visibleShadingMatchesReferenceAcrossSeams",
+            "com.acp.snakemath.test/androidx.test.runner.AndroidJUnitRunner"
+          ],
+          "limit": 150
+        },
+        {
+          "utc": "2026-12-13T13:12:09.690524+00:00",
+          "elapsed": 1102.832,
+          "action": "visibleShadingMatchesReferenceAcrossSeams",
+          "values": [],
+          "verdict": "passed",
+          "summary": "NTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=1\nINSTRUMENTATION_STATUS: stream=\ncom.acp.snakemath.feature.classic.ClassicRendererExperimentTest:\nINSTRUMENTATION_STATUS: test=visibleShadingMatchesReferenceAcrossSeams\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicRendererExperimentTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=1\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=visibleShadingMatchesReferenceAcrossSeams\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 30.32\n\nOK (1 test)\n\n\nINSTRUMENTATION_CODE: -1"
+        },
+        {
+          "utc": "2026-12-13T13:12:09.699098+00:00",
+          "elapsed": 1102.848,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "am",
+            "instrument",
+            "-w",
+            "-r",
+            "-e",
+            "class",
+            "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest#fourCopyDownSkipsAtLeastOneGroup",
+            "com.acp.snakemath.test/androidx.test.runner.AndroidJUnitRunner"
+          ],
+          "limit": 70
+        },
+        {
+          "utc": "2026-12-13T13:12:12.933069+00:00",
+          "elapsed": 1106.082,
+          "action": "fourCopyDownSkipsAtLeastOneGroup",
+          "values": [],
+          "verdict": "passed",
+          "summary": "current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=1\nINSTRUMENTATION_STATUS: stream=\ncom.acp.snakemath.feature.classic.ClassicRendererExperimentTest:\nINSTRUMENTATION_STATUS: test=fourCopyDownSkipsAtLeastOneGroup\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicRendererExperimentTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=1\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=fourCopyDownSkipsAtLeastOneGroup\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 1.981\n\nOK (1 test)\n\n\nINSTRUMENTATION_CODE: -1"
+        },
+        {
+          "utc": "2026-12-13T13:12:12.944160+00:00",
+          "elapsed": 1106.082,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "am",
+            "instrument",
+            "-w",
+            "-r",
+            "-e",
+            "class",
+            "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest#verifyCorrectedShadingParity",
+            "-e",
+            "parityRunId",
+            "Samsung36226ad41f10",
+            "com.acp.snakemath.test/androidx.test.runner.AndroidJUnitRunner"
+          ],
+          "limit": 490
+        },
+        {
+          "utc": "2026-12-13T13:14:08.488045+00:00",
+          "elapsed": 1221.63,
+          "action": "verifyCorrectedShadingParity",
+          "values": [],
+          "verdict": "passed",
+          "summary": "ATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=1\nINSTRUMENTATION_STATUS: stream=\ncom.acp.snakemath.feature.classic.ClassicRendererExperimentTest:\nINSTRUMENTATION_STATUS: test=verifyCorrectedShadingParity\nINSTRUMENTATION_STATUS_CODE: 1\nINSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicRendererExperimentTest\nINSTRUMENTATION_STATUS: current=1\nINSTRUMENTATION_STATUS: id=AndroidJUnitRunner\nINSTRUMENTATION_STATUS: numtests=1\nINSTRUMENTATION_STATUS: stream=.\nINSTRUMENTATION_STATUS: test=verifyCorrectedShadingParity\nINSTRUMENTATION_STATUS_CODE: 0\nINSTRUMENTATION_RESULT: stream=\n\nTime: 114.322\n\nOK (1 test)\n\n\nINSTRUMENTATION_CODE: -1"
+        },
+        {
+          "utc": "2026-12-13T13:14:08.495083+00:00",
+          "elapsed": 1221.646,
+          "action": "command",
+          "values": [],
+          "args": [
+            "exec-out",
+            "run-as",
+            "com.acp.snakemath",
+            "tar",
+            "-cf",
+            "-",
+            "-C",
+            "files/t017",
+            "Samsung36226ad41f10"
+          ],
+          "limit": 60
+        },
+        {
+          "utc": "2026-12-13T13:14:17.161195+00:00",
+          "elapsed": 1230.302,
+          "action": "visual gate passed",
+          "values": [],
+          "verified": {
+            "run": "Samsung36226ad41f10",
+            "samples": 392,
+            "draws": 392,
+            "comparisons": 224,
+            "targets": 16,
+            "pngs": 616,
+            "differences": [],
+            "invalid": [],
+            "outcomes": {},
+            "manifestSHA256": "66fc25c39b8ee5fdb44cc07ca1f970d4e8eb0007d7eda9bcaeaced293818ffa4",
+            "reference": [
+              112,
+              112
+            ],
+            "candidate": [
+              56,
+              112
+            ]
+          }
+        },
+        {
+          "utc": "2026-12-13T13:14:17.183312+00:00",
+          "elapsed": 1230.332,
+          "action": "registered",
+          "values": [],
+          "series": "7e7d36c79c06"
+        },
+        {
+          "utc": "2026-12-13T13:14:17.192110+00:00",
+          "elapsed": 1230.332,
+          "action": "capture",
+          "values": [],
+          "entry": {
+            "series": "7e7d36c79c06",
+            "runId": "t017-7e7d36c79c06-4-r2",
+            "role": "candidate-restored",
+            "mode": "reference",
+            "pair": "t017",
+            "replaces": "t017-7e7d36c79c06-4"
+          },
+          "deadline": "2026-12-13T13:20:14.192110+00:00",
+          "seconds": 215
+        },
+        {
+          "utc": "2026-12-13T13:14:21.721558+00:00",
+          "elapsed": 1234.865,
+          "action": "started",
+          "values": [
+            "t017-7e7d36c79c06-4-r2"
+          ]
+        },
+        {
+          "utc": "2026-12-13T13:18:19.329001+00:00",
+          "elapsed": 1472.473,
+          "action": "finished",
+          "values": [
+            "t017-7e7d36c79c06-4-r2",
+            "captured"
+          ]
+        },
+        {
+          "utc": "2026-12-13T13:18:19.353654+00:00",
+          "elapsed": 1472.505,
+          "action": "waiting for player",
+          "values": [],
+          "label": "reference",
+          "maximumSeconds": 240
+        },
+        {
+          "utc": "2026-12-13T13:19:57.040540+00:00",
+          "elapsed": 1570.193,
+          "action": "player response",
+          "values": [],
+          "label": "reference",
+          "answer": "ready"
+        },
+        {
+          "utc": "2026-12-13T13:19:57.047696+00:00",
+          "elapsed": 1570.193,
+          "action": "capture",
+          "values": [],
+          "entry": {
+            "series": "7e7d36c79c06",
+            "runId": "t017-7e7d36c79c06-5",
+            "role": "play-reference",
+            "mode": "reference",
+            "pair": "t017"
+          },
+          "deadline": "2026-12-13T13:25:44.047696+00:00",
+          "seconds": 285
+        },
+        {
+          "utc": "2026-12-13T13:19:59.503049+00:00",
+          "elapsed": 1572.646,
+          "action": "started",
+          "values": [
+            "t017-7e7d36c79c06-5"
+          ]
+        },
+        {
+          "utc": "2026-12-13T13:24:52.002378+00:00",
+          "elapsed": 1865.146,
+          "action": "finished",
+          "values": [
+            "t017-7e7d36c79c06-5",
+            "captured"
+          ]
+        },
+        {
+          "utc": "2026-12-13T13:24:52.008388+00:00",
+          "elapsed": 1865.146,
+          "action": "waiting for player",
+          "values": [],
+          "label": "corrected",
+          "maximumSeconds": 45
+        },
+        {
+          "utc": "2026-12-13T13:25:03.029202+00:00",
+          "elapsed": 1876.177,
+          "action": "player response",
+          "values": [],
+          "label": "corrected",
+          "answer": "ready"
+        },
+        {
+          "utc": "2026-12-13T13:25:03.036261+00:00",
+          "elapsed": 1876.177,
+          "action": "capture",
+          "values": [],
+          "entry": {
+            "series": "7e7d36c79c06",
+            "runId": "t017-7e7d36c79c06-6",
+            "role": "play-corrected",
+            "mode": "visible_shading",
+            "pair": "t017"
+          },
+          "deadline": "2026-12-13T13:31:00.036261+00:00",
+          "seconds": 295
+        },
+        {
+          "utc": "2026-12-13T13:25:05.683331+00:00",
+          "elapsed": 1878.832,
+          "action": "started",
+          "values": [
+            "t017-7e7d36c79c06-6"
+          ]
+        },
+        {
+          "utc": "2026-12-13T13:30:06.029044+00:00",
+          "elapsed": 2179.177,
+          "action": "finished",
+          "values": [
+            "t017-7e7d36c79c06-6",
+            "captured"
+          ]
+        },
+        {
+          "utc": "2026-12-13T13:30:06.036053+00:00",
+          "elapsed": 2179.177,
+          "action": "verify retained pair",
+          "values": []
+        },
+        {
+          "utc": "2026-12-13T13:30:06.041359+00:00",
+          "elapsed": 2179.193,
+          "action": "command",
+          "values": [],
+          "args": [
+            "get-serialno"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:30:06.082805+00:00",
+          "elapsed": 2179.223,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:30:06.163088+00:00",
+          "elapsed": 2179.302,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "put",
+            "system",
+            "screen_off_timeout",
+            "120000"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:30:06.270776+00:00",
+          "elapsed": 2179.412,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "screen_off_timeout"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:30:06.367525+00:00",
+          "elapsed": 2179.505,
+          "action": "timeout verified",
+          "values": [],
+          "value": "120000"
+        },
+        {
+          "utc": "2026-12-13T13:30:06.375145+00:00",
+          "elapsed": 2179.521,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "delete",
+            "system",
+            "peak_refresh_rate"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:30:06.487790+00:00",
+          "elapsed": 2179.63,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "peak_refresh_rate"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:30:06.612504+00:00",
+          "elapsed": 2179.755,
+          "action": "peak verified",
+          "values": [],
+          "value": "null"
+        },
+        {
+          "utc": "2026-12-13T13:30:06.618054+00:00",
+          "elapsed": 2179.755,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:30:06.776225+00:00",
+          "elapsed": 2179.927,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:30:06.877232+00:00",
+          "elapsed": 2180.021,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:30:07.027268+00:00",
+          "elapsed": 2180.177,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath.test"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:30:07.116576+00:00",
+          "elapsed": 2180.255,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:30:07.195049+00:00",
+          "elapsed": 2180.332,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:30:07.288730+00:00",
+          "elapsed": 2180.427,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:30:07.365753+00:00",
+          "elapsed": 2180.505,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:30:07.449350+00:00",
+          "elapsed": 2180.598,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath.test"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:30:07.533127+00:00",
+          "elapsed": 2180.677,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:30:07.606237+00:00",
+          "elapsed": 2180.755,
+          "action": "installed",
+          "values": [],
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk",
+              "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+            },
+            "companion": {
+              "path": "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk",
+              "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+            }
+          },
+          "reserve": 180
+        },
+        {
+          "utc": "2026-12-13T13:30:07.612315+00:00",
+          "elapsed": 2180.755,
+          "action": "retained",
+          "values": [],
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk",
+              "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+            },
+            "companion": {
+              "path": "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk",
+              "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+            }
+          }
+        },
+        {
+          "utc": "2026-12-13T13:30:07.619028+00:00",
+          "elapsed": 2180.771,
+          "action": "end",
+          "values": [],
+          "retained": true
+        }
+      ],
+      "priorSeconds": 1065.645,
+      "reserve": 180,
+      "recovery": false,
+      "retainQualified": {
+        "debug": {
+          "path": "docs/verification/T-017/local/apk/0c441d6b67bc/app-debug.apk",
+          "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+        },
+        "companion": {
+          "path": "docs/verification/T-017/local/apk/bc45c6f55041/app-debug-androidTest.apk",
+          "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+        },
+        "release": {
+          "path": "docs/verification/T-017/local/apk/fccf41d46efb/app-release-unsigned.apk",
+          "sha256": "fccf41d46efb846df4dcc73d6eafeda88d7de935032eb8e76635e52967512f08"
+        }
+      },
+      "timeoutBefore": "120000",
+      "peakBefore": "null",
+      "retained": true,
+      "endUtc": "2026-12-13T13:30:07.619028+00:00"
+    },
+    {
+      "run": "SamsungPlay06700a25e9",
+      "events": [
+        {
+          "utc": "2026-12-13T13:31:38.571106+00:00",
+          "elapsed": 2180.772,
+          "action": "Dev ready for two short real sessions",
+          "values": []
+        },
+        {
+          "utc": "2026-12-13T13:31:38.578976+00:00",
+          "elapsed": 2180.788,
+          "action": "command",
+          "values": [],
+          "args": [
+            "get-serialno"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:31:38.638676+00:00",
+          "elapsed": 2180.851,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:31:38.730042+00:00",
+          "elapsed": 2180.944,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.manufacturer"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:31:38.804434+00:00",
+          "elapsed": 2181.007,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "getprop",
+            "ro.build.version.sdk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:31:38.877812+00:00",
+          "elapsed": 2181.085,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "dumpsys",
+            "power"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:31:39.068880+00:00",
+          "elapsed": 2181.272,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "screen_off_timeout"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:31:39.165042+00:00",
+          "elapsed": 2181.366,
+          "action": "before timeout extension",
+          "values": [],
+          "timeout": "120000"
+        },
+        {
+          "utc": "2026-12-13T13:31:39.171596+00:00",
+          "elapsed": 2181.382,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "put",
+            "system",
+            "screen_off_timeout",
+            "1800000"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:31:39.285510+00:00",
+          "elapsed": 2181.491,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "screen_off_timeout"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:31:39.379555+00:00",
+          "elapsed": 2181.585,
+          "action": "timeout verified",
+          "values": [],
+          "value": "1800000"
+        },
+        {
+          "utc": "2026-12-13T13:31:39.387892+00:00",
+          "elapsed": 2181.601,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "peak_refresh_rate"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:31:39.493516+00:00",
+          "elapsed": 2181.71,
+          "action": "before refresh cap",
+          "values": [],
+          "peak": "null"
+        },
+        {
+          "utc": "2026-12-13T13:31:39.500928+00:00",
+          "elapsed": 2181.71,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "put",
+            "system",
+            "peak_refresh_rate",
+            "60.0"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:31:39.617628+00:00",
+          "elapsed": 2181.819,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "peak_refresh_rate"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:31:39.712822+00:00",
+          "elapsed": 2181.929,
+          "action": "peak verified",
+          "values": [],
+          "value": "60.0"
+        },
+        {
+          "utc": "2026-12-13T13:31:41.718869+00:00",
+          "elapsed": 2183.929,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "dumpsys",
+            "display"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:31:41.847453+00:00",
+          "elapsed": 2184.054,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "dumpsys",
+            "battery"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:31:41.946486+00:00",
+          "elapsed": 2184.163,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "dumpsys",
+            "thermalservice"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:31:42.032481+00:00",
+          "elapsed": 2184.241,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:31:42.146140+00:00",
+          "elapsed": 2184.351,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:31:42.234770+00:00",
+          "elapsed": 2184.444,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:31:42.352178+00:00",
+          "elapsed": 2184.554,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath.test"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:31:42.441190+00:00",
+          "elapsed": 2184.647,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:31:42.529719+00:00",
+          "elapsed": 2184.741,
+          "action": "verified pair",
+          "values": [],
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk",
+              "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+            },
+            "companion": {
+              "path": "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk",
+              "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+            }
+          }
+        },
+        {
+          "utc": "2026-12-13T13:31:42.539760+00:00",
+          "elapsed": 2184.741,
+          "action": "launch",
+          "values": [],
+          "entry": {
+            "series": "7e7d36c79c06",
+            "runId": "t017-7e7d36c79c06-5-r2",
+            "role": "play-reference",
+            "mode": "reference",
+            "pair": "t017",
+            "replaces": "t017-7e7d36c79c06-5"
+          },
+          "seconds": 100,
+          "deadline": "2026-12-13T13:34:27.539760+00:00"
+        },
+        {
+          "utc": "2026-12-13T13:31:45.149268+00:00",
+          "elapsed": 2187.351,
+          "action": "started",
+          "values": [
+            "t017-7e7d36c79c06-5-r2"
+          ]
+        },
+        {
+          "utc": "2026-12-13T13:33:35.250578+00:00",
+          "elapsed": 2297.46,
+          "action": "finished",
+          "values": [
+            "t017-7e7d36c79c06-5-r2",
+            "captured"
+          ]
+        },
+        {
+          "utc": "2026-12-13T13:33:35.261328+00:00",
+          "elapsed": 2297.476,
+          "action": "launch",
+          "values": [],
+          "entry": {
+            "series": "7e7d36c79c06",
+            "runId": "t017-7e7d36c79c06-6-r2",
+            "role": "play-corrected",
+            "mode": "visible_shading",
+            "pair": "t017",
+            "replaces": "t017-7e7d36c79c06-6"
+          },
+          "seconds": 105,
+          "deadline": "2026-12-13T13:36:20.261328+00:00"
+        },
+        {
+          "utc": "2026-12-13T13:33:38.132031+00:00",
+          "elapsed": 2300.335,
+          "action": "started",
+          "values": [
+            "t017-7e7d36c79c06-6-r2"
+          ]
+        },
+        {
+          "utc": "2026-12-13T13:35:36.915626+00:00",
+          "elapsed": 2419.132,
+          "action": "finished",
+          "values": [
+            "t017-7e7d36c79c06-6-r2",
+            "captured"
+          ]
+        },
+        {
+          "utc": "2026-12-13T13:35:36.924010+00:00",
+          "elapsed": 2419.132,
+          "action": "command",
+          "values": [],
+          "args": [
+            "get-serialno"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:35:36.965226+00:00",
+          "elapsed": 2419.179,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:35:37.029003+00:00",
+          "elapsed": 2419.241,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "put",
+            "system",
+            "screen_off_timeout",
+            "120000"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:35:37.116552+00:00",
+          "elapsed": 2419.319,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "screen_off_timeout"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:35:37.211595+00:00",
+          "elapsed": 2419.413,
+          "action": "timeout verified",
+          "values": [],
+          "value": "120000"
+        },
+        {
+          "utc": "2026-12-13T13:35:37.220115+00:00",
+          "elapsed": 2419.429,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "delete",
+            "system",
+            "peak_refresh_rate"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:35:37.318152+00:00",
+          "elapsed": 2419.522,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "settings",
+            "get",
+            "system",
+            "peak_refresh_rate"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:35:37.440560+00:00",
+          "elapsed": 2419.647,
+          "action": "peak verified",
+          "values": [],
+          "value": "null"
+        },
+        {
+          "utc": "2026-12-13T13:35:37.449094+00:00",
+          "elapsed": 2419.663,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:35:37.581484+00:00",
+          "elapsed": 2419.788,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:35:37.672467+00:00",
+          "elapsed": 2419.882,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:35:37.796015+00:00",
+          "elapsed": 2420.007,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath.test"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:35:37.891203+00:00",
+          "elapsed": 2420.101,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:35:37.992720+00:00",
+          "elapsed": 2420.194,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "list",
+            "packages",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:35:38.107682+00:00",
+          "elapsed": 2420.319,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:35:38.197883+00:00",
+          "elapsed": 2420.413,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:35:38.291842+00:00",
+          "elapsed": 2420.507,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "pm",
+            "path",
+            "com.acp.snakemath.test"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:35:38.394101+00:00",
+          "elapsed": 2420.601,
+          "action": "command",
+          "values": [],
+          "args": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T13:35:38.473355+00:00",
+          "elapsed": 2420.679,
+          "action": "installed",
+          "values": [],
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk",
+              "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+            },
+            "companion": {
+              "path": "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk",
+              "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+            }
+          },
+          "reserve": 180
+        },
+        {
+          "utc": "2026-12-13T13:35:38.480747+00:00",
+          "elapsed": 2420.694,
+          "action": "retained",
+          "values": [],
+          "installed": {
+            "debug": {
+              "path": "/data/app/~~i-qMXQeoMMOls21w3-0-FA==/com.acp.snakemath-rzyVc21RsGOC6V2bhu79bw==/base.apk",
+              "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+            },
+            "companion": {
+              "path": "/data/app/~~nyGwKHYvy5NcwrWHsUhGcA==/com.acp.snakemath.test-oCbMYwkyz2S8yWVBYLiYaA==/base.apk",
+              "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+            }
+          }
+        },
+        {
+          "utc": "2026-12-13T13:35:38.488612+00:00",
+          "elapsed": 2420.694,
+          "action": "end",
+          "values": []
+        }
+      ],
+      "priorSeconds": 2180.771,
+      "reserve": 180,
+      "retainQualified": {
+        "debug": {
+          "path": "docs/verification/T-017/local/apk/0c441d6b67bc/app-debug.apk",
+          "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9"
+        },
+        "companion": {
+          "path": "docs/verification/T-017/local/apk/bc45c6f55041/app-debug-androidTest.apk",
+          "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+        },
+        "release": {
+          "path": "docs/verification/T-017/local/apk/fccf41d46efb/app-release-unsigned.apk",
+          "sha256": "fccf41d46efb846df4dcc73d6eafeda88d7de935032eb8e76635e52967512f08"
+        }
+      },
+      "timeoutBefore": "120000",
+      "peakBefore": "null",
+      "retained": true,
+      "endUtc": "2026-12-13T13:35:38.488612+00:00"
+    }
+  ]
+}

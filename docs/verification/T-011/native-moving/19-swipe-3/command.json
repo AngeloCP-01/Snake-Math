@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "input",
+    "swipe",
+    "720",
+    "1937",
+    "720",
+    "2197",
+    "120"
+  ],
+  "utc": "2026-11-30T13:48:43.866933+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.375,
+  "stdout_path": "docs\\verification\\T-011\\native-moving\\19-swipe-3\\stdout",
+  "stderr_path": "docs\\verification\\T-011\\native-moving\\19-swipe-3\\stderr"
+}

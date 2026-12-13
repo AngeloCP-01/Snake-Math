@@ -1,0 +1,41 @@
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicRendererExperimentTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.acp.snakemath.feature.classic.ClassicRendererExperimentTest:
+INSTRUMENTATION_STATUS: test=diagnoseVisibleShadingParity
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicRendererExperimentTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Missing target /data/user/0/com.acp.snakemath/files/t016/ApiHistoriesRed/sequenceRC1R.png
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.feature.classic.ClassicRendererExperimentTest.diagnoseVisibleShadingParity(ClassicRendererExperimentTest.kt:230)
+
+INSTRUMENTATION_STATUS: stream=
+Error in diagnoseVisibleShadingParity(com.acp.snakemath.feature.classic.ClassicRendererExperimentTest):
+java.lang.AssertionError: Missing target /data/user/0/com.acp.snakemath/files/t016/ApiHistoriesRed/sequenceRC1R.png
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.feature.classic.ClassicRendererExperimentTest.diagnoseVisibleShadingParity(ClassicRendererExperimentTest.kt:230)
+
+INSTRUMENTATION_STATUS: test=diagnoseVisibleShadingParity
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.706
+There was 1 failure:
+1) diagnoseVisibleShadingParity(com.acp.snakemath.feature.classic.ClassicRendererExperimentTest)
+java.lang.AssertionError: Missing target /data/user/0/com.acp.snakemath/files/t016/ApiHistoriesRed/sequenceRC1R.png
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.feature.classic.ClassicRendererExperimentTest.diagnoseVisibleShadingParity(ClassicRendererExperimentTest.kt:230)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

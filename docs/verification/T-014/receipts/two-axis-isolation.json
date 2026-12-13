@@ -1,0 +1,18 @@
+{
+  "debug": {
+    "sha256": "6fb6ec3160277e8e5648491e12f2a914406a76241f8fb509f9732a75dff36f89",
+    "routeMarkers": []
+  },
+  "companion": {
+    "sha256": "f23350dca9207d007a7cbc37ab054d25fa80240986d81ea9d8741554e4f97ef3",
+    "routeMarkers": [
+      "ClassicRendererReplayCourse",
+      "smReplayRoute",
+      "two_axis_wrap"
+    ]
+  },
+  "release": {
+    "sha256": "7beecc11f80934e83140bb07f970dc87c1b893581a6e906bf04105cf29e2c997",
+    "routeMarkers": []
+  }
+}

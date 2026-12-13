@@ -1,0 +1,33 @@
+{
+  "runId": "t014-api34-reference-60",
+  "requestedMode": "reference",
+  "mode": "reference",
+  "seconds": 60,
+  "session": 1,
+  "tickMillis": 240,
+  "length": 11,
+  "start": [
+    "6,11",
+    "6,10",
+    "6,9",
+    "6,8",
+    "6,7",
+    "6,6",
+    "6,5",
+    "6,4",
+    "6,3",
+    "5,3",
+    "4,3"
+  ],
+  "headCrossings": [
+    15,
+    31,
+    47,
+    63,
+    79,
+    95
+  ],
+  "commits": 99,
+  "activeMillis": 60104,
+  "status": "passed"
+}

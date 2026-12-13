@@ -1,0 +1,164 @@
+"section","name","idx","value"
+
+"section","event","samples"
+"markers","SM.board.draw",70
+"markers","SM.classic.commit",15
+"markers","SM.classic.plan",19
+"markers","SM.fixture.after",4
+"markers","SM.fixture.case",1
+"markers","SM.fixture.crossing",4
+"markers","SM.fixture.setup",4
+"markers","SM.fixture.target",4
+
+"section","run_id","case_name","replay","control","head","qualified_move","qualified_lead_in","interval_ms","finished","displayed_next_pose","draws","wrong_draws","displayed_all","displayed","dropped_draws","unjoined_draws","min_copies","max_copies","inside_gaps","inside_over_100ms","inside_over_500ms","max_inside_ms","entry_ms","exit_ms"
+"window","emulator-final-edge","turn_at_wrap",1,1,11,1,1,393.630000,1,1,5,0,5,5,0,0,2,2,4,1,0,116.710000,67.710000,132.270000
+"window","emulator-final-edge","turn_at_wrap",1,0,12,1,1,469.870000,1,1,4,0,4,4,0,0,2,2,3,3,0,133.430000,132.270000,148.090000
+"window","emulator-final-edge","turn_at_wrap",2,1,11,1,1,361.200000,1,1,5,0,5,5,0,0,2,2,4,1,0,103.340000,51.730000,135.010000
+"window","emulator-final-edge","turn_at_wrap",2,0,12,1,1,443.000000,1,1,4,0,4,4,0,0,2,2,3,3,0,120.510000,135.010000,117.390000
+"window","emulator-final-edge","turn_at_wrap",3,1,11,1,1,397.290000,1,1,5,0,5,5,0,0,2,2,4,2,0,151.180000,49.630000,118.440000
+"window","emulator-final-edge","turn_at_wrap",3,0,12,1,1,337.530000,1,1,3,0,3,3,0,0,2,2,2,2,0,118.040000,118.440000,183.140000
+"window","emulator-final-edge","turn_at_wrap",4,1,11,1,1,363.860000,1,1,5,0,5,5,0,0,2,2,4,1,0,115.610000,48.150000,151.220000
+"window","emulator-final-edge","turn_at_wrap",4,0,12,1,1,351.220000,1,1,3,0,3,3,0,0,2,2,2,1,0,116.320000,151.220000,116.470000
+
+"section","run_id","replay","control","boundary","gap_ms","thread","slice","slice_ms","overlap_ms"
+"longest-gap-overlap","emulator-final-edge",1,1,"entry",67.710000,"RenderThread","flush commands",62.070000,41.040000
+"longest-gap-overlap","emulator-final-edge",1,1,"entry",67.710000,"RenderThread","flush commands",87.910000,19.120000
+"longest-gap-overlap","emulator-final-edge",1,1,"entry",67.710000,"RenderThread","Texture upload(106) 27x1047",3.390000,3.390000
+"longest-gap-overlap","emulator-final-edge",1,1,"entry",67.710000,"m.acp.snakemath","postAndWait",45.630000,45.630000
+"longest-gap-overlap","emulator-final-edge",1,1,"entry",67.710000,"m.acp.snakemath","Record View#draw()",23.190000,13.170000
+"longest-gap-overlap","emulator-final-edge",1,1,"entry",67.710000,"m.acp.snakemath","SM.board.draw",14.900000,5.340000
+"longest-gap-overlap","emulator-final-edge",1,1,"exit",132.270000,"RenderThread","flush commands",121.960000,104.230000
+"longest-gap-overlap","emulator-final-edge",1,1,"exit",132.270000,"RenderThread","flush commands",128.450000,18.990000
+"longest-gap-overlap","emulator-final-edge",1,1,"exit",132.270000,"RenderThread","eglSwapBuffersWithDamageKHR",3.450000,3.450000
+"longest-gap-overlap","emulator-final-edge",1,1,"exit",132.270000,"m.acp.snakemath","postAndWait",111.710000,110.070000
+"longest-gap-overlap","emulator-final-edge",1,1,"exit",132.270000,"m.acp.snakemath","Record View#draw()",12.450000,11.920000
+"longest-gap-overlap","emulator-final-edge",1,1,"exit",132.270000,"m.acp.snakemath","SM.board.draw",8.930000,8.930000
+"longest-gap-overlap","emulator-final-edge",1,1,"inside",116.710000,"RenderThread","flush commands",99.610000,91.150000
+"longest-gap-overlap","emulator-final-edge",1,1,"inside",116.710000,"RenderThread","flush commands",79.300000,18.550000
+"longest-gap-overlap","emulator-final-edge",1,1,"inside",116.710000,"RenderThread","eglSwapBuffersWithDamageKHR",2.970000,2.970000
+"longest-gap-overlap","emulator-final-edge",1,1,"inside",116.710000,"m.acp.snakemath","postAndWait",85.420000,85.420000
+"longest-gap-overlap","emulator-final-edge",1,1,"inside",116.710000,"m.acp.snakemath","Record View#draw()",17.440000,10.010000
+"longest-gap-overlap","emulator-final-edge",1,1,"inside",116.710000,"m.acp.snakemath","SM.board.draw",11.240000,9.340000
+"longest-gap-overlap","emulator-final-edge",1,0,"entry",132.270000,"RenderThread","flush commands",121.960000,104.230000
+"longest-gap-overlap","emulator-final-edge",1,0,"entry",132.270000,"RenderThread","flush commands",128.450000,18.990000
+"longest-gap-overlap","emulator-final-edge",1,0,"entry",132.270000,"RenderThread","eglSwapBuffersWithDamageKHR",3.450000,3.450000
+"longest-gap-overlap","emulator-final-edge",1,0,"entry",132.270000,"m.acp.snakemath","postAndWait",111.710000,110.070000
+"longest-gap-overlap","emulator-final-edge",1,0,"entry",132.270000,"m.acp.snakemath","Record View#draw()",12.450000,11.920000
+"longest-gap-overlap","emulator-final-edge",1,0,"entry",132.270000,"m.acp.snakemath","SM.board.draw",8.930000,8.930000
+"longest-gap-overlap","emulator-final-edge",1,0,"exit",148.090000,"RenderThread","flush commands",129.420000,113.710000
+"longest-gap-overlap","emulator-final-edge",1,0,"exit",148.090000,"RenderThread","flush commands",138.550000,27.260000
+"longest-gap-overlap","emulator-final-edge",1,0,"exit",148.090000,"RenderThread","eglSwapBuffersWithDamageKHR",1.960000,1.960000
+"longest-gap-overlap","emulator-final-edge",1,0,"exit",148.090000,"m.acp.snakemath","postAndWait",108.810000,108.810000
+"longest-gap-overlap","emulator-final-edge",1,0,"exit",148.090000,"m.acp.snakemath","Record View#draw()",18.090000,18.090000
+"longest-gap-overlap","emulator-final-edge",1,0,"exit",148.090000,"m.acp.snakemath","SM.board.draw",10.180000,10.180000
+"longest-gap-overlap","emulator-final-edge",1,0,"inside",133.430000,"RenderThread","flush commands",128.450000,109.460000
+"longest-gap-overlap","emulator-final-edge",1,0,"inside",133.430000,"RenderThread","flush commands",113.550000,18.560000
+"longest-gap-overlap","emulator-final-edge",1,0,"inside",133.430000,"RenderThread","eglSwapBuffersWithDamageKHR",2.180000,2.180000
+"longest-gap-overlap","emulator-final-edge",1,0,"inside",133.430000,"m.acp.snakemath","postAndWait",112.230000,112.230000
+"longest-gap-overlap","emulator-final-edge",1,0,"inside",133.430000,"m.acp.snakemath","Record View#draw()",13.000000,9.540000
+"longest-gap-overlap","emulator-final-edge",1,0,"inside",133.430000,"m.acp.snakemath","SM.board.draw",7.810000,5.740000
+"longest-gap-overlap","emulator-final-edge",2,1,"entry",51.730000,"RenderThread","flush commands",55.650000,32.390000
+"longest-gap-overlap","emulator-final-edge",2,1,"entry",51.730000,"RenderThread","flush commands",59.660000,12.170000
+"longest-gap-overlap","emulator-final-edge",2,1,"entry",51.730000,"RenderThread","eglSwapBuffersWithDamageKHR",1.950000,1.950000
+"longest-gap-overlap","emulator-final-edge",2,1,"entry",51.730000,"m.acp.snakemath","postAndWait",42.230000,35.880000
+"longest-gap-overlap","emulator-final-edge",2,1,"entry",51.730000,"m.acp.snakemath","Record View#draw()",19.000000,7.160000
+"longest-gap-overlap","emulator-final-edge",2,1,"entry",51.730000,"m.acp.snakemath","SM.board.draw",11.390000,0.040000
+"longest-gap-overlap","emulator-final-edge",2,1,"exit",135.010000,"RenderThread","flush commands",122.930000,102.560000
+"longest-gap-overlap","emulator-final-edge",2,1,"exit",135.010000,"RenderThread","flush commands",115.710000,22.310000
+"longest-gap-overlap","emulator-final-edge",2,1,"exit",135.010000,"RenderThread","eglSwapBuffersWithDamageKHR",2.810000,2.810000
+"longest-gap-overlap","emulator-final-edge",2,1,"exit",135.010000,"m.acp.snakemath","postAndWait",114.230000,109.710000
+"longest-gap-overlap","emulator-final-edge",2,1,"exit",135.010000,"m.acp.snakemath","Record View#draw()",15.660000,15.660000
+"longest-gap-overlap","emulator-final-edge",2,1,"exit",135.010000,"m.acp.snakemath","SM.board.draw",8.900000,8.900000
+"longest-gap-overlap","emulator-final-edge",2,1,"inside",103.340000,"RenderThread","flush commands",92.410000,70.760000
+"longest-gap-overlap","emulator-final-edge",2,1,"inside",103.340000,"RenderThread","flush commands",76.260000,26.310000
+"longest-gap-overlap","emulator-final-edge",2,1,"inside",103.340000,"RenderThread","eglSwapBuffersWithDamageKHR",1.580000,1.580000
+"longest-gap-overlap","emulator-final-edge",2,1,"inside",103.340000,"m.acp.snakemath","postAndWait",80.860000,74.860000
+"longest-gap-overlap","emulator-final-edge",2,1,"inside",103.340000,"m.acp.snakemath","Record View#draw()",30.110000,12.070000
+"longest-gap-overlap","emulator-final-edge",2,0,"entry",135.010000,"RenderThread","flush commands",122.930000,102.560000
+"longest-gap-overlap","emulator-final-edge",2,0,"entry",135.010000,"RenderThread","flush commands",115.710000,22.310000
+"longest-gap-overlap","emulator-final-edge",2,0,"entry",135.010000,"RenderThread","eglSwapBuffersWithDamageKHR",2.810000,2.810000
+"longest-gap-overlap","emulator-final-edge",2,0,"entry",135.010000,"m.acp.snakemath","postAndWait",114.230000,109.710000
+"longest-gap-overlap","emulator-final-edge",2,0,"entry",135.010000,"m.acp.snakemath","Record View#draw()",15.660000,15.660000
+"longest-gap-overlap","emulator-final-edge",2,0,"entry",135.010000,"m.acp.snakemath","SM.board.draw",8.900000,8.900000
+"longest-gap-overlap","emulator-final-edge",2,0,"exit",117.390000,"RenderThread","flush commands",110.160000,90.330000
+"longest-gap-overlap","emulator-final-edge",2,0,"exit",117.390000,"RenderThread","flush commands",114.060000,17.680000
+"longest-gap-overlap","emulator-final-edge",2,0,"exit",117.390000,"RenderThread","eglSwapBuffersWithDamageKHR",2.880000,2.880000
+"longest-gap-overlap","emulator-final-edge",2,0,"exit",117.390000,"m.acp.snakemath","postAndWait",100.530000,95.740000
+"longest-gap-overlap","emulator-final-edge",2,0,"exit",117.390000,"m.acp.snakemath","Record View#draw()",18.950000,4.580000
+"longest-gap-overlap","emulator-final-edge",2,0,"inside",120.510000,"RenderThread","flush commands",95.710000,82.860000
+"longest-gap-overlap","emulator-final-edge",2,0,"inside",120.510000,"RenderThread","flush commands",115.080000,31.690000
+"longest-gap-overlap","emulator-final-edge",2,0,"inside",120.510000,"RenderThread","eglSwapBuffersWithDamageKHR",1.590000,1.590000
+"longest-gap-overlap","emulator-final-edge",2,0,"inside",120.510000,"m.acp.snakemath","postAndWait",70.950000,70.950000
+"longest-gap-overlap","emulator-final-edge",2,0,"inside",120.510000,"m.acp.snakemath","Record View#draw()",23.620000,15.740000
+"longest-gap-overlap","emulator-final-edge",2,0,"inside",120.510000,"m.acp.snakemath","Record View#draw()",28.530000,15.570000
+"longest-gap-overlap","emulator-final-edge",3,1,"entry",49.630000,"RenderThread","flush commands",52.840000,29.380000
+"longest-gap-overlap","emulator-final-edge",3,1,"entry",49.630000,"RenderThread","flush commands",62.300000,11.970000
+"longest-gap-overlap","emulator-final-edge",3,1,"entry",49.630000,"RenderThread","eglSwapBuffersWithDamageKHR",1.710000,1.710000
+"longest-gap-overlap","emulator-final-edge",3,1,"entry",49.630000,"m.acp.snakemath","postAndWait",44.060000,32.960000
+"longest-gap-overlap","emulator-final-edge",3,1,"entry",49.630000,"m.acp.snakemath","Record View#draw()",11.850000,10.140000
+"longest-gap-overlap","emulator-final-edge",3,1,"entry",49.630000,"m.acp.snakemath","SM.board.draw",6.040000,5.250000
+"longest-gap-overlap","emulator-final-edge",3,1,"exit",118.440000,"RenderThread","flush commands",107.560000,90.310000
+"longest-gap-overlap","emulator-final-edge",3,1,"exit",118.440000,"RenderThread","flush commands",98.920000,21.470000
+"longest-gap-overlap","emulator-final-edge",3,1,"exit",118.440000,"RenderThread","eglSwapBuffersWithDamageKHR",2.160000,2.160000
+"longest-gap-overlap","emulator-final-edge",3,1,"exit",118.440000,"m.acp.snakemath","postAndWait",94.130000,94.130000
+"longest-gap-overlap","emulator-final-edge",3,1,"exit",118.440000,"m.acp.snakemath","Record View#draw()",13.780000,13.780000
+"longest-gap-overlap","emulator-final-edge",3,1,"exit",118.440000,"m.acp.snakemath","SM.board.draw",7.810000,7.810000
+"longest-gap-overlap","emulator-final-edge",3,1,"inside",151.180000,"RenderThread","flush commands",119.280000,119.280000
+"longest-gap-overlap","emulator-final-edge",3,1,"inside",151.180000,"RenderThread","eglSwapBuffersWithDamageKHR",7.720000,7.720000
+"longest-gap-overlap","emulator-final-edge",3,1,"inside",151.180000,"RenderThread","Texture upload(3729) 19x1047",6.050000,6.050000
+"longest-gap-overlap","emulator-final-edge",3,1,"inside",151.180000,"m.acp.snakemath","postAndWait",129.910000,129.910000
+"longest-gap-overlap","emulator-final-edge",3,1,"inside",151.180000,"m.acp.snakemath","Record View#draw()",11.000000,2.930000
+"longest-gap-overlap","emulator-final-edge",3,1,"inside",151.180000,"m.acp.snakemath","SM.board.draw",6.370000,2.260000
+"longest-gap-overlap","emulator-final-edge",3,0,"entry",118.440000,"RenderThread","flush commands",107.560000,90.310000
+"longest-gap-overlap","emulator-final-edge",3,0,"entry",118.440000,"RenderThread","flush commands",98.920000,21.470000
+"longest-gap-overlap","emulator-final-edge",3,0,"entry",118.440000,"RenderThread","eglSwapBuffersWithDamageKHR",2.160000,2.160000
+"longest-gap-overlap","emulator-final-edge",3,0,"entry",118.440000,"m.acp.snakemath","postAndWait",94.130000,94.130000
+"longest-gap-overlap","emulator-final-edge",3,0,"entry",118.440000,"m.acp.snakemath","Record View#draw()",13.780000,13.780000
+"longest-gap-overlap","emulator-final-edge",3,0,"entry",118.440000,"m.acp.snakemath","SM.board.draw",7.810000,7.810000
+"longest-gap-overlap","emulator-final-edge",3,0,"exit",183.140000,"RenderThread","flush commands",157.830000,140.730000
+"longest-gap-overlap","emulator-final-edge",3,0,"exit",183.140000,"RenderThread","flush commands",165.590000,34.900000
+"longest-gap-overlap","emulator-final-edge",3,0,"exit",183.140000,"RenderThread","eglSwapBuffersWithDamageKHR",3.140000,3.140000
+"longest-gap-overlap","emulator-final-edge",3,0,"exit",183.140000,"m.acp.snakemath","postAndWait",131.390000,131.390000
+"longest-gap-overlap","emulator-final-edge",3,0,"exit",183.140000,"m.acp.snakemath","Record View#draw()",18.710000,18.710000
+"longest-gap-overlap","emulator-final-edge",3,0,"exit",183.140000,"m.acp.snakemath","Record View#draw()",21.810000,14.290000
+"longest-gap-overlap","emulator-final-edge",3,0,"inside",118.040000,"RenderThread","flush commands",124.260000,91.960000
+"longest-gap-overlap","emulator-final-edge",3,0,"inside",118.040000,"RenderThread","flush commands",157.830000,17.100000
+"longest-gap-overlap","emulator-final-edge",3,0,"inside",118.040000,"RenderThread","eglSwapBuffersWithDamageKHR",3.970000,3.970000
+"longest-gap-overlap","emulator-final-edge",3,0,"inside",118.040000,"m.acp.snakemath","postAndWait",84.790000,84.790000
+"longest-gap-overlap","emulator-final-edge",3,0,"inside",118.040000,"m.acp.snakemath","Record View#draw()",30.220000,13.960000
+"longest-gap-overlap","emulator-final-edge",3,0,"inside",118.040000,"m.acp.snakemath","Record View#draw()",21.810000,7.510000
+"longest-gap-overlap","emulator-final-edge",4,1,"entry",48.150000,"RenderThread","flush commands",55.730000,21.320000
+"longest-gap-overlap","emulator-final-edge",4,1,"entry",48.150000,"RenderThread","flush commands",79.530000,20.230000
+"longest-gap-overlap","emulator-final-edge",4,1,"entry",48.150000,"RenderThread","eglSwapBuffersWithDamageKHR",2.550000,2.550000
+"longest-gap-overlap","emulator-final-edge",4,1,"entry",48.150000,"m.acp.snakemath","postAndWait",37.350000,26.150000
+"longest-gap-overlap","emulator-final-edge",4,1,"entry",48.150000,"m.acp.snakemath","Record View#draw()",17.780000,7.300000
+"longest-gap-overlap","emulator-final-edge",4,1,"exit",151.220000,"RenderThread","flush commands",138.610000,117.580000
+"longest-gap-overlap","emulator-final-edge",4,1,"exit",151.220000,"RenderThread","flush commands",88.740000,28.470000
+"longest-gap-overlap","emulator-final-edge",4,1,"exit",151.220000,"RenderThread","eglSwapBuffersWithDamageKHR",1.510000,1.510000
+"longest-gap-overlap","emulator-final-edge",4,1,"exit",151.220000,"m.acp.snakemath","postAndWait",113.520000,113.520000
+"longest-gap-overlap","emulator-final-edge",4,1,"exit",151.220000,"m.acp.snakemath","Record View#draw()",14.190000,14.190000
+"longest-gap-overlap","emulator-final-edge",4,1,"exit",151.220000,"m.acp.snakemath","Record View#draw()",18.620000,7.520000
+"longest-gap-overlap","emulator-final-edge",4,1,"inside",115.610000,"RenderThread","flush commands",111.520000,86.940000
+"longest-gap-overlap","emulator-final-edge",4,1,"inside",115.610000,"RenderThread","flush commands",138.610000,21.030000
+"longest-gap-overlap","emulator-final-edge",4,1,"inside",115.610000,"RenderThread","eglSwapBuffersWithDamageKHR",2.040000,2.040000
+"longest-gap-overlap","emulator-final-edge",4,1,"inside",115.610000,"m.acp.snakemath","postAndWait",51.140000,51.140000
+"longest-gap-overlap","emulator-final-edge",4,1,"inside",115.610000,"m.acp.snakemath","Record View#draw()",32.380000,32.380000
+"longest-gap-overlap","emulator-final-edge",4,1,"inside",115.610000,"m.acp.snakemath","Record View#draw()",18.620000,11.100000
+"longest-gap-overlap","emulator-final-edge",4,0,"entry",151.220000,"RenderThread","flush commands",138.610000,117.580000
+"longest-gap-overlap","emulator-final-edge",4,0,"entry",151.220000,"RenderThread","flush commands",88.740000,28.470000
+"longest-gap-overlap","emulator-final-edge",4,0,"entry",151.220000,"RenderThread","eglSwapBuffersWithDamageKHR",1.510000,1.510000
+"longest-gap-overlap","emulator-final-edge",4,0,"entry",151.220000,"m.acp.snakemath","postAndWait",113.520000,113.520000
+"longest-gap-overlap","emulator-final-edge",4,0,"entry",151.220000,"m.acp.snakemath","Record View#draw()",14.190000,14.190000
+"longest-gap-overlap","emulator-final-edge",4,0,"entry",151.220000,"m.acp.snakemath","Record View#draw()",18.620000,7.520000
+"longest-gap-overlap","emulator-final-edge",4,0,"exit",116.470000,"RenderThread","flush commands",100.680000,70.420000
+"longest-gap-overlap","emulator-final-edge",4,0,"exit",116.470000,"RenderThread","flush commands",108.050000,39.330000
+"longest-gap-overlap","emulator-final-edge",4,0,"exit",116.470000,"RenderThread","eglSwapBuffersWithDamageKHR",2.690000,2.690000
+"longest-gap-overlap","emulator-final-edge",4,0,"exit",116.470000,"m.acp.snakemath","postAndWait",90.640000,75.390000
+"longest-gap-overlap","emulator-final-edge",4,0,"exit",116.470000,"m.acp.snakemath","postAndWait",92.490000,19.160000
+"longest-gap-overlap","emulator-final-edge",4,0,"exit",116.470000,"m.acp.snakemath","Record View#draw()",13.890000,13.890000
+"longest-gap-overlap","emulator-final-edge",4,0,"inside",116.320000,"RenderThread","flush commands",103.020000,73.750000
+"longest-gap-overlap","emulator-final-edge",4,0,"inside",116.320000,"RenderThread","flush commands",100.680000,30.260000
+"longest-gap-overlap","emulator-final-edge",4,0,"inside",116.320000,"RenderThread","eglSwapBuffersWithDamageKHR",3.070000,3.070000
+"longest-gap-overlap","emulator-final-edge",4,0,"inside",116.320000,"m.acp.snakemath","postAndWait",64.570000,64.570000
+"longest-gap-overlap","emulator-final-edge",4,0,"inside",116.320000,"m.acp.snakemath","Record View#draw()",16.220000,16.220000
+"longest-gap-overlap","emulator-final-edge",4,0,"inside",116.320000,"m.acp.snakemath","postAndWait",90.640000,15.250000

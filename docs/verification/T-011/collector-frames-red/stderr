@@ -1,0 +1,13 @@
+......F.....
+======================================================================
+FAIL: test_recent_frames_exclude_flagged_invalid_and_other_pid_rows (test_collect.CollectionTest.test_recent_frames_exclude_flagged_invalid_and_other_pid_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-011\test_collect.py", line 52, in test_recent_frames_exclude_flagged_invalid_and_other_pid_rows
+    self.assertEqual(2, result['valid_count'])
+AssertionError: 2 != 3
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.250s
+
+FAILED (failures=1)

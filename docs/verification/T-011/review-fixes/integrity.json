@@ -1,0 +1,20 @@
+{
+  "delivered_runtime_sources": {
+    "checked": 65,
+    "mismatches": []
+  },
+  "build_file_sha256": {
+    "checked": 7,
+    "mismatches": []
+  },
+  "t010_preservation": {
+    "checked": 1518,
+    "mismatches": []
+  },
+  "docs/verification/T-011/apk/snake-math-t011-debug.apk": "2376d2fbee526717758aebcfd4767f35c3091e1db68306e8c3bd3394f35f0962",
+  "app/build/outputs/apk/debug/app-debug.apk": "2376d2fbee526717758aebcfd4767f35c3091e1db68306e8c3bd3394f35f0962",
+  "matrix": {
+    "closed": true,
+    "attempts": 4
+  }
+}

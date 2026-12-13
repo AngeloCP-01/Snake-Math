@@ -1,0 +1,38 @@
+{
+  "runId": "t014-api34-course-default",
+  "requestedMode": "reference",
+  "mode": "reference",
+  "seconds": 17,
+  "replayRoute": "straight_down",
+  "session": 1,
+  "tickMillis": 240,
+  "length": 11,
+  "start": [
+    "6,11",
+    "6,10",
+    "6,9",
+    "6,8",
+    "6,7",
+    "6,6",
+    "6,5",
+    "6,4",
+    "6,3",
+    "5,3",
+    "4,3"
+  ],
+  "headCrossings": [
+    15,
+    31,
+    47
+  ],
+  "horizontalWraps": [],
+  "verticalWraps": [
+    15,
+    31,
+    47
+  ],
+  "commits": 37,
+  "turns": 0,
+  "activeMillis": 17533,
+  "status": "passed"
+}

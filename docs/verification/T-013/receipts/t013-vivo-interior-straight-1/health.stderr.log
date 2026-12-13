@@ -1,0 +1,9 @@
+Trace loaded: 9.25 MB in 0.50s (18.6 MB/s)
+
+
+Trace health issues:
+
+  Import errors
+    systrace_parse_failure: 3
+
+Query executed in 62 ms

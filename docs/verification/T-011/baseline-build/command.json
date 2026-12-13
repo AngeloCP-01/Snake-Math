@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "gradlew.bat",
+    ":app:assembleDebug",
+    ":app:assembleDebugAndroidTest",
+    ":app:testDebugUnitTest",
+    ":app:lintDebug",
+    "--console=plain"
+  ],
+  "utc": "2026-11-30T13:28:36.055489+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 32.936999999918044,
+  "stdout_path": "docs\\verification\\T-011\\baseline-build\\stdout",
+  "stderr_path": "docs\\verification\\T-011\\baseline-build\\stderr"
+}

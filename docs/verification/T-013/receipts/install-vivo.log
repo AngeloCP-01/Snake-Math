@@ -1,0 +1,9 @@
+docs\verification\T-012\local\apk\snake-math-t012-debug.apk 00f68ac06190bcca0afd037c1e024b8a72927a4e9e141a5abfb1340fd2e85165
+Performing Streamed Install
+Success
+com.acp.snakemath 00f68ac06190bcca0afd037c1e024b8a72927a4e9e141a5abfb1340fd2e85165  /data/app/~~6BoPbLg35tUUKyxhFcSSUg==/com.acp.snakemath-eIVRnuUXdSc02rB83FBsFw==/base.apk
+docs\verification\T-013\local\apk\snake-math-t013-debug-test.apk 76c740c199a0e2837f5ae4f25d07f8e9c3ee2ebcf84e399a67cc2ca032c630b5
+Performing Streamed Install
+Success
+com.acp.snakemath.test 76c740c199a0e2837f5ae4f25d07f8e9c3ee2ebcf84e399a67cc2ca032c630b5  /data/app/~~q8gGFN9oI7AB_UxlCGTjOQ==/com.acp.snakemath.test-6nqygVEF97AnzqFDgtuWWw==/base.apk
+instrumentation:com.acp.snakemath.test/androidx.test.runner.AndroidJUnitRunner (target=com.acp.snakemath)

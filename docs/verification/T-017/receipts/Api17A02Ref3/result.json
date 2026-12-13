@@ -1,0 +1,9 @@
+{
+  "runId": "Api17A02Ref3",
+  "requestedMode": "reference",
+  "mode": "reference",
+  "seconds": 30,
+  "replayRoute": "two_axis_wrap",
+  "status": "failed",
+  "error": "kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 45000 ms"
+}

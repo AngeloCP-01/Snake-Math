@@ -1,0 +1,20 @@
+﻿{
+    "serial":  "emulator-5554",
+    "api":  34,
+    "studioVisible":  true,
+    "passed":  true,
+    "files":  {
+                  "native":  "native-api34-retry.log",
+                  "installed":  "install-api34-retry.log",
+                  "identities":  "apk-identities.json",
+                  "release":  "release-isolation.json",
+                  "negative":  "api34-bad-mode.json",
+                  "staleClaim":  "api34-stale-claim.json"
+              },
+    "longRun":  "t014-api34-reference-60",
+    "longQualifyingSeconds":  59.3217816,
+    "longOneCopySeconds":  1.9859404,
+    "longTwoCopySeconds":  50.3854975,
+    "referenceMode":  "reference",
+    "retainedMode":  "retained_board"
+}

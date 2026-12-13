@@ -1,0 +1,13 @@
+{
+  "jvm": {
+    "tests": 109,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 30
+  },
+  "gradle": "BUILD SUCCESSFUL"
+}

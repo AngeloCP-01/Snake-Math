@@ -1,0 +1,11 @@
+﻿python.exe : .....
+At line:2 char:389
++ ... ['Get-Content:Encoding']='UTF8'; & $py "$v/test_vivo.py" 2>&1 | Out-F ...
++                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (.....:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 5 tests in 0.467s
+
+OK

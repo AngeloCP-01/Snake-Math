@@ -1,0 +1,99 @@
+{
+  "debug": {
+    "path": "docs/verification/T-017/local/apk/0c441d6b67bc/app-debug.apk",
+    "sha256": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9",
+    "definedClasses": 14516,
+    "debugStrings": [
+      "SM.board.",
+      "SM.classic.",
+      "SM.move.facts",
+      "SM.plan.facts"
+    ],
+    "projectTraceCalls": 40,
+    "debugFactsDefined": true,
+    "fixtureDefined": false,
+    "fixtureMethodPresent": false,
+    "instrumentationManifest": false,
+    "minimumApi23": true,
+    "viewerManifest": true,
+    "viewerClassesOrAssets": true,
+    "markersT014": [
+      "smRendererMode",
+      "smRunId",
+      "flat_unclipped",
+      "retained_board",
+      "SM.renderer.identity",
+      "SM.board.static",
+      "RetainedClassicBoard",
+      "rendererLaunchSelection"
+    ],
+    "markersT015": [
+      "visible_shading",
+      "SM.shading a=",
+      "SM.swipe i=",
+      "SM.swipe.out i=",
+      "SM.classic.pause s="
+    ],
+    "parityMarkers": [
+      "ShadingParityProbe",
+      "LocalShadingParityProbe"
+    ]
+  },
+  "companion": {
+    "path": "docs/verification/T-017/local/apk/bc45c6f55041/app-debug-androidTest.apk",
+    "sha256": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11",
+    "definedClasses": 3612,
+    "debugStrings": [
+      "SM.fixture."
+    ],
+    "projectTraceCalls": 9,
+    "debugFactsDefined": false,
+    "fixtureDefined": true,
+    "fixtureMethodPresent": true,
+    "instrumentationManifest": true,
+    "minimumApi23": true,
+    "viewerManifest": false,
+    "viewerClassesOrAssets": true,
+    "markersT014": [
+      "smRendererMode",
+      "smRunId",
+      "retained_board",
+      "rendererLaunchSelection",
+      "ClassicRendererTraceTest",
+      "productionRendererTraceFixture",
+      "SM.renderer.replay."
+    ],
+    "markersT015": [
+      "visible_shading",
+      "fourCopyDownSkipsAtLeastOneGroup"
+    ],
+    "parityMarkers": [
+      "ShadingParityProbe",
+      "LocalShadingParityProbe",
+      "diagnoseVisibleShadingParity",
+      "parityRunId",
+      "parityPlumbing",
+      "ShadingParityEvidenceTest",
+      "t016/",
+      "verifyCorrectedShadingParity",
+      "t017/"
+    ]
+  },
+  "release": {
+    "path": "docs/verification/T-017/local/apk/fccf41d46efb/app-release-unsigned.apk",
+    "sha256": "fccf41d46efb846df4dcc73d6eafeda88d7de935032eb8e76635e52967512f08",
+    "definedClasses": 12379,
+    "debugStrings": [],
+    "projectTraceCalls": 0,
+    "debugFactsDefined": false,
+    "fixtureDefined": false,
+    "fixtureMethodPresent": false,
+    "instrumentationManifest": false,
+    "minimumApi23": true,
+    "viewerManifest": false,
+    "viewerClassesOrAssets": false,
+    "markersT014": [],
+    "markersT015": [],
+    "parityMarkers": []
+  }
+}

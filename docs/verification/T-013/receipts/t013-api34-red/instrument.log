@@ -1,0 +1,62 @@
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicEdgeTraceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.acp.snakemath.feature.classic.ClassicEdgeTraceTest:
+INSTRUMENTATION_STATUS: test=productionEdgeTraceFixture
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicEdgeTraceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Ready fixture rear cells expected:<[GridPoint(x=6, y=13), GridPoint(x=5, y=13), GridPoint(x=4, y=13)]> but was:<[GridPoint(x=6, y=13), GridPoint(x=6, y=14), GridPoint(x=6, y=15)]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.acp.snakemath.feature.classic.ClassicEdgeTraceTest.replay(ClassicEdgeTraceTest.kt:122)
+	at com.acp.snakemath.feature.classic.ClassicEdgeTraceTest.access$replay(ClassicEdgeTraceTest.kt:36)
+	at com.acp.snakemath.feature.classic.ClassicEdgeTraceTest$productionEdgeTraceFixture$1$3$1$2$1$3$1.invokeSuspend(ClassicEdgeTraceTest.kt:79)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:104)
+	at androidx.compose.ui.platform.AndroidUiDispatcher.performTrampolineDispatch(AndroidUiDispatcher.android.kt:79)
+	at androidx.compose.ui.platform.AndroidUiDispatcher.access$performTrampolineDispatch(AndroidUiDispatcher.android.kt:41)
+	at androidx.compose.ui.platform.AndroidUiDispatcher$dispatchCallback$1.run(AndroidUiDispatcher.android.kt:57)
+	at android.os.Handler.handleCallback(Handler.java:958)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loopOnce(Looper.java:205)
+	at android.os.Looper.loop(Looper.java:294)
+	at android.app.ActivityThread.main(ActivityThread.java:8177)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [androidx.compose.ui.platform.MotionDurationScaleImpl@66fd50a, androidx.compose.runtime.BroadcastFrameClock@42f17b, StandaloneCoroutine{Cancelling}@2367b98, AndroidUiDispatcher@a6b1ff1]
+
+INSTRUMENTATION_STATUS: stream=
+Process crashed while executing productionEdgeTraceFixture(com.acp.snakemath.feature.classic.ClassicEdgeTraceTest):
+java.lang.AssertionError: Ready fixture rear cells expected:<[GridPoint(x=6, y=13), GridPoint(x=5, y=13), GridPoint(x=4, y=13)]> but was:<[GridPoint(x=6, y=13), GridPoint(x=6, y=14), GridPoint(x=6, y=15)]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at com.acp.snakemath.feature.classic.ClassicEdgeTraceTest.replay(ClassicEdgeTraceTest.kt:122)
+	at com.acp.snakemath.feature.classic.ClassicEdgeTraceTest.access$replay(ClassicEdgeTraceTest.kt:36)
+	at com.acp.snakemath.feature.classic.ClassicEdgeTraceTest$productionEdgeTraceFixture$1$3$1$2$1$3$1.invokeSuspend(ClassicEdgeTraceTest.kt:79)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:104)
+	at androidx.compose.ui.platform.AndroidUiDispatcher.performTrampolineDispatch(AndroidUiDispatcher.android.kt:79)
+	at androidx.compose.ui.platform.AndroidUiDispatcher.access$performTrampolineDispatch(AndroidUiDispatcher.android.kt:41)
+	at androidx.compose.ui.platform.AndroidUiDispatcher$dispatchCallback$1.run(AndroidUiDispatcher.android.kt:57)
+	at android.os.Handler.handleCallback(Handler.java:958)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loopOnce(Looper.java:205)
+	at android.os.Looper.loop(Looper.java:294)
+	at android.app.ActivityThread.main(ActivityThread.java:8177)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [androidx.compose.ui.platform.MotionDurationScaleImpl@66fd50a, androidx.compose.runtime.BroadcastFrameClock@42f17b, StandaloneCoroutine{Cancelling}@2367b98, AndroidUiDispatcher@a6b1ff1]
+
+INSTRUMENTATION_STATUS: test=productionEdgeTraceFixture
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0

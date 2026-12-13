@@ -1,0 +1,36 @@
+{
+  "serial": "VIVO_Y04_SERIAL",
+  "case": "interior_straight",
+  "runId": "t013-vivo-interior-straight-1",
+  "startedUtc": "2026-12-05T13:05:03.345041+00:00",
+  "status": "captured",
+  "elapsedSeconds": 24.91
+}
+t013-vivo-interior-straight-1 qualifying replay IDs: [1, 2, 3, 4] excluded: []
+{
+  "serial": "VIVO_Y04_SERIAL",
+  "case": "interior_turn",
+  "runId": "t013-vivo-interior-turn-1",
+  "startedUtc": "2026-12-05T13:05:30.319961+00:00",
+  "status": "captured",
+  "elapsedSeconds": 23.23
+}
+t013-vivo-interior-turn-1 qualifying replay IDs: [1, 2, 3, 4] excluded: []
+{
+  "serial": "VIVO_Y04_SERIAL",
+  "case": "straight_wrap",
+  "runId": "t013-vivo-straight-wrap-1",
+  "startedUtc": "2026-12-05T13:05:57.719824+00:00",
+  "status": "captured",
+  "elapsedSeconds": 23.75
+}
+t013-vivo-straight-wrap-1 qualifying replay IDs: [1, 2, 3, 4] excluded: []
+{
+  "serial": "VIVO_Y04_SERIAL",
+  "case": "turn_at_wrap",
+  "runId": "t013-vivo-turn-at-wrap-1",
+  "startedUtc": "2026-12-05T13:06:24.526309+00:00",
+  "status": "captured",
+  "elapsedSeconds": 23.22
+}
+t013-vivo-turn-at-wrap-1 qualifying replay IDs: [1, 2, 3, 4] excluded: []

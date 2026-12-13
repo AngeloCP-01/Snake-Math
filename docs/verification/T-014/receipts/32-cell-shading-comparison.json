@@ -1,0 +1,436 @@
+{
+  "route": "two_axis_wrap",
+  "length": 32,
+  "classicScoreEquivalent": 290,
+  "serial": "VIVO_Y04_SERIAL",
+  "displayHz": 60,
+  "appSha256": "6fb6ec3160277e8e5648491e12f2a914406a76241f8fb509f9732a75dff36f89",
+  "companionSha256": "f23350dca9207d007a7cbc37ab054d25fa80240986d81ea9d8741554e4f97ef3",
+  "changedDrawOperation": "Suppress fixed and moving body shading path draws. Silhouette clip, base, shadow, spots, head, geometry preparation and static board follow the reference.",
+  "matchedStratum": "DOWN:straight:4_copy",
+  "uploadSignature": "Gap over 500 ms with an upload on its associated RenderThread frame overlapping more than half the gap.",
+  "mainComparison": "Exposure and timing drawn from chunks with zero reported systrace parse errors. Chunk gaps remain excluded.",
+  "reconnectedRunOrder": [
+    "t014-vivo-32-ref-03",
+    "t014-vivo-32-flat-01",
+    "t014-vivo-32-flat-02",
+    "t014-vivo-32-ref-restored"
+  ],
+  "referenceRuns": {
+    "parseCleanEligibleSeconds": 386.768121688,
+    "allUploadSignatures": 8,
+    "matchedStratumSeconds": 97.356494625,
+    "matchedStratumUploadSignatures": 6,
+    "matchedStratumUploadSignaturesPerMinute": 3.697750225977798
+  },
+  "flatClippedRuns": {
+    "parseCleanEligibleSeconds": 319.90221284899997,
+    "allUploadSignatures": 0,
+    "matchedStratumSeconds": 75.120872558,
+    "matchedStratumUploadSignatures": 0,
+    "matchedStratumUploadSignaturesPerMinute": 0.0
+  },
+  "runs": [
+    {
+      "runId": "t014-vivo-32-ref-01",
+      "mode": "reference",
+      "deviceSetup": "t014-vivo-32-ref-01-device.log",
+      "thermalStatusBeforeCapture": 0,
+      "attempt": "t014-vivo-32-ref-01/attempt.json",
+      "fixture": "t014-vivo-32-ref-01/result.json",
+      "metrics": "t014-vivo-32-ref-01/metrics.json",
+      "parseCleanMetrics": "t014-vivo-32-ref-01/metrics-parse-clean.json",
+      "activeSeconds": 205.031,
+      "commits": 639,
+      "turns": 61,
+      "horizontalWraps": 31,
+      "verticalWraps": 30,
+      "broaderEligibleSeconds": 177.62740922,
+      "broaderGapCounts": {
+        "over100": 26,
+        "over500": 3
+      },
+      "broaderUploadSignatures": 3,
+      "parseCleanEligibleSeconds": 124.194014796,
+      "chunksWithEligibleParseCleanGaps": 19,
+      "capturedChunks": 28,
+      "displayGaps": {
+        "count": 2359,
+        "p50Ms": 49.87,
+        "p95Ms": 83.148538,
+        "p99Ms": 99.980116,
+        "maxMs": 1912.484806,
+        "over100": 20,
+        "over500": 3,
+        "over100PerMinute": 9.662301375562336,
+        "over500PerMinute": 1.4493452063343504
+      },
+      "recording": {
+        "count": 2441,
+        "p50Ms": 7.132923,
+        "p95Ms": 20.510039,
+        "p99Ms": 23.178731,
+        "maxMs": 38.961807
+      },
+      "deadlineSamples": 2378,
+      "deadlineOverruns": {
+        "count": 2378,
+        "p50Ms": 138.099972,
+        "p95Ms": 269.084221,
+        "p99Ms": 337.259514,
+        "maxMs": 2018.673289
+      },
+      "uploadSignatures": 3,
+      "unattributedOver500": 0,
+      "matchedStratumSeconds": 34.142712095,
+      "matchedStratumGaps": {
+        "count": 533,
+        "p50Ms": 49.91527,
+        "p95Ms": 99.428846,
+        "p99Ms": 100.119384,
+        "maxMs": 1912.484806,
+        "over100": 11,
+        "over500": 3
+      },
+      "matchedStratumUploadSignatures": 3,
+      "matchedStratumUploadSignaturesPerMinute": 5.2719889239952895,
+      "gapsOver500": [
+        {
+          "chunk": 10,
+          "stratum": "DOWN:straight:4_copy",
+          "gapNs": 1629599037,
+          "uploadSignature": true,
+          "uploadOverlapNs": 1535441575,
+          "swapNs": 1767654
+        },
+        {
+          "chunk": 17,
+          "stratum": "DOWN:straight:4_copy",
+          "gapNs": 1912484806,
+          "uploadSignature": true,
+          "uploadOverlapNs": 1822740152,
+          "swapNs": 1665577
+        },
+        {
+          "chunk": 26,
+          "stratum": "DOWN:straight:4_copy",
+          "gapNs": 1662688382,
+          "uploadSignature": true,
+          "uploadOverlapNs": 1568517883,
+          "swapNs": 1323692
+        }
+      ]
+    },
+    {
+      "runId": "t014-vivo-32-ref-03",
+      "mode": "reference",
+      "deviceSetup": "t014-vivo-32-ref-03-device.log",
+      "thermalStatusBeforeCapture": 0,
+      "attempt": "t014-vivo-32-ref-03/attempt.json",
+      "fixture": "t014-vivo-32-ref-03/result.json",
+      "metrics": "t014-vivo-32-ref-03/metrics.json",
+      "parseCleanMetrics": "t014-vivo-32-ref-03/metrics-parse-clean.json",
+      "activeSeconds": 215.02,
+      "commits": 678,
+      "turns": 65,
+      "horizontalWraps": 32,
+      "verticalWraps": 32,
+      "broaderEligibleSeconds": 185.576897944,
+      "broaderGapCounts": {
+        "over100": 35,
+        "over500": 2
+      },
+      "broaderUploadSignatures": 2,
+      "parseCleanEligibleSeconds": 144.865635934,
+      "chunksWithEligibleParseCleanGaps": 22,
+      "capturedChunks": 29,
+      "displayGaps": {
+        "count": 2800,
+        "p50Ms": 49.873616,
+        "p95Ms": 83.11004,
+        "p99Ms": 99.964769,
+        "maxMs": 1929.053228,
+        "over100": 27,
+        "over500": 2,
+        "over100PerMinute": 11.18277629856996,
+        "over500PerMinute": 0.8283537998940711
+      },
+      "recording": {
+        "count": 2902,
+        "p50Ms": 6.762154,
+        "p95Ms": 20.242731,
+        "p99Ms": 23.315807,
+        "maxMs": 38.654153
+      },
+      "deadlineSamples": 2822,
+      "deadlineOverruns": {
+        "count": 2822,
+        "p50Ms": 138.363276,
+        "p95Ms": 253.045587,
+        "p99Ms": 334.981805,
+        "maxMs": 2035.832455
+      },
+      "uploadSignatures": 2,
+      "unattributedOver500": 0,
+      "matchedStratumSeconds": 34.856848319,
+      "matchedStratumGaps": {
+        "count": 571,
+        "p50Ms": 49.930693,
+        "p95Ms": 99.324615,
+        "p99Ms": 100.157423,
+        "maxMs": 1929.053228,
+        "over100": 8,
+        "over500": 2
+      },
+      "matchedStratumUploadSignatures": 2,
+      "matchedStratumUploadSignaturesPerMinute": 3.4426520407638117,
+      "gapsOver500": [
+        {
+          "chunk": 13,
+          "stratum": "DOWN:straight:4_copy",
+          "gapNs": 1929053228,
+          "uploadSignature": true,
+          "uploadOverlapNs": 1831634652,
+          "swapNs": 1261423
+        },
+        {
+          "chunk": 22,
+          "stratum": "DOWN:straight:4_copy",
+          "gapNs": 1662909308,
+          "uploadSignature": true,
+          "uploadOverlapNs": 1571305846,
+          "swapNs": 1313307
+        }
+      ]
+    },
+    {
+      "runId": "t014-vivo-32-flat-01",
+      "mode": "flat_clipped",
+      "deviceSetup": "t014-vivo-32-flat-01-device.log",
+      "thermalStatusBeforeCapture": 0,
+      "attempt": "t014-vivo-32-flat-01/attempt.json",
+      "fixture": "t014-vivo-32-flat-01/result.json",
+      "metrics": "t014-vivo-32-flat-01/metrics.json",
+      "parseCleanMetrics": "t014-vivo-32-flat-01/metrics-parse-clean.json",
+      "activeSeconds": 215.015,
+      "commits": 855,
+      "turns": 82,
+      "horizontalWraps": 41,
+      "verticalWraps": 40,
+      "broaderEligibleSeconds": 195.839866014,
+      "broaderGapCounts": {
+        "over100": 1,
+        "over500": 0
+      },
+      "broaderUploadSignatures": 0,
+      "parseCleanEligibleSeconds": 157.95626858,
+      "chunksWithEligibleParseCleanGaps": 23,
+      "capturedChunks": 29,
+      "displayGaps": {
+        "count": 8894,
+        "p50Ms": 16.635269,
+        "p95Ms": 33.186846,
+        "p99Ms": 33.53523,
+        "maxMs": 66.580501,
+        "over100": 0,
+        "over500": 0,
+        "over100PerMinute": 0.0,
+        "over500PerMinute": 0.0
+      },
+      "recording": {
+        "count": 8996,
+        "p50Ms": 6.627884,
+        "p95Ms": 19.842308,
+        "p99Ms": 21.916192,
+        "maxMs": 45.022961
+      },
+      "deadlineSamples": 8917,
+      "deadlineOverruns": {
+        "count": 8917,
+        "p50Ms": 23.902408,
+        "p95Ms": 38.002481,
+        "p99Ms": 51.958938,
+        "maxMs": 108.436212
+      },
+      "uploadSignatures": 0,
+      "unattributedOver500": 0,
+      "matchedStratumSeconds": 38.733034468,
+      "matchedStratumGaps": {
+        "count": 2194,
+        "p50Ms": 16.634308,
+        "p95Ms": 33.058808,
+        "p99Ms": 33.425231,
+        "maxMs": 50.400576,
+        "over100": 0,
+        "over500": 0
+      },
+      "matchedStratumUploadSignatures": 0,
+      "matchedStratumUploadSignaturesPerMinute": 0.0,
+      "gapsOver500": []
+    },
+    {
+      "runId": "t014-vivo-32-flat-02",
+      "mode": "flat_clipped",
+      "deviceSetup": "t014-vivo-32-flat-02-device.log",
+      "thermalStatusBeforeCapture": 0,
+      "attempt": "t014-vivo-32-flat-02/attempt.json",
+      "fixture": "t014-vivo-32-flat-02/result.json",
+      "metrics": "t014-vivo-32-flat-02/metrics.json",
+      "parseCleanMetrics": "t014-vivo-32-flat-02/metrics-parse-clean.json",
+      "activeSeconds": 215.003,
+      "commits": 852,
+      "turns": 82,
+      "horizontalWraps": 41,
+      "verticalWraps": 40,
+      "broaderEligibleSeconds": 195.821964051,
+      "broaderGapCounts": {
+        "over100": 2,
+        "over500": 1
+      },
+      "broaderUploadSignatures": 0,
+      "parseCleanEligibleSeconds": 161.945944269,
+      "chunksWithEligibleParseCleanGaps": 24,
+      "capturedChunks": 29,
+      "displayGaps": {
+        "count": 9102,
+        "p50Ms": 16.633809,
+        "p95Ms": 33.02173,
+        "p99Ms": 33.524768,
+        "maxMs": 1729.281691,
+        "over100": 1,
+        "over500": 1,
+        "over100PerMinute": 0.3704939958257745,
+        "over500PerMinute": 0.3704939958257745
+      },
+      "recording": {
+        "count": 9200,
+        "p50Ms": 6.602423,
+        "p95Ms": 19.695307,
+        "p99Ms": 21.912384,
+        "maxMs": 28.664346
+      },
+      "deadlineSamples": 9126,
+      "deadlineOverruns": {
+        "count": 9126,
+        "p50Ms": 23.743339,
+        "p95Ms": 35.488456,
+        "p99Ms": 44.501653,
+        "maxMs": 1749.476326
+      },
+      "uploadSignatures": 0,
+      "unattributedOver500": 1,
+      "matchedStratumSeconds": 36.38783809,
+      "matchedStratumGaps": {
+        "count": 1978,
+        "p50Ms": 16.634077,
+        "p95Ms": 32.980924,
+        "p99Ms": 33.500615,
+        "maxMs": 1729.281691,
+        "over100": 1,
+        "over500": 1
+      },
+      "matchedStratumUploadSignatures": 0,
+      "matchedStratumUploadSignaturesPerMinute": 0.0,
+      "gapsOver500": [
+        {
+          "chunk": 19,
+          "stratum": "DOWN:straight:4_copy",
+          "gapNs": 1729281691,
+          "uploadSignature": false,
+          "uploadOverlapNs": 0,
+          "swapNs": 1708445576
+        }
+      ]
+    },
+    {
+      "runId": "t014-vivo-32-ref-restored",
+      "mode": "reference",
+      "deviceSetup": "t014-vivo-32-ref-restored-device.log",
+      "thermalStatusBeforeCapture": 0,
+      "attempt": "t014-vivo-32-ref-restored/attempt.json",
+      "fixture": "t014-vivo-32-ref-restored/result.json",
+      "metrics": "t014-vivo-32-ref-restored/metrics.json",
+      "parseCleanMetrics": "t014-vivo-32-ref-restored/metrics-parse-clean.json",
+      "activeSeconds": 215.036,
+      "commits": 648,
+      "turns": 62,
+      "horizontalWraps": 31,
+      "verticalWraps": 30,
+      "broaderEligibleSeconds": 186.606268526,
+      "broaderGapCounts": {
+        "over100": 33,
+        "over500": 7
+      },
+      "broaderUploadSignatures": 7,
+      "parseCleanEligibleSeconds": 117.708470958,
+      "chunksWithEligibleParseCleanGaps": 18,
+      "capturedChunks": 29,
+      "displayGaps": {
+        "count": 2202,
+        "p50Ms": 49.876192,
+        "p95Ms": 83.116961,
+        "p99Ms": 99.996654,
+        "maxMs": 1995.129192,
+        "over100": 21,
+        "over500": 3,
+        "over100PerMinute": 10.704412263154666,
+        "over500PerMinute": 1.529201751879238
+      },
+      "recording": {
+        "count": 2280,
+        "p50Ms": 7.360307,
+        "p95Ms": 21.44977,
+        "p99Ms": 30.472423,
+        "maxMs": 136.559808
+      },
+      "deadlineSamples": 2220,
+      "deadlineOverruns": {
+        "count": 2220,
+        "p50Ms": 140.02105,
+        "p95Ms": 272.28953,
+        "p99Ms": 339.194825,
+        "maxMs": 2086.02805
+      },
+      "uploadSignatures": 3,
+      "unattributedOver500": 0,
+      "matchedStratumSeconds": 28.356934211,
+      "matchedStratumGaps": {
+        "count": 484,
+        "p50Ms": 49.940653,
+        "p95Ms": 99.381539,
+        "p99Ms": 100.069616,
+        "maxMs": 1712.650229,
+        "over100": 10,
+        "over500": 1
+      },
+      "matchedStratumUploadSignatures": 1,
+      "matchedStratumUploadSignaturesPerMinute": 2.11588458588465,
+      "gapsOver500": [
+        {
+          "chunk": 7,
+          "stratum": "LEFT:straight:4_copy",
+          "gapNs": 1995129192,
+          "uploadSignature": true,
+          "uploadOverlapNs": 1905649460,
+          "swapNs": 1650500
+        },
+        {
+          "chunk": 8,
+          "stratum": "UP:straight:4_copy",
+          "gapNs": 1928908844,
+          "uploadSignature": true,
+          "uploadOverlapNs": 1829067652,
+          "swapNs": 1558346
+        },
+        {
+          "chunk": 27,
+          "stratum": "DOWN:straight:4_copy",
+          "gapNs": 1712650229,
+          "uploadSignature": true,
+          "uploadOverlapNs": 1621848268,
+          "swapNs": 1923807
+        }
+      ]
+    }
+  ]
+}

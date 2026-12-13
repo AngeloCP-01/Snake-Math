@@ -1,0 +1,86 @@
+{
+  "serial": "VIVO_Y04_SERIAL",
+  "activeSeconds": 0.063,
+  "attempts": [
+    {
+      "run": "Vivo960e913ff4ce",
+      "events": [
+        {
+          "utc": "2026-12-13T09:46:51.175491+00:00",
+          "elapsed": 0.0,
+          "action": "start",
+          "values": [],
+          "serial": "VIVO_Y04_SERIAL"
+        },
+        {
+          "utc": "2026-12-13T09:46:51.176972+00:00",
+          "elapsed": 0.0,
+          "action": "command",
+          "values": [],
+          "args": [
+            "get-serialno"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T09:46:51.208615+00:00",
+          "elapsed": 0.031,
+          "action": "interruption",
+          "values": [],
+          "error": "RuntimeError(\"error: device 'VIVO_Y04_SERIAL' not found\\r\\n\")"
+        },
+        {
+          "utc": "2026-12-13T09:46:51.209615+00:00",
+          "elapsed": 0.031,
+          "action": "end",
+          "values": [],
+          "restored": null
+        }
+      ],
+      "priorSeconds": 0,
+      "reserve": 180,
+      "recovery": false,
+      "endUtc": "2026-12-13T09:46:51.209615+00:00"
+    },
+    {
+      "run": "Vivo2ba77c3d3bf1",
+      "events": [
+        {
+          "utc": "2026-12-13T09:49:19.575688+00:00",
+          "elapsed": 0.032,
+          "action": "start",
+          "values": [],
+          "serial": "VIVO_Y04_SERIAL"
+        },
+        {
+          "utc": "2026-12-13T09:49:19.576685+00:00",
+          "elapsed": 0.032,
+          "action": "command",
+          "values": [],
+          "args": [
+            "get-serialno"
+          ],
+          "limit": 8
+        },
+        {
+          "utc": "2026-12-13T09:49:19.615790+00:00",
+          "elapsed": 0.063,
+          "action": "interruption",
+          "values": [],
+          "error": "RuntimeError(\"error: device 'VIVO_Y04_SERIAL' not found\\r\\n\")"
+        },
+        {
+          "utc": "2026-12-13T09:49:19.616788+00:00",
+          "elapsed": 0.063,
+          "action": "end",
+          "values": [],
+          "restored": null
+        }
+      ],
+      "priorSeconds": 0.031,
+      "reserve": 180,
+      "recovery": false,
+      "endUtc": "2026-12-13T09:49:19.616788+00:00"
+    }
+  ]
+}

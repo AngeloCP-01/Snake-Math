@@ -1,0 +1,29 @@
+{
+  "runId": "t014-api34-ref-retry",
+  "requestedMode": "reference",
+  "mode": "reference",
+  "seconds": 17,
+  "session": 1,
+  "tickMillis": 240,
+  "length": 11,
+  "start": [
+    "6,11",
+    "6,10",
+    "6,9",
+    "6,8",
+    "6,7",
+    "6,6",
+    "6,5",
+    "6,4",
+    "6,3",
+    "5,3",
+    "4,3"
+  ],
+  "headCrossings": [
+    15,
+    31
+  ],
+  "commits": 29,
+  "activeMillis": 17209,
+  "status": "passed"
+}

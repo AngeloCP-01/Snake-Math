@@ -1,0 +1,9 @@
+{
+  "model": "sdk_gphone64_x86_64",
+  "api": "34",
+  "modes": [
+    "mActiveSfDisplayMode=DisplayMode{id=0, width=1440, height=3120, xDpi=560.0, yDpi=560.0, refreshRate=60.000004, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=16666666, supportedHdrTypes=[], group=0}"
+  ],
+  "battery": "Current Battery Service state:\n  AC powered: false\n  USB powered: false\n  Wireless powered: false\n  Dock powered: false\n  Max charging current: 0\n  Max charging voltage: 0\n  Charge counter: 10000\n  status: 4\n  health: 2\n  present: true\n  level: 100\n  scale: 100\n  voltage: 5000\n  temperature: 250\n  technology: Li-ion\n",
+  "thermal": "IsStatusOverride: false\nThermalEventListeners:\n\tcallbacks: 3\n\tkilled: false\n\tbroadcasts count: -1\nThermalStatusListeners:\n\tcallbacks: 3\n\tkilled: false\n\tbroadcasts count: -1\nThermal Status: 0\nCached temperatures:\n\tTemperature{mValue=30.8, mType=3, mName=test temperature sensor, mStatus=0}\nHAL Ready: true\nHAL connection:\n\tThermalHAL 2.0 connected: yes\nCurrent temperatures from HAL:\n\tTemperature{mValue=30.8, mType=3, mName=test temperature sensor, mStatus=0}\nCurrent cooling devices from HAL:\n\tCoolingDevice{mValue=100, mType=0, mName=test cooling device}\nTemperature static thresholds from HAL:\n\tTemperatureThreshold{mType=3, mName=test temperature sensor, mHotThrottlingThresholds=[NaN, NaN, NaN, 48.0, NaN, NaN, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}\n"
+}

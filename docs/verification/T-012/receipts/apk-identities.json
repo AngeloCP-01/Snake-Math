@@ -1,0 +1,31 @@
+{
+  "applicationId": "com.acp.snakemath",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "androidTestRunner": "com.acp.snakemath.test/androidx.test.runner.AndroidJUnitRunner",
+  "source": {
+    "baseCommit": "ac44a7dd088e1546ea3b9fb935df0ed3cc75be51",
+    "branch": "feature/t011-renderer-performance",
+    "workingTree": "T-011 baseline plus T-012 changes",
+    "inputs": "build-inputs.sha256",
+    "inputCount": 125,
+    "manifestSha256": "3a6880aaebbc2de9440eb1258ac1c3ddff70ce38ec4f97779c74f2927c27cebc"
+  },
+  "artifacts": {
+    "debug": {
+      "buildPath": "app/build/outputs/apk/debug/app-debug.apk",
+      "archivePath": "docs/verification/T-012/local/apk/snake-math-t012-debug.apk",
+      "sha256": "00f68ac06190bcca0afd037c1e024b8a72927a4e9e141a5abfb1340fd2e85165"
+    },
+    "androidTest": {
+      "buildPath": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "archivePath": "docs/verification/T-012/local/apk/snake-math-t012-debug-test.apk",
+      "sha256": "76386cc3e64ca55dbca16c5af596ff89ddb3ece19fde44c7267243819bf4bce5"
+    },
+    "release": {
+      "buildPath": "app/build/outputs/apk/release/app-release-unsigned.apk",
+      "archivePath": "docs/verification/T-012/local/apk/snake-math-t012-release-unsigned.apk",
+      "sha256": "3df1070beafeb2479cd32d8d042837109083d99ac1cd31dc40305d8352a5c2f0"
+    }
+  }
+}

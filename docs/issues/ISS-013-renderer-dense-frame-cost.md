@@ -44,3 +44,112 @@ The bounded investigation is complete; this performance issue remains **open**.
 See [findings/limits](../verification/T-010/findings.md) and
 [worklog](../worklog/T-010-2026-11-30.md). No quality, timing, history or artwork
 change was used to improve the result.
+
+### Physical feedback and agreed next scope (2026-11-30)
+
+Dev reports occasional lag, especially as the snake grows, after playing the supplied
+APK on a **Vivo Y04, Android 15, 4GB RAM**. These device details and observations are
+user-reported; the exact installed artifact, controlled timing and app-versus-device
+cause are unverified. Dev plans to retest the resulting APK later on the Vivo and a
+**Lenovo Y70**, whose Android/RAM and results are not yet reported.
+
+Dev agreed [P-011](../requirements/P-011-targeted-renderer-performance.md), with
+[DD-022](../decisions/DD-022-targeted-renderer-follow-up-boundary.md) bounding the
+API34 emulator investigation and deferred physical retests. [T-011](../requirements/T-011-targeted-renderer-performance.md)
+was separately approved by Dev on 2026-11-30 for `sol-high` inline execution in a new
+Session B; no new measurement or fix is claimed. The
+independently requested [three-cell start](../decisions/DD-021-three-cell-classic-start.md)
+is a gameplay change and cannot close this long-snake performance issue.
+
+### T-011 scoped result (2026-11-30)
+
+[T-011 evidence](../verification/T-011/README.md) adds current API34/debug
+six/96-cell frame baselines, with recent119-frame latency p50 53.026/333.187ms
+and full-window jank485/1232 versus268/268. These are length comparisons, not
+before/after improvement. Four attempts consumed: short1, long1, CPU1/2. Studio
+native sampling/allocation control was unavailable; the API34 ART sampled fallback
+produced an empty trace. Attribution is **inconclusive; zero renderer/historical
+harness corrections retained**. No comparison is eligible without measured-window
+growth endpoints, and no physical/release or method/GPU conclusion is claimed.
+
+The independent three-cell production default passes94 JVM /90 API34 product
+tests plus two expected opt-in assumptions; build/lint and19 collector tests
+pass. [Identified APK/retest handoff](../verification/T-011/retest.md) is ready
+for Dev's deferred Vivo/Lenovo tests. [Review](../verification/T-011/review.md)
+and [worklog](../worklog/T-011-2026-11-30.md) retain exact limits and the minor
+native-test coverage debt. This issue stays **open**. T-010/T-011 performance
+matrices are closed; further attribution needs a reviewed new scope.
+
+### T-012 diagnostic delivery and Vivo setup (2026-12-02)
+
+The diagnostic APK and companion test APK passed build, release isolation
+and API 34 marker-to-display checks. The Vivo V2430 on Android 15/API 35
+accepted the replacement install with data retained. After Dev unlocked the
+device, all four captures ran with the same configuration. Four straight-wrap
+and four turn-at-wrap targets qualified. The longest gaps inside the targets
+were 33.91 ms and 33.74 ms respectively, and their entry/exit gaps stayed below
+100 ms. Both interior cases drew two copies, leaving the matched comparison
+inconclusive. This issue stays open. [Findings](../verification/T-012/findings.md),
+[interior fixture issue](ISS-020-vivo-interior-fixture-copy-count.md).
+
+### T-013 paired Vivo controls (2026-12-05)
+
+Four fresh Vivo captures qualified with four targets per case. Both interior
+targets used one copy and both seam-spanning targets used two. The two UP
+head crossings remained separate controls. No measured target or control
+gap, including its entry and exit, exceeded 100 ms. The longest target
+entry was 99.62 ms for the seam-spanning turn. These short scripted windows
+leave the turn-plus-wrap stall hypothesis unsupported. The intermittent
+ordinary-play stalls and dense-renderer performance issue remain open.
+[Findings](../verification/T-013/findings.md),
+[T-013 worklog](../worklog/T-013-2026-12-05.md)
+
+### T-014 ordinary-play observation (2026-12-08)
+
+Dev reported several lags before losing at score 330. Five display gaps of
+1.58–2.00 seconds at lengths 15, 18 and 36 matched the RenderThread texture
+upload signature. The longest gap occurred at 36 cells with six draw copies.
+The 10–12-cell target band yielded 0.78 seconds of qualifying exposure. Three
+of the five episodes occurred in chunks with zero reported systrace parse
+errors. The source of the texture upload remains open.
+[T-014 findings](../verification/T-014/findings.md#ordinary-vivo-play-through-score-330)
+
+### T-014 controlled dense-route observation (2026-12-08 and 2026-12-12)
+
+The 32-cell Vivo replay exercised 61 turns and 61 head-wrap commits across
+both axes. Its 124.19 seconds in the stricter trace subset contained three
+1.63–1.91 second gaps associated with texture-upload waits, all during
+straight DOWN movement with four draw copies. The retained static-board
+comparison eliminated capture-time static recordings, showed inconsistent
+UI recording gains and had slower p99 display pacing in one pair. The
+retained layer stays experimental. [T-014 findings](../verification/T-014/findings.md)
+
+Across three qualified 32-cell reference runs, eight parse-clean gaps of
+1.63–2.00 seconds matched the upload signature. Two flat-shading runs had
+zero upload signatures across 319.90 seconds of parse-clean exposure, with
+display-gap p95 near 33 ms versus 83 ms across the reference runs. The
+restored reference reproduced the upload stalls. Flat shading still had a
+1.73-second gap associated with a buffer swap. ISS-013 stays open for a
+visually faithful fix, texture attribution and diagnosis of the swap wait.
+[Shading comparison](../verification/T-014/findings.md#32-cell-shading-comparison-on-vivo),
+[follow-up handoff](../verification/T-014/handoff.md)
+
+### T-015 follow-up on the Vivo Y04 (2026-12-12)
+
+Removing the silhouette clip in a single controlled probe lowered p95 frame gaps against
+both matched references. The probe still had nine upload-associated freezes over 140.92
+parse-clean seconds, versus two and six in the references. The visible-shading candidate
+passed API 34 visual checks and reduced path submissions. A Vivo pixel-parity failure
+blocked its timed replay and real-swipe comparisons. This issue remains open.
+[T-015 findings](../verification/T-015/findings.md),
+[Vivo parity issue](ISS-023-vivo-visible-shading-pixel-parity.md)
+
+### T-016 diagnosis (2026-12-12)
+
+The [Vivo comparison](../verification/T-016/findings.md) isolated the one-pixel effect of omitting the combined moving group on (0, −16). Restoring that submission twice per history recovered the reference each time. The rendering mechanism and dense-frame cost remain unresolved. T-016 measured no performance effect and did not reopen the T-015 timing gate.
+
+### T-017 follow-up (2026-12-13)
+
+The API 34 trace checks recorded actual shading savings and both wrap axes. The Vivo was unavailable. [T-017 findings](../verification/T-017/findings.md)
+
+On [Samsung](../verification/T-017/samsung-findings.md), Dev noticed pronounced pauses during wraps at score 310 and slight pauses when avoiding wraps. Both recorded runs visibly paused. Of 33 real-play gaps above 100 ms, 29 occurred while an earlier crossing remained in the body, one at the head crossing, two on adjacent moves and one with incomplete history. Under two seconds of verified clear play at 19+ cells limits attribution. Compare matched interior and wrap routes through the tail clearing the border. Root cause remains unknown.

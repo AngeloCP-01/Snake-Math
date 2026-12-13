@@ -1,0 +1,60 @@
+﻿python.exe : FE.E.
+At line:2 char:389
++ ... ['Get-Content:Encoding']='UTF8'; & $py "$v/test_vivo.py" 2>&1 | Out-F ...
++                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (FE.E.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+======================================================================
+ERROR: test_temporary_disconnect_during_restoration 
+(__main__.RecoveryTest.test_temporary_disconnect_during_restoration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-016\test_vivo.py", line 109, in 
+test_temporary_disconnect_during_restoration
+    self.assertEqual(['transfer','disconnect','restored','offline'], self.simulate(True))
+                                                                     ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-016\test_vivo.py", line 100, in simulate
+    vivo.main()
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-016\vivo.py", line 183, in main
+    switch(original,'restored')
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-016\vivo.py", line 117, in switch
+    if 'Success' not in adb('install','-r',pair[k]['path'],limit=55):
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-016\vivo.py", line 92, in adb
+    result = subprocess.run(['adb','-s',SERIAL,*args],stdout=output,stderr=subprocess.PIPE,timeout=limit)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-016\test_vivo.py", line 84, in fake
+    raise RuntimeError('offline')
+RuntimeError: offline
+
+======================================================================
+ERROR: test_stale_opposite_mode_and_ambiguous_draw (__main__.TestDevice.test_stale_opposite_mode_and_ambiguous_draw)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-016\test_vivo.py", line 12, in 
+test_stale_opposite_mode_and_ambiguous_draw
+    check = vivo.verify_run.valid_association
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'verify_run' has no attribute 'valid_association'
+
+======================================================================
+FAIL: test_restore_before_offline_verification (__main__.RecoveryTest.test_restore_before_offline_verification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-016\test_vivo.py", line 106, in 
+test_restore_before_offline_verification
+    self.assertEqual(['transfer','restored','offline'], self.simulate())
+AssertionError: Lists differ: ['transfer', 'restored', 'offline'] != ['transfer', 'offline', 'restored']
+
+First differing element 1:
+'restored'
+'offline'
+
+- ['transfer', 'restored', 'offline']
++ ['transfer', 'offline', 'restored']
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.319s
+
+FAILED (failures=1, errors=2)

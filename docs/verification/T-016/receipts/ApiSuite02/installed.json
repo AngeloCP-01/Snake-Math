@@ -1,0 +1,24 @@
+{
+  "com.acp.snakemath": {
+    "before": {
+      "path": "/data/app/~~CajSHh6ytjf_UVo3_9yr4w==/com.acp.snakemath-Aw4oT57K8WBPw4fJS1gBpg==/base.apk",
+      "sha256": "6ede19f21ad5fd9203c49ed58a8d7c2d39f086d152ee63616c969906b5af81c3"
+    },
+    "verified": {
+      "path": "/data/app/~~rAiCaQnxCW6aM-uWFx2VKQ==/com.acp.snakemath-Ly_PVQB95L6_CLymJ-LaLw==/base.apk",
+      "sha256": "c5e281648cf6d7c96824021ec836f967a4220be6259cec61d84025d04f7379bf"
+    },
+    "apk": "docs/verification/T-016/local/apk/c5e281648cf6/app-debug.apk"
+  },
+  "com.acp.snakemath.test": {
+    "before": {
+      "path": "/data/app/~~Cu_2Wc6Nq2j3mgd-QtO0HQ==/com.acp.snakemath.test-PpDwebRqHmS6c1sETAiKHA==/base.apk",
+      "sha256": "507337c391186bb0b8131a6c20a50e61d0dbea154c74cef4151e54e03f129ad6"
+    },
+    "verified": {
+      "path": "/data/app/~~7PZQofKzsvlDFvnU19LmFg==/com.acp.snakemath.test-t1QR7I3nA2kenuAeech-Ew==/base.apk",
+      "sha256": "49942896c230310ba156ab64b37022b26c0e514d93aa9322a3dabc0ff6419fd0"
+    },
+    "apk": "docs/verification/T-016/local/apk/49942896c230/app-debug-androidTest.apk"
+  }
+}

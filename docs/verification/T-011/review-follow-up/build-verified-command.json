@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "gradlew.bat",
+    ":app:assembleDebug",
+    ":app:assembleDebugAndroidTest",
+    ":app:testDebugUnitTest",
+    ":app:lintDebug",
+    "--console=plain",
+    "--no-daemon"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 41.58554124832153,
+  "gradle_user_home": "C:/Users/ThinkPad/.gradle"
+}

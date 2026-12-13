@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "dumpsys",
+    "package",
+    "com.acp.snakemath"
+  ],
+  "utc": "2026-11-30T13:38:24.712670+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.0779999999795109,
+  "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\009-package\\stdout",
+  "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\009-package\\stderr"
+}

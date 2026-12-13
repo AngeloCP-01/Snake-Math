@@ -1,0 +1,129 @@
+{
+  "deviceReceipt": "receipts/device-vivo.json",
+  "apkIdentities": "receipts/apk-identities.json",
+  "installedPairReceipt": "receipts/install-vivo.log",
+  "setupSeconds": 13.2,
+  "activeLimitSeconds": 2700,
+  "attemptsPerCase": 2,
+  "timeoutsSeconds": {
+    "ordinaryAdb": 10,
+    "pull": 30,
+    "fixture": 120,
+    "capture": 180
+  },
+  "cases": {
+    "interior_straight": [
+      {
+        "runId": "t013-vivo-interior-straight-1",
+        "status": "captured",
+        "case": "interior_straight",
+        "elapsedSeconds": 24.91,
+        "qualifying": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rejected": [],
+        "tracePath": "local/runner/local/t013-vivo-interior-straight-1/capture.pftrace",
+        "traceSha256": "a552d2256f219cbee3dd9328f40332d65d677effb854d59895783371317268aa",
+        "health": {
+          "section": "android-trace-health",
+          "lmkd_prints": "3",
+          "companion_process_prints": "0",
+          "prints_during_play": "0",
+          "companion_prints_during_play": "0",
+          "parse_errors": "3",
+          "reported_loss_stats": "0"
+        },
+        "startedUtc": "2026-12-05T13:05:03.345041+00:00"
+      }
+    ],
+    "interior_turn": [
+      {
+        "runId": "t013-vivo-interior-turn-1",
+        "status": "captured",
+        "case": "interior_turn",
+        "elapsedSeconds": 23.23,
+        "qualifying": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rejected": [],
+        "tracePath": "local/runner/local/t013-vivo-interior-turn-1/capture.pftrace",
+        "traceSha256": "53328392c1260b169899f67033a87e04f6dce2cffdd8598eb990094a9379b3df",
+        "health": {
+          "section": "android-trace-health",
+          "lmkd_prints": "0",
+          "companion_process_prints": "0",
+          "prints_during_play": "0",
+          "companion_prints_during_play": "0",
+          "parse_errors": "0",
+          "reported_loss_stats": "0"
+        },
+        "startedUtc": "2026-12-05T13:05:30.319961+00:00"
+      }
+    ],
+    "straight_wrap": [
+      {
+        "runId": "t013-vivo-straight-wrap-1",
+        "status": "captured",
+        "case": "straight_wrap",
+        "elapsedSeconds": 23.75,
+        "qualifying": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rejected": [],
+        "tracePath": "local/runner/local/t013-vivo-straight-wrap-1/capture.pftrace",
+        "traceSha256": "2fa9c8d11a6c8fd402871e09dd7295ae5de69e584bfb1e3c0e9aa3bf7e474fc6",
+        "health": {
+          "section": "android-trace-health",
+          "lmkd_prints": "2",
+          "companion_process_prints": "0",
+          "prints_during_play": "0",
+          "companion_prints_during_play": "0",
+          "parse_errors": "2",
+          "reported_loss_stats": "0"
+        },
+        "startedUtc": "2026-12-05T13:05:57.719824+00:00"
+      }
+    ],
+    "turn_at_wrap": [
+      {
+        "runId": "t013-vivo-turn-at-wrap-1",
+        "status": "captured",
+        "case": "turn_at_wrap",
+        "elapsedSeconds": 23.22,
+        "qualifying": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rejected": [],
+        "tracePath": "local/runner/local/t013-vivo-turn-at-wrap-1/capture.pftrace",
+        "traceSha256": "78e57de123046df80118e6705f12bea5a9f08786eb0dc595ccb701aed839a738",
+        "health": {
+          "section": "android-trace-health",
+          "lmkd_prints": "1",
+          "companion_process_prints": "0",
+          "prints_during_play": "0",
+          "companion_prints_during_play": "0",
+          "parse_errors": "1",
+          "reported_loss_stats": "0"
+        },
+        "startedUtc": "2026-12-05T13:06:24.526309+00:00"
+      }
+    ]
+  },
+  "stopReason": "All four cases qualified",
+  "activeSeconds": 107.23,
+  "startedAttempts": 4,
+  "captureWallSeconds": 95.11,
+  "summaryRecheckSeconds": 0.32
+}

@@ -1,0 +1,561 @@
+{
+  "serial": "emulator-5554",
+  "case": "long_cpu",
+  "phase": "diagnostic",
+  "run_id": "469dd0db0ae449c8bb6933af121fdc45",
+  "commands": [
+    {
+      "name": "before-state",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.030999999959021807,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\001-before-state\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\001-before-state\\stderr"
+    },
+    {
+      "name": "before-echo",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.030999999959021807,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\002-before-echo\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\002-before-echo\\stderr"
+    },
+    {
+      "name": "before-boot",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\003-before-boot\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\003-before-boot\\stderr"
+    },
+    {
+      "name": "before-api",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\004-before-api\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\004-before-api\\stderr"
+    },
+    {
+      "name": "head",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.045999999972991645,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\005-head\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\005-head\\stderr"
+    },
+    {
+      "name": "status",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.10999999998603016,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\006-status\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\006-status\\stderr"
+    },
+    {
+      "name": "dirty-patch",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.10999999998603016,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\007-dirty-patch\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\007-dirty-patch\\stderr"
+    },
+    {
+      "name": "runtime-source",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.07800000009592623,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\008-runtime-source\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\008-runtime-source\\stderr"
+    },
+    {
+      "name": "package",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0779999999795109,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\009-package\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\009-package\\stderr"
+    },
+    {
+      "name": "display",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0779999999795109,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\010-display\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\010-display\\stderr"
+    },
+    {
+      "name": "size",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.062000000034458935,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\011-size\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\011-size\\stderr"
+    },
+    {
+      "name": "density",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.046999999904073775,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\012-density\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\012-density\\stderr"
+    },
+    {
+      "name": "font-scale",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\013-font-scale\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\013-font-scale\\stderr"
+    },
+    {
+      "name": "avd",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.030999999959021807,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\014-avd\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\014-avd\\stderr"
+    },
+    {
+      "name": "active-instrumentation",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0940000000409782,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\015-active-instrumentation\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\015-active-instrumentation\\stderr"
+    },
+    {
+      "name": "fixture-folder",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06299999996554106,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\016-fixture-folder\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\016-fixture-folder\\stderr"
+    },
+    {
+      "name": "existing-fixture-files",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.062000000034458935,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\017-existing-fixture-files\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\017-existing-fixture-files\\stderr"
+    },
+    {
+      "name": "archive-size-measurement-start.json",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06299999996554106,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\018-archive-size-measurement-start.json\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\018-archive-size-measurement-start.json\\stderr"
+    },
+    {
+      "name": "archive-measurement-start.json",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\019-archive-measurement-start.json\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\019-archive-measurement-start.json\\stderr"
+    },
+    {
+      "name": "archive-size-measurement.json",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.062000000034458935,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\020-archive-size-measurement.json\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\020-archive-size-measurement.json\\stderr"
+    },
+    {
+      "name": "archive-measurement.json",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0779999999795109,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\021-archive-measurement.json\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\021-archive-measurement.json\\stderr"
+    },
+    {
+      "name": "archive-size-measurement.png",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\022-archive-size-measurement.png\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\022-archive-size-measurement.png\\stderr"
+    },
+    {
+      "name": "archive-measurement.png",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.15700000000651926,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\023-archive-measurement.png\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\023-archive-measurement.png\\stderr"
+    },
+    {
+      "name": "clear-generated-fixture-only",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.062000000034458935,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\024-clear-generated-fixture-only\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\024-clear-generated-fixture-only\\stderr"
+    },
+    {
+      "name": "fixture-absence",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06299999996554106,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\025-fixture-absence\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\025-fixture-absence\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.045999999972991645,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\027-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\027-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\028-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\028-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06199999991804361,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\029-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\029-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.07900000002700835,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\030-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\030-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.062000000034458935,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\031-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\031-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06299999996554106,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\032-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\032-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.14000000001396984,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\033-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\033-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06299999996554106,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\034-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\034-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0470000000204891,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\035-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\035-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0779999999795109,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\036-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\036-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.0779999999795109,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\037-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\037-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.18700000003445894,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\038-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\038-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.2190000000409782,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\039-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\039-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.14000000001396984,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\040-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\040-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-marker",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.125,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\041-ready-marker\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\041-ready-marker\\stderr"
+    },
+    {
+      "name": "ready-focus",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.1410000000614673,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\042-ready-focus\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\042-ready-focus\\stderr"
+    },
+    {
+      "name": "gfx-reset",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.4529999999795109,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\043-gfx-reset\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\043-gfx-reset\\stderr"
+    },
+    {
+      "name": "cpu-profile-help",
+      "exit_code": 255,
+      "timed_out": false,
+      "duration_seconds": 0.10999999998603016,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\044-cpu-profile-help\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\044-cpu-profile-help\\stderr"
+    },
+    {
+      "name": "cpu-profile-start",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.125,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\045-cpu-profile-start\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\045-cpu-profile-start\\stderr"
+    },
+    {
+      "name": "cpu-profile-stop",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.14099999994505197,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\046-cpu-profile-stop\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\046-cpu-profile-stop\\stderr"
+    },
+    {
+      "name": "cpu-profile-pull",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.10900000005494803,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\047-cpu-profile-pull\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\047-cpu-profile-pull\\stderr"
+    },
+    {
+      "name": "gfx-framestats",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.9849999999860302,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\048-gfx-framestats\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\048-gfx-framestats\\stderr"
+    },
+    {
+      "name": "instrumentation",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 70.67099999997299,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\026-instrumentation\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\026-instrumentation\\stderr"
+    },
+    {
+      "name": "final-fixture-metadata",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.17199999990407377,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\049-final-fixture-metadata\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\049-final-fixture-metadata\\stderr"
+    },
+    {
+      "name": "final-fixture-screenshot",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.35999999998603016,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\050-final-fixture-screenshot\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\050-final-fixture-screenshot\\stderr"
+    },
+    {
+      "name": "after-state",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.030999999959021807,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\051-after-state\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\051-after-state\\stderr"
+    },
+    {
+      "name": "after-echo",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.06199999991804361,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\052-after-echo\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\052-after-echo\\stderr"
+    },
+    {
+      "name": "after-boot",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.125,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\053-after-boot\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\053-after-boot\\stderr"
+    },
+    {
+      "name": "after-api",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_seconds": 0.10899999993853271,
+      "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\054-after-api\\stdout",
+      "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\054-after-api\\stderr"
+    }
+  ],
+  "started_utc": "2026-11-30T13:38:24.078325+00:00",
+  "attempt": 2,
+  "initial_host_usable": true,
+  "health_before": true,
+  "source_commit": "ac44a7dd088e1546ea3b9fb935df0ed3cc75be51",
+  "apk_sha256": {
+    "app": "2376d2fbee526717758aebcfd4767f35c3091e1db68306e8c3bd3394f35f0962",
+    "test": "fa400ea5d28b0d123c8dc5deb0d6b61c442ae5fddc6d7141608166b3d60f2155"
+  },
+  "controls": {
+    "serial": "emulator-5554",
+    "api": 34,
+    "dimensions": "Physical size: 1440x3120",
+    "refresh": 60.000004,
+    "density": "Physical density: 560",
+    "font_scale": "1.0",
+    "build": "debug",
+    "seed": 9,
+    "route": "classicCycle",
+    "warmup_seconds": 3,
+    "window_seconds": 30,
+    "probes": "gfxinfo+ART-sampling1000us (diagnostic only)",
+    "initialLength": 96
+  },
+  "freshness": {
+    "one_writer": true,
+    "archived_files": [
+      "measurement-start.json",
+      "measurement.json",
+      "measurement.png"
+    ],
+    "absence_confirmed": true,
+    "start_run_id": "469dd0db0ae449c8bb6933af121fdc45",
+    "final_present": true
+  },
+  "start_metadata": {
+    "runId": "469dd0db0ae449c8bb6933af121fdc45",
+    "startedAtMillis": 15333040,
+    "initialLength": 96
+  },
+  "readiness": {
+    "running": true,
+    "foreground": true,
+    "initial_length": 96
+  },
+  "profiler": {
+    "available": true,
+    "requested": "Studio sampled callstack, 10s",
+    "reason": "No desktop/Studio control tool exposed; native/method/allocation capture unavailable",
+    "exported": false,
+    "interval": "unknown",
+    "overhead": "diagnostic sampled run; excluded from unprobed comparisons",
+    "tool": "API34 am profile (ART sampled Java/Kotlin fallback)",
+    "interval_us": 1000,
+    "target_seconds": 10,
+    "native_frames": "unavailable",
+    "path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\sampled-methods.trace"
+  },
+  "counters": {
+    "valid": true,
+    "available_fields": {
+      "app_pid": true,
+      "positive_frames": true,
+      "jank": true,
+      "p50": true,
+      "p95": true,
+      "histogram": true,
+      "matching_pid": true
+    },
+    "app_pid": 13377,
+    "expected_pid": 13377,
+    "total_frames": 229,
+    "path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\048-gfx-framestats\\stdout",
+    "host_window_seconds": 31.03200000000652
+  },
+  "instrumentation": {
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_seconds": 70.67099999997299,
+    "stdout_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\026-instrumentation\\stdout",
+    "stderr_path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\026-instrumentation\\stderr",
+    "passed": true
+  },
+  "fixture": {
+    "initialLength": 96,
+    "finalLength": 99,
+    "columns": 12,
+    "rows": 16,
+    "tickMillis": 240,
+    "elapsedMillis": 60128,
+    "committedMoves": 142
+  },
+  "screenshot": {
+    "valid": true,
+    "path": "docs\\verification\\T-011\\long_cpu\\02-diagnostic-62bcf1125a79\\050-final-fixture-screenshot\\stdout",
+    "kind": "fixture-after-pause"
+  },
+  "health_after": true,
+  "frames": {
+    "valid_count": 119,
+    "p50_ms": 420.033222,
+    "p95_ms": 861.626158
+  },
+  "window_valid": true,
+  "fixture_passed": true,
+  "fields": {
+    "health": "valid",
+    "instrumentation": "passed",
+    "readiness": "valid",
+    "movement": "valid",
+    "counters": "valid",
+    "trace": "unknown",
+    "screenshot": "valid",
+    "home_arrival": "unknown",
+    "trace_loss": "unknown",
+    "trace_coverage": "unknown",
+    "outcome": "partial",
+    "stop_reason": null
+  },
+  "metadata_sane": true,
+  "ended_utc": "2026-11-30T13:39:37.570072+00:00"
+}

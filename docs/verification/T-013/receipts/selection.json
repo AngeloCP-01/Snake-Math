@@ -1,0 +1,78 @@
+{
+  "rule": "Take the equal-sized prefix of qualifying replays in capture order before reading gap outcomes",
+  "sampleCount": 4,
+  "selected": {
+    "interior_straight": [
+      {
+        "runId": "t013-vivo-interior-straight-1",
+        "replay": 1
+      },
+      {
+        "runId": "t013-vivo-interior-straight-1",
+        "replay": 2
+      },
+      {
+        "runId": "t013-vivo-interior-straight-1",
+        "replay": 3
+      },
+      {
+        "runId": "t013-vivo-interior-straight-1",
+        "replay": 4
+      }
+    ],
+    "interior_turn": [
+      {
+        "runId": "t013-vivo-interior-turn-1",
+        "replay": 1
+      },
+      {
+        "runId": "t013-vivo-interior-turn-1",
+        "replay": 2
+      },
+      {
+        "runId": "t013-vivo-interior-turn-1",
+        "replay": 3
+      },
+      {
+        "runId": "t013-vivo-interior-turn-1",
+        "replay": 4
+      }
+    ],
+    "straight_wrap": [
+      {
+        "runId": "t013-vivo-straight-wrap-1",
+        "replay": 1
+      },
+      {
+        "runId": "t013-vivo-straight-wrap-1",
+        "replay": 2
+      },
+      {
+        "runId": "t013-vivo-straight-wrap-1",
+        "replay": 3
+      },
+      {
+        "runId": "t013-vivo-straight-wrap-1",
+        "replay": 4
+      }
+    ],
+    "turn_at_wrap": [
+      {
+        "runId": "t013-vivo-turn-at-wrap-1",
+        "replay": 1
+      },
+      {
+        "runId": "t013-vivo-turn-at-wrap-1",
+        "replay": 2
+      },
+      {
+        "runId": "t013-vivo-turn-at-wrap-1",
+        "replay": 3
+      },
+      {
+        "runId": "t013-vivo-turn-at-wrap-1",
+        "replay": 4
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+Trace loaded: 9.48 MB in 1.01s (9.4 MB/s)
+Tip: parsing took 1.0s and `query TRACE` re-parses on every call. To run many queries, load once and reuse the session:
+  trace_processor server unix --name S --daemonize C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-013\local\runner\local\t013-vivo-interior-turn-1\capture.pftrace
+  trace_processor query --remote S "SELECT ..."
+  trace_processor server kill S
+Scripts and AI agents: `trace_processor help agent` covers this, schema discovery and PerfettoSQL tips.
+Query executed in 101 ms

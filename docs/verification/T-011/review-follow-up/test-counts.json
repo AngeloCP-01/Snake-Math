@@ -1,0 +1,12 @@
+{
+  "fresh_jvm_xml": {
+    "tests": 94,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "jvm_suite_files": 16,
+  "lint_severities": {
+    "Warning": 29
+  }
+}

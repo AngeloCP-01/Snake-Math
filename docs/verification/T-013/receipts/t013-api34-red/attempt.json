@@ -1,0 +1,10 @@
+{
+  "serial": "emulator-5554",
+  "case": "interior_straight",
+  "runId": "t013-api34-red",
+  "startedUtc": "2026-12-05T12:56:36.265183+00:00",
+  "status": "failed",
+  "elapsedSeconds": 49.51,
+  "error": "No final fixture receipt",
+  "resultReceiptError": "cat: files/t012/t013-api34-red.result.json: No such file or directory"
+}

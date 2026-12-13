@@ -1,0 +1,40 @@
+{
+  "branch": "feature/t011-renderer-performance",
+  "head": "ac44a7dd088e1546ea3b9fb935df0ed3cc75be51",
+  "tracked": 2647,
+  "untracked": 3706,
+  "staged": 0,
+  "indexUnchanged": true,
+  "verifiedZipMembers": 6353,
+  "snapshotSHA256": {
+    "checkout.sha256": "b6c10a8937d503639aa1505ef9eaa7aa94d5089eca702994b7b36551615d956d",
+    "checkout.zip": "7d8551d8890f38a262e5c26f55c98a1d0b4d2d2b14b8bc4dbb759858ca6fa25e",
+    "index.txt": "8eed1703d72c3d19d88a4d88d6f8eb137ecbf6f7e39871e8ca7bb12b30e1cd6c",
+    "pending.patch": "7a73aba440fb70cd68e24f5bbdbaf58d51ad1309a84937ccb48c7387d266ca6d",
+    "status.txt": "af0a611fe957b61a7f0ba7ba4e3e09661588308cba67d08dfe0aa2f255841e7c"
+  },
+  "archives": {
+    "15": {
+      "inputs": 138,
+      "manifest": "49fad8c78e3c0aef3521e7f20455b520e092230dda6b656cece0b94a21953a5b",
+      "verifiedAPKs": 3,
+      "drift": [
+        "app/src/androidTest/java/com/acp/snakemath/feature/classic/ClassicRendererExperimentTest.kt",
+        "app/src/debug/java/com/acp/snakemath/core/ui/drawing/ShadingVisibility.kt",
+        "app/src/main/java/com/acp/snakemath/core/ui/drawing/GameBoard.kt",
+        "app/src/main/java/com/acp/snakemath/core/ui/drawing/SnakeDrawing.kt",
+        "app/src/release/java/com/acp/snakemath/core/ui/drawing/ShadingVisibility.kt",
+        "app/src/testDebug/java/com/acp/snakemath/core/ui/drawing/ShadingVisibilityTest.kt"
+      ]
+    },
+    "16": {
+      "inputs": 141,
+      "manifest": "24f3412abc0761595f8c6f7db9c4aa93e2d2e851e1f209cc7e78b98b30900a9c",
+      "verifiedAPKs": 3,
+      "drift": []
+    }
+  },
+  "originalAssertionUnchanged": true,
+  "changed": [],
+  "extra": []
+}

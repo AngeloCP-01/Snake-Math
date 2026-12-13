@@ -1,0 +1,44 @@
+﻿	at android.app.ActivityThread.main(ActivityThread.java:9911)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:625)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:957)
+
+INSTRUMENTATION_STATUS: test=productionRendererTraceFixture
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 112.361
+There was 1 failure:
+1) productionRendererTraceFixture(com.acp.snakemath.feature.classic.ClassicRendererTraceTest)
+java.lang.IllegalStateException: Check failed.
+	at com.acp.snakemath.feature.classic.ClassicRendererTraceTest.replay(ClassicRendererTraceTest.kt:146)
+	at com.acp.snakemath.feature.classic.ClassicRendererTraceTest.access$replay(ClassicRendererTraceTest.kt:39)
+	at com.acp.snakemath.feature.classic.ClassicRendererTraceTest$replay$1.invokeSuspend(ClassicRendererTraceTest.kt:18)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.internal.ScopeCoroutine.afterResume(Scopes.kt:28)
+	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:99)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:46)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:104)
+	at androidx.compose.ui.platform.AndroidUiDispatcher.performTrampolineDispatch(AndroidUiDispatcher.android.kt:79)
+	at androidx.compose.ui.platform.AndroidUiDispatcher.access$performTrampolineDispatch(AndroidUiDispatcher.android.kt:41)
+	at androidx.compose.ui.platform.AndroidUiDispatcher$dispatchCallback$1.doFrame(AndroidUiDispatcher.android.kt:68)
+	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:2457)
+	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:2468)
+	at android.view.Choreographer.doCallbacks(Choreographer.java:1693)
+	at android.view.Choreographer.doAnimationLoad(Choreographer.java:1523)
+	at android.view.Choreographer.doFrame(Choreographer.java:1438)
+	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:2284)
+	at android.os.Handler.handleCallback(Handler.java:1014)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:250)
+	at android.os.Looper.loop(Looper.java:340)
+	at android.app.ActivityThread.main(ActivityThread.java:9911)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:625)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:957)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

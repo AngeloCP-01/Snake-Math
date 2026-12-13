@@ -1,0 +1,103 @@
+{
+  "snapshot": {
+    "head": "ac44a7dd088e1546ea3b9fb935df0ed3cc75be51",
+    "branch": "feature/t011-renderer-performance",
+    "utc": "2026-12-12T05:26:22.142403+00:00",
+    "tracked": 2647,
+    "untracked": 1558,
+    "modified": 18,
+    "staged": 0,
+    "verifiedZipMembers": 4205
+  },
+  "localSnapshotSHA256": {
+    "archived-traces.sha256": "a0c36aac04361386f0856d395ed551bd6c7bdeee0e563005133f8c76e5b641be",
+    "checkout.sha256": "76af7ca3a2a2ac2740d2a545dc40de02e10fd0134d38b374263b8e711c4000a2",
+    "checkout.zip": "7dba440987446c5add119277a4d2ee2d3c72d49b3c9edc492e261a6a2f2f0f7c",
+    "index.txt": "8eed1703d72c3d19d88a4d88d6f8eb137ecbf6f7e39871e8ca7bb12b30e1cd6c",
+    "snapshot.json": "8b43a40eca2b81886c16624af3e9e6db545bf30785fccea1ce6ef75779338ca9",
+    "status.txt": "54c45bbcd4a39c9fd19b31c20f48721ab7afb2284f37753bdf3ddbdef0826af5",
+    "tracked.patch": "47e9afedefd0ad803db16d0b424f2411d4a770ef93b20b8a3401240c781bed9a"
+  },
+  "t014PreservationCount": 15,
+  "priorPending": {
+    "count": 1309,
+    "changed": [
+      "app/src/main/java/com/acp/snakemath/core/ui/drawing/GameBoard.kt",
+      "docs/issues/ISS-013-renderer-dense-frame-cost.md",
+      "docs/requirements/T-014-vivo-renderer-upload-investigation.md",
+      "docs/task-tracker.md"
+    ]
+  },
+  "builds": {
+    "measured": {
+      "manifest": "two-axis-build-inputs.sha256",
+      "drift": {
+        "count": 135,
+        "changed": [
+          "app/src/androidTest/java/com/acp/snakemath/feature/classic/ClassicRendererExperimentTest.kt",
+          "app/src/debug/java/com/acp/snakemath/core/ui/drawing/ClassicRendererExperiment.kt"
+        ]
+      },
+      "apk": {
+        "debug": "docs/verification/T-014/local/apk/app-debug.apk",
+        "companion": "docs/verification/T-014/local/apk-two-axis/app-debug-androidTest.apk",
+        "release": "docs/verification/T-014/local/apk/app-release-unsigned.apk"
+      }
+    },
+    "guard": {
+      "manifest": "stale-launch-build-inputs.sha256",
+      "drift": {
+        "count": 135,
+        "changed": []
+      },
+      "apk": {
+        "debug": "docs/verification/T-014/local/apk-stale-guard/app-debug.apk",
+        "companion": "docs/verification/T-014/local/apk-stale-guard/app-debug-androidTest.apk",
+        "release": "docs/verification/T-014/local/apk-stale-guard/app-release-unsigned.apk"
+      }
+    }
+  },
+  "verifiedSHA256": {
+    "docs/trace/cpu-perfetto-20261202T205529.trace": "af68baa288f28c4354f972e584ee8516d8fe0f2482a485ec6a8d665c843dbd8d",
+    "docs/trace/cpu-perfetto-20261202T210918.trace": "41addc8f9b85b0af901282579373c031306f950f8b452ba432c51bd363c032d4",
+    "docs/verification/T-011/apk/snake-math-t011-debug.apk": "2376d2fbee526717758aebcfd4767f35c3091e1db68306e8c3bd3394f35f0962",
+    "docs/verification/T-011/apk/snake-math-t011-debug-test.apk": "3b666160e64473756cd75d09d1de5a57d65728b1f3eb0ef8f00178617302b567",
+    "docs/verification/T-012/local/apk/snake-math-t012-debug.apk": "00f68ac06190bcca0afd037c1e024b8a72927a4e9e141a5abfb1340fd2e85165",
+    "docs/verification/T-012/local/apk/snake-math-t012-debug-test.apk": "76386cc3e64ca55dbca16c5af596ff89ddb3ece19fde44c7267243819bf4bce5",
+    "docs/verification/T-012/local/apk/snake-math-t012-release-unsigned.apk": "3df1070beafeb2479cd32d8d042837109083d99ac1cd31dc40305d8352a5c2f0",
+    "docs/verification/T-012/local/vivo-interior-straight-01/capture.pftrace": "afb72b5e34a76e911346733cdd5f68beeffc466e9d866495a9710ef83555a682",
+    "docs/verification/T-012/local/vivo-interior-turn-01/capture.pftrace": "058943801989bdd8396acb5051a74904865e3cfd4e97dcc2869b82dd2654562e",
+    "docs/verification/T-012/local/vivo-straight-wrap-01/capture.pftrace": "340c038b5091cd6279c6f14fe619288bb3bbb8009748f66deab8066ff5b1bb63",
+    "docs/verification/T-012/local/vivo-turn-at-wrap-01/capture.pftrace": "81b5680daf853a2c23f4e9f3bf5a21b66e0df23abed89d5b24acf04c90e483e1",
+    "docs/verification/T-012/receipts/build-inputs.sha256": "3a6880aaebbc2de9440eb1258ac1c3ddff70ce38ec4f97779c74f2927c27cebc",
+    "docs/verification/T-013/local/apk/snake-math-t013-debug-test.apk": "76c740c199a0e2837f5ae4f25d07f8e9c3ee2ebcf84e399a67cc2ca032c630b5",
+    "docs/verification/T-013/receipts/build-inputs.sha256": "4af941c08f737b7564ea673637bdcf7f6d13eedefe693cd504cf315f443943a1",
+    "docs/trace/cpu-perfetto-20261205T212407.trace": "bf8ac72ffc0eee5b97aa75d34de239c77d83ef11f7fa8b5768791a02a1a5aa7e",
+    "docs/verification/T-014/local/t013-generated-debug.apk": "390ff5f6a5eade03cfb0d3f460f58e96b7ee8e244db1b488b31d792cc93bc300",
+    "docs/verification/T-014/local/pending-inputs.sha256": "93c681ee1f1b81afce2934dd3894969888ceb97ab4b84aefce85b6f63bc258d5",
+    "docs/verification/T-014/local/trace_processor_shell.exe": "3acc5aca1c764541033a82ba3bb0a47524b5c3c0aa194eea8d9a7b0cdb346bdc",
+    "docs/verification/T-014/receipts/two-axis-build-inputs.sha256": "125035c981e767e90ab3a16ba5a36f8a9533c6fc9a98779ae4a7f29b9310ecd3",
+    "docs/verification/T-014/local/apk/app-debug.apk": "6fb6ec3160277e8e5648491e12f2a914406a76241f8fb509f9732a75dff36f89",
+    "docs/verification/T-014/local/apk-two-axis/app-debug-androidTest.apk": "f23350dca9207d007a7cbc37ab054d25fa80240986d81ea9d8741554e4f97ef3",
+    "docs/verification/T-014/local/apk/app-release-unsigned.apk": "7beecc11f80934e83140bb07f970dc87c1b893581a6e906bf04105cf29e2c997",
+    "docs/verification/T-014/receipts/stale-launch-build-inputs.sha256": "8413aac8667aada35672fe86f9db7751428bfdf748c16141af0a8653cbbf0f5f",
+    "docs/verification/T-014/local/apk-stale-guard/app-debug.apk": "8b94bb6b059e1582fab4efd1711d9c0107d6f30d903223f9a50ba4edc5f01e82",
+    "docs/verification/T-014/local/apk-stale-guard/app-debug-androidTest.apk": "63b7d4296f1a1d53b95956415c4d31960712107b65fdb185d7f478cf2c7f5aac",
+    "docs/verification/T-014/local/apk-stale-guard/app-release-unsigned.apk": "7beecc11f80934e83140bb07f970dc87c1b893581a6e906bf04105cf29e2c997",
+    "docs/verification/T-014/local/t014-vivo-32-flat-02/chunk-19/capture.pftrace": "ec51892381b33f8688d0e3b151c70a323a1e2faed4a7ee00409f86a015932f52"
+  },
+  "verifiedRawChunks": {
+    "t014-vivo-32-ref-01": 28,
+    "t014-vivo-32-ref-03": 29,
+    "t014-vivo-32-flat-01": 29,
+    "t014-vivo-32-flat-02": 29,
+    "t014-vivo-32-ref-restored": 29
+  },
+  "swapSource": {
+    "path": "docs/verification/T-014/local/t014-vivo-32-flat-02/chunk-19/capture.pftrace",
+    "appToken": "52203767",
+    "displayToken": "52203921",
+    "gapNs": 1729281691
+  },
+  "verifiedUtc": "2026-12-12T05:27:01.956225+00:00"
+}

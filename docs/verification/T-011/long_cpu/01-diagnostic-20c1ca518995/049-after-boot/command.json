@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "getprop",
+    "sys.boot_completed"
+  ],
+  "utc": "2026-11-30T13:35:16.566755+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.09299999999348074,
+  "stdout_path": "docs\\verification\\T-011\\long_cpu\\01-diagnostic-20c1ca518995\\049-after-boot\\stdout",
+  "stderr_path": "docs\\verification\\T-011\\long_cpu\\01-diagnostic-20c1ca518995\\049-after-boot\\stderr"
+}

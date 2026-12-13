@@ -1,0 +1,64 @@
+{
+  "serial": "emulator-5554",
+  "runId": "Api17A02Ref4",
+  "mode": "reference",
+  "scenario": "replay",
+  "seconds": 30,
+  "chunkSeconds": 7,
+  "startedUtc": "2026-12-13T09:43:23.330973+00:00",
+  "status": "captured",
+  "chunks": [
+    {
+      "directory": "chunk-01",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-Api17A02Ref4-01.pftrace",
+      "recorderPid": 20160,
+      "durationSeconds": 7,
+      "requestedSeconds": 11.406,
+      "acknowledgedSeconds": 11.781,
+      "closedSeconds": 19.609,
+      "bytes": 7932810,
+      "sha256": "ee53a45116d8ac18cab044fbd142bc21bae63e7bb7ce8dcb61c17026e9754dc9"
+    },
+    {
+      "directory": "chunk-02",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-Api17A02Ref4-02.pftrace",
+      "recorderPid": 20177,
+      "durationSeconds": 7,
+      "requestedSeconds": 19.703,
+      "acknowledgedSeconds": 20.219,
+      "closedSeconds": 27.594,
+      "bytes": 9628507,
+      "sha256": "1238cb0b9636f26d71e8c2bc161f888c045d6a642e6b18c4b6002dbb8e38874a"
+    },
+    {
+      "directory": "chunk-03",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-Api17A02Ref4-03.pftrace",
+      "recorderPid": 20190,
+      "durationSeconds": 7,
+      "requestedSeconds": 27.703,
+      "acknowledgedSeconds": 28.203,
+      "closedSeconds": 35.641,
+      "bytes": 8133974,
+      "sha256": "22e9381ef43dc674743999a10697d9967ab6f7769cf182f9d4b217a4df21bddf"
+    },
+    {
+      "directory": "chunk-04",
+      "remote": "/data/misc/perfetto-traces/snakemath-t017-Api17A02Ref4-04.pftrace",
+      "recorderPid": 20203,
+      "durationSeconds": 7,
+      "requestedSeconds": 35.734,
+      "acknowledgedSeconds": 36.172,
+      "closedSeconds": 43.672,
+      "bytes": 9189260,
+      "sha256": "efec492ae8991756924fb2f43802dbdf5aaf483f86a3c12fd5f76bc97ea2b4bf"
+    }
+  ],
+  "replayRoute": "two_axis_wrap",
+  "manifestSha256": "a8fe56448fae1f21680e5140bd6ad2530923f405490195fd6f92805b46809721",
+  "installed": {
+    "app": "0c441d6b67bc0357c900042788289f1ab6d4302c513a4941a50fee53a80732f9",
+    "companion": "bc45c6f550414e46beb61f23e4f362f2d02600aca358604396e0db7e182e9b11"
+  },
+  "gateSeconds": 11.859,
+  "elapsedSeconds": 46.047
+}

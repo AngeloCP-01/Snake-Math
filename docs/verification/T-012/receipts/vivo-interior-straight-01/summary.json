@@ -1,0 +1,27 @@
+{
+  "case": "interior_straight",
+  "runId": "vivo-interior-straight-01",
+  "attempt": 1,
+  "status": "captured",
+  "elapsedSeconds": 26.2,
+  "configuredTraceSeconds": 17,
+  "captureBytes": 10350733,
+  "captureSha256": "afb72b5e34a76e911346733cdd5f68beeffc466e9d866495a9710ef83555a682",
+  "expectedTargetCopies": 1,
+  "measuredTargetCopies": 2,
+  "replayReceipts": 4,
+  "qualifyingTargets": 0,
+  "targetMeasuredDraws": 59,
+  "targetDisplayJoined": 59,
+  "target": null,
+  "crossingControl": null,
+  "traceHealth": {
+    "lmkd_prints": 6,
+    "companion_process_prints": 0,
+    "prints_during_play": 4,
+    "companion_prints_during_play": 0,
+    "parse_errors": 6,
+    "reported_loss_stats": 0
+  },
+  "exclusion": "Every target draw submitted two translations, expected one"
+}

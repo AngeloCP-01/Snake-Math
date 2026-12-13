@@ -1,0 +1,21 @@
+﻿{
+    "branch":  "feature/t011-renderer-performance",
+    "head":  "ac44a7dd088e1546ea3b9fb935df0ed3cc75be51",
+    "inputs":  "build-inputs-first.sha256",
+    "inputsSha256":  "0be08dbe089f4df877bc0465ce68a2d937005a31c47e8c5e3af172bb28b3840f",
+    "variants":  {
+                     "debug":  {
+                                   "sha256":  "6fb6ec3160277e8e5648491e12f2a914406a76241f8fb509f9732a75dff36f89",
+                                   "path":  "docs/verification/T-014/local/apk-first/app-debug.apk"
+                               },
+                     "companion":  {
+                                       "sha256":  "7661cf33638c936586633a69aef6e838c5e901e5bd091007db145c5872276de5",
+                                       "path":  "docs/verification/T-014/local/apk-first/app-debug-androidTest.apk"
+                                   },
+                     "release":  {
+                                     "sha256":  "7beecc11f80934e83140bb07f970dc87c1b893581a6e906bf04105cf29e2c997",
+                                     "path":  "docs/verification/T-014/local/apk-first/app-release-unsigned.apk"
+                                 }
+                 }
+}
+

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "git",
+    "status",
+    "--short"
+  ],
+  "utc": "2026-11-30T13:34:03.915822+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.0779999999795109,
+  "stdout_path": "docs\\verification\\T-011\\long_cpu\\01-diagnostic-20c1ca518995\\006-status\\stdout",
+  "stderr_path": "docs\\verification\\T-011\\long_cpu\\01-diagnostic-20c1ca518995\\006-status\\stderr"
+}

@@ -1,0 +1,15 @@
+{
+  "app": {
+    "standard_sha256": "2376d2fbee526717758aebcfd4767f35c3091e1db68306e8c3bd3394f35f0962",
+    "retained_sha256": "2376d2fbee526717758aebcfd4767f35c3091e1db68306e8c3bd3394f35f0962",
+    "expected_sha256": "2376d2fbee526717758aebcfd4767f35c3091e1db68306e8c3bd3394f35f0962"
+  },
+  "test": {
+    "standard_sha256": "3b666160e64473756cd75d09d1de5a57d65728b1f3eb0ef8f00178617302b567",
+    "retained_sha256": "3b666160e64473756cd75d09d1de5a57d65728b1f3eb0ef8f00178617302b567",
+    "expected_sha256": "3b666160e64473756cd75d09d1de5a57d65728b1f3eb0ef8f00178617302b567"
+  },
+  "runtime_sources_unchanged_since_build": true,
+  "native_capture_count": 96,
+  "movie_bytes": 2877986
+}

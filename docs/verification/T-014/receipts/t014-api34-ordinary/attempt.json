@@ -1,0 +1,25 @@
+{
+  "serial": "emulator-5554",
+  "runId": "t014-api34-ordinary",
+  "mode": "reference",
+  "scenario": "ordinary",
+  "seconds": 45,
+  "chunkSeconds": 60,
+  "startedUtc": "2026-12-08T02:36:41.956507+00:00",
+  "status": "failed",
+  "chunks": [
+    {
+      "directory": "chunk-01",
+      "remote": "/data/misc/perfetto-traces/snakemath-t014-t014-api34-ordinary-01.pftrace",
+      "recorderPid": 7447,
+      "durationSeconds": 49,
+      "requestedSeconds": 0.407,
+      "acknowledgedSeconds": 0.907,
+      "closedSeconds": 50.235,
+      "bytes": 13861550,
+      "sha256": "e77f3788a0cfa2aa407190c8ea83aefa3d5b3d7ba30c8cca27ce2ae7b8dc4c26"
+    }
+  ],
+  "error": "Cold launch did not report readiness",
+  "elapsedSeconds": 50.719
+}

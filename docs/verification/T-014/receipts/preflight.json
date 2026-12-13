@@ -1,0 +1,103 @@
+﻿{
+    "branch":  "feature/t011-renderer-performance",
+    "head":  "ac44a7dd088e1546ea3b9fb935df0ed3cc75be51",
+    "priorHeadMatches":  true,
+    "configuredProfile":  "gpt-6.2-sol/high",
+    "runtimeProfile":  "unknown",
+    "pendingFileCount":  1309,
+    "pendingManifestSha256":  "93c681ee1f1b81afce2934dd3894969888ceb97ab4b84aefce85b6f63bc258d5",
+    "trackerPatchSha256":  "56a26dc09700447ce7b887c195010449311b51bb31a6e6592084d0c3f9b54b58",
+    "ordinaryTraceExpectation":  "Session B starting hash, confirmed by Dev as matching",
+    "checks":  [
+                   {
+                       "path":  "docs/trace/cpu-perfetto-20261202T205529.trace",
+                       "expected":  "af68baa288f28c4354f972e584ee8516d8fe0f2482a485ec6a8d665c843dbd8d",
+                       "actual":  "af68baa288f28c4354f972e584ee8516d8fe0f2482a485ec6a8d665c843dbd8d",
+                       "matches":  true
+                   },
+                   {
+                       "path":  "docs/trace/cpu-perfetto-20261202T210918.trace",
+                       "expected":  "41addc8f9b85b0af901282579373c031306f950f8b452ba432c51bd363c032d4",
+                       "actual":  "41addc8f9b85b0af901282579373c031306f950f8b452ba432c51bd363c032d4",
+                       "matches":  true
+                   },
+                   {
+                       "path":  "docs/verification/T-011/apk/snake-math-t011-debug.apk",
+                       "expected":  "2376d2fbee526717758aebcfd4767f35c3091e1db68306e8c3bd3394f35f0962",
+                       "actual":  "2376d2fbee526717758aebcfd4767f35c3091e1db68306e8c3bd3394f35f0962",
+                       "matches":  true
+                   },
+                   {
+                       "path":  "docs/verification/T-011/apk/snake-math-t011-debug-test.apk",
+                       "expected":  "3b666160e64473756cd75d09d1de5a57d65728b1f3eb0ef8f00178617302b567",
+                       "actual":  "3b666160e64473756cd75d09d1de5a57d65728b1f3eb0ef8f00178617302b567",
+                       "matches":  true
+                   },
+                   {
+                       "path":  "docs/verification/T-012/local/apk/snake-math-t012-debug.apk",
+                       "expected":  "00f68ac06190bcca0afd037c1e024b8a72927a4e9e141a5abfb1340fd2e85165",
+                       "actual":  "00f68ac06190bcca0afd037c1e024b8a72927a4e9e141a5abfb1340fd2e85165",
+                       "matches":  true
+                   },
+                   {
+                       "path":  "docs/verification/T-012/local/apk/snake-math-t012-debug-test.apk",
+                       "expected":  "76386cc3e64ca55dbca16c5af596ff89ddb3ece19fde44c7267243819bf4bce5",
+                       "actual":  "76386cc3e64ca55dbca16c5af596ff89ddb3ece19fde44c7267243819bf4bce5",
+                       "matches":  true
+                   },
+                   {
+                       "path":  "docs/verification/T-012/local/apk/snake-math-t012-release-unsigned.apk",
+                       "expected":  "3df1070beafeb2479cd32d8d042837109083d99ac1cd31dc40305d8352a5c2f0",
+                       "actual":  "3df1070beafeb2479cd32d8d042837109083d99ac1cd31dc40305d8352a5c2f0",
+                       "matches":  true
+                   },
+                   {
+                       "path":  "docs/verification/T-012/local/vivo-interior-straight-01/capture.pftrace",
+                       "expected":  "afb72b5e34a76e911346733cdd5f68beeffc466e9d866495a9710ef83555a682",
+                       "actual":  "afb72b5e34a76e911346733cdd5f68beeffc466e9d866495a9710ef83555a682",
+                       "matches":  true
+                   },
+                   {
+                       "path":  "docs/verification/T-012/local/vivo-interior-turn-01/capture.pftrace",
+                       "expected":  "058943801989bdd8396acb5051a74904865e3cfd4e97dcc2869b82dd2654562e",
+                       "actual":  "058943801989bdd8396acb5051a74904865e3cfd4e97dcc2869b82dd2654562e",
+                       "matches":  true
+                   },
+                   {
+                       "path":  "docs/verification/T-012/local/vivo-straight-wrap-01/capture.pftrace",
+                       "expected":  "340c038b5091cd6279c6f14fe619288bb3bbb8009748f66deab8066ff5b1bb63",
+                       "actual":  "340c038b5091cd6279c6f14fe619288bb3bbb8009748f66deab8066ff5b1bb63",
+                       "matches":  true
+                   },
+                   {
+                       "path":  "docs/verification/T-012/local/vivo-turn-at-wrap-01/capture.pftrace",
+                       "expected":  "81b5680daf853a2c23f4e9f3bf5a21b66e0df23abed89d5b24acf04c90e483e1",
+                       "actual":  "81b5680daf853a2c23f4e9f3bf5a21b66e0df23abed89d5b24acf04c90e483e1",
+                       "matches":  true
+                   },
+                   {
+                       "path":  "docs/verification/T-012/receipts/build-inputs.sha256",
+                       "expected":  "3a6880aaebbc2de9440eb1258ac1c3ddff70ce38ec4f97779c74f2927c27cebc",
+                       "actual":  "3a6880aaebbc2de9440eb1258ac1c3ddff70ce38ec4f97779c74f2927c27cebc",
+                       "matches":  true
+                   },
+                   {
+                       "path":  "docs/verification/T-013/local/apk/snake-math-t013-debug-test.apk",
+                       "expected":  "76c740c199a0e2837f5ae4f25d07f8e9c3ee2ebcf84e399a67cc2ca032c630b5",
+                       "actual":  "76c740c199a0e2837f5ae4f25d07f8e9c3ee2ebcf84e399a67cc2ca032c630b5",
+                       "matches":  true
+                   },
+                   {
+                       "path":  "docs/verification/T-013/receipts/build-inputs.sha256",
+                       "expected":  "4af941c08f737b7564ea673637bdcf7f6d13eedefe693cd504cf315f443943a1",
+                       "actual":  "4af941c08f737b7564ea673637bdcf7f6d13eedefe693cd504cf315f443943a1",
+                       "matches":  true
+                   },
+                   {
+                       "path":  "docs/trace/cpu-perfetto-20261205T212407.trace",
+                       "expected":  "bf8ac72ffc0eee5b97aa75d34de239c77d83ef11f7fa8b5768791a02a1a5aa7e",
+                       "actual":  "bf8ac72ffc0eee5b97aa75d34de239c77d83ef11f7fa8b5768791a02a1a5aa7e",
+                       "matches":  true
+                   }
+               ]
+}

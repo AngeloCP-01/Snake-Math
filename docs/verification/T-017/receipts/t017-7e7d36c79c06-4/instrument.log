@@ -1,0 +1,104 @@
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicRendererTraceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.acp.snakemath.feature.classic.ClassicRendererTraceTest:
+INSTRUMENTATION_STATUS: test=productionRendererTraceFixture
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.acp.snakemath.feature.classic.ClassicRendererTraceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Check failed.
+	at com.acp.snakemath.feature.classic.ClassicRendererTraceTest.replay(ClassicRendererTraceTest.kt:164)
+	at com.acp.snakemath.feature.classic.ClassicRendererTraceTest.access$replay(ClassicRendererTraceTest.kt:36)
+	at com.acp.snakemath.feature.classic.ClassicRendererTraceTest$replay$1.invokeSuspend(ClassicRendererTraceTest.kt:19)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.internal.ScopeCoroutine.afterResume(Scopes.kt:28)
+	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:99)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:46)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:104)
+	at androidx.compose.ui.platform.AndroidUiDispatcher.performTrampolineDispatch(AndroidUiDispatcher.android.kt:79)
+	at androidx.compose.ui.platform.AndroidUiDispatcher.access$performTrampolineDispatch(AndroidUiDispatcher.android.kt:41)
+	at androidx.compose.ui.platform.AndroidUiDispatcher$dispatchCallback$1.doFrame(AndroidUiDispatcher.android.kt:68)
+	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1749)
+	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1760)
+	at android.view.Choreographer.doCallbacks(Choreographer.java:1216)
+	at android.view.Choreographer.doFrame(Choreographer.java:1132)
+	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1707)
+	at android.os.Handler.handleCallback(Handler.java:959)
+	at android.os.Handler.dispatchMessage(Handler.java:100)
+	at android.os.Looper.loopOnce(Looper.java:257)
+	at android.os.Looper.loop(Looper.java:342)
+	at android.app.ActivityThread.main(ActivityThread.java:9614)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:619)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:929)
+
+INSTRUMENTATION_STATUS: stream=
+Error in productionRendererTraceFixture(com.acp.snakemath.feature.classic.ClassicRendererTraceTest):
+java.lang.IllegalStateException: Check failed.
+	at com.acp.snakemath.feature.classic.ClassicRendererTraceTest.replay(ClassicRendererTraceTest.kt:164)
+	at com.acp.snakemath.feature.classic.ClassicRendererTraceTest.access$replay(ClassicRendererTraceTest.kt:36)
+	at com.acp.snakemath.feature.classic.ClassicRendererTraceTest$replay$1.invokeSuspend(ClassicRendererTraceTest.kt:19)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.internal.ScopeCoroutine.afterResume(Scopes.kt:28)
+	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:99)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:46)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:104)
+	at androidx.compose.ui.platform.AndroidUiDispatcher.performTrampolineDispatch(AndroidUiDispatcher.android.kt:79)
+	at androidx.compose.ui.platform.AndroidUiDispatcher.access$performTrampolineDispatch(AndroidUiDispatcher.android.kt:41)
+	at androidx.compose.ui.platform.AndroidUiDispatcher$dispatchCallback$1.doFrame(AndroidUiDispatcher.android.kt:68)
+	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1749)
+	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1760)
+	at android.view.Choreographer.doCallbacks(Choreographer.java:1216)
+	at android.view.Choreographer.doFrame(Choreographer.java:1132)
+	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1707)
+	at android.os.Handler.handleCallback(Handler.java:959)
+	at android.os.Handler.dispatchMessage(Handler.java:100)
+	at android.os.Looper.loopOnce(Looper.java:257)
+	at android.os.Looper.loop(Looper.java:342)
+	at android.app.ActivityThread.main(ActivityThread.java:9614)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:619)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:929)
+
+INSTRUMENTATION_STATUS: test=productionRendererTraceFixture
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 67.999
+There was 1 failure:
+1) productionRendererTraceFixture(com.acp.snakemath.feature.classic.ClassicRendererTraceTest)
+java.lang.IllegalStateException: Check failed.
+	at com.acp.snakemath.feature.classic.ClassicRendererTraceTest.replay(ClassicRendererTraceTest.kt:164)
+	at com.acp.snakemath.feature.classic.ClassicRendererTraceTest.access$replay(ClassicRendererTraceTest.kt:36)
+	at com.acp.snakemath.feature.classic.ClassicRendererTraceTest$replay$1.invokeSuspend(ClassicRendererTraceTest.kt:19)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.internal.ScopeCoroutine.afterResume(Scopes.kt:28)
+	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:99)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:46)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:104)
+	at androidx.compose.ui.platform.AndroidUiDispatcher.performTrampolineDispatch(AndroidUiDispatcher.android.kt:79)
+	at androidx.compose.ui.platform.AndroidUiDispatcher.access$performTrampolineDispatch(AndroidUiDispatcher.android.kt:41)
+	at androidx.compose.ui.platform.AndroidUiDispatcher$dispatchCallback$1.doFrame(AndroidUiDispatcher.android.kt:68)
+	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1749)
+	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1760)
+	at android.view.Choreographer.doCallbacks(Choreographer.java:1216)
+	at android.view.Choreographer.doFrame(Choreographer.java:1132)
+	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1707)
+	at android.os.Handler.handleCallback(Handler.java:959)
+	at android.os.Handler.dispatchMessage(Handler.java:100)
+	at android.os.Looper.loopOnce(Looper.java:257)
+	at android.os.Looper.loop(Looper.java:342)
+	at android.app.ActivityThread.main(ActivityThread.java:9614)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:619)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:929)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

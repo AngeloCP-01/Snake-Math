@@ -1,0 +1,10 @@
+{
+  "total": 92,
+  "product_passes": 90,
+  "expected_assumptions": 2,
+  "unexpected_failures": [],
+  "unexpected_skips": [],
+  "xml_files": [
+    "app\\build\\outputs\\androidTest-results\\connected\\debug\\TEST-Pixel_6_Pro_API_34(AVD) - 14.xml"
+  ]
+}

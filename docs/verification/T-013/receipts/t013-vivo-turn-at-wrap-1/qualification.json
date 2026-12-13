@@ -1,0 +1,24 @@
+{
+  "runId": "t013-vivo-turn-at-wrap-1",
+  "case": "turn_at_wrap",
+  "attemptStatus": "captured",
+  "elapsedSeconds": 23.22,
+  "qualifying": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "rejected": [],
+  "tracePath": "local/runner/local/t013-vivo-turn-at-wrap-1/capture.pftrace",
+  "traceSha256": "78e57de123046df80118e6705f12bea5a9f08786eb0dc595ccb701aed839a738",
+  "health": {
+    "section": "android-trace-health",
+    "lmkd_prints": "1",
+    "companion_process_prints": "0",
+    "prints_during_play": "0",
+    "companion_prints_during_play": "0",
+    "parse_errors": "1",
+    "reported_loss_stats": "0"
+  }
+}

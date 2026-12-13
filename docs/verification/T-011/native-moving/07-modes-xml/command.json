@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "C:\\Users\\ThinkPad\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+    "-s",
+    "emulator-5554",
+    "exec-out",
+    "cat",
+    "/sdcard/t011-c69312347940426da49e2789270f970b.xml"
+  ],
+  "utc": "2026-11-30T13:48:31.322913+00:00",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.062000000034458935,
+  "stdout_path": "docs\\verification\\T-011\\native-moving\\07-modes-xml\\stdout",
+  "stderr_path": "docs\\verification\\T-011\\native-moving\\07-modes-xml\\stderr"
+}

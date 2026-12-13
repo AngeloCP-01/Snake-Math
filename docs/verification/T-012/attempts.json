@@ -1,0 +1,111 @@
+{
+  "device": {
+    "model": "V2430",
+    "marketedAs": "Vivo Y04 (Dev report)",
+    "androidVersion": "15",
+    "api": 35,
+    "adb": "connected",
+    "foreground": "Unlocked by Dev after initial setup window",
+    "apkVerification": "receipts/install-vivo.log",
+    "displaySize": "720x1600",
+    "densityDpi": 300,
+    "activeMode": {
+      "id": 2,
+      "hz": 60
+    },
+    "configuredPeakHz": 90
+  },
+  "limits": {
+    "initialSetupMinutes": 10,
+    "activeMinutes": 90,
+    "attemptsPerCase": 2,
+    "optionalOrdinaryPlayAttempts": 1,
+    "ordinaryAdbSeconds": 10,
+    "pullSeconds": 30,
+    "fixtureSeconds": 120,
+    "attemptSeconds": 180
+  },
+  "physicalCaptureStatus": "four captures retained, matched comparison partial",
+  "vivoAttemptsStarted": 4,
+  "cases": [
+    {
+      "case": "interior_straight",
+      "attempts": [
+        {
+          "runId": "vivo-interior-straight-01",
+          "status": "captured",
+          "elapsedSeconds": 26.2,
+          "rawTrace": "local/vivo-interior-straight-01/capture.pftrace",
+          "rawTraceSha256": "afb72b5e34a76e911346733cdd5f68beeffc466e9d866495a9710ef83555a682",
+          "receipt": "receipts/vivo-interior-straight-01/summary.json"
+        }
+      ],
+      "qualifyingTargets": 0,
+      "outcome": "Every target draw submitted two translations, expected one"
+    },
+    {
+      "case": "interior_turn",
+      "attempts": [
+        {
+          "runId": "vivo-interior-turn-01",
+          "status": "captured",
+          "elapsedSeconds": 23.17,
+          "rawTrace": "local/vivo-interior-turn-01/capture.pftrace",
+          "rawTraceSha256": "058943801989bdd8396acb5051a74904865e3cfd4e97dcc2869b82dd2654562e",
+          "receipt": "receipts/vivo-interior-turn-01/summary.json"
+        }
+      ],
+      "qualifyingTargets": 0,
+      "outcome": "Every target draw submitted two translations, expected one"
+    },
+    {
+      "case": "straight_wrap",
+      "attempts": [
+        {
+          "runId": "vivo-straight-wrap-01",
+          "status": "captured",
+          "elapsedSeconds": 22.84,
+          "rawTrace": "local/vivo-straight-wrap-01/capture.pftrace",
+          "rawTraceSha256": "340c038b5091cd6279c6f14fe619288bb3bbb8009748f66deab8066ff5b1bb63",
+          "receipt": "receipts/vivo-straight-wrap-01/summary.json"
+        }
+      ],
+      "qualifyingTargets": 4,
+      "outcome": "Four matched targets and four crossing controls retained"
+    },
+    {
+      "case": "turn_at_wrap",
+      "attempts": [
+        {
+          "runId": "vivo-turn-at-wrap-01",
+          "status": "captured",
+          "elapsedSeconds": 22.81,
+          "rawTrace": "local/vivo-turn-at-wrap-01/capture.pftrace",
+          "rawTraceSha256": "81b5680daf853a2c23f4e9f3bf5a21b66e0df23abed89d5b24acf04c90e483e1",
+          "receipt": "receipts/vivo-turn-at-wrap-01/summary.json"
+        }
+      ],
+      "qualifyingTargets": 4,
+      "outcome": "Four matched targets and four crossing controls retained"
+    }
+  ],
+  "optionalOrdinaryPlayAttempts": [],
+  "nativeSmokeHost": "API 34 emulator",
+  "nativeSmoke": [
+    {
+      "runId": "emulator-smoke-01",
+      "case": "turn_at_wrap",
+      "stage": "initial",
+      "receipt": "local/emulator-smoke-01/attempt.json"
+    },
+    {
+      "runId": "emulator-final-edge",
+      "case": "turn_at_wrap",
+      "stage": "final APK pair",
+      "receipt": "receipts/emulator-final-edge/attempt.json"
+    }
+  ],
+  "method": "ADB Perfetto with shared 17-second configuration",
+  "captureWallSecondsTotal": 95.02,
+  "stopReason": "Both edge cases qualified. Repeating the interior geometry retains the incompatible two-copy bound."
+}

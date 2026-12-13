@@ -1,0 +1,2 @@
+# Keep recorded line endings intact for byte-based verification on every OS.
+T-01[1-7]/** -text

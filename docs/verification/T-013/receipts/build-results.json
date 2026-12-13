@@ -1,0 +1,14 @@
+﻿{
+    "command":  ".\\gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintDebug :app:assembleRelease --console=plain",
+    "buildElapsed":  "2m 42s",
+    "units":  {
+                  "suites":  17,
+                  "tests":  100,
+                  "failures":  0,
+                  "errors":  0,
+                  "skipped":  0,
+                  "rerun":  ".\\gradlew.bat :app:testDebugUnitTest --rerun --console=plain"
+              },
+    "lint":  "0 errors, 29 warnings",
+    "releaseIsolation":  "../../T-012/receipts/release-isolation.json"
+}

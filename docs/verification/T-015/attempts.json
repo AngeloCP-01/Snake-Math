@@ -1,0 +1,47 @@
+{
+  "attempts": [
+    {
+      "runId": "t015-y04-4956cb-1",
+      "pair": "measured",
+      "role": "clip-reference",
+      "mode": "reference",
+      "series": "initial-transport-failure"
+    },
+    {
+      "runId": "t015-y04-4956cb-2",
+      "pair": "measured",
+      "role": "clip-probe",
+      "mode": "shaded_unclipped",
+      "series": "initial-transport-failure"
+    },
+    {
+      "runId": "t015-y04-4956cb-3",
+      "pair": "measured",
+      "role": "clip-restored",
+      "mode": "reference",
+      "series": "initial-transport-failure"
+    },
+    {
+      "runId": "t015-y04-35f894-1",
+      "pair": "measured",
+      "role": "clip-reference",
+      "mode": "reference",
+      "series": "reconnected"
+    },
+    {
+      "runId": "t015-y04-35f894-2",
+      "pair": "measured",
+      "role": "clip-probe",
+      "mode": "shaded_unclipped",
+      "series": "reconnected"
+    },
+    {
+      "runId": "t015-y04-35f894-3",
+      "pair": "measured",
+      "role": "clip-restored",
+      "mode": "reference",
+      "series": "reconnected"
+    }
+  ],
+  "selectedSeries": "reconnected"
+}

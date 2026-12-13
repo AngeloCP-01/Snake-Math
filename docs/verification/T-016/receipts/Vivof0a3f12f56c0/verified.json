@@ -1,0 +1,116 @@
+{
+  "run": "Vivof0a3f12f56c0",
+  "pngs": 660,
+  "samples": 410,
+  "draws": 410,
+  "targets": 16,
+  "comparisons": 250,
+  "differences": [
+    [
+      "sequenceRC1R",
+      "sequenceRC1C",
+      1
+    ],
+    [
+      "sequenceRC2R",
+      "sequenceRC2C",
+      1
+    ],
+    [
+      "sequenceCR1R",
+      "sequenceCR1C",
+      1
+    ],
+    [
+      "sequenceCR2R",
+      "sequenceCR2C",
+      1
+    ],
+    [
+      "sequenceRC1R",
+      "sequenceGroup0Cycle1On",
+      1
+    ],
+    [
+      "sequenceRC1R",
+      "sequenceGroup0Cycle1Off",
+      1
+    ],
+    [
+      "sequenceRC1R",
+      "sequenceGroup1Cycle1Off",
+      1
+    ],
+    [
+      "sequenceRC1R",
+      "sequenceGroup1Cycle2Off",
+      1
+    ],
+    [
+      "sequenceRC1R",
+      "sequenceGroup2Cycle1On",
+      1
+    ],
+    [
+      "sequenceRC1R",
+      "sequenceGroup2Cycle1Off",
+      1
+    ],
+    [
+      "isolatedRC1R",
+      "isolatedRC1C",
+      1
+    ],
+    [
+      "isolatedRC2R",
+      "isolatedRC2C",
+      1
+    ],
+    [
+      "isolatedCR1R",
+      "isolatedCR1C",
+      1
+    ],
+    [
+      "isolatedCR2R",
+      "isolatedCR2C",
+      1
+    ],
+    [
+      "isolatedRC1R",
+      "isolatedGroup0Cycle1On",
+      1
+    ],
+    [
+      "isolatedRC1R",
+      "isolatedGroup0Cycle1Off",
+      1
+    ],
+    [
+      "isolatedRC1R",
+      "isolatedGroup1Cycle1Off",
+      1
+    ],
+    [
+      "isolatedRC1R",
+      "isolatedGroup1Cycle2Off",
+      1
+    ],
+    [
+      "isolatedRC1R",
+      "isolatedGroup2Cycle1On",
+      1
+    ],
+    [
+      "isolatedRC1R",
+      "isolatedGroup2Cycle1Off",
+      1
+    ]
+  ],
+  "invalid": [],
+  "outcomes": {
+    "sequence": "RestoreGroup(offset=RoutePoint(x=0.0, y=-16.0), bits=2)",
+    "isolated": "RestoreGroup(offset=RoutePoint(x=0.0, y=-16.0), bits=2)"
+  },
+  "manifestSHA256": "7f1d85663c2ed36c65fc9583b6112248ed56ac0fd9f30d23a75160f132c48f34"
+}

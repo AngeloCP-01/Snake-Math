@@ -1,0 +1,24 @@
+{
+  "runId": "t013-vivo-straight-wrap-1",
+  "case": "straight_wrap",
+  "attemptStatus": "captured",
+  "elapsedSeconds": 23.75,
+  "qualifying": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "rejected": [],
+  "tracePath": "local/runner/local/t013-vivo-straight-wrap-1/capture.pftrace",
+  "traceSha256": "2fa9c8d11a6c8fd402871e09dd7295ae5de69e584bfb1e3c0e9aa3bf7e474fc6",
+  "health": {
+    "section": "android-trace-health",
+    "lmkd_prints": "2",
+    "companion_process_prints": "0",
+    "prints_during_play": "0",
+    "companion_prints_during_play": "0",
+    "parse_errors": "2",
+    "reported_loss_stats": "0"
+  }
+}

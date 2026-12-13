@@ -1,0 +1,138 @@
+diff --git a/docs/android-prototype-handoff.md b/docs/android-prototype-handoff.md
+index b37a0ec..6b197fc 100644
+--- a/docs/android-prototype-handoff.md
++++ b/docs/android-prototype-handoff.md
+@@ -26,6 +26,8 @@ A [mascot loading animation](design-system/loading-prototype.html), with [motion
+ 
+ ## Gameplay baseline to port
+ 
++**Classic initial-length update, 2026-11-30:** Dev agreed to three-cell fresh Classic starts and Restart/Retry on both profiles (head, one body cell, tail), preserving the head position, READY state and 240ms interval. [DD-021](decisions/DD-021-three-cell-classic-start.md) supersedes DD-019's six-cell start only. Dev separately approved [T-011](requirements/T-011-targeted-renderer-performance.md) for `sol-high` inline execution in a new Session B; implementation has not started here. Six cells in the historical browser table below describe the earlier baseline, not the newly agreed native requirement.
++
+ **Native movement update, 2026-11-20:** the user confirmed wrap-around borders in both modes. Classic ends only on self-collision; MDAS passes through its own body with no pause/reset/penalty, and loses lives only on incorrect answers. These rules supersede the historical collision rows below. The browser HTML remains unchanged; use the PRD and architecture for native rules and wrap rendering.
+ 
+ **Native arithmetic update, 2026-11-20:** [PRD Section 2.2](snake-math-prd.md#22-mathematical-question-generation) now defines selectable Easy (ages 6–7), Medium (8–9) and Hard (10–12) skill profiles. This supersedes the browser's single question pool for native generation. Numeric bounds and selection UI still need definition; the baseline below continues to describe the reviewed browser behavior.
+diff --git a/docs/decisions/DD-019-classic-session-lifecycle-and-back.md b/docs/decisions/DD-019-classic-session-lifecycle-and-back.md
+index e058bb4..745850a 100644
+--- a/docs/decisions/DD-019-classic-session-lifecycle-and-back.md
++++ b/docs/decisions/DD-019-classic-session-lifecycle-and-back.md
+@@ -1,6 +1,6 @@
+ # DD-019 Classic session lifecycle and Back
+ 
+-**Decided by:** Dev, selecting Back behavior and agreeing P-009 · **Date:** 2026-11-29 · **Status:** accepted
++**Decided by:** Dev, selecting Back behavior and agreeing P-009 · **Date:** 2026-11-29 · **Status:** accepted — six-cell initial-length clause superseded by [DD-021](DD-021-three-cell-classic-start.md) on 2026-11-30; other clauses remain accepted
+ **Satisfies:** [P-009](../requirements/P-009-playable-classic-gameplay.md), M4.1–M4.5; [T-009](../requirements/T-009-playable-classic-gameplay.md), separately approved by Dev on 2026-11-29. Separate Session B implementation and partial acceptance are recorded in the [worklog](../worklog/T-009-2026-11-29.md).
+ 
+ ## Question
+diff --git a/docs/issues/ISS-013-renderer-dense-frame-cost.md b/docs/issues/ISS-013-renderer-dense-frame-cost.md
+index 3cd114d..67a691f 100644
+--- a/docs/issues/ISS-013-renderer-dense-frame-cost.md
++++ b/docs/issues/ISS-013-renderer-dense-frame-cost.md
+@@ -44,3 +44,19 @@ The bounded investigation is complete; this performance issue remains **open**.
+ See [findings/limits](../verification/T-010/findings.md) and
+ [worklog](../worklog/T-010-2026-11-30.md). No quality, timing, history or artwork
+ change was used to improve the result.
++
++### Physical feedback and agreed next scope (2026-11-30)
++
++Dev reports occasional lag, especially as the snake grows, after playing the supplied
++APK on a **Vivo Y04, Android 15, 4GB RAM**. These device details and observations are
++user-reported; the exact installed artifact, controlled timing and app-versus-device
++cause are unverified. Dev plans to retest the resulting APK later on the Vivo and a
++**Lenovo Y70**, whose Android/RAM and results are not yet reported.
++
++Dev agreed [P-011](../requirements/P-011-targeted-renderer-performance.md), with
++[DD-022](../decisions/DD-022-targeted-renderer-follow-up-boundary.md) bounding the
++API34 emulator investigation and deferred physical retests. [T-011](../requirements/T-011-targeted-renderer-performance.md)
++was separately approved by Dev on 2026-11-30 for `sol-high` inline execution in a new
++Session B; no new measurement or fix is claimed. The
++independently requested [three-cell start](../decisions/DD-021-three-cell-classic-start.md)
++is a gameplay change and cannot close this long-snake performance issue.
+diff --git a/docs/snake-math-prd.md b/docs/snake-math-prd.md
+index 954988d..1cca855 100644
+--- a/docs/snake-math-prd.md
++++ b/docs/snake-math-prd.md
+@@ -84,6 +84,8 @@ A small instructional hint such as "SWIPE TO MOVE" can be displayed when the pla
+ 
+ Traditional Snake gameplay.
+ 
++**Initial length:** Fresh Classic rounds and Restart/Retry start with three cells: one head, one body cell and one tail, on both phone and tablet. Dev agreed to this change on 2026-11-30 in [P-011](requirements/P-011-targeted-renderer-performance.md); [DD-021](decisions/DD-021-three-cell-classic-start.md) supersedes the earlier six-cell start. Movement stays at 240ms per cell with unchanged growth rules. Dev separately approved [T-011](requirements/T-011-targeted-renderer-performance.md) for `sol-high` inline execution in a new Session B; implementation has not started here, and this requirement change is not a performance-fix claim.
++
+ **Gameplay:**
+ 
+ 1. The snake moves continuously on a grid.
+diff --git a/docs/task-tracker.md b/docs/task-tracker.md
+index 45ed62d..1e2f95a 100644
+--- a/docs/task-tracker.md
++++ b/docs/task-tracker.md
+@@ -5,6 +5,10 @@
+ 
+ ## Current position
+ 
++- **Session A complete — P-011 agreed; T-011 separately approved (2026-11-30).** Dev answered “yes” to revised [P-011](requirements/P-011-targeted-renderer-performance.md), then separately answered “yes” to [T-011](requirements/T-011-targeted-renderer-performance.md)'s approval/execution question, selecting **complex `sol-high`, inline in a new Session B**. Scope: three-cell Classic starts, targeted attribution with at most one supported correction, API34 emulator/debug measurements, fresh 120-minute/four-case limits and an identified APK for later two-phone retests. [DD-021](decisions/DD-021-three-cell-classic-start.md) supersedes only DD-019's six-cell start; [DD-022](decisions/DD-022-targeted-renderer-follow-up-boundary.md) records investigation/delivery. Builder/task checks are recorded. Exact runtime ID/profile mapping remains unexposed; execution must verify availability. No implementation, executable collector, profiling or new Android result exists in this Session A. Existing tracker edits and historical evidence are preserved.
++
++  **Review input:** Dev reports playing the supplied APK on a **Vivo Y04, Android 15, 4GB RAM**, with occasional lag especially as the snake grows. These details are user-reported; causal attribution/profiling access remain unknown. A **Lenovo Y70** retest is planned, with Android/RAM and results unreported. Dev directed documenting this now, focusing on P-011, then retesting the updated APK on both phones afterward; physical testing is deferred rather than a prerequisite for emulator investigation. The agreed three-cell fresh/Restart/Retry requirement is separate from the optional optimization. PRD/handoff record this requirement; product source remains unchanged until the approved new Session B.
++
+ - **T-009 published and merged; acceptance partial (2026-11-30).** Dev authorized review, commit/push and merge after passing checks. Publication review corrected slow-commit catch-up and resize-induced turns, with failing regressions first; build, 92 JVM tests, 0 lint errors/29 warnings and the fresh API34 phone suite (87 product passes + 2 expected opt-in assumptions; no product failures) pass. Source [0a76380](https://github.com/AngeloCP-01/Snake-Math/commit/0a76380c163e7728d072afd37f9198e6a9443928), verification `b04b520`, archive links `65c746d` are pushed and fast-forward merged to main. Both remote implementation heads were verified at `65c746d005bc7f9707aa04db720cb3abe727a51c`; merged-tree build/JVM/lint passes and APK bytes match the native-tested artifacts. [Publication evidence/review](verification/T-009/publication/README.md). The first complete phone attempt stalled, then failed on Dev's Studio restart; its receipt remains separate and [ISS-016](issues/ISS-016-publication-phone-shell-stall.md) stays open. Native appearance remains accepted; API23, frame cost/focus ANRs, historical capture failure, M1/M3 gaps and M4.6 are not closed by publication.
+ 
+ - **T-010 bounded diagnosis complete (2026-11-30); subsequent review corrections resolved.** [Evidence](verification/T-010/README.md), [findings](verification/T-010/findings.md), [worklog](worklog/T-010-2026-11-30.md). Required API34 phone initially healthy and Dev-confirmed in Studio. Eight attempts, two per phone case; initial collector failures retained/count; optional tablet unavailable. Current streamed short/long windows attribute a dominant boundary to RenderThread flush/main-thread waiting, without demonstrating a safe single-symbol correction. Zero app/historical harness fixes; ANR/stall causes remain inconclusive. Baseline exact build/JVM/lint passes (92 existing JVM results reused, 0 lint errors/29 warnings); final phone suite passes 87 product tests + 2 expected assumptions. Dev authorized fixing the [subsequent review](verification/T-010/review-follow-up.md)'s five medium findings/low heuristic: [offline fixes](verification/T-010/review-fixes/README.md) now pass **38 tests**, verifying 1,338 original artifacts unchanged, both accepted playback windows and all six trace metrics. Both historical Home arrivals are explicitly unknown; no new device attempt was made. The [latest two-axis recheck](verification/T-010/review-recheck.md) reports no outstanding standards/spec findings after two additional Home-guard regressions were corrected. T-010 profiling remains closed. Committed and pushed to main on 2026-11-30 through `deca1d5` (task `5f41117`, evidence-byte preservation `deca1d5`); [publication checks/receipts](verification/T-010/publication/README.md) verify delivery.
+@@ -36,24 +40,39 @@
+ - **T-005 implementation history (2026-11-24–25):** Approved non-playable entry flow implemented on `feature/m1-mode-entry`. Final assembly, six JVM tests, lint and all three saved-task process checks passed; 15 native captures recorded. Final 45-test API 34 connected suite passed. Requested `sol-medium`; runtime mapping unknown. [Worklog](worklog/T-005-2026-11-24.md), [verification](verification/T-005/README.md), [ISS-006](issues/ISS-006-t005-native-acceptance-gaps.md). Commit/push/PR authorized on 2026-11-25; merge reserved for Dev.
+ 
+ - **Completed baseline:** Milestone 0's initial browser discovery and visual references.
+-- **Current focus:** T-010's [review findings are resolved](verification/T-010/review-fixes/README.md) through user-authorized offline collector/report corrections. The bounded diagnosis/render-boundary finding remains supported; both historical Home arrivals are unknown and the device matrix stays closed. Requested `sol-high` inline, actual main runtime unknown. T-010 is committed and pushed to main; [publication receipt](verification/T-010/publication/README.md) confirms delivery. Review the [renderer follow-up recommendation](verification/T-010/findings.md) separately before new diagnosis/app work. ISS-013/015/016, T-009/M1/M3 acceptance and M4.6 remain open/deferred. [Worklog](worklog/T-010-2026-11-30.md).
++- **Current focus:** Ready for a **new Session B** implementing separately approved [T-011](requirements/T-011-targeted-renderer-performance.md) and agreed [P-011](requirements/P-011-targeted-renderer-performance.md), using selected `sol-high` inline execution. T-010 is complete/published, its matrix stays closed, and both historical Home arrivals remain unknown. See [next work unit](#next-work-unit--renderer-performance-follow-up).
+ - **Native implementation:** T-001 scaffold verified: build/lint passed (0 errors / 5 warnings), unit-test task `NO-SOURCE`, blank launcher observed on API 34 emulator, and actual Studio sync passed with JBR 25. Dev confirmed Rabbit 2 | 2026.2.2 Patch 2 from Help → About.
+ - **Approved implementation tasks:** T-001, completed on 2026-11-21; [T-002](requirements/T-002-compose-configuration.md), separately approved by Dev on 2026-11-21 with implementation/native checks recorded in the T-002 worklog; [T-003](requirements/T-003-package-structure.md), authorized by Dev on 2026-11-21 and complete.
+ - **T-004 foundation history:** [T-004](requirements/T-004-theme-navigation-home.md), merged into `main` through [PR #3](https://github.com/AngeloCP-01/Snake-Math/pull/3) on 2026-11-24, merge commit `08bb33c`. Includes prerequisite T-003 commit `1b7c59b`. ISS-003–ISS-005 and README fixes are in `600596d`; final build/lint and 25 API 34 tests passed before merge, with no remaining scoped findings in the fresh read-only correction review. [Changes/evidence](verification/T-004/review-fixes.md). T-004 remains partial for broader device/Studio acceptance; merge does not complete those checks.
+ - **Agreed proposals:** [P-001 — Kotlin Android foundation](requirements/P-001-kotlin-android-foundation.md), agreed on 2026-11-20 by Dev (M1.1); [P-002 — Compose configuration](requirements/P-002-jetpack-compose-configuration.md), agreed on 2026-11-21 by Dev (M1.2); [P-003 — Package structure](requirements/P-003-package-structure.md), agreed on 2026-11-21 by Dev (M1.3).
+-- **Last implementation profile:** T-009 selected `sol-high`, inline; Session B verified `gpt-6.1-sol`/high. Next planning uses `sol-high`; verify that session's actual runtime.
++- **Selected next execution profile:** T-011 selected **`sol-high`, inline in a new Session B** with Dev's separate approval on 2026-11-30. Actual execution runtime ID/profile must be verified; Session A's mapping was unexposed. T-010's earlier execution is historical and grants no extra profiling attempts.
+ - **Confirmed proposal choices:** Application ID and namespace `com.acp.snakemath`; minimum Android API 23 / Android 6.0 (Dev, 2026-11-20; P-001 D1–D2).
+ - **Supporting decisions:** [DD-001 identity](decisions/DD-001-application-identity.md), [DD-002 minimum Android](decisions/DD-002-minimum-android-version.md), [DD-003 foundation build](decisions/DD-003-foundation-build-baseline.md), [DD-005 package contract/audit](decisions/DD-005-package-structure.md).
+ - **Result evidence:** [T-001 worklog](worklog/T-001-2026-11-21.md); environment limitations [ISS-001](issues/ISS-001-sandbox-gradle-access.md) and [ISS-002](issues/ISS-002-emulator-startup-instability.md).
+ - **Approved M1.2 records:** P-002 agreed; accepted [DD-004 — Compose configuration](decisions/DD-004-compose-configuration.md); [T-002 — Configure Jetpack Compose](requirements/T-002-compose-configuration.md) separately approved by Dev on 2026-11-21 (“task approved”).
+ - **M1.7 status: In progress — acceptance partial.** Dev agreed [P-005](requirements/P-005-play-mode-gameplay-flow.md) and separately approved [T-005](requirements/T-005-play-mode-gameplay-flow.md) on 2026-11-24 (“sol medium should be enough for this task, overall its good”). [DD-009 boundary](decisions/DD-009-m17-navigation-foundation.md), [DD-010 difficulty](decisions/DD-010-mdas-entry-difficulty.md) and [DD-011 restoration](decisions/DD-011-shell-process-restoration.md) define the navigation foundation while M2–M6 retain gameplay. Dev selected **`sol-medium` for T-005**, superseding the earlier `sol-high` execution recommendation; scope/verification and general routing rules are unchanged. Session A planning requested `sol-high`; exact runtime model IDs/profile mapping remain unknown. Local Superpowers 7.0.1 brainstorming/writing-plans instructions verified readable. Session B implementation is now present; see the current T-005 progress entry and worklog.
+-- **Next handoff:** Review the [completed offline corrections](verification/T-010/review-fixes/README.md) and latest supplemental validation. Original receipts are preserved, Home arrival is qualified as unknown, and T-010's matrix remains closed. Further device diagnosis or an app/historical-harness correction needs new reviewed scope. Approved planning records and reviewed T-010 work are published to main; [publication receipts](verification/T-010/publication/README.md) confirm delivery. ISS-013/015/016, API23/inherited acceptance and deferred M4.6 remain separate.
++- **Next handoff:** Start a new Session B for **approved T-011**, using selected complex `sol-high`, inline. First read T-011/P-011/DD-021/DD-022 and inspect actual runtime, local Superpowers 7.0.1 and working tree/build files; preserve all Session A/user edits. Then establish the initially usable API34 phone in Studio and follow the task's fresh four-case/120-minute limits. Build/JVM/lint/native/conditional release checks and the identified APK handoff are pinned in T-011. No implementation starts in Session A; T-010 retries and M4.6/MDAS remain unauthorized.
+ - **Component editing:** All six shared components now include standalone themed previews, requested by Dev for manual refinement; preview compilation passed. HomeScreen retains its responsive sizing overrides. See [T-004 worklog](worklog/T-004-2026-11-22.md).
+ - **Documentation reconciliation (2026-11-24):** At Dev's request during P-005 review, reconciled the PRD, Android handoff, architecture/package map, design guidance/tokens, asset notes, P-004/T-004 references and issue/verification summaries with confirmed T-004 Home/title changes, merged fixes and outstanding validation. PRD architecture summaries reuse the maintained architecture source/figure instead of divergent model/Mermaid sketches. Propagated P-005 agreement, accepted DD-009–DD-011 choices and subsequent separate T-005 approval with Dev-selected `sol-medium`. Historical exports/test narratives remain labeled; no raster/diagram export or runtime source changed. Implementation remains a new Session B. This pass closes no native acceptance item.
+ - **Documentation maintenance (2026-11-21):** Dev requested replacing all architecture Mermaid diagrams with directly viewable images. The six source diagrams are presented as eight embedded PNG figures, with [editable sources and verification](diagrams/architecture-figures/README.md). This presentation update does not advance the roadmap or approve the remaining architecture proposals.
+ 
+ This is a roadmap tracker, not a detailed implementation plan or approval to start coding. Detailed proposals/tasks live in [requirements](requirements/); decisions, blockers and results link to their own records. Initial browser approval does not establish native behavior, testing or performance.
+ 
++## Next work unit — renderer performance follow-up
++
++**Status:** Ready for implementation — [P-011 agreed](requirements/P-011-targeted-renderer-performance.md) and [T-011 separately approved](requirements/T-011-targeted-renderer-performance.md) on 2026-11-30. Selected execution: complex `sol-high`, inline in a **new Session B**. Implementation has not started.
++
++**Recommended purpose:** Narrow T-010's observed render/presentation bottleneck to concrete method/allocation or path/atlas work, evaluate fixed-ribbon/geometry reuse where evidence supports it, and establish whether a focused correction can preserve the approved appearance. [T-010 recommendation](verification/T-010/findings.md#correction-decision-and-next-recommendation), [ISS-013](issues/ISS-013-renderer-dense-frame-cost.md).
++
++- [x] Draft/review [P-011](requirements/P-011-targeted-renderer-performance.md) from the proposal template; preserve current baselines and distinguish recommendations from Dev's choices. Fresh builder check complete.
++- [x] Review desired outcome, API34 emulator/debug workflow and fresh finite limits. Vivo feedback and deferred two-phone retests are recorded; physical tests are not prerequisites. Three-cell behavior is separate from any renderer speedup.
++- [x] Obtain explicit proposal agreement before writing T-011; Dev answered “yes” on 2026-11-30. Accepted decisions: DD-021/DD-022.
++- [x] Separately approve reviewed T-011 and select execution profile/method: Dev answered “yes” on 2026-11-30 to T-011 with `sol-high` inline/new Session B. Handoff is in T-011 and Current position; implementation stays pending the new session.
++
++**Preserve:** [DD-017 presentation](decisions/DD-017-native-renderer-presentation-contract.md), [DD-019 lifecycle](decisions/DD-019-classic-session-lifecycle-and-back.md), 240ms movement, full growth/wrap rules and visual/history guards. [DD-021](decisions/DD-021-three-cell-classic-start.md) agrees three-cell Classic starts, implemented only after separate T-011 approval. Keep explicit six-cell/half-board comparison fixtures to avoid confounding results. No reduced rendering quality, new backend or Session A implementation is approved.
++
++**Carry forward separately:** [ISS-015 focus ANRs](issues/ISS-015-classic-tablet-focus-anr.md), [ISS-016 device/ADB stall](issues/ISS-016-publication-phone-shell-stall.md), unknown historical Home arrival, API23/tablet/physical/release and inherited M1/M3 acceptance gaps. M4.6 best-score persistence remains deferred; MDAS work has not started. A shared cause is not established.
++
+ ## Milestone overview
+ 
+ | Milestone | Status | Proposal / task / worklog links |
+@@ -62,7 +81,7 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
+ | [1 — Android Project Foundation](#milestone-1--android-project-foundation) | In progress; M1.1–M1.3 done; M1.4–M1.6 implemented; validation partial | [P-001 agreed](requirements/P-001-kotlin-android-foundation.md); [T-001 done](requirements/T-001-project-setup.md); [worklog](worklog/T-001-2026-11-21.md); [P-002 agreed](requirements/P-002-jetpack-compose-configuration.md); [T-002 done](requirements/T-002-compose-configuration.md); [P-003 agreed](requirements/P-003-package-structure.md); [T-003 done](requirements/T-003-package-structure.md); [P-004 planning record](requirements/P-004-theme-navigation-home.md); [T-004 partial](requirements/T-004-theme-navigation-home.md); [DD-006 planning waiver](decisions/DD-006-combined-foundation-planning.md) |
+ | [2 — Classic Game Engine](#milestone-2--classic-game-engine) | Done and merged; engine/JVM verification complete | [P-007 agreed](requirements/P-007-classic-game-engine.md), [T-007 done](requirements/T-007-classic-game-engine.md), [worklog](worklog/T-007-2026-11-28.md), [DD-015](decisions/DD-015-classic-spawning-without-relocation.md), [PR #6 merged](https://github.com/AngeloCP-01/Snake-Math/pull/6) |
+ | [3 — Custom Snake Rendering](#milestone-3--custom-snake-rendering) | Implemented — acceptance partial | [T-008 worklog](worklog/T-008-2026-11-29.md), [verification](verification/T-008/README.md), [ISS-011](issues/ISS-011-renderer-native-acceptance-coverage.md), [ISS-013](issues/ISS-013-renderer-dense-frame-cost.md) |
+-| [4 — Classic Gameplay UI](#milestone-4--classic-gameplay-ui) | M4.1–M4.5 implemented; acceptance partial; M4.6 deferred | [T-009 worklog](worklog/T-009-2026-11-29.md), [verification](verification/T-009/README.md), [DD-018](decisions/DD-018-playable-classic-delivery-boundary.md), [DD-019](decisions/DD-019-classic-session-lifecycle-and-back.md), [P-010 agreed](requirements/P-010-classic-performance-and-anr-diagnosis.md), [T-010 approved](requirements/T-010-classic-performance-and-anr-diagnosis.md) |
++| [4 — Classic Gameplay UI](#milestone-4--classic-gameplay-ui) | M4.1–M4.5 implemented; acceptance partial; M4.6 deferred | [T-009 worklog](worklog/T-009-2026-11-29.md), [verification](verification/T-009/README.md), [DD-018](decisions/DD-018-playable-classic-delivery-boundary.md), [DD-019](decisions/DD-019-classic-session-lifecycle-and-back.md), [P-010 agreed](requirements/P-010-classic-performance-and-anr-diagnosis.md), [T-010 bounded diagnosis done](worklog/T-010-2026-11-30.md) |
+ | [5 — MDAS Engine](#milestone-5--mdas-engine) | Not started | No proposal/task records yet |
+ | [6 — MDAS Gameplay UI](#milestone-6--mdas-gameplay-ui) | Not started | No proposal/task records yet |
+ | [7 — Polish and Quality Assurance](#milestone-7--polish-and-quality-assurance) | Not started | No proposal/task records yet |
+@@ -171,7 +190,7 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
+ 
+ ## Detailed records
+ 
+-Records through agreed P-010, separately approved/completed T-010 and accepted DD-020 are linked above. T-007's Classic engine, T-008's renderer and T-009's playable Classic are merged with their documented acceptance limits. Earlier foundation/entry implementations remain merged with partial acceptance. T-010's bounded investigation is complete with a render-boundary finding, no app fix and inconclusive ANR/stall attribution; that does not approve later tasks or close existing product acceptance.
++Records through agreed P-011, separately approved T-011 and accepted DD-021/DD-022 are linked above. T-011 awaits its new Session B; no product result is claimed. T-007's Classic engine, T-008's renderer and T-009's playable Classic are merged with documented acceptance limits. Earlier foundation/entry implementations remain merged with partial acceptance. T-010's bounded investigation is complete with a render-boundary finding, no app fix and inconclusive ANR/stall attribution. T-011 approval does not close product acceptance.
+ 
+ | Record | Folder | Template |
+ |---|---|---|

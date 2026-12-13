@@ -1,0 +1,40 @@
+﻿{
+    "applicationId":  "com.acp.snakemath",
+    "versionName":  "0.1.0",
+    "versionCode":  1,
+    "androidTestRunner":  "com.acp.snakemath.test/androidx.test.runner.AndroidJUnitRunner",
+    "source":  {
+                   "branch":  "feature/t011-renderer-performance",
+                   "baseCommit":  "ac44a7dd088e1546ea3b9fb935df0ed3cc75be51",
+                   "inputCount":  125,
+                   "inputs":  "build-inputs.sha256",
+                   "manifestSha256":  "4af941c08f737b7564ea673637bdcf7f6d13eedefe693cd504cf315f443943a1",
+                   "onlyChangedInput":  "app/src/androidTest/java/com/acp/snakemath/feature/classic/ClassicEdgeTraceTest.kt",
+                   "baselineManifest":  "../T-012/receipts/build-inputs.sha256",
+                   "baselineManifestSha256":  "3a6880aaebbc2de9440eb1258ac1c3ddff70ce38ec4f97779c74f2927c27cebc"
+               },
+    "artifacts":  {
+                      "debug":  {
+                                    "generatedPath":  "app/build/outputs/apk/debug/app-debug.apk",
+                                    "generatedSha256":  "390ff5f6a5eade03cfb0d3f460f58e96b7ee8e244db1b488b31d792cc93bc300",
+                                    "testedPath":  "docs/verification/T-012/local/apk/snake-math-t012-debug.apk",
+                                    "testedSha256":  "00f68ac06190bcca0afd037c1e024b8a72927a4e9e141a5abfb1340fd2e85165",
+                                    "generatedMatchesTested":  false
+                                },
+                      "androidTest":  {
+                                          "generatedPath":  "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+                                          "generatedSha256":  "76c740c199a0e2837f5ae4f25d07f8e9c3ee2ebcf84e399a67cc2ca032c630b5",
+                                          "testedPath":  "docs/verification/T-013/local/apk/snake-math-t013-debug-test.apk",
+                                          "testedSha256":  "76c740c199a0e2837f5ae4f25d07f8e9c3ee2ebcf84e399a67cc2ca032c630b5",
+                                          "generatedMatchesTested":  true
+                                      },
+                      "release":  {
+                                      "generatedPath":  "app/build/outputs/apk/release/app-release-unsigned.apk",
+                                      "generatedSha256":  "3df1070beafeb2479cd32d8d042837109083d99ac1cd31dc40305d8352a5c2f0",
+                                      "testedPath":  "docs/verification/T-012/local/apk/snake-math-t012-release-unsigned.apk",
+                                      "testedSha256":  "3df1070beafeb2479cd32d8d042837109083d99ac1cd31dc40305d8352a5c2f0",
+                                      "generatedMatchesTested":  true
+                                  }
+                  },
+    "releaseIsolation":  "T-012/receipts/release-isolation.json covers the hash-verified archived release APK"
+}

@@ -1,0 +1,18 @@
+﻿{
+    "head":  "ac44a7dd088e1546ea3b9fb935df0ed3cc75be51",
+    "inputs":  "two-axis-build-inputs.sha256",
+    "inputsSha256":  "125035c981e767e90ab3a16ba5a36f8a9533c6fc9a98779ae4a7f29b9310ecd3",
+    "debug":  {
+                  "sha256":  "6fb6ec3160277e8e5648491e12f2a914406a76241f8fb509f9732a75dff36f89",
+                  "path":  "docs/verification/T-014/local/apk/app-debug.apk"
+              },
+    "companion":  {
+                      "sha256":  "f23350dca9207d007a7cbc37ab054d25fa80240986d81ea9d8741554e4f97ef3",
+                      "path":  "docs/verification/T-014/local/apk-two-axis/app-debug-androidTest.apk"
+                  },
+    "release":  {
+                    "sha256":  "7beecc11f80934e83140bb07f970dc87c1b893581a6e906bf04105cf29e2c997",
+                    "path":  "docs/verification/T-014/local/apk/app-release-unsigned.apk"
+                },
+    "unchangedApp":  true
+}

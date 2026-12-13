@@ -1,0 +1,26 @@
+{
+  "serial": "emulator-5554",
+  "runId": "t014-api34-course-default",
+  "mode": "reference",
+  "scenario": "replay",
+  "seconds": 17,
+  "chunkSeconds": 20,
+  "startedUtc": "2026-12-08T03:12:02.708478+00:00",
+  "status": "captured",
+  "chunks": [
+    {
+      "directory": "chunk-01",
+      "remote": "/data/misc/perfetto-traces/snakemath-t014-t014-api34-course-default-01.pftrace",
+      "recorderPid": 8302,
+      "durationSeconds": 20,
+      "requestedSeconds": 10.407,
+      "acknowledgedSeconds": 10.922,
+      "closedSeconds": 31.579,
+      "bytes": 26079456,
+      "sha256": "f9ad3bf8dedae1dc2958b75ad7a3770dde9d1db9c7e540cb609cd6695aa585df"
+    }
+  ],
+  "replayRoute": "straight_down",
+  "gateSeconds": 11.0,
+  "elapsedSeconds": 32.813
+}

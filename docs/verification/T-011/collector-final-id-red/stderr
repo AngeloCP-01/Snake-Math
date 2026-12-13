@@ -1,0 +1,13 @@
+..........F...
+======================================================================
+FAIL: test_stale_metadata_and_wrong_lengths_fail (test_collect.CollectionTest.test_stale_metadata_and_wrong_lengths_fail) (mutation='final_run_id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ThinkPad\StudioProjects\Snake-Math\docs\verification\T-011\test_collect.py", line 137, in test_stale_metadata_and_wrong_lengths_fail
+    self.assertFalse(c.validate_playback(r, {}).get('window_valid'))
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.333s
+
+FAILED (failures=1)
