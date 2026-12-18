@@ -2,6 +2,7 @@ package com.acp.snakemath.core.ui.drawing
 
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
@@ -33,6 +34,53 @@ class GameBoardTest {
         val scale = pixels.width / 268.0
         return pixels[((14 + cellX * 20) * scale).toInt(), ((14 + cellY * 20) * scale).toInt()]
     }
+    @Test fun wrapWorkCountsActualSubmissionsOnlyOnOptedInClassicBoard() {
+        val cases = listOf(
+            Triple(true, true, 1),
+            Triple(true, true, 2),
+            Triple(false, true, 1),
+            Triple(true, false, 2),
+        )
+        for ((optedIn, classic, expectedCopies) in cases) {
+            val observed = mutableListOf<WrapDrawWork>()
+            val intent = android.content.Intent()
+                .putExtra(RENDERER_MODE_EXTRA, "reference")
+                .putExtra(RENDERER_RUN_EXTRA, "board-count-test")
+                .putExtra(WRAP_WORK_EXTRA, optedIn)
+            val cells = if (expectedCopies == 1) (6 downTo 3).map { GridPoint(it, 8) }
+                else listOf(0, 11, 10, 9).map { GridPoint(it, 8) }
+            rule.activity.setContent {
+                WithClassicRendererExperiment(intent) {
+                    CompositionLocalProvider(LocalWrapWorkObserver provides { observed.add(it); Unit }) {
+                        SnakeMathTheme {
+                            GameBoard(pose(cells), emptyList(), { 0f },
+                                Modifier.size(268.dp, 348.dp), classicRunning = true.takeIf { classic })
+                        }
+                    }
+                }
+            }
+            rule.waitForIdle()
+            rule.runOnIdle {
+                if (optedIn && classic) {
+                    assertTrue(observed.isNotEmpty())
+                    assertEquals(observed.size, observed.map { it.id }.distinct().size)
+                    for (work in observed) {
+                        // Four straight cells give four spot slots at the reference spacing.
+                        assertEquals(expectedCopies * 4, work.spotSamples)
+                        assertEquals(expectedCopies * 4, work.spotDraws)
+                        assertEquals(expectedCopies, work.headPlacements)
+                        assertEquals(expectedCopies, work.headDraws)
+                        assertEquals(expectedCopies, work.shadows)
+                        assertEquals(expectedCopies, work.bases)
+                        assertEquals(expectedCopies * 56, work.ribbons)
+                    }
+                } else {
+                    assertTrue(observed.isEmpty())
+                }
+            }
+        }
+    }
+
     @Test fun threeCellPoseKeepsContinuousJoinsAcrossDirectionsAndWraps() {
         // Both board inputs on this host; a synthetic 20x16 board is not a
         // physical tablet/device classification check.

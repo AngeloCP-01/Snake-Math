@@ -20,6 +20,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.swipeDown
+import androidx.lifecycle.Lifecycle
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
@@ -93,6 +94,36 @@ class ClassicRendererExperimentTest {
             launch(mode, id).use {
                 openClassic()
                 board().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, "run=- mode=reference"))
+            }
+        }
+    }
+
+    @Test fun ordinaryClassicMeshLaunchSurvivesBackgroundResumeAndRestart() {
+        assumeTrue(android.os.Build.VERSION.SDK_INT >= 29)
+        launch("canvas_mesh", "T020-ordinary").use { scenario ->
+            openClassic()
+            val requested = SemanticsMatcher.expectValue(ClassicRendererIdentityKey, "run=T020-ordinary mode=canvas_mesh")
+            board().assert(requested)
+            try {
+                rule.mainClock.autoAdvance = false
+                board().performTouchInput { swipeDown() }
+                rule.mainClock.advanceTimeBy(32)
+                rule.onNodeWithText("SWIPE TO MOVE").assertDoesNotExist()
+                scenario.moveToState(Lifecycle.State.CREATED)
+                scenario.moveToState(Lifecycle.State.RESUMED)
+                rule.mainClock.advanceTimeBy(32)
+                rule.onNodeWithText("PAUSED").assertIsDisplayed()
+                rule.onNodeWithText("RESUME").performClick()
+                rule.mainClock.advanceTimeBy(32)
+                board().assert(requested)
+                scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+                rule.mainClock.advanceTimeBy(32)
+                rule.onNodeWithText("RESTART").performClick()
+                rule.mainClock.advanceTimeBy(32)
+                rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
+                board().assert(requested)
+            } finally {
+                rule.mainClock.autoAdvance = true
             }
         }
     }

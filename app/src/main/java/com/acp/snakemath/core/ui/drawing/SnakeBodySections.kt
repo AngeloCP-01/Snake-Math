@@ -7,9 +7,11 @@ internal data class BodySection(val point: RoutePoint, val normal: RoutePoint, v
 internal data class BodySectionsFrame(val tail: List<BodySection>, val middle: List<BodySection>, val head: List<BodySection>)
 
 /** Pose-lifetime interior sampling. Only the moving ends need new sections during an interval. */
-internal class SnakeBodySections(pose: SnakeRenderPose) {
-    private val initial = buildSnakeGeometry(pose, 0f)
-    private val final = buildSnakeGeometry(pose, 1f)
+internal class SnakeBodySections(geometryAt: (Float) -> SnakeGeometry) {
+    constructor(pose: SnakeRenderPose) : this({ buildSnakeGeometry(pose, it) })
+
+    private val initial = geometryAt(0f)
+    private val final = geometryAt(1f)
     private val fixedStart = max(initial.tailDistance, final.tailDistance) + Tokens.BODY_WIDTH
     // A rounded head corner reaches at most .36 cells backward; leave room for tangent probes.
     private val fixedEnd = min(initial.headDistance, final.headDistance) - .5

@@ -1,0 +1,21 @@
+{
+  "branch": "main",
+  "head": "87ce82caf63d7244c55933f608f18227ee185224",
+  "verifiedZipMembers": 9254,
+  "snapshotSHA256": {
+    "checkout.sha256": "72b7d876eeb82b4b2b210fe8dece265adbcdab4713b7fc2c0704eb05d6cd174d",
+    "checkout.zip": "8982e8ea71c86c7286be095531cfed12e8c3174e0d665c492891041db52da4ef",
+    "index.txt": "5822930bcebcece1f98681d6ee34f279572201030898dbfb7cabed579fda233b",
+    "pending.patch": "7e1656fed551302b0bf1ee3973d5aceaa0f86d20f9e5a5160078ae96669fe66b",
+    "status.txt": "0a8c10435e211e78ff7fb6e3ffa666a2c48a510fa39b502cb79d16b6bedff5a1"
+  },
+  "historical": {
+    "manifest": "965a9e5a97ddb1c8d977a93fe26f90c4e9686b54e1e64838d92ce3734a18b886",
+    "boardManifest": "89521709c398e833bccc8f8d0731692cc3ce977c4fdd9fbed5cf43cf83dba067",
+    "boardImages": 616,
+    "aliases": [
+      "SAMSUNG_SERIAL",
+      "VIVO_Y04_SERIAL"
+    ]
+  }
+}

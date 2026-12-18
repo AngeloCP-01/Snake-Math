@@ -1,0 +1,34 @@
+{
+  "serial": "emulator-5554",
+  "visit": 1,
+  "role": "qualification",
+  "capturePass": null,
+  "slot": null,
+  "runId": "T018OrdinaryStamp",
+  "mode": "reference",
+  "scenario": "ordinary",
+  "seconds": 55,
+  "chunkSeconds": 7,
+  "startedUtc": "2026-12-14T11:22:47.811626+00:00",
+  "status": "failed",
+  "chunks": [
+    {
+      "directory": "chunk-01",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018OrdinaryStamp-01.pftrace",
+      "recorderPid": 28633,
+      "durationSeconds": 7,
+      "requestedSeconds": 3.407,
+      "acknowledgedSeconds": 5.344,
+      "closedSeconds": 18.766,
+      "bytes": 1431359,
+      "sha256": "5e6aa42a658521efe27e75c1b4d00997d6a454721625cab5aced5a2d7367e384"
+    }
+  ],
+  "manifestSha256": "eb3c3a2152e5afcd79ef4c18c2800b615db877392413c0c8e95683d40b1fe5dc",
+  "installed": {
+    "app": "db42dd205e2c3d090d565b42145986999a691a747b32f6cb56e3d9f1da159fec",
+    "companion": "2094eb0b80371a53402598a8bc82dea5573c7283f459d02dd4e064983b59dc15"
+  },
+  "error": "Command '['adb', '-s', 'emulator-5554', 'shell', 'am', 'start', '-W', '-n', 'com.acp.snakemath/.app.MainActivity', '--es', 'smRendererMode', 'reference', '--es', 'smRunId', 'T018OrdinaryStamp']' timed out after 12 seconds",
+  "elapsedSeconds": 19.125
+}

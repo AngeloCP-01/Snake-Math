@@ -41,6 +41,9 @@ fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> 
     val board = pose.history.board
     val observer = staticBoardRecordObserver()
     val shadingObserver = shadingDrawObserver()
+    val workObserver = wrapWorkObserver()
+    val workCompletion = wrapDrawCompletion()
+    val meshObserver = classicMeshObserver()
     val probe = boardProbe()
     val style = remember(colors, dims) {
         StaticBoardStyle(colors, dims.boardFrame, dims.boardClearance, dims.boardFrameRadius,
@@ -60,15 +63,21 @@ fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> 
     } else Modifier
     val moving = Modifier.drawWithCache {
         val layout = style.fit(this, board)
-        val snake = SnakeDrawing(head, pose, session.options, probe)
+        val candidate = if (isClassic) createClassicMesh(pose, head, session) else null
+        val snake by lazy(LazyThreadSafetyMode.NONE) { SnakeDrawing(head, pose, session.options, probe) }
         val appleDrawing = AppleDrawing(font)
         val drawing = layout?.takeUnless { session.options.retainBoard }?.let { style.drawing(this, it, board) }
         onDrawBehind {
             if (layout != null) drawIntoCanvas { composeCanvas ->
                 ClassicTrace.draw(classicRunning) { tracing ->
                     probe?.begin()
+                    val work = WrapDrawWork.start(session, tracing, workObserver != null)
                     val canvas = composeCanvas.nativeCanvas
-                    recordClassicRendererIdentity(session, tracing)
+                    val effective = effectiveClassicRenderer(session, candidate, canvas)
+                    val mesh = candidate.takeIf { effective === session }
+                    val options = effective.options
+                    val meshWork = ClassicMeshWork.start(session, effective, tracing, meshObserver != null)
+                    recordClassicRendererIdentity(effective, tracing)
                     if (drawing != null) {
                         recordClassicStaticBoard(isClassic) { drawing.draw(canvas) }
                         observer?.invoke()
@@ -82,11 +91,9 @@ fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> 
                     // Phase is read only in drawing; immutable resources remain cached.
                     val phase = fraction()
                     val geometry = ClassicTrace.prepare(tracing) {
-                        val geometry = buildSnakeGeometry(pose, phase)
-                        snake.prepare(geometry)
-                        geometry
+                        mesh?.prepare(phase, meshWork) ?: buildSnakeGeometry(pose, phase).also(snake::prepare)
                     }
-                    val translations = wrapTranslations(snake.artBounds(geometry), board)
+                    val translations = wrapTranslations(mesh?.artBounds() ?: snake.artBounds(geometry), board)
                     ClassicTrace.pose(tracing, pose, classicRunning == true, translations.size)
                     fun copies(draw: (RoutePoint) -> Unit) {
                         for (translation in translations) {
@@ -94,25 +101,41 @@ fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> 
                             draw(translation); canvas.restore()
                         }
                     }
-                    copies { snake.shadow(canvas) }
+                    val shadowStart = if (work == null) 0L else System.nanoTime()
+                    copies { if (mesh != null) mesh.shadow(canvas) else snake.shadow(canvas, work) }
+                    work?.layersRecorded(shadowStart)
                     var fixed = 0
                     var moving = 0
-                    val countShading = tracing || shadingObserver != null
+                    val countShading = (tracing && !session.measureMeshWork) || shadingObserver != null
+                    val bodyStart = if (work == null) 0L else System.nanoTime()
                     copies { translation ->
-                        val groups = snake.body(canvas, geometry, session.options, translation, board, cell.toDouble())
-                        if (countShading) {
-                            if (groups and 1 != 0) fixed += GameDrawingTokens.RIBBONS
-                            if (groups and 2 != 0) moving += GameDrawingTokens.RIBBONS
+                        if (mesh != null) {
+                            mesh.body(canvas, translation, board, cell.toDouble())
+                        } else {
+                            val groups = snake.body(canvas, geometry, options, translation, board, cell.toDouble(), work, meshWork)
+                            if (countShading) {
+                                if (groups and 1 != 0) fixed += GameDrawingTokens.RIBBONS
+                                if (groups and 2 != 0) moving += GameDrawingTokens.RIBBONS
+                            }
                         }
                     }
+                    work?.layersRecorded(bodyStart)
                     if (countShading) {
-                        ClassicTrace.shading(tracing, session.options, translations.size, fixed, moving)
+                        ClassicTrace.shading(tracing && !session.measureMeshWork, options, translations.size, fixed, moving)
                         shadingObserver?.invoke(translations.size, fixed, moving)
                     }
                     apples.forEach { appleDrawing.draw(canvas, it) }
-                    copies { snake.head(canvas, geometry, session.options) }
+                    val headStart = if (work == null) 0L else System.nanoTime()
+                    copies { if (mesh != null) mesh.head(canvas) else snake.head(canvas, geometry, options, work, meshWork) }
+                    work?.layersRecorded(headStart)
                     canvas.restore()
-                    probe?.finish(session, pose, apples, size.width, size.height, layout, phase, translations)
+                    if (work != null) {
+                        if (tracing) work.record()
+                        workObserver?.invoke(work)
+                    }
+                    meshWork?.finish(phase, translations.size, tracing, meshObserver)
+                    probe?.finish(effective, pose, apples, size.width, size.height, layout, phase, translations)
+                    if (tracing) work?.recordCompletion(workCompletion)
                 }
             }
         }

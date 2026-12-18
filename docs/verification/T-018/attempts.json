@@ -1,0 +1,151 @@
+{
+  "preliminaryApi34": [
+    {
+      "runId": "T018ApiFirst-1",
+      "route": "inside",
+      "mode": "reference",
+      "seconds": 30,
+      "status": "failed",
+      "receipt": "receipts/T018ApiFirst-1/attempt.json"
+    },
+    {
+      "runId": "T018ApiReduced1",
+      "route": "inside",
+      "mode": "reference",
+      "seconds": 50,
+      "status": "failed",
+      "receipt": "receipts/T018ApiReduced1/attempt.json"
+    }
+  ],
+  "nativeApi34": [
+    {
+      "runId": "T018ApiFirst",
+      "status": "passed",
+      "receipt": "receipts/preliminary-pair/T018ApiFirst/native.json"
+    },
+    {
+      "runId": "T018ApiPhase1",
+      "status": "failed",
+      "reason": "Legacy seam pixel mismatch at reduced display size",
+      "receipt": "receipts/phase-pair/T018ApiPhase1/native.log"
+    },
+    {
+      "runId": "T018ApiPhase2",
+      "status": "passed",
+      "receipt": "receipts/phase-pair/T018ApiPhase2/native.json"
+    },
+    {
+      "runId": "T018ApiDeadline",
+      "status": "passed",
+      "receipt": "receipts/deadline-pair/T018ApiDeadline/native.json"
+    },
+    {
+      "runId": "T018ApiStamp",
+      "status": "failed",
+      "reason": "Legacy seam screenshot redraw timed out. The matched-phase method passed.",
+      "receipt": "receipts/visit-1/T018ApiStamp/native.log"
+    },
+    {
+      "runId": "T018ApiStampRetry",
+      "status": "passed",
+      "receipt": "receipts/visit-1/T018ApiStampRetry/native.json"
+    }
+  ],
+  "replayApi34": [
+    {
+      "runId": "T018ApiPhase2-1",
+      "route": "inside",
+      "mode": "reference",
+      "seconds": 110,
+      "status": "failed qualification",
+      "receipt": "receipts/deadline-red.json"
+    },
+    {
+      "runId": "T018ApiDeadline-1",
+      "route": "inside",
+      "mode": "reference",
+      "seconds": 110,
+      "status": "failed qualification",
+      "receipt": "receipts/deadline-pair/T018ApiDeadline/inside.json"
+    },
+    {
+      "runId": "T018ApiStampRetry-1",
+      "route": "inside",
+      "mode": "reference",
+      "seconds": 110,
+      "status": "qualified",
+      "receipt": "receipts/visit-1/T018ApiStampRetry/inside.json"
+    },
+    {
+      "runId": "T018ApiStampRetry-2",
+      "route": "wrap_x",
+      "mode": "reference",
+      "seconds": 110,
+      "status": "qualified",
+      "receipt": "receipts/visit-1/T018ApiStampRetry/wrap_x.json"
+    },
+    {
+      "runId": "T018ApiStampRetry-3",
+      "route": "wrap_y",
+      "mode": "reference",
+      "seconds": 110,
+      "status": "qualified",
+      "receipt": "receipts/visit-1/T018ApiStampRetry/wrap_y.json"
+    },
+    {
+      "runId": "T018ApiStampRetry-4",
+      "route": "wrap_xy",
+      "mode": "reference",
+      "seconds": 110,
+      "status": "qualified",
+      "receipt": "receipts/visit-1/T018ApiStampRetry/wrap_xy.json"
+    }
+  ],
+  "ordinaryApi34": [
+    {
+      "runId": "T018OrdinaryStamp",
+      "seconds": 55,
+      "status": "failed",
+      "reason": "Ordinary activity launch exceeded its host timeout",
+      "receipt": "receipts/T018OrdinaryStamp/attempt.json"
+    },
+    {
+      "runId": "T018OrdinaryRetry",
+      "seconds": 55,
+      "status": "failed",
+      "reason": "Android reported a startup timeout",
+      "receipt": "receipts/T018OrdinaryRetry/attempt.json"
+    },
+    {
+      "runId": "T018OrdinaryReady",
+      "seconds": 55,
+      "status": "failed",
+      "reason": "Input driver could not resolve the Home button during capture",
+      "receipt": "receipts/T018OrdinaryReady/attempt.json"
+    },
+    {
+      "runId": "T018OrdinaryBoard",
+      "seconds": 55,
+      "status": "qualified",
+      "receipt": "receipts/visit-1/ordinary-input.json"
+    }
+  ],
+  "samsung": {
+    "visit1": "setup stopped before device changes",
+    "ledger": "receipts/samsung-ledger.json",
+    "series": "receipts/visit-1/series.json"
+  },
+  "vivo": {
+    "visit1": "two setup timeouts, restoration verified after both",
+    "ledger": "receipts/vivo-ledger.json",
+    "series": "receipts/visit-1/vivo/series.json",
+    "analysis": "receipts/visit-1/vivo/analysis-status.json"
+  },
+  "vivoFresh": {
+    "visit1": "eight captures, verified restoration, partial comparison",
+    "ledger": "receipts/vivo-retry-ledger.json",
+    "series": "receipts/visit-1/vivo-retry/series.json",
+    "analysis": "receipts/visit-1/vivo-retry/analysis-status.json",
+    "decision": "receipts/visit-1/vivo-retry/decision.json"
+  }
+}

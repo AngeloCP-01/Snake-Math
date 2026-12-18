@@ -1,0 +1,3561 @@
+{
+  "results": [
+    {
+      "coverageErrors": [],
+      "activeNs": 66371293900,
+      "intervals": {
+        "count": 854,
+        "p50Ms": 74.7197,
+        "p95Ms": 141.0559,
+        "p99Ms": 186.9568,
+        "maxMs": 300.9488,
+        "oneRefresh": 28,
+        "twoRefreshes": 64,
+        "above100ms": 189,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 854,
+        "p50Ms": 74.7197,
+        "p95Ms": 141.0559,
+        "p99Ms": 186.9568,
+        "maxMs": 300.9488,
+        "oneRefresh": 28,
+        "twoRefreshes": 64,
+        "above100ms": 189,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 57.7585,
+      "presentationCopyCounts": {
+        "4": 855
+      },
+      "submissions": {
+        "paths": 191520,
+        "calls": 0,
+        "triangles": 0
+      },
+      "profile": "tablet",
+      "placement": "wrap_xy",
+      "mode": "reference",
+      "runId": "T020-0401d04043254b96",
+      "repeat": 2,
+      "hardware": "{\"api\": 36, \"avd\": \"Pixel_Tablet\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 20, \"osBuild\": \"google/sdk_gtablet_x86_64/emu64xa:16/BE2A.250530.026.F7/14544701:user/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [2560, 1600], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 66651448300,
+      "above100PerMinute": 170.85699756110978,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 340.966,
+        "p95Ms": 429.8149,
+        "p99Ms": 585.093,
+        "maxMs": 600.7293,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 3
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 339.655,
+        "p95Ms": 422.9971,
+        "p99Ms": 443.5539,
+        "maxMs": 443.5539,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 855,
+        "p50Ms": 5.5263,
+        "p95Ms": 21.2882,
+        "p99Ms": 29.4727,
+        "maxMs": 64.3411,
+        "oneRefresh": 766,
+        "twoRefreshes": 850,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 855,
+        "p50Ms": 2.5601,
+        "p95Ms": 17.4796,
+        "p99Ms": 25.0275,
+        "maxMs": 62.082,
+        "oneRefresh": 808,
+        "twoRefreshes": 854,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 207.9019,
+        "p95Ms": 308.2884,
+        "p99Ms": 462.3654,
+        "maxMs": 518.2298,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 1
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [
+        "1 positions without distinct motion phases",
+        "trace presentation or marker coverage is incomplete"
+      ],
+      "activeNs": 86549139900,
+      "intervals": {
+        "count": 611,
+        "p50Ms": 132.7392,
+        "p95Ms": 247.8905,
+        "p99Ms": 316.0662,
+        "maxMs": 429.8497,
+        "oneRefresh": 2,
+        "twoRefreshes": 5,
+        "above100ms": 456,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 611,
+        "p50Ms": 132.7392,
+        "p95Ms": 247.8905,
+        "p99Ms": 316.0662,
+        "maxMs": 429.8497,
+        "oneRefresh": 2,
+        "twoRefreshes": 5,
+        "above100ms": 456,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 43.9607,
+      "presentationCopyCounts": {
+        "2": 612
+      },
+      "submissions": {
+        "paths": 68544,
+        "calls": 0,
+        "triangles": 0
+      },
+      "profile": "phone",
+      "placement": "wrap_y",
+      "mode": "reference",
+      "runId": "T020-091fb8dc34014866",
+      "repeat": 1,
+      "hardware": "{\"api\": 34, \"avd\": \"Pixel_6_Pro_API_34\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 12, \"osBuild\": \"google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [1440, 3120], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 1,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 86860532200,
+      "above100PerMinute": 316.1209924398105,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 433.749,
+        "p95Ms": 657.1118,
+        "p99Ms": 721.0567,
+        "maxMs": 729.6045,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 47
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 443.2004,
+        "p95Ms": 625.2699,
+        "p99Ms": 644.5789,
+        "maxMs": 644.5789,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 14
+      },
+      "boardRecording": {
+        "count": 612,
+        "p50Ms": 7.4298,
+        "p95Ms": 35.0354,
+        "p99Ms": 56.7705,
+        "maxMs": 144.8119,
+        "oneRefresh": 472,
+        "twoRefreshes": 579,
+        "above100ms": 1,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 612,
+        "p50Ms": 3.795,
+        "p95Ms": 27.8432,
+        "p99Ms": 50.9174,
+        "maxMs": 141.8173,
+        "oneRefresh": 527,
+        "twoRefreshes": 590,
+        "above100ms": 1,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 339.3231,
+        "p95Ms": 547.1832,
+        "p99Ms": 604.7643,
+        "maxMs": 653.6982,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 19
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 55464888500,
+      "intervals": {
+        "count": 1417,
+        "p50Ms": 35.9794,
+        "p95Ms": 65.03,
+        "p99Ms": 77.5891,
+        "maxMs": 95.105,
+        "oneRefresh": 80,
+        "twoRefreshes": 532,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1417,
+        "p50Ms": 35.9794,
+        "p95Ms": 65.03,
+        "p99Ms": 77.5891,
+        "maxMs": 95.105,
+        "oneRefresh": 80,
+        "twoRefreshes": 532,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 14.8024,
+      "presentationCopyCounts": {
+        "4": 1418
+      },
+      "submissions": {
+        "paths": 0,
+        "calls": 6122,
+        "triangles": 2141736
+      },
+      "profile": "phone",
+      "placement": "wrap_xy",
+      "mode": "canvas_mesh",
+      "runId": "T020-13ea21c2b6934158",
+      "repeat": 2,
+      "hardware": "{\"api\": 34, \"avd\": \"Pixel_6_Pro_API_34\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 12, \"osBuild\": \"google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [1440, 3120], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 55581810000,
+      "above100PerMinute": 0.0,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 289.1673,
+        "p95Ms": 323.2959,
+        "p99Ms": 342.9654,
+        "maxMs": 344.7649,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 287.0742,
+        "p95Ms": 317.8561,
+        "p99Ms": 328.7865,
+        "maxMs": 328.7865,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1418,
+        "p50Ms": 3.0615,
+        "p95Ms": 9.9031,
+        "p99Ms": 14.311,
+        "maxMs": 27.183,
+        "oneRefresh": 1407,
+        "twoRefreshes": 1418,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1418,
+        "p50Ms": 0.6678,
+        "p95Ms": 6.3261,
+        "p99Ms": 11.1908,
+        "maxMs": 24.476,
+        "oneRefresh": 1414,
+        "twoRefreshes": 1418,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 101.7158,
+        "p95Ms": 133.9142,
+        "p99Ms": 145.6052,
+        "maxMs": 150.2919,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 106,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 80997392900,
+      "intervals": {
+        "count": 631,
+        "p50Ms": 119.0412,
+        "p95Ms": 217.0483,
+        "p99Ms": 252.8702,
+        "maxMs": 505.6101,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 443,
+        "above500ms": 1
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 631,
+        "p50Ms": 119.0412,
+        "p95Ms": 217.0483,
+        "p99Ms": 252.8702,
+        "maxMs": 505.6101,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 443,
+        "above500ms": 1
+      },
+      "unpresentedEndMs": 62.9759,
+      "presentationCopyCounts": {
+        "2": 632
+      },
+      "submissions": {
+        "paths": 70784,
+        "calls": 0,
+        "triangles": 0
+      },
+      "profile": "phone",
+      "placement": "wrap_y",
+      "mode": "reference",
+      "runId": "T020-188a6578fc1748c1",
+      "repeat": 2,
+      "hardware": "{\"api\": 34, \"avd\": \"Pixel_6_Pro_API_34\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 12, \"osBuild\": \"google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [1440, 3120], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 81320000900,
+      "above100PerMinute": 328.15871040214677,
+      "above500PerMinute": 0.7407645833005571,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 402.8409,
+        "p95Ms": 606.2416,
+        "p99Ms": 645.2055,
+        "maxMs": 700.8872,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 28
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 419.4681,
+        "p95Ms": 593.774,
+        "p99Ms": 641.0067,
+        "maxMs": 641.0067,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 8
+      },
+      "boardRecording": {
+        "count": 632,
+        "p50Ms": 7.0267,
+        "p95Ms": 28.6749,
+        "p99Ms": 40.9153,
+        "maxMs": 50.2928,
+        "oneRefresh": 526,
+        "twoRefreshes": 615,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 632,
+        "p50Ms": 3.2796,
+        "p95Ms": 24.9649,
+        "p99Ms": 37.202,
+        "maxMs": 47.0186,
+        "oneRefresh": 563,
+        "twoRefreshes": 621,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 297.3854,
+        "p95Ms": 474.3926,
+        "p99Ms": 634.676,
+        "maxMs": 863.7826,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 6
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 53910659000,
+      "intervals": {
+        "count": 1510,
+        "p50Ms": 34.2026,
+        "p95Ms": 59.7725,
+        "p99Ms": 71.7665,
+        "maxMs": 97.9242,
+        "oneRefresh": 166,
+        "twoRefreshes": 687,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1510,
+        "p50Ms": 34.2026,
+        "p95Ms": 59.7725,
+        "p99Ms": 71.7665,
+        "maxMs": 97.9242,
+        "oneRefresh": 166,
+        "twoRefreshes": 687,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 9.9024,
+      "presentationCopyCounts": {
+        "2": 1511
+      },
+      "submissions": {
+        "paths": 0,
+        "calls": 5536,
+        "triangles": 2279500
+      },
+      "profile": "phone",
+      "placement": "wrap_x",
+      "mode": "canvas_mesh",
+      "runId": "T020-2b6eb9a6eb0b41c2",
+      "repeat": 2,
+      "hardware": "{\"api\": 34, \"avd\": \"Pixel_6_Pro_API_34\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 12, \"osBuild\": \"google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [1440, 3120], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 54019225100,
+      "above100PerMinute": 0.0,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 281.2149,
+        "p95Ms": 305.9517,
+        "p99Ms": 320.2275,
+        "maxMs": 324.3854,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 279.2332,
+        "p95Ms": 307.0641,
+        "p99Ms": 318.1703,
+        "maxMs": 318.1703,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1511,
+        "p50Ms": 2.6301,
+        "p95Ms": 8.5031,
+        "p99Ms": 11.794,
+        "maxMs": 35.2611,
+        "oneRefresh": 1506,
+        "twoRefreshes": 1510,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1511,
+        "p50Ms": 0.6306,
+        "p95Ms": 5.9027,
+        "p99Ms": 8.6942,
+        "maxMs": 31.186,
+        "oneRefresh": 1509,
+        "twoRefreshes": 1511,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 93.1699,
+        "p95Ms": 120.9288,
+        "p99Ms": 126.8905,
+        "maxMs": 134.6569,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 62,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [
+        "trace presentation or marker coverage is incomplete"
+      ],
+      "activeNs": 54653950700,
+      "intervals": {
+        "count": 1512,
+        "p50Ms": 34.4561,
+        "p95Ms": 59.9383,
+        "p99Ms": 76.9985,
+        "maxMs": 126.2949,
+        "oneRefresh": 119,
+        "twoRefreshes": 644,
+        "above100ms": 6,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1512,
+        "p50Ms": 34.4561,
+        "p95Ms": 59.9383,
+        "p99Ms": 76.9985,
+        "maxMs": 126.2949,
+        "oneRefresh": 119,
+        "twoRefreshes": 644,
+        "above100ms": 6,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 21.0903,
+      "presentationCopyCounts": {
+        "2": 1513
+      },
+      "submissions": {
+        "paths": 0,
+        "calls": 5542,
+        "triangles": 2282032
+      },
+      "profile": "phone",
+      "placement": "wrap_y",
+      "mode": "canvas_mesh",
+      "runId": "T020-2f2cef86eb944473",
+      "repeat": 2,
+      "hardware": "{\"api\": 34, \"avd\": \"Pixel_6_Pro_API_34\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 12, \"osBuild\": \"google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [1440, 3120], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 1,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 54761519700,
+      "above100PerMinute": 6.586898026385493,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 281.5075,
+        "p95Ms": 313.1584,
+        "p99Ms": 380.5559,
+        "maxMs": 404.5075,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 278.1056,
+        "p95Ms": 312.3224,
+        "p99Ms": 376.9459,
+        "maxMs": 376.9459,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1513,
+        "p50Ms": 2.6028,
+        "p95Ms": 8.966,
+        "p99Ms": 15.478,
+        "maxMs": 34.0221,
+        "oneRefresh": 1498,
+        "twoRefreshes": 1512,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1513,
+        "p50Ms": 0.6515,
+        "p95Ms": 6.133,
+        "p99Ms": 11.0568,
+        "maxMs": 31.3849,
+        "oneRefresh": 1507,
+        "twoRefreshes": 1513,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 92.4606,
+        "p95Ms": 133.2548,
+        "p99Ms": 193.3248,
+        "maxMs": 240.3801,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 66,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 54339994800,
+      "intervals": {
+        "count": 1478,
+        "p50Ms": 34.6821,
+        "p95Ms": 66.7138,
+        "p99Ms": 80.5241,
+        "maxMs": 98.1028,
+        "oneRefresh": 226,
+        "twoRefreshes": 670,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1478,
+        "p50Ms": 34.6821,
+        "p95Ms": 66.7138,
+        "p99Ms": 80.5241,
+        "maxMs": 98.1028,
+        "oneRefresh": 226,
+        "twoRefreshes": 670,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 12.724,
+      "presentationCopyCounts": {
+        "1": 1479
+      },
+      "submissions": {
+        "paths": 0,
+        "calls": 4437,
+        "triangles": 2228222
+      },
+      "profile": "phone",
+      "placement": "inside",
+      "mode": "canvas_mesh",
+      "runId": "T020-365594449f65494e",
+      "repeat": 2,
+      "hardware": "{\"api\": 34, \"avd\": \"Pixel_6_Pro_API_34\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 12, \"osBuild\": \"google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [1440, 3120], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 54446721500,
+      "above100PerMinute": 0.0,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 281.3073,
+        "p95Ms": 313.143,
+        "p99Ms": 325.8267,
+        "maxMs": 344.5566,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 276.9616,
+        "p95Ms": 305.0232,
+        "p99Ms": 318.6301,
+        "maxMs": 318.6301,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1479,
+        "p50Ms": 2.5004,
+        "p95Ms": 9.1604,
+        "p99Ms": 12.983,
+        "maxMs": 22.9671,
+        "oneRefresh": 1474,
+        "twoRefreshes": 1479,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1479,
+        "p50Ms": 0.6488,
+        "p95Ms": 6.5315,
+        "p99Ms": 10.1268,
+        "maxMs": 22.104,
+        "oneRefresh": 1477,
+        "twoRefreshes": 1479,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 99.0243,
+        "p95Ms": 134.3417,
+        "p99Ms": 149.3519,
+        "maxMs": 149.4774,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 94,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [
+        "1 positions without distinct motion phases",
+        "final measurement window lacks recent presentation"
+      ],
+      "activeNs": 85689521000,
+      "intervals": {
+        "count": 614,
+        "p50Ms": 135.2403,
+        "p95Ms": 257.5786,
+        "p99Ms": 387.0592,
+        "maxMs": 474.6216,
+        "oneRefresh": 3,
+        "twoRefreshes": 9,
+        "above100ms": 438,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 614,
+        "p50Ms": 135.2403,
+        "p95Ms": 257.5786,
+        "p99Ms": 387.0592,
+        "maxMs": 474.6216,
+        "oneRefresh": 3,
+        "twoRefreshes": 9,
+        "above100ms": 438,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 138.9657,
+      "presentationCopyCounts": {
+        "2": 615
+      },
+      "submissions": {
+        "paths": 68880,
+        "calls": 0,
+        "triangles": 0
+      },
+      "profile": "phone",
+      "placement": "wrap_x",
+      "mode": "reference",
+      "runId": "T020-38d5ef65adf24c12",
+      "repeat": 1,
+      "hardware": "{\"api\": 34, \"avd\": \"Pixel_6_Pro_API_34\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 12, \"osBuild\": \"google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [1440, 3120], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 86110199300,
+      "above100PerMinute": 306.68860898405535,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 415.2706,
+        "p95Ms": 655.7583,
+        "p99Ms": 780.0725,
+        "maxMs": 870.5342,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 55
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 403.0375,
+        "p95Ms": 654.6006,
+        "p99Ms": 766.6323,
+        "maxMs": 766.6323,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 15
+      },
+      "boardRecording": {
+        "count": 615,
+        "p50Ms": 7.4711,
+        "p95Ms": 30.4557,
+        "p99Ms": 50.3054,
+        "maxMs": 68.8894,
+        "oneRefresh": 517,
+        "twoRefreshes": 587,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 615,
+        "p50Ms": 3.6357,
+        "p95Ms": 25.3932,
+        "p99Ms": 46.8843,
+        "maxMs": 65.4617,
+        "oneRefresh": 545,
+        "twoRefreshes": 594,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 342.644,
+        "p95Ms": 618.4831,
+        "p99Ms": 843.78,
+        "maxMs": 943.6526,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 21
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 53595411000,
+      "intervals": {
+        "count": 1624,
+        "p50Ms": 33.4309,
+        "p95Ms": 60.981,
+        "p99Ms": 73.6954,
+        "maxMs": 97.2763,
+        "oneRefresh": 384,
+        "twoRefreshes": 812,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1624,
+        "p50Ms": 33.4309,
+        "p95Ms": 60.981,
+        "p99Ms": 73.6954,
+        "maxMs": 97.2763,
+        "oneRefresh": 384,
+        "twoRefreshes": 812,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 5.0848,
+      "presentationCopyCounts": {
+        "4": 1625
+      },
+      "submissions": {
+        "paths": 0,
+        "calls": 7030,
+        "triangles": 2454938
+      },
+      "profile": "tablet",
+      "placement": "wrap_xy",
+      "mode": "canvas_mesh",
+      "runId": "T020-3fb3880f806f43cb",
+      "repeat": 2,
+      "hardware": "{\"api\": 36, \"avd\": \"Pixel_Tablet\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 20, \"osBuild\": \"google/sdk_gtablet_x86_64/emu64xa:16/BE2A.250530.026.F7/14544701:user/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [2560, 1600], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 53685018700,
+      "above100PerMinute": 0.0,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 278.9754,
+        "p95Ms": 306.8418,
+        "p99Ms": 318.3223,
+        "maxMs": 335.852,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 274.1295,
+        "p95Ms": 303.2885,
+        "p99Ms": 313.1193,
+        "maxMs": 313.1193,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1625,
+        "p50Ms": 3.1897,
+        "p95Ms": 9.4439,
+        "p99Ms": 13.8229,
+        "maxMs": 38.8275,
+        "oneRefresh": 1615,
+        "twoRefreshes": 1624,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1625,
+        "p50Ms": 1.1993,
+        "p95Ms": 6.8953,
+        "p99Ms": 10.5878,
+        "maxMs": 34.0286,
+        "oneRefresh": 1621,
+        "twoRefreshes": 1624,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 94.1916,
+        "p95Ms": 128.6489,
+        "p99Ms": 142.0627,
+        "maxMs": 146.6672,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 66,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 51839550500,
+      "intervals": {
+        "count": 1883,
+        "p50Ms": 28.2822,
+        "p95Ms": 49.8435,
+        "p99Ms": 64.3191,
+        "maxMs": 104.266,
+        "oneRefresh": 567,
+        "twoRefreshes": 1233,
+        "above100ms": 1,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1883,
+        "p50Ms": 28.2822,
+        "p95Ms": 49.8435,
+        "p99Ms": 64.3191,
+        "maxMs": 104.266,
+        "oneRefresh": 567,
+        "twoRefreshes": 1233,
+        "above100ms": 1,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 16.3543,
+      "presentationCopyCounts": {
+        "1": 1884
+      },
+      "submissions": {
+        "paths": 0,
+        "calls": 5652,
+        "triangles": 2838348
+      },
+      "profile": "tablet",
+      "placement": "inside",
+      "mode": "canvas_mesh",
+      "runId": "T020-44cbd621e602457f",
+      "repeat": 2,
+      "hardware": "{\"api\": 36, \"avd\": \"Pixel_Tablet\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 20, \"osBuild\": \"google/sdk_gtablet_x86_64/emu64xa:16/BE2A.250530.026.F7/14544701:user/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [2560, 1600], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 51917721000,
+      "above100PerMinute": 1.157417443270462,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 268.597,
+        "p95Ms": 298.6576,
+        "p99Ms": 321.007,
+        "maxMs": 336.8688,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 266.4527,
+        "p95Ms": 299.6283,
+        "p99Ms": 304.0717,
+        "maxMs": 304.0717,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1884,
+        "p50Ms": 2.3472,
+        "p95Ms": 7.407,
+        "p99Ms": 12.3084,
+        "maxMs": 32.8785,
+        "oneRefresh": 1873,
+        "twoRefreshes": 1884,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1884,
+        "p50Ms": 1.0499,
+        "p95Ms": 5.7478,
+        "p99Ms": 9.425,
+        "maxMs": 30.7186,
+        "oneRefresh": 1881,
+        "twoRefreshes": 1884,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 77.5271,
+        "p95Ms": 103.3773,
+        "p99Ms": 123.2874,
+        "maxMs": 123.8832,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 13,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 57944614000,
+      "intervals": {
+        "count": 1135,
+        "p50Ms": 49.218,
+        "p95Ms": 96.86,
+        "p99Ms": 131.9084,
+        "maxMs": 218.3442,
+        "oneRefresh": 128,
+        "twoRefreshes": 294,
+        "above100ms": 47,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1135,
+        "p50Ms": 49.218,
+        "p95Ms": 96.86,
+        "p99Ms": 131.9084,
+        "maxMs": 218.3442,
+        "oneRefresh": 128,
+        "twoRefreshes": 294,
+        "above100ms": 47,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 22.9339,
+      "presentationCopyCounts": {
+        "1": 1136
+      },
+      "submissions": {
+        "paths": 63616,
+        "calls": 0,
+        "triangles": 0
+      },
+      "profile": "tablet",
+      "placement": "inside",
+      "mode": "reference",
+      "runId": "T020-4d55a95a4ca94818",
+      "repeat": 1,
+      "hardware": "{\"api\": 36, \"avd\": \"Pixel_Tablet\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 20, \"osBuild\": \"google/sdk_gtablet_x86_64/emu64xa:16/BE2A.250530.026.F7/14544701:user/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [2560, 1600], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 58078423000,
+      "above100PerMinute": 48.66716343990142,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 299.2052,
+        "p95Ms": 350.5148,
+        "p99Ms": 393.8451,
+        "maxMs": 437.4599,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 298.8082,
+        "p95Ms": 376.4172,
+        "p99Ms": 388.5584,
+        "maxMs": 388.5584,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1136,
+        "p50Ms": 4.206,
+        "p95Ms": 18.1516,
+        "p99Ms": 34.862,
+        "maxMs": 63.222,
+        "oneRefresh": 1057,
+        "twoRefreshes": 1124,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1136,
+        "p50Ms": 2.371,
+        "p95Ms": 15.7415,
+        "p99Ms": 30.4153,
+        "maxMs": 61.0382,
+        "oneRefresh": 1087,
+        "twoRefreshes": 1126,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 143.9058,
+        "p95Ms": 221.3614,
+        "p99Ms": 368.1737,
+        "maxMs": 396.0683,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 189,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 56225426200,
+      "intervals": {
+        "count": 1369,
+        "p50Ms": 37.4212,
+        "p95Ms": 74.4475,
+        "p99Ms": 103.2231,
+        "maxMs": 256.2865,
+        "oneRefresh": 174,
+        "twoRefreshes": 534,
+        "above100ms": 15,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1369,
+        "p50Ms": 37.4212,
+        "p95Ms": 74.4475,
+        "p99Ms": 103.2231,
+        "maxMs": 256.2865,
+        "oneRefresh": 174,
+        "twoRefreshes": 534,
+        "above100ms": 15,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 11.3459,
+      "presentationCopyCounts": {
+        "2": 1370
+      },
+      "submissions": {
+        "paths": 0,
+        "calls": 5006,
+        "triangles": 2066944
+      },
+      "profile": "phone",
+      "placement": "wrap_x",
+      "mode": "canvas_mesh",
+      "runId": "T020-62c8b0031c8c42df",
+      "repeat": 1,
+      "hardware": "{\"api\": 34, \"avd\": \"Pixel_6_Pro_API_34\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 12, \"osBuild\": \"google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [1440, 3120], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 56349930900,
+      "above100PerMinute": 16.00699293587569,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 288.5453,
+        "p95Ms": 337.7242,
+        "p99Ms": 373.0543,
+        "maxMs": 456.4105,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 285.5343,
+        "p95Ms": 327.6265,
+        "p99Ms": 354.9339,
+        "maxMs": 354.9339,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1370,
+        "p50Ms": 2.864,
+        "p95Ms": 9.5775,
+        "p99Ms": 14.147,
+        "maxMs": 19.3962,
+        "oneRefresh": 1368,
+        "twoRefreshes": 1370,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1370,
+        "p50Ms": 0.7001,
+        "p95Ms": 6.4922,
+        "p99Ms": 9.7023,
+        "maxMs": 14.787,
+        "oneRefresh": 1370,
+        "twoRefreshes": 1370,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 105.6184,
+        "p95Ms": 165.5136,
+        "p99Ms": 336.3356,
+        "maxMs": 343.7993,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 127,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [
+        "presented app frame without an identified board draw"
+      ],
+      "activeNs": 52963228600,
+      "intervals": {
+        "count": 1735,
+        "p50Ms": 30.6828,
+        "p95Ms": 56.002,
+        "p99Ms": 68.682,
+        "maxMs": 98.4278,
+        "oneRefresh": 350,
+        "twoRefreshes": 1019,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1732,
+        "p50Ms": 30.6874,
+        "p95Ms": 56.2619,
+        "p99Ms": 68.682,
+        "maxMs": 98.4278,
+        "oneRefresh": 348,
+        "twoRefreshes": 1015,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 7.0914,
+      "presentationCopyCounts": {
+        "4": 1733
+      },
+      "submissions": {
+        "paths": 0,
+        "calls": 7512,
+        "triangles": 2618260
+      },
+      "profile": "tablet",
+      "placement": "wrap_xy",
+      "mode": "canvas_mesh",
+      "runId": "T020-63b474fe884641fe",
+      "repeat": 1,
+      "hardware": "{\"api\": 36, \"avd\": \"Pixel_Tablet\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 20, \"osBuild\": \"google/sdk_gtablet_x86_64/emu64xa:16/BE2A.250530.026.F7/14544701:user/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [2560, 1600], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 53045196900,
+      "above100PerMinute": 0.0,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 274.1186,
+        "p95Ms": 306.4761,
+        "p99Ms": 330.967,
+        "maxMs": 337.5242,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 270.1382,
+        "p95Ms": 302.7851,
+        "p99Ms": 314.0855,
+        "maxMs": 314.0855,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1733,
+        "p50Ms": 2.9839,
+        "p95Ms": 9.2756,
+        "p99Ms": 16.1569,
+        "maxMs": 30.9593,
+        "oneRefresh": 1718,
+        "twoRefreshes": 1733,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1733,
+        "p50Ms": 1.1249,
+        "p95Ms": 6.627,
+        "p99Ms": 10.6053,
+        "maxMs": 28.1652,
+        "oneRefresh": 1728,
+        "twoRefreshes": 1733,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 85.9936,
+        "p95Ms": 120.9954,
+        "p99Ms": 154.1248,
+        "maxMs": 188.1571,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 40,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [
+        "presented app frame without an identified board draw"
+      ],
+      "activeNs": 51876072500,
+      "intervals": {
+        "count": 1877,
+        "p50Ms": 27.0261,
+        "p95Ms": 48.1683,
+        "p99Ms": 62.0985,
+        "maxMs": 82.1685,
+        "oneRefresh": 393,
+        "twoRefreshes": 1305,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1874,
+        "p50Ms": 27.0522,
+        "p95Ms": 48.3561,
+        "p99Ms": 62.7085,
+        "maxMs": 82.1685,
+        "oneRefresh": 392,
+        "twoRefreshes": 1300,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 13.5121,
+      "presentationCopyCounts": {
+        "2": 1875
+      },
+      "submissions": {
+        "paths": 0,
+        "calls": 6864,
+        "triangles": 2828794
+      },
+      "profile": "tablet",
+      "placement": "wrap_y",
+      "mode": "canvas_mesh",
+      "runId": "T020-68befc0f63b34bd7",
+      "repeat": 1,
+      "hardware": "{\"api\": 36, \"avd\": \"Pixel_Tablet\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 20, \"osBuild\": \"google/sdk_gtablet_x86_64/emu64xa:16/BE2A.250530.026.F7/14544701:user/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [2560, 1600], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 51992661000,
+      "above100PerMinute": 0.0,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 269.152,
+        "p95Ms": 297.1517,
+        "p99Ms": 310.7251,
+        "maxMs": 317.7098,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 268.9272,
+        "p95Ms": 292.0137,
+        "p99Ms": 308.6959,
+        "maxMs": 308.6959,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1875,
+        "p50Ms": 2.5554,
+        "p95Ms": 8.2798,
+        "p99Ms": 15.5348,
+        "maxMs": 34.3934,
+        "oneRefresh": 1858,
+        "twoRefreshes": 1874,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1875,
+        "p50Ms": 1.0762,
+        "p95Ms": 5.9767,
+        "p99Ms": 10.5423,
+        "maxMs": 27.3736,
+        "oneRefresh": 1870,
+        "twoRefreshes": 1875,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 79.6409,
+        "p95Ms": 105.3405,
+        "p99Ms": 137.1629,
+        "maxMs": 139.8072,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 16,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 52965211000,
+      "intervals": {
+        "count": 1692,
+        "p50Ms": 32.2588,
+        "p95Ms": 53.6383,
+        "p99Ms": 65.6893,
+        "maxMs": 94.7993,
+        "oneRefresh": 337,
+        "twoRefreshes": 904,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1692,
+        "p50Ms": 32.2588,
+        "p95Ms": 53.6383,
+        "p99Ms": 65.6893,
+        "maxMs": 94.7993,
+        "oneRefresh": 337,
+        "twoRefreshes": 904,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 15.4759,
+      "presentationCopyCounts": {
+        "1": 1693
+      },
+      "submissions": {
+        "paths": 0,
+        "calls": 5079,
+        "triangles": 2550572
+      },
+      "profile": "phone",
+      "placement": "inside",
+      "mode": "canvas_mesh",
+      "runId": "T020-6e84976c9b54441c",
+      "repeat": 1,
+      "hardware": "{\"api\": 34, \"avd\": \"Pixel_6_Pro_API_34\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 12, \"osBuild\": \"google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [1440, 3120], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 53052129300,
+      "above100PerMinute": 0.0,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 276.1599,
+        "p95Ms": 297.555,
+        "p99Ms": 311.0063,
+        "maxMs": 314.8054,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 272.6486,
+        "p95Ms": 300.3971,
+        "p99Ms": 310.1493,
+        "maxMs": 310.1493,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1693,
+        "p50Ms": 1.8632,
+        "p95Ms": 7.3906,
+        "p99Ms": 11.448,
+        "maxMs": 21.0758,
+        "oneRefresh": 1688,
+        "twoRefreshes": 1693,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1693,
+        "p50Ms": 0.5235,
+        "p95Ms": 5.6179,
+        "p99Ms": 8.5184,
+        "maxMs": 17.9932,
+        "oneRefresh": 1692,
+        "twoRefreshes": 1693,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 84.7499,
+        "p95Ms": 118.0313,
+        "p99Ms": 148.5339,
+        "maxMs": 149.036,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 28,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 59290534700,
+      "intervals": {
+        "count": 1093,
+        "p50Ms": 55.4595,
+        "p95Ms": 95.5871,
+        "p99Ms": 125.2743,
+        "maxMs": 196.0686,
+        "oneRefresh": 86,
+        "twoRefreshes": 240,
+        "above100ms": 48,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1093,
+        "p50Ms": 55.4595,
+        "p95Ms": 95.5871,
+        "p99Ms": 125.2743,
+        "maxMs": 196.0686,
+        "oneRefresh": 86,
+        "twoRefreshes": 240,
+        "above100ms": 48,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 33.5795,
+      "presentationCopyCounts": {
+        "2": 1094
+      },
+      "submissions": {
+        "paths": 122528,
+        "calls": 0,
+        "triangles": 0
+      },
+      "profile": "tablet",
+      "placement": "wrap_x",
+      "mode": "reference",
+      "runId": "T020-721ebee689034bef",
+      "repeat": 2,
+      "hardware": "{\"api\": 36, \"avd\": \"Pixel_Tablet\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 20, \"osBuild\": \"google/sdk_gtablet_x86_64/emu64xa:16/BE2A.250530.026.F7/14544701:user/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [2560, 1600], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 59462466100,
+      "above100PerMinute": 48.57436375927978,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 303.078,
+        "p95Ms": 365.5178,
+        "p99Ms": 408.4191,
+        "maxMs": 521.4982,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 1
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 292.354,
+        "p95Ms": 365.9072,
+        "p99Ms": 406.2545,
+        "maxMs": 406.2545,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1094,
+        "p50Ms": 4.2595,
+        "p95Ms": 16.474,
+        "p99Ms": 22.6259,
+        "maxMs": 31.5941,
+        "oneRefresh": 1048,
+        "twoRefreshes": 1094,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1094,
+        "p50Ms": 2.2786,
+        "p95Ms": 14.3023,
+        "p99Ms": 18.4673,
+        "maxMs": 26.2736,
+        "oneRefresh": 1071,
+        "twoRefreshes": 1094,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 155.5089,
+        "p95Ms": 233.24,
+        "p99Ms": 291.3165,
+        "maxMs": 340.561,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 187,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 62060920500,
+      "intervals": {
+        "count": 990,
+        "p50Ms": 57.4456,
+        "p95Ms": 122.1573,
+        "p99Ms": 182.4395,
+        "maxMs": 241.7208,
+        "oneRefresh": 63,
+        "twoRefreshes": 151,
+        "above100ms": 107,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 990,
+        "p50Ms": 57.4456,
+        "p95Ms": 122.1573,
+        "p99Ms": 182.4395,
+        "maxMs": 241.7208,
+        "oneRefresh": 63,
+        "twoRefreshes": 151,
+        "above100ms": 107,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 33.0292,
+      "presentationCopyCounts": {
+        "2": 991
+      },
+      "submissions": {
+        "paths": 110992,
+        "calls": 0,
+        "triangles": 0
+      },
+      "profile": "tablet",
+      "placement": "wrap_y",
+      "mode": "reference",
+      "runId": "T020-74fc1901140d4935",
+      "repeat": 2,
+      "hardware": "{\"api\": 36, \"avd\": \"Pixel_Tablet\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 20, \"osBuild\": \"google/sdk_gtablet_x86_64/emu64xa:16/BE2A.250530.026.F7/14544701:user/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [2560, 1600], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 62210817200,
+      "above100PerMinute": 103.44674149652678,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 312.208,
+        "p95Ms": 422.0424,
+        "p99Ms": 523.1821,
+        "maxMs": 537.0062,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 2
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 307.4982,
+        "p95Ms": 415.4473,
+        "p99Ms": 467.7576,
+        "maxMs": 467.7576,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 991,
+        "p50Ms": 4.4299,
+        "p95Ms": 19.4718,
+        "p99Ms": 30.8958,
+        "maxMs": 94.2278,
+        "oneRefresh": 905,
+        "twoRefreshes": 985,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 991,
+        "p50Ms": 2.4666,
+        "p95Ms": 16.7503,
+        "p99Ms": 24.0502,
+        "maxMs": 86.3788,
+        "oneRefresh": 943,
+        "twoRefreshes": 987,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 164.8086,
+        "p95Ms": 319.2014,
+        "p99Ms": 430.0155,
+        "maxMs": 430.6775,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 69719133800,
+      "intervals": {
+        "count": 719,
+        "p50Ms": 90.5974,
+        "p95Ms": 170.1981,
+        "p99Ms": 211.3044,
+        "maxMs": 391.7708,
+        "oneRefresh": 15,
+        "twoRefreshes": 39,
+        "above100ms": 318,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 719,
+        "p50Ms": 90.5974,
+        "p95Ms": 170.1981,
+        "p99Ms": 211.3044,
+        "maxMs": 391.7708,
+        "oneRefresh": 15,
+        "twoRefreshes": 39,
+        "above100ms": 318,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 30.911,
+      "presentationCopyCounts": {
+        "1": 720
+      },
+      "submissions": {
+        "paths": 40320,
+        "calls": 0,
+        "triangles": 0
+      },
+      "profile": "phone",
+      "placement": "inside",
+      "mode": "reference",
+      "runId": "T020-7f612b27e5c345c9",
+      "repeat": 1,
+      "hardware": "{\"api\": 34, \"avd\": \"Pixel_6_Pro_API_34\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 12, \"osBuild\": \"google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [1440, 3120], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 69974791500,
+      "above100PerMinute": 273.6694930079582,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 355.8667,
+        "p95Ms": 439.5832,
+        "p99Ms": 520.5493,
+        "maxMs": 580.2237,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 2
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 352.0152,
+        "p95Ms": 456.5847,
+        "p99Ms": 516.7221,
+        "maxMs": 516.7221,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 1
+      },
+      "boardRecording": {
+        "count": 720,
+        "p50Ms": 5.3928,
+        "p95Ms": 22.6402,
+        "p99Ms": 38.5669,
+        "maxMs": 76.7557,
+        "oneRefresh": 650,
+        "twoRefreshes": 712,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 720,
+        "p50Ms": 2.7193,
+        "p95Ms": 18.8581,
+        "p99Ms": 30.5789,
+        "maxMs": 72.8829,
+        "oneRefresh": 676,
+        "twoRefreshes": 713,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 278.2265,
+        "p95Ms": 389.6452,
+        "p99Ms": 422.5967,
+        "maxMs": 620.556,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 1
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 53063860300,
+      "intervals": {
+        "count": 1667,
+        "p50Ms": 32.0101,
+        "p95Ms": 61.8925,
+        "p99Ms": 83.2094,
+        "maxMs": 101.4873,
+        "oneRefresh": 479,
+        "twoRefreshes": 888,
+        "above100ms": 3,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1667,
+        "p50Ms": 32.0101,
+        "p95Ms": 61.8925,
+        "p99Ms": 83.2094,
+        "maxMs": 101.4873,
+        "oneRefresh": 479,
+        "twoRefreshes": 888,
+        "above100ms": 3,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 5.9921,
+      "presentationCopyCounts": {
+        "2": 1668
+      },
+      "submissions": {
+        "paths": 0,
+        "calls": 6098,
+        "triangles": 2516406
+      },
+      "profile": "tablet",
+      "placement": "wrap_x",
+      "mode": "canvas_mesh",
+      "runId": "T020-8e5a8adc93d14b06",
+      "repeat": 2,
+      "hardware": "{\"api\": 36, \"avd\": \"Pixel_Tablet\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 20, \"osBuild\": \"google/sdk_gtablet_x86_64/emu64xa:16/BE2A.250530.026.F7/14544701:user/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [2560, 1600], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 53168856500,
+      "above100PerMinute": 3.39213918818492,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 274.7035,
+        "p95Ms": 308.9385,
+        "p99Ms": 332.3807,
+        "maxMs": 359.3094,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 271.9116,
+        "p95Ms": 307.086,
+        "p99Ms": 308.3539,
+        "maxMs": 308.3539,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1668,
+        "p50Ms": 2.8699,
+        "p95Ms": 9.2101,
+        "p99Ms": 14.189,
+        "maxMs": 31.6644,
+        "oneRefresh": 1656,
+        "twoRefreshes": 1668,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1668,
+        "p50Ms": 1.1511,
+        "p95Ms": 6.6508,
+        "p99Ms": 10.4682,
+        "maxMs": 20.7471,
+        "oneRefresh": 1665,
+        "twoRefreshes": 1668,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 88.4894,
+        "p95Ms": 130.5402,
+        "p99Ms": 178.1872,
+        "maxMs": 180.1979,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 52,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [
+        "trace presentation or marker coverage is incomplete"
+      ],
+      "activeNs": 59769041300,
+      "intervals": {
+        "count": 1078,
+        "p50Ms": 52.8462,
+        "p95Ms": 98.1272,
+        "p99Ms": 121.4454,
+        "maxMs": 198.3383,
+        "oneRefresh": 40,
+        "twoRefreshes": 168,
+        "above100ms": 47,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1078,
+        "p50Ms": 52.8462,
+        "p95Ms": 98.1272,
+        "p99Ms": 121.4454,
+        "maxMs": 198.3383,
+        "oneRefresh": 40,
+        "twoRefreshes": 168,
+        "above100ms": 47,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 8.9581,
+      "presentationCopyCounts": {
+        "2": 1079
+      },
+      "submissions": {
+        "paths": 120848,
+        "calls": 0,
+        "triangles": 0
+      },
+      "profile": "tablet",
+      "placement": "wrap_y",
+      "mode": "reference",
+      "runId": "T020-926014ae683e4505",
+      "repeat": 1,
+      "hardware": "{\"api\": 36, \"avd\": \"Pixel_Tablet\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 20, \"osBuild\": \"google/sdk_gtablet_x86_64/emu64xa:16/BE2A.250530.026.F7/14544701:user/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [2560, 1600], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 1,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 59920497500,
+      "above100PerMinute": 47.1816167477995,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 307.0585,
+        "p95Ms": 371.7728,
+        "p99Ms": 424.9534,
+        "maxMs": 451.8077,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 314.2231,
+        "p95Ms": 363.3588,
+        "p99Ms": 396.5157,
+        "maxMs": 396.5157,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1079,
+        "p50Ms": 4.1846,
+        "p95Ms": 19.1944,
+        "p99Ms": 24.9704,
+        "maxMs": 53.0068,
+        "oneRefresh": 999,
+        "twoRefreshes": 1078,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1079,
+        "p50Ms": 2.3954,
+        "p95Ms": 16.5775,
+        "p99Ms": 21.282,
+        "maxMs": 47.1972,
+        "oneRefresh": 1030,
+        "twoRefreshes": 1078,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 146.8722,
+        "p95Ms": 226.4338,
+        "p99Ms": 289.1197,
+        "maxMs": 319.3889,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 59676408500,
+      "intervals": {
+        "count": 1082,
+        "p50Ms": 53.3313,
+        "p95Ms": 99.4506,
+        "p99Ms": 133.2429,
+        "maxMs": 166.161,
+        "oneRefresh": 54,
+        "twoRefreshes": 234,
+        "above100ms": 53,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1082,
+        "p50Ms": 53.3313,
+        "p95Ms": 99.4506,
+        "p99Ms": 133.2429,
+        "maxMs": 166.161,
+        "oneRefresh": 54,
+        "twoRefreshes": 234,
+        "above100ms": 53,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 47.7944,
+      "presentationCopyCounts": {
+        "2": 1083
+      },
+      "submissions": {
+        "paths": 121296,
+        "calls": 0,
+        "triangles": 0
+      },
+      "profile": "tablet",
+      "placement": "wrap_x",
+      "mode": "reference",
+      "runId": "T020-9ca975484bb54534",
+      "repeat": 1,
+      "hardware": "{\"api\": 36, \"avd\": \"Pixel_Tablet\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 20, \"osBuild\": \"google/sdk_gtablet_x86_64/emu64xa:16/BE2A.250530.026.F7/14544701:user/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [2560, 1600], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 59860648000,
+      "above100PerMinute": 53.287389102847904,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 307.5023,
+        "p95Ms": 380.2193,
+        "p99Ms": 413.107,
+        "maxMs": 549.4227,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 1
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 308.5236,
+        "p95Ms": 388.5173,
+        "p99Ms": 545.4473,
+        "maxMs": 545.4473,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 1
+      },
+      "boardRecording": {
+        "count": 1083,
+        "p50Ms": 4.4975,
+        "p95Ms": 17.0701,
+        "p99Ms": 24.6438,
+        "maxMs": 29.458,
+        "oneRefresh": 1024,
+        "twoRefreshes": 1083,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1083,
+        "p50Ms": 2.5027,
+        "p95Ms": 14.5705,
+        "p99Ms": 21.3769,
+        "maxMs": 28.0806,
+        "oneRefresh": 1055,
+        "twoRefreshes": 1083,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 154.4695,
+        "p95Ms": 236.8862,
+        "p99Ms": 292.6582,
+        "maxMs": 300.4782,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [
+        "1 positions without distinct motion phases",
+        "final measurement window lacks recent presentation",
+        "trace presentation or marker coverage is incomplete"
+      ],
+      "activeNs": 97802835300,
+      "intervals": {
+        "count": 564,
+        "p50Ms": 170.2161,
+        "p95Ms": 274.2783,
+        "p99Ms": 363.6357,
+        "maxMs": 552.8041,
+        "oneRefresh": 1,
+        "twoRefreshes": 2,
+        "above100ms": 488,
+        "above500ms": 2
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 564,
+        "p50Ms": 170.2161,
+        "p95Ms": 274.2783,
+        "p99Ms": 363.6357,
+        "maxMs": 552.8041,
+        "oneRefresh": 1,
+        "twoRefreshes": 2,
+        "above100ms": 488,
+        "above500ms": 2
+      },
+      "unpresentedEndMs": 132.5725,
+      "presentationCopyCounts": {
+        "4": 565
+      },
+      "submissions": {
+        "paths": 126560,
+        "calls": 0,
+        "triangles": 0
+      },
+      "profile": "phone",
+      "placement": "wrap_xy",
+      "mode": "reference",
+      "runId": "T020-b75d1f29b82c495e",
+      "repeat": 1,
+      "hardware": "{\"api\": 34, \"avd\": \"Pixel_6_Pro_API_34\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 12, \"osBuild\": \"google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [1440, 3120], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 1,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 98317810900,
+      "above100PerMinute": 299.3778238656032,
+      "above500PerMinute": 1.2269582945311608,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 508.4844,
+        "p95Ms": 718.1966,
+        "p99Ms": 808.9728,
+        "maxMs": 913.3448,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 105
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 528.9229,
+        "p95Ms": 669.4399,
+        "p99Ms": 689.1679,
+        "maxMs": 689.1679,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 35
+      },
+      "boardRecording": {
+        "count": 565,
+        "p50Ms": 8.4519,
+        "p95Ms": 31.5225,
+        "p99Ms": 46.3488,
+        "maxMs": 59.4716,
+        "oneRefresh": 448,
+        "twoRefreshes": 538,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 565,
+        "p50Ms": 3.5855,
+        "p95Ms": 26.9652,
+        "p99Ms": 42.2997,
+        "maxMs": 55.0997,
+        "oneRefresh": 490,
+        "twoRefreshes": 548,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 400.2798,
+        "p95Ms": 600.0958,
+        "p99Ms": 872.7638,
+        "maxMs": 980.1945,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 34
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 68964551000,
+      "intervals": {
+        "count": 733,
+        "p50Ms": 94.0379,
+        "p95Ms": 150.138,
+        "p99Ms": 174.1078,
+        "maxMs": 209.7749,
+        "oneRefresh": 3,
+        "twoRefreshes": 16,
+        "above100ms": 300,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 733,
+        "p50Ms": 94.0379,
+        "p95Ms": 150.138,
+        "p99Ms": 174.1078,
+        "maxMs": 209.7749,
+        "oneRefresh": 3,
+        "twoRefreshes": 16,
+        "above100ms": 300,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 46.4812,
+      "presentationCopyCounts": {
+        "1": 734
+      },
+      "submissions": {
+        "paths": 41104,
+        "calls": 0,
+        "triangles": 0
+      },
+      "profile": "phone",
+      "placement": "inside",
+      "mode": "reference",
+      "runId": "T020-c44f9470731c4e76",
+      "repeat": 2,
+      "hardware": "{\"api\": 34, \"avd\": \"Pixel_6_Pro_API_34\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 12, \"osBuild\": \"google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [1440, 3120], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 69219598700,
+      "above100PerMinute": 261.0036567917335,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 359.8486,
+        "p95Ms": 424.4777,
+        "p99Ms": 446.1002,
+        "maxMs": 449.8964,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 359.1793,
+        "p95Ms": 441.5535,
+        "p99Ms": 446.8021,
+        "maxMs": 446.8021,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 734,
+        "p50Ms": 5.6077,
+        "p95Ms": 22.393,
+        "p99Ms": 42.3354,
+        "maxMs": 54.5684,
+        "oneRefresh": 663,
+        "twoRefreshes": 721,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 734,
+        "p50Ms": 2.6032,
+        "p95Ms": 18.7385,
+        "p99Ms": 35.503,
+        "maxMs": 51.5972,
+        "oneRefresh": 686,
+        "twoRefreshes": 724,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 243.7097,
+        "p95Ms": 318.8114,
+        "p99Ms": 353.1147,
+        "maxMs": 375.3968,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 58588093500,
+      "intervals": {
+        "count": 1108,
+        "p50Ms": 50.5699,
+        "p95Ms": 95.411,
+        "p99Ms": 131.7094,
+        "maxMs": 177.282,
+        "oneRefresh": 63,
+        "twoRefreshes": 232,
+        "above100ms": 43,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1108,
+        "p50Ms": 50.5699,
+        "p95Ms": 95.411,
+        "p99Ms": 131.7094,
+        "maxMs": 177.282,
+        "oneRefresh": 63,
+        "twoRefreshes": 232,
+        "above100ms": 43,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 17.318,
+      "presentationCopyCounts": {
+        "1": 1109
+      },
+      "submissions": {
+        "paths": 62104,
+        "calls": 0,
+        "triangles": 0
+      },
+      "profile": "tablet",
+      "placement": "inside",
+      "mode": "reference",
+      "runId": "T020-cb65bb95edfc4fcf",
+      "repeat": 2,
+      "hardware": "{\"api\": 36, \"avd\": \"Pixel_Tablet\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 20, \"osBuild\": \"google/sdk_gtablet_x86_64/emu64xa:16/BE2A.250530.026.F7/14544701:user/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [2560, 1600], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 58811996000,
+      "above100PerMinute": 44.0362511539994,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 301.4673,
+        "p95Ms": 365.6025,
+        "p99Ms": 453.1962,
+        "maxMs": 460.7393,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 304.5621,
+        "p95Ms": 362.09,
+        "p99Ms": 376.9304,
+        "maxMs": 376.9304,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1109,
+        "p50Ms": 4.5449,
+        "p95Ms": 18.6693,
+        "p99Ms": 27.3386,
+        "maxMs": 43.6411,
+        "oneRefresh": 1022,
+        "twoRefreshes": 1107,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1109,
+        "p50Ms": 2.596,
+        "p95Ms": 16.2458,
+        "p99Ms": 24.0015,
+        "maxMs": 41.879,
+        "oneRefresh": 1062,
+        "twoRefreshes": 1108,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 148.5744,
+        "p95Ms": 220.6285,
+        "p99Ms": 278.176,
+        "maxMs": 283.944,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 189,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 58447771200,
+      "intervals": {
+        "count": 1208,
+        "p50Ms": 43.7715,
+        "p95Ms": 97.1249,
+        "p99Ms": 129.4906,
+        "maxMs": 207.8969,
+        "oneRefresh": 84,
+        "twoRefreshes": 363,
+        "above100ms": 50,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1208,
+        "p50Ms": 43.7715,
+        "p95Ms": 97.1249,
+        "p99Ms": 129.4906,
+        "maxMs": 207.8969,
+        "oneRefresh": 84,
+        "twoRefreshes": 363,
+        "above100ms": 50,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 27.2822,
+      "presentationCopyCounts": {
+        "4": 1209
+      },
+      "submissions": {
+        "paths": 0,
+        "calls": 5219,
+        "triangles": 1826196
+      },
+      "profile": "phone",
+      "placement": "wrap_xy",
+      "mode": "canvas_mesh",
+      "runId": "T020-d03fd36b447e4c61",
+      "repeat": 1,
+      "hardware": "{\"api\": 34, \"avd\": \"Pixel_6_Pro_API_34\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 12, \"osBuild\": \"google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [1440, 3120], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 58574319600,
+      "above100PerMinute": 51.327876810467664,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 298.983,
+        "p95Ms": 378.9694,
+        "p99Ms": 417.1337,
+        "maxMs": 453.4395,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 292.7676,
+        "p95Ms": 360.9864,
+        "p99Ms": 450.2603,
+        "maxMs": 450.2603,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1209,
+        "p50Ms": 3.4976,
+        "p95Ms": 12.1386,
+        "p99Ms": 19.6545,
+        "maxMs": 33.3092,
+        "oneRefresh": 1188,
+        "twoRefreshes": 1209,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1209,
+        "p50Ms": 0.8178,
+        "p95Ms": 8.1624,
+        "p99Ms": 13.1513,
+        "maxMs": 31.8392,
+        "oneRefresh": 1203,
+        "twoRefreshes": 1209,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 123.472,
+        "p95Ms": 227.0464,
+        "p99Ms": 270.6761,
+        "maxMs": 334.2345,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 150,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [
+        "presented app frame without an identified board draw"
+      ],
+      "activeNs": 52226415200,
+      "intervals": {
+        "count": 1873,
+        "p50Ms": 27.7648,
+        "p95Ms": 48.9234,
+        "p99Ms": 61.1769,
+        "maxMs": 91.5582,
+        "oneRefresh": 433,
+        "twoRefreshes": 1260,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1868,
+        "p50Ms": 27.7517,
+        "p95Ms": 48.9636,
+        "p99Ms": 63.7933,
+        "maxMs": 91.5582,
+        "oneRefresh": 432,
+        "twoRefreshes": 1255,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 5.8179,
+      "presentationCopyCounts": {
+        "2": 1869
+      },
+      "submissions": {
+        "paths": 0,
+        "calls": 6848,
+        "triangles": 2819456
+      },
+      "profile": "tablet",
+      "placement": "wrap_x",
+      "mode": "canvas_mesh",
+      "runId": "T020-e426877e6ea244c0",
+      "repeat": 1,
+      "hardware": "{\"api\": 36, \"avd\": \"Pixel_Tablet\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 20, \"osBuild\": \"google/sdk_gtablet_x86_64/emu64xa:16/BE2A.250530.026.F7/14544701:user/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [2560, 1600], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 52343688500,
+      "above100PerMinute": 0.0,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 271.5413,
+        "p95Ms": 299.0791,
+        "p99Ms": 306.8221,
+        "maxMs": 314.2232,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 266.6503,
+        "p95Ms": 291.5724,
+        "p99Ms": 311.1237,
+        "maxMs": 311.1237,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1869,
+        "p50Ms": 2.5257,
+        "p95Ms": 7.988,
+        "p99Ms": 12.5765,
+        "maxMs": 35.2879,
+        "oneRefresh": 1862,
+        "twoRefreshes": 1868,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1869,
+        "p50Ms": 1.0898,
+        "p95Ms": 5.7482,
+        "p99Ms": 9.3514,
+        "maxMs": 31.716,
+        "oneRefresh": 1867,
+        "twoRefreshes": 1869,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 79.0565,
+        "p95Ms": 104.3083,
+        "p99Ms": 129.9484,
+        "maxMs": 140.5859,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 14,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 51896592000,
+      "intervals": {
+        "count": 1930,
+        "p50Ms": 26.698,
+        "p95Ms": 47.0826,
+        "p99Ms": 58.8683,
+        "maxMs": 106.6004,
+        "oneRefresh": 438,
+        "twoRefreshes": 1382,
+        "above100ms": 1,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1930,
+        "p50Ms": 26.698,
+        "p95Ms": 47.0826,
+        "p99Ms": 58.8683,
+        "maxMs": 106.6004,
+        "oneRefresh": 438,
+        "twoRefreshes": 1382,
+        "above100ms": 1,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 37.1268,
+      "presentationCopyCounts": {
+        "1": 1931
+      },
+      "submissions": {
+        "paths": 0,
+        "calls": 5793,
+        "triangles": 2908974
+      },
+      "profile": "tablet",
+      "placement": "inside",
+      "mode": "canvas_mesh",
+      "runId": "T020-e46161bdc8d84a6e",
+      "repeat": 1,
+      "hardware": "{\"api\": 36, \"avd\": \"Pixel_Tablet\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 20, \"osBuild\": \"google/sdk_gtablet_x86_64/emu64xa:16/BE2A.250530.026.F7/14544701:user/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [2560, 1600], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 52011106800,
+      "above100PerMinute": 1.15614528214107,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 270.0777,
+        "p95Ms": 293.4951,
+        "p99Ms": 309.8094,
+        "maxMs": 323.9387,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 268.2548,
+        "p95Ms": 291.5107,
+        "p99Ms": 312.971,
+        "maxMs": 312.971,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1931,
+        "p50Ms": 2.5795,
+        "p95Ms": 8.3932,
+        "p99Ms": 14.6882,
+        "maxMs": 46.8265,
+        "oneRefresh": 1919,
+        "twoRefreshes": 1930,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1931,
+        "p50Ms": 1.1372,
+        "p95Ms": 6.4246,
+        "p99Ms": 12.0628,
+        "maxMs": 43.2399,
+        "oneRefresh": 1926,
+        "twoRefreshes": 1930,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 76.3681,
+        "p95Ms": 107.3689,
+        "p99Ms": 130.427,
+        "maxMs": 140.5831,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 17,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 63627141500,
+      "intervals": {
+        "count": 953,
+        "p50Ms": 64.3348,
+        "p95Ms": 111.5657,
+        "p99Ms": 136.3717,
+        "maxMs": 297.8022,
+        "oneRefresh": 16,
+        "twoRefreshes": 79,
+        "above100ms": 99,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 953,
+        "p50Ms": 64.3348,
+        "p95Ms": 111.5657,
+        "p99Ms": 136.3717,
+        "maxMs": 297.8022,
+        "oneRefresh": 16,
+        "twoRefreshes": 79,
+        "above100ms": 99,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 50.297,
+      "presentationCopyCounts": {
+        "4": 954
+      },
+      "submissions": {
+        "paths": 213696,
+        "calls": 0,
+        "triangles": 0
+      },
+      "profile": "tablet",
+      "placement": "wrap_xy",
+      "mode": "reference",
+      "runId": "T020-e475cfbbb29347da",
+      "repeat": 1,
+      "hardware": "{\"api\": 36, \"avd\": \"Pixel_Tablet\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 20, \"osBuild\": \"google/sdk_gtablet_x86_64/emu64xa:16/BE2A.250530.026.F7/14544701:user/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [2560, 1600], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 63868936800,
+      "above100PerMinute": 93.35638628367424,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 322.6382,
+        "p95Ms": 405.2227,
+        "p99Ms": 435.2214,
+        "maxMs": 572.2056,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 1
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 323.8614,
+        "p95Ms": 388.0621,
+        "p99Ms": 429.0878,
+        "maxMs": 429.0878,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 954,
+        "p50Ms": 4.9805,
+        "p95Ms": 17.3628,
+        "p99Ms": 25.0762,
+        "maxMs": 33.358,
+        "oneRefresh": 888,
+        "twoRefreshes": 954,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 954,
+        "p50Ms": 2.3861,
+        "p95Ms": 14.2522,
+        "p99Ms": 22.0314,
+        "maxMs": 28.388,
+        "oneRefresh": 932,
+        "twoRefreshes": 954,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 176.3452,
+        "p95Ms": 243.1966,
+        "p99Ms": 302.7858,
+        "maxMs": 529.4081,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 1
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 52582522200,
+      "intervals": {
+        "count": 1802,
+        "p50Ms": 29.0523,
+        "p95Ms": 52.0939,
+        "p99Ms": 66.9481,
+        "maxMs": 118.533,
+        "oneRefresh": 450,
+        "twoRefreshes": 1120,
+        "above100ms": 1,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1802,
+        "p50Ms": 29.0523,
+        "p95Ms": 52.0939,
+        "p99Ms": 66.9481,
+        "maxMs": 118.533,
+        "oneRefresh": 450,
+        "twoRefreshes": 1120,
+        "above100ms": 1,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 13.5225,
+      "presentationCopyCounts": {
+        "2": 1803
+      },
+      "submissions": {
+        "paths": 0,
+        "calls": 6588,
+        "triangles": 2719912
+      },
+      "profile": "tablet",
+      "placement": "wrap_y",
+      "mode": "canvas_mesh",
+      "runId": "T020-e9d228e1f8e1409f",
+      "repeat": 2,
+      "hardware": "{\"api\": 36, \"avd\": \"Pixel_Tablet\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 20, \"osBuild\": \"google/sdk_gtablet_x86_64/emu64xa:16/BE2A.250530.026.F7/14544701:user/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [2560, 1600], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 52697970900,
+      "above100PerMinute": 1.141063560469528,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 272.8047,
+        "p95Ms": 300.736,
+        "p99Ms": 317.7227,
+        "maxMs": 317.8986,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 274.0993,
+        "p95Ms": 301.9628,
+        "p99Ms": 310.5505,
+        "maxMs": 310.5505,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1803,
+        "p50Ms": 2.7227,
+        "p95Ms": 8.0455,
+        "p99Ms": 13.4972,
+        "maxMs": 46.2249,
+        "oneRefresh": 1792,
+        "twoRefreshes": 1801,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1803,
+        "p50Ms": 1.1193,
+        "p95Ms": 6.1155,
+        "p99Ms": 10.4477,
+        "maxMs": 45.1092,
+        "oneRefresh": 1797,
+        "twoRefreshes": 1802,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 83.6746,
+        "p95Ms": 111.3166,
+        "p99Ms": 181.5129,
+        "maxMs": 185.2463,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 31,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [],
+      "activeNs": 55148836000,
+      "intervals": {
+        "count": 1402,
+        "p50Ms": 35.6396,
+        "p95Ms": 70.238,
+        "p99Ms": 88.5181,
+        "maxMs": 197.914,
+        "oneRefresh": 151,
+        "twoRefreshes": 578,
+        "above100ms": 8,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 1402,
+        "p50Ms": 35.6396,
+        "p95Ms": 70.238,
+        "p99Ms": 88.5181,
+        "maxMs": 197.914,
+        "oneRefresh": 151,
+        "twoRefreshes": 578,
+        "above100ms": 8,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 17.9312,
+      "presentationCopyCounts": {
+        "2": 1403
+      },
+      "submissions": {
+        "paths": 0,
+        "calls": 5124,
+        "triangles": 2115790
+      },
+      "profile": "phone",
+      "placement": "wrap_y",
+      "mode": "canvas_mesh",
+      "runId": "T020-eb825d4be438489d",
+      "repeat": 1,
+      "hardware": "{\"api\": 34, \"avd\": \"Pixel_6_Pro_API_34\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 12, \"osBuild\": \"google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [1440, 3120], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 55272223300,
+      "above100PerMinute": 8.703719512774486,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 283.7417,
+        "p95Ms": 323.634,
+        "p99Ms": 379.2955,
+        "maxMs": 413.6162,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 0
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 279.0819,
+        "p95Ms": 322.8463,
+        "p99Ms": 375.109,
+        "maxMs": 375.109,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 0
+      },
+      "boardRecording": {
+        "count": 1403,
+        "p50Ms": 3.3794,
+        "p95Ms": 13.2478,
+        "p99Ms": 43.7977,
+        "maxMs": 59.4627,
+        "oneRefresh": 1358,
+        "twoRefreshes": 1374,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 1403,
+        "p50Ms": 0.8208,
+        "p95Ms": 9.5717,
+        "p99Ms": 42.5045,
+        "maxMs": 55.3188,
+        "oneRefresh": 1362,
+        "twoRefreshes": 1380,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 103.6138,
+        "p95Ms": 150.2797,
+        "p99Ms": 194.6995,
+        "maxMs": 323.3656,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 114,
+        "above500ms": 0
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [
+        "1 positions without distinct motion phases",
+        "final measurement window lacks recent presentation"
+      ],
+      "activeNs": 96743416000,
+      "intervals": {
+        "count": 585,
+        "p50Ms": 163.298,
+        "p95Ms": 268.0382,
+        "p99Ms": 326.3888,
+        "maxMs": 438.7091,
+        "oneRefresh": 1,
+        "twoRefreshes": 2,
+        "above100ms": 503,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 585,
+        "p50Ms": 163.298,
+        "p95Ms": 268.0382,
+        "p99Ms": 326.3888,
+        "maxMs": 438.7091,
+        "oneRefresh": 1,
+        "twoRefreshes": 2,
+        "above100ms": 503,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 135.817,
+      "presentationCopyCounts": {
+        "4": 586
+      },
+      "submissions": {
+        "paths": 131264,
+        "calls": 0,
+        "triangles": 0
+      },
+      "profile": "phone",
+      "placement": "wrap_xy",
+      "mode": "reference",
+      "runId": "T020-ec0b95015f18447d",
+      "repeat": 2,
+      "hardware": "{\"api\": 34, \"avd\": \"Pixel_6_Pro_API_34\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 12, \"osBuild\": \"google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [1440, 3120], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 97276740000,
+      "above100PerMinute": 311.95921384458865,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 492.0636,
+        "p95Ms": 697.8333,
+        "p99Ms": 844.2961,
+        "maxMs": 930.7787,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 88
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 497.5715,
+        "p95Ms": 648.539,
+        "p99Ms": 910.0297,
+        "maxMs": 910.0297,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 28
+      },
+      "boardRecording": {
+        "count": 586,
+        "p50Ms": 8.3853,
+        "p95Ms": 29.3123,
+        "p99Ms": 44.7703,
+        "maxMs": 52.4947,
+        "oneRefresh": 466,
+        "twoRefreshes": 564,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 586,
+        "p50Ms": 3.7166,
+        "p95Ms": 22.8744,
+        "p99Ms": 40.0331,
+        "maxMs": 46.237,
+        "oneRefresh": 522,
+        "twoRefreshes": 573,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 382.4463,
+        "p95Ms": 549.6002,
+        "p99Ms": 748.6315,
+        "maxMs": 761.7634,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 24
+      },
+      "absoluteTargets": false
+    },
+    {
+      "coverageErrors": [
+        "1 positions without distinct motion phases"
+      ],
+      "activeNs": 79758584200,
+      "intervals": {
+        "count": 657,
+        "p50Ms": 122.0308,
+        "p95Ms": 207.0392,
+        "p99Ms": 244.4301,
+        "maxMs": 279.305,
+        "oneRefresh": 1,
+        "twoRefreshes": 4,
+        "above100ms": 423,
+        "above500ms": 0
+      },
+      "repeatedPoses": 0,
+      "motionIntervals": {
+        "count": 657,
+        "p50Ms": 122.0308,
+        "p95Ms": 207.0392,
+        "p99Ms": 244.4301,
+        "maxMs": 279.305,
+        "oneRefresh": 1,
+        "twoRefreshes": 4,
+        "above100ms": 423,
+        "above500ms": 0
+      },
+      "unpresentedEndMs": 86.9354,
+      "presentationCopyCounts": {
+        "2": 658
+      },
+      "submissions": {
+        "paths": 73696,
+        "calls": 0,
+        "triangles": 0
+      },
+      "profile": "phone",
+      "placement": "wrap_x",
+      "mode": "reference",
+      "runId": "T020-ffd90dd76b9c45c1",
+      "repeat": 2,
+      "hardware": "{\"api\": 34, \"avd\": \"Pixel_6_Pro_API_34\", \"backend\": \"GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)\", \"columns\": 12, \"osBuild\": \"google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys\", \"refresh\": 60.000004, \"refreshNs\": 16666666, \"size\": [1440, 3120], \"studioVisible\": true}",
+      "build": "{\"companion\": \"42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e\", \"debug\": \"16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb\"}",
+      "refreshNs": 16666666,
+      "health": {
+        "loss": 0,
+        "import_errors": 0,
+        "depth_errors": 0
+      },
+      "measurementWindowNs": 80148667500,
+      "above100PerMinute": 318.21026231305643,
+      "above500PerMinute": 0.0,
+      "tickIntervals": {
+        "count": 192,
+        "p50Ms": 411.7376,
+        "p95Ms": 576.0186,
+        "p99Ms": 642.7269,
+        "maxMs": 665.4632,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 29
+      },
+      "swipeToPlan": {
+        "count": 56,
+        "p50Ms": 404.1387,
+        "p95Ms": 576.1596,
+        "p99Ms": 591.1229,
+        "maxMs": 591.1229,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 56,
+        "above500ms": 8
+      },
+      "boardRecording": {
+        "count": 658,
+        "p50Ms": 6.6941,
+        "p95Ms": 26.6015,
+        "p99Ms": 40.5768,
+        "maxMs": 66.1171,
+        "oneRefresh": 577,
+        "twoRefreshes": 642,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "boardPreparation": {
+        "count": 658,
+        "p50Ms": 3.1798,
+        "p95Ms": 22.0349,
+        "p99Ms": 36.7594,
+        "maxMs": 63.2667,
+        "oneRefresh": 608,
+        "twoRefreshes": 648,
+        "above100ms": 0,
+        "above500ms": 0
+      },
+      "planToMotion": {
+        "count": 192,
+        "p50Ms": 320.0836,
+        "p95Ms": 445.3928,
+        "p99Ms": 495.503,
+        "maxMs": 534.354,
+        "oneRefresh": 0,
+        "twoRefreshes": 0,
+        "above100ms": 192,
+        "above500ms": 1
+      },
+      "absoluteTargets": false
+    }
+  ],
+  "failedAttempts": [],
+  "comparisons": [
+    {
+      "profile": "phone",
+      "placement": "inside",
+      "stallRatio": {
+        "tenfold": true,
+        "pairs": [
+          {
+            "repeat": 1,
+            "reference": 273.6694930079582,
+            "mesh": 0.0,
+            "tenfold": true
+          },
+          {
+            "repeat": 2,
+            "reference": 261.0036567917335,
+            "mesh": 0.0,
+            "tenfold": true
+          }
+        ]
+      }
+    },
+    {
+      "profile": "phone",
+      "placement": "wrap_x",
+      "stallRatio": null
+    },
+    {
+      "profile": "phone",
+      "placement": "wrap_y",
+      "stallRatio": null
+    },
+    {
+      "profile": "phone",
+      "placement": "wrap_xy",
+      "stallRatio": null
+    },
+    {
+      "profile": "tablet",
+      "placement": "inside",
+      "stallRatio": {
+        "tenfold": true,
+        "pairs": [
+          {
+            "repeat": 1,
+            "reference": 48.66716343990142,
+            "mesh": 1.15614528214107,
+            "tenfold": true
+          },
+          {
+            "repeat": 2,
+            "reference": 44.0362511539994,
+            "mesh": 1.157417443270462,
+            "tenfold": true
+          }
+        ]
+      }
+    },
+    {
+      "profile": "tablet",
+      "placement": "wrap_x",
+      "stallRatio": null
+    },
+    {
+      "profile": "tablet",
+      "placement": "wrap_y",
+      "stallRatio": null
+    },
+    {
+      "profile": "tablet",
+      "placement": "wrap_xy",
+      "stallRatio": null
+    }
+  ],
+  "status": "partial"
+}

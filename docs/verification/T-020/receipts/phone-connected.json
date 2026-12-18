@@ -1,0 +1,22 @@
+﻿{
+    "profile":  "phone",
+    "avd":  "Pixel_6_Pro_API_34",
+    "api":  34,
+    "nativeResolution":  "1440x3120",
+    "tests":  115,
+    "passed":  108,
+    "errors":  0,
+    "failures":  [
+
+                 ],
+    "optInSkipped":  [
+                         "com.acp.snakemath.feature.classic.ClassicEdgeTraceTest#productionEdgeTraceFixture",
+                         "com.acp.snakemath.feature.classic.ClassicGameScreenTest#captureClassicStatesForNativeReview",
+                         "com.acp.snakemath.feature.classic.ClassicMeshReplayTest#twoMeasuredLaps",
+                         "com.acp.snakemath.feature.classic.ClassicPlaybackMeasurementTest#productionPlaybackFixture",
+                         "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest#verifyCorrectedShadingParity",
+                         "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest#diagnoseVisibleShadingParity",
+                         "com.acp.snakemath.feature.classic.ClassicRendererTraceTest#productionRendererTraceFixture"
+                     ],
+    "studioVisible":  true
+}

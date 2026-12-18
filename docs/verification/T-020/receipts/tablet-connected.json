@@ -1,0 +1,25 @@
+﻿{
+    "profile":  "tablet",
+    "avd":  "Pixel_Tablet",
+    "api":  36,
+    "nativeResolution":  "2560x1600",
+    "tests":  115,
+    "passed":  107,
+    "errors":  0,
+    "failures":  [
+                     {
+                         "test":  "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest#visibleShadingMatchesReferenceAcrossSeams",
+                         "message":  "java.lang.AssertionError: Pixel mismatch at width=252.0.dp head=39 phase=1.0"
+                     }
+                 ],
+    "optInSkipped":  [
+                         "com.acp.snakemath.feature.classic.ClassicEdgeTraceTest#productionEdgeTraceFixture",
+                         "com.acp.snakemath.feature.classic.ClassicGameScreenTest#captureClassicStatesForNativeReview",
+                         "com.acp.snakemath.feature.classic.ClassicMeshReplayTest#twoMeasuredLaps",
+                         "com.acp.snakemath.feature.classic.ClassicPlaybackMeasurementTest#productionPlaybackFixture",
+                         "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest#verifyCorrectedShadingParity",
+                         "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest#diagnoseVisibleShadingParity",
+                         "com.acp.snakemath.feature.classic.ClassicRendererTraceTest#productionRendererTraceFixture"
+                     ],
+    "studioVisible":  true
+}

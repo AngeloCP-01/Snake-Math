@@ -1,0 +1,27 @@
+{
+  "hardware": {
+    "avd": "Pixel_Tablet",
+    "api": 36,
+    "size": [
+      2560,
+      1600
+    ],
+    "refresh": 60.000004,
+    "refreshNs": 16666666,
+    "backend": "GLES: Google (ATI Technologies Inc.), Android Emulator OpenGL ES Translator (AMD Radeon(TM) Graphics), OpenGL ES 3.1 (4.5.0 Core Profile Context 23.19.23.13.250826)",
+    "osBuild": "google/sdk_gtablet_x86_64/emu64xa:16/BE2A.250530.026.F7/14544701:user/dev-keys",
+    "columns": 20,
+    "studioVisible": true
+  },
+  "archive": {
+    "debug": "db42dd205e2c3d090d565b42145986999a691a747b32f6cb56e3d9f1da159fec",
+    "companion": "2094eb0b80371a53402598a8bc82dea5573c7283f459d02dd4e064983b59dc15"
+  },
+  "startingAppInputHashesMatched": 135,
+  "failure": "Pixel mismatch at width=252.0.dp head=39 phase=1.0",
+  "passed": false,
+  "restoredT020Pair": {
+    "debug": "16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb",
+    "companion": "42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e"
+  }
+}

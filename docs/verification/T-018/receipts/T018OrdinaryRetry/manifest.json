@@ -1,0 +1,15 @@
+{
+  "serial": "emulator-5554",
+  "visit": 1,
+  "role": "qualification",
+  "capturePass": null,
+  "slot": null,
+  "runId": "T018OrdinaryRetry",
+  "mode": "reference",
+  "scenario": "ordinary",
+  "seconds": 55,
+  "chunkSeconds": 7,
+  "startedUtc": "2026-12-14T11:23:59.476203+00:00",
+  "appSha256": "db42dd205e2c3d090d565b42145986999a691a747b32f6cb56e3d9f1da159fec",
+  "companionSha256": "2094eb0b80371a53402598a8bc82dea5573c7283f459d02dd4e064983b59dc15"
+}

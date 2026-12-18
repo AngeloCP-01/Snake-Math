@@ -1,0 +1,10 @@
+{
+  "status": "blocked-before-visit",
+  "checkedDate": "2026-12-16",
+  "device": "Vivo Y04 (V2430)",
+  "connectionCheck": "ADB returned an empty device list",
+  "archiveSha256": "6bd0a2f39050105ccb91e548872f16e5b7b0401e0cba835ed1117deed6ae414f",
+  "activeSeconds": 0,
+  "completedRoutes": [],
+  "restoration": "no device mutation occurred"
+}

@@ -1,0 +1,34 @@
+{
+  "serial": "emulator-5554",
+  "visit": 1,
+  "role": "qualification",
+  "capturePass": null,
+  "slot": null,
+  "runId": "T018OrdinaryRetry",
+  "mode": "reference",
+  "scenario": "ordinary",
+  "seconds": 55,
+  "chunkSeconds": 7,
+  "startedUtc": "2026-12-14T11:23:59.476203+00:00",
+  "status": "failed",
+  "chunks": [
+    {
+      "directory": "chunk-01",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018OrdinaryRetry-01.pftrace",
+      "recorderPid": 28757,
+      "durationSeconds": 7,
+      "requestedSeconds": 6.469,
+      "acknowledgedSeconds": 7.907,
+      "closedSeconds": 21.844,
+      "bytes": 1427368,
+      "sha256": "654d464564d797fcd257998d32e1eefed042fcfb4da4bc55eb2fbc934d28c871"
+    }
+  ],
+  "manifestSha256": "72d619455397ec3725a01621d9a3406b416b6b3b8ecc50c6e72f413ca783bb3b",
+  "installed": {
+    "app": "db42dd205e2c3d090d565b42145986999a691a747b32f6cb56e3d9f1da159fec",
+    "companion": "2094eb0b80371a53402598a8bc82dea5573c7283f459d02dd4e064983b59dc15"
+  },
+  "error": "Cold launch did not report readiness",
+  "elapsedSeconds": 22.219
+}

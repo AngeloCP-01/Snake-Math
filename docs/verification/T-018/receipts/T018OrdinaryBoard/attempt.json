@@ -1,0 +1,100 @@
+{
+  "serial": "emulator-5554",
+  "visit": 1,
+  "role": "qualification",
+  "capturePass": null,
+  "slot": null,
+  "runId": "T018OrdinaryBoard",
+  "mode": "reference",
+  "scenario": "ordinary",
+  "seconds": 55,
+  "chunkSeconds": 7,
+  "startedUtc": "2026-12-14T11:42:54.965889+00:00",
+  "status": "captured",
+  "chunks": [
+    {
+      "directory": "chunk-01",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018OrdinaryBoard-01.pftrace",
+      "recorderPid": 31394,
+      "durationSeconds": 7,
+      "requestedSeconds": 21.563,
+      "acknowledgedSeconds": 22.219,
+      "closedSeconds": 29.563,
+      "bytes": 3563605,
+      "sha256": "f66baaf06b5dd275e7488ee155adf7f73c7b0452dda73efa82ac7d3f5db83da4"
+    },
+    {
+      "directory": "chunk-02",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018OrdinaryBoard-02.pftrace",
+      "recorderPid": 31447,
+      "durationSeconds": 7,
+      "requestedSeconds": 29.657,
+      "acknowledgedSeconds": 30.328,
+      "closedSeconds": 38.266,
+      "bytes": 5779859,
+      "sha256": "3059b26782b87b41c4729dacf670889b5873564ad4e14b68e5a7b63710fa66c1"
+    },
+    {
+      "directory": "chunk-03",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018OrdinaryBoard-03.pftrace",
+      "recorderPid": 31510,
+      "durationSeconds": 7,
+      "requestedSeconds": 38.375,
+      "acknowledgedSeconds": 39.11,
+      "closedSeconds": 47.047,
+      "bytes": 5234067,
+      "sha256": "b71d70001fdaed6417e8bff731c69b754a62d908cc738913611baf2eab8b690d"
+    },
+    {
+      "directory": "chunk-04",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018OrdinaryBoard-04.pftrace",
+      "recorderPid": 31523,
+      "durationSeconds": 7,
+      "requestedSeconds": 47.157,
+      "acknowledgedSeconds": 47.907,
+      "closedSeconds": 55.407,
+      "bytes": 5972092,
+      "sha256": "910a3b98f032e80bef365cf6c34d6042f74ad689fea9c3f79e65e8e267c96547"
+    },
+    {
+      "directory": "chunk-05",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018OrdinaryBoard-05.pftrace",
+      "recorderPid": 31537,
+      "durationSeconds": 7,
+      "requestedSeconds": 55.516,
+      "acknowledgedSeconds": 56.11,
+      "closedSeconds": 63.844,
+      "bytes": 5943288,
+      "sha256": "ff942c2f0979b881805102dea554cab9f6431e1975d0b92121acda0d6cde7578"
+    },
+    {
+      "directory": "chunk-06",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018OrdinaryBoard-06.pftrace",
+      "recorderPid": 31550,
+      "durationSeconds": 7,
+      "requestedSeconds": 63.953,
+      "acknowledgedSeconds": 64.703,
+      "closedSeconds": 72.391,
+      "bytes": 5850859,
+      "sha256": "9c37f94379bcbabcb6f5086c27e1a188c173c74aa45c8beed6d7a335a82c8f57"
+    },
+    {
+      "directory": "chunk-07",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018OrdinaryBoard-07.pftrace",
+      "recorderPid": 31572,
+      "durationSeconds": 7,
+      "requestedSeconds": 72.735,
+      "acknowledgedSeconds": 74.094,
+      "closedSeconds": 81.36,
+      "bytes": 4448709,
+      "sha256": "0c7dc70964a660e3a9b66c0a36469fb79a0a884600b13ecd197824a49477b586"
+    }
+  ],
+  "manifestSha256": "82841025dc0a972b1ea6d4594d56558c672294d7d26823bcc6a664c31c3acc54",
+  "installed": {
+    "app": "db42dd205e2c3d090d565b42145986999a691a747b32f6cb56e3d9f1da159fec",
+    "companion": "2094eb0b80371a53402598a8bc82dea5573c7283f459d02dd4e064983b59dc15"
+  },
+  "gateSeconds": 22.219,
+  "elapsedSeconds": 83.282
+}

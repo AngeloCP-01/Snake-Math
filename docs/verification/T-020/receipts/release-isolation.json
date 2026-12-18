@@ -1,0 +1,16 @@
+{
+  "apk": {
+    "debug": "16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb",
+    "companion": "42dd0f6a8d2cc723f55af9a36b8ec6c9bc130bca1bb15fa31c463c202f04067e",
+    "release": "a2f6b61ca0623fb0a29235a627ddaf0dbab849bfd81dde193ab8cdb8f37de14e"
+  },
+  "jvm": {
+    "tests": 118,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lintErrors": [],
+  "releaseMeshMarkers": [],
+  "status": "passed"
+}

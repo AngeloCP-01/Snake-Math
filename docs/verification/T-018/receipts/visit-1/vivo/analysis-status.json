@@ -1,0 +1,61 @@
+{
+  "status": "partial",
+  "outcomes": [
+    {
+      "runId": "T018-8424456f8368-1",
+      "status": "unattempted",
+      "issues": [
+        "The registered slot was never armed"
+      ]
+    },
+    {
+      "runId": "T018-8424456f8368-2",
+      "status": "unattempted",
+      "issues": [
+        "The registered slot was never armed"
+      ]
+    },
+    {
+      "runId": "T018-8424456f8368-3",
+      "status": "unattempted",
+      "issues": [
+        "The registered slot was never armed"
+      ]
+    },
+    {
+      "runId": "T018-8424456f8368-4",
+      "status": "unattempted",
+      "issues": [
+        "The registered slot was never armed"
+      ]
+    },
+    {
+      "runId": "T018-8424456f8368-5",
+      "status": "unattempted",
+      "issues": [
+        "The registered slot was never armed"
+      ]
+    },
+    {
+      "runId": "T018-8424456f8368-6",
+      "status": "unattempted",
+      "issues": [
+        "The registered slot was never armed"
+      ]
+    },
+    {
+      "runId": "T018-8424456f8368-7",
+      "status": "unattempted",
+      "issues": [
+        "The registered slot was never armed"
+      ]
+    },
+    {
+      "runId": "T018-8424456f8368-8",
+      "status": "unattempted",
+      "issues": [
+        "The registered slot was never armed"
+      ]
+    }
+  ]
+}

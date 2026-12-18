@@ -1,0 +1,65 @@
+{
+  "visits": {
+    "1": {
+      "segmentStarted": null,
+      "segmentBase": 0.0940000000409782,
+      "status": "partial",
+      "activeSeconds": 0.20300000009592623,
+      "reserveSeconds": 180,
+      "events": [
+        {
+          "action": "begin",
+          "details": [],
+          "at": 0.0,
+          "entry": "new"
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 0.01600000006146729,
+          "command": [
+            "get-serialno"
+          ]
+        },
+        {
+          "action": "visit stopped",
+          "details": [],
+          "at": 0.07900000002700835,
+          "error": "ADB command failed: error: device 'SAMSUNG_SERIAL' not found"
+        },
+        {
+          "action": "exit",
+          "details": [],
+          "at": 0.0940000000409782,
+          "restorationVerified": true
+        },
+        {
+          "action": "begin",
+          "details": [],
+          "at": 0.0940000000409782,
+          "entry": "retry setup"
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 0.12500000011641532,
+          "command": [
+            "get-serialno"
+          ]
+        },
+        {
+          "action": "visit stopped",
+          "details": [],
+          "at": 0.1880000000819564,
+          "error": "ADB command failed: error: device 'SAMSUNG_SERIAL' not found"
+        },
+        {
+          "action": "exit",
+          "details": [],
+          "at": 0.20300000009592623,
+          "restorationVerified": true
+        }
+      ]
+    }
+  }
+}

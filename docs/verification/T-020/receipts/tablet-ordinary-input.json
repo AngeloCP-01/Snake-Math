@@ -1,0 +1,53 @@
+{
+  "profile": "tablet",
+  "runId": "T020-f0aa74af102846ca",
+  "build": "16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb",
+  "alignedApple": [
+    18,
+    8
+  ],
+  "attempts": 3,
+  "firstDirection": [
+    1,
+    0
+  ],
+  "initialLength": 3,
+  "committedLengths": [
+    3,
+    4
+  ],
+  "swipeOutcomes": [
+    "ready",
+    "rejected",
+    "rejected",
+    "queued",
+    "rejected",
+    "rejected",
+    "queued",
+    "rejected",
+    "rejected",
+    "queued",
+    "rejected",
+    "rejected"
+  ],
+  "presentedMeshDraws": 266,
+  "separateFromTiming": true,
+  "turns": [
+    {
+      "direction": "UP",
+      "acceptedAfterPlanMs": 136.69,
+      "acceptedToAffectedPlanMs": 137.5837
+    },
+    {
+      "direction": "LEFT",
+      "acceptedAfterPlanMs": 234.2789,
+      "acceptedToAffectedPlanMs": 44.5835
+    },
+    {
+      "direction": "DOWN",
+      "acceptedAfterPlanMs": 96.9986,
+      "acceptedToAffectedPlanMs": 197.4525
+    }
+  ],
+  "traceSha256": "1b87092f38dcae72fc875e8f09a20846b906b81141f7a64ccf15bd67ef2d909b"
+}

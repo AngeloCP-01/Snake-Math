@@ -1,0 +1,16 @@
+{
+  "serial": "emulator-5554",
+  "visit": 1,
+  "role": "qualification",
+  "capturePass": null,
+  "slot": null,
+  "runId": "T018ApiDeadline-1",
+  "mode": "reference",
+  "scenario": "replay",
+  "seconds": 110,
+  "chunkSeconds": 7,
+  "startedUtc": "2026-12-13T16:03:10.017444+00:00",
+  "replayRoute": "inside",
+  "appSha256": "32e3a6ae8aba3bd9de33a49f393f698fbd0ba7b6cc20e9ff6611d3299e4bf7a4",
+  "companionSha256": "87fa498a16b34d7648a77085905138e82a062f47d240c9d6bdadbcbdea9062e4"
+}

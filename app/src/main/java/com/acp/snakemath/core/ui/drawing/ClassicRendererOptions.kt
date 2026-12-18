@@ -16,6 +16,8 @@ internal data class ClassicRendererOptions(
 internal data class ClassicRendererSession(
     val options: ClassicRendererOptions = ClassicRendererOptions.Reference,
     val runId: String? = null,
+    val measureWrapWork: Boolean = false,
+    val measureMeshWork: Boolean = false,
 ) {
     val identity = "run=${runId ?: "-"} mode=${options.mode}"
 }

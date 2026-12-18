@@ -153,3 +153,17 @@ The [Vivo comparison](../verification/T-016/findings.md) isolated the one-pixel 
 The API 34 trace checks recorded actual shading savings and both wrap axes. The Vivo was unavailable. [T-017 findings](../verification/T-017/findings.md)
 
 On [Samsung](../verification/T-017/samsung-findings.md), Dev noticed pronounced pauses during wraps at score 310 and slight pauses when avoiding wraps. Both recorded runs visibly paused. Of 33 real-play gaps above 100 ms, 29 occurred while an earlier crossing remained in the body, one at the head crossing, two on adjacent moves and one with incomplete history. Under two seconds of verified clear play at 19+ cells limits attribution. Compare matched interior and wrap routes through the tail clearing the border. Root cause remains unknown.
+
+### T-018 matched replay investigation
+
+[T-018](../requirements/T-018-classic-wrap-responsiveness.md) compares the same 32-cell course in the board interior and across either or both border axes. The [verification record](../verification/T-018/findings.md) tracks the fixture and diagnostic evidence. Samsung pacing and the cause of the pauses remain open.
+
+Dev moved the physical diagnosis to the Vivo Y04 on 2026-12-15. Two Vivo setup attempts timed out before collection. Both starting APKs and settings were verified after restoration. The matched pacing comparison remains open. [Vivo findings](../verification/T-018/findings.md#vivo-y04-diagnosis-on-2026-12-15)
+
+A fresh Vivo session completed all eight captures. Seven runs missed at least one coverage requirement, primarily trace exposure and matched lap positions. The two-axis whole-run p95 was about 83 ms in both passes, and the interior was about 50 ms. The difference remains unresolved under the matched comparison because the trace coverage differed. [Fresh Vivo findings](../verification/T-018/findings.md#fresh-vivo-diagnosis-on-2026-12-15)
+
+### T-020 local Canvas mesh
+
+The debug mesh reduced four-copy shading submissions from 224 paths to 4–6 triangle batches on both native-resolution emulators. Each profile met the interior stall-rate criterion in both repeats. Interior mesh p95 displayed gaps were 53.6–66.7 ms on Pixel 6 Pro API 34 and 47.1–49.8 ms on Pixel Tablet API 36. Neither emulator met the absolute display or tick targets, and some wrap traces lacked full presentation coverage. The timing issue remains open. [T-020 findings](../verification/T-020/findings.md)
+
+The proposed follow-up measures tick due to commit, commit to frame submission, and submission to display on matched wrap runs. Attribution and approval are pending. [Diagnostic proposal outline](../verification/T-020/findings.md#proposed-follow-up)

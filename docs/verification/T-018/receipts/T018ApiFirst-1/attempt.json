@@ -1,0 +1,69 @@
+{
+  "serial": "emulator-5554",
+  "visit": 1,
+  "role": "qualification",
+  "capturePass": null,
+  "slot": null,
+  "runId": "T018ApiFirst-1",
+  "mode": "reference",
+  "scenario": "replay",
+  "seconds": 30,
+  "chunkSeconds": 7,
+  "startedUtc": "2026-12-13T15:35:23.761490+00:00",
+  "status": "failed",
+  "chunks": [
+    {
+      "directory": "chunk-01",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018ApiFirst-1-01.pftrace",
+      "recorderPid": 23737,
+      "durationSeconds": 7,
+      "requestedSeconds": 16.515,
+      "acknowledgedSeconds": 17.265,
+      "closedSeconds": 24.375,
+      "bytes": 3421364,
+      "sha256": "55b47eb29c9b59baeda8bd8ca40264cea1d296c2a2781388ccadf32ab3c7cba0"
+    },
+    {
+      "directory": "chunk-02",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018ApiFirst-1-02.pftrace",
+      "recorderPid": 23753,
+      "durationSeconds": 7,
+      "requestedSeconds": 24.453,
+      "acknowledgedSeconds": 25.062,
+      "closedSeconds": 32.562,
+      "bytes": 5543582,
+      "sha256": "b2a0bf9c9c49e814e02eaf20373de8ba7b03f22a633d3da0cd8ba49a4a81a284"
+    },
+    {
+      "directory": "chunk-03",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018ApiFirst-1-03.pftrace",
+      "recorderPid": 23766,
+      "durationSeconds": 7,
+      "requestedSeconds": 32.656,
+      "acknowledgedSeconds": 33.296,
+      "closedSeconds": 41.578,
+      "bytes": 4269532,
+      "sha256": "87ba2c73ec4307476d451e94091c782c5411fe861c824e9067323a3103f83020"
+    },
+    {
+      "directory": "chunk-04",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018ApiFirst-1-04.pftrace",
+      "recorderPid": 23779,
+      "durationSeconds": 7,
+      "requestedSeconds": 41.765,
+      "acknowledgedSeconds": 42.328,
+      "closedSeconds": 50.39,
+      "bytes": 4725793,
+      "sha256": "2f337ccc21bcafcb1f48b41922cb6d1a2f3db79e6496e0397688b2037f74fdaa"
+    }
+  ],
+  "replayRoute": "inside",
+  "manifestSha256": "70167a371a9697556545f35cfe9ef8fdbd6a88d3ffbaefc7e7371fa3d34d0ac8",
+  "installed": {
+    "app": "32e3a6ae8aba3bd9de33a49f393f698fbd0ba7b6cc20e9ff6611d3299e4bf7a4",
+    "companion": "0ca0ee6424262255f8862b96447f86d4ced053df54b2bf59fdf38423d4425eb0"
+  },
+  "gateSeconds": 17.359,
+  "error": "Fixture reported failure",
+  "elapsedSeconds": 59.468
+}

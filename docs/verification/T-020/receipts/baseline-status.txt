@@ -1,0 +1,30 @@
+ M app/src/androidTest/java/com/acp/snakemath/core/ui/drawing/GameBoardTest.kt
+ M app/src/androidTest/java/com/acp/snakemath/feature/classic/ClassicRendererReplayCourse.kt
+ M app/src/androidTest/java/com/acp/snakemath/feature/classic/ClassicRendererReplayCourseTest.kt
+ M app/src/androidTest/java/com/acp/snakemath/feature/classic/ClassicRendererTraceTest.kt
+ M app/src/debug/java/com/acp/snakemath/core/ui/drawing/ClassicRendererExperiment.kt
+ M app/src/main/java/com/acp/snakemath/core/ui/drawing/ClassicRendererOptions.kt
+ M app/src/main/java/com/acp/snakemath/core/ui/drawing/GameBoard.kt
+ M app/src/main/java/com/acp/snakemath/core/ui/drawing/SnakeDrawing.kt
+ M app/src/testDebug/java/com/acp/snakemath/core/ui/drawing/ClassicRendererOptionsTest.kt
+ M docs/issues/ISS-013-renderer-dense-frame-cost.md
+ M docs/issues/ISS-022-vivo-trace-slice-depth.md
+ M docs/task-tracker.md
+ M docs/worklog/T-001-2026-11-21.md
+?? app/src/androidTest/java/com/acp/snakemath/feature/classic/ClassicWrapPhaseTest.kt
+?? app/src/debug/java/com/acp/snakemath/core/ui/drawing/WrapDrawWork.kt
+?? app/src/release/java/com/acp/snakemath/core/ui/drawing/WrapDrawWork.kt
+?? docs/decisions/DD-031-classic-wrap-responsiveness.md
+?? docs/decisions/DD-032-t018-vivo-diagnosis.md
+?? docs/decisions/DD-033-vivo-trace-import-reliability.md
+?? docs/decisions/DD-034-classic-canvas-mesh.md
+?? docs/requirements/P-018-classic-wrap-responsiveness.md
+?? docs/requirements/P-019-vivo-trace-import-reliability.md
+?? docs/requirements/P-020-classic-renderer-performance.md
+?? docs/requirements/T-018-classic-wrap-responsiveness.md
+?? docs/requirements/T-019-vivo-trace-import-reliability.md
+?? docs/requirements/T-020-classic-canvas-mesh.md
+?? docs/verification/T-018/
+?? docs/verification/T-019/
+?? docs/worklog/T-018-2026-12-13.md
+?? docs/worklog/T-019-2026-12-16.md

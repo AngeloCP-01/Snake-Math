@@ -1,0 +1,31 @@
+{
+  "visit": 1,
+  "inputs": "docs/verification/T-018/receipts/visit-1/build-inputs.sha256",
+  "inputsSha256": "d1c1d79bc52db1fa2a906f4ae158f4c1e6bc4679ac7626864bdddaa5dd9b2571",
+  "inputArchiveSha256": "ecc7bede58ae3b89bfebba177617d22fcd7ba13648e58ef89e8950877d57fb15",
+  "jvm": {
+    "tests": 112,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "Error": 0,
+    "Fatal": 0,
+    "Warning": 30
+  },
+  "variants": {
+    "debug": {
+      "path": "docs/verification/T-018/local/visit-1/app-debug.apk",
+      "sha256": "32e3a6ae8aba3bd9de33a49f393f698fbd0ba7b6cc20e9ff6611d3299e4bf7a4"
+    },
+    "companion": {
+      "path": "docs/verification/T-018/local/visit-1/app-debug-androidTest.apk",
+      "sha256": "0ca0ee6424262255f8862b96447f86d4ced053df54b2bf59fdf38423d4425eb0"
+    },
+    "release": {
+      "path": "docs/verification/T-018/local/visit-1/app-release-unsigned.apk",
+      "sha256": "b7c80b854c13b6a21993709ee3aff3aa981cfb37505df140d06a5a6734b6427c"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "variants": {
+    "debug": {
+      "path": "C:/Users/ThinkPad/StudioProjects/Snake-Math/docs/verification/T-018/local/visit-1/app-debug.apk",
+      "sha256": "db42dd205e2c3d090d565b42145986999a691a747b32f6cb56e3d9f1da159fec",
+      "definedClasses": 14521,
+      "debugStrings": [
+        "SM.board.",
+        "SM.classic.",
+        "SM.move.facts",
+        "SM.plan.facts"
+      ],
+      "projectTraceCalls": 42,
+      "debugFactsDefined": true,
+      "fixtureDefined": false,
+      "fixtureMethodPresent": false,
+      "instrumentationManifest": false,
+      "minimumApi23": true,
+      "viewerManifest": true,
+      "viewerClassesOrAssets": true,
+      "newMarkers": [
+        "smWrapWork",
+        "SM.wrap.draw",
+        "SM.wrap.work",
+        "SM.renderer.identity",
+        "visible_shading",
+        "LocalWrapDrawCompletion"
+      ]
+    },
+    "companion": {
+      "path": "C:/Users/ThinkPad/StudioProjects/Snake-Math/docs/verification/T-018/local/visit-1/app-debug-androidTest.apk",
+      "sha256": "2094eb0b80371a53402598a8bc82dea5573c7283f459d02dd4e064983b59dc15",
+      "definedClasses": 3639,
+      "debugStrings": [
+        "SM.fixture."
+      ],
+      "projectTraceCalls": 9,
+      "debugFactsDefined": false,
+      "fixtureDefined": true,
+      "fixtureMethodPresent": true,
+      "instrumentationManifest": true,
+      "minimumApi23": true,
+      "viewerManifest": false,
+      "viewerClassesOrAssets": true,
+      "newMarkers": [
+        "smWrapWork",
+        "visible_shading",
+        "LocalWrapDrawCompletion",
+        "matchedPlacementsPreserveEveryMove",
+        "wrapWorkCountsActualSubmissionsOnlyOnOptedInClassicBoard",
+        "productionRendererTraceFixture",
+        "wrap_xy",
+        "verifyCorrectedShadingParity",
+        "matchedPhasesUseTheActualReferenceCopies",
+        "drawCompletions"
+      ]
+    },
+    "release": {
+      "path": "C:/Users/ThinkPad/StudioProjects/Snake-Math/docs/verification/T-018/local/visit-1/app-release-unsigned.apk",
+      "sha256": "6bbfdb31fff9143d507c4b7424ec0b914f02c836aab9e61618ac6053220c6de6",
+      "definedClasses": 12382,
+      "debugStrings": [],
+      "projectTraceCalls": 0,
+      "debugFactsDefined": false,
+      "fixtureDefined": false,
+      "fixtureMethodPresent": false,
+      "instrumentationManifest": false,
+      "minimumApi23": true,
+      "viewerManifest": false,
+      "viewerClassesOrAssets": false,
+      "newMarkers": []
+    }
+  }
+}

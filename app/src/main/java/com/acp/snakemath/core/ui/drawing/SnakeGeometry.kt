@@ -5,9 +5,16 @@ import com.acp.snakemath.core.model.Direction
 import kotlin.math.*
 
 data class RouteSample(val point: RoutePoint, val tangentRadians: Double, val distance: Double, val ordinal: Double)
-class SnakeGeometry(samples: List<RouteSample>, val tailDistance: Double,
-    val headDistance: Double, val headAngleRadians: Double) {
-    val samples: List<RouteSample> = samples.toList()
+class SnakeGeometry private constructor(val samples: List<RouteSample>, val tailDistance: Double,
+    val headDistance: Double, val headAngleRadians: Double, @Suppress("UNUSED_PARAMETER") owned: Boolean) {
+    constructor(samples: List<RouteSample>, tailDistance: Double, headDistance: Double, headAngleRadians: Double) :
+        this(samples.toList(), tailDistance, headDistance, headAngleRadians, true)
+
+    companion object {
+        /** The renderer owns an immutable view over its retained samples and frame-local suffix. */
+        internal fun fromOwnedSamples(samples: List<RouteSample>, tailDistance: Double, headAngleRadians: Double) =
+            SnakeGeometry(samples, tailDistance, samples.last().distance, headAngleRadians, true)
+    }
 }
 
 private fun angle(direction: Direction) = atan2(direction.dy.toDouble(), direction.dx.toDouble())

@@ -1,0 +1,78 @@
+{
+  "status": "partial",
+  "outcomes": [
+    {
+      "runId": "T018-b2c5c3f2403d-1",
+      "status": "partial",
+      "issues": [
+        "less than 45 eligible seconds after lead-in",
+        "missing lap positions [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 48, 49, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96]"
+      ]
+    },
+    {
+      "runId": "T018-b2c5c3f2403d-2",
+      "status": "partial",
+      "issues": [
+        "less than 45 eligible seconds after lead-in",
+        "missing lap positions [2, 3, 29, 30, 31, 32]"
+      ]
+    },
+    {
+      "runId": "T018-b2c5c3f2403d-3",
+      "status": "partial",
+      "issues": [
+        "missing lap positions [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 92, 93, 94, 95, 96]",
+        "Missing phase exposure: y:UP:approach",
+        "Missing phase exposure: y:UP:crossing"
+      ]
+    },
+    {
+      "runId": "T018-b2c5c3f2403d-4",
+      "status": "partial",
+      "issues": [
+        "fewer than 224 checked commits",
+        "missing lap positions [7, 8, 50, 51]",
+        "Missing phase exposure: x:LEFT:tail_exit",
+        "Missing phase exposure: x:LEFT:recovery"
+      ]
+    },
+    {
+      "runId": "T018-b2c5c3f2403d-5",
+      "status": "partial",
+      "issues": [
+        "less than 45 eligible seconds after lead-in",
+        "missing lap positions [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 47, 48, 72, 73, 92, 93, 94, 95, 96]",
+        "Missing phase exposure: x:LEFT:crossing",
+        "Missing phase exposure: x:LEFT:tail_exit",
+        "Missing phase exposure: x:LEFT:recovery",
+        "Missing phase exposure: y:DOWN:approach",
+        "Missing phase exposure: y:DOWN:crossing",
+        "Missing phase exposure: y:UP:approach",
+        "Missing phase exposure: y:UP:crossing"
+      ]
+    },
+    {
+      "runId": "T018-b2c5c3f2403d-6",
+      "status": "partial",
+      "issues": [
+        "missing lap positions [36, 37, 57, 58]"
+      ]
+    },
+    {
+      "runId": "T018-b2c5c3f2403d-7",
+      "status": "partial",
+      "issues": [
+        "less than 45 eligible seconds after lead-in",
+        "missing lap positions [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]",
+        "Missing phase exposure: x:RIGHT:approach",
+        "Missing phase exposure: x:RIGHT:crossing",
+        "Missing phase exposure: x:LEFT:recovery"
+      ]
+    },
+    {
+      "runId": "T018-b2c5c3f2403d-8",
+      "status": "valid",
+      "issues": []
+    }
+  ]
+}

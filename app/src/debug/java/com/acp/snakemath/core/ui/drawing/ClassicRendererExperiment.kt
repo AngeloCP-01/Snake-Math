@@ -1,6 +1,8 @@
 package com.acp.snakemath.core.ui.drawing
 
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.os.Build
 import android.os.Trace
 import androidx.compose.foundation.layout.Box
@@ -16,13 +18,22 @@ import androidx.compose.ui.semantics.semantics
 
 internal const val RENDERER_MODE_EXTRA = "smRendererMode"
 internal const val RENDERER_RUN_EXTRA = "smRunId"
+internal const val WRAP_WORK_EXTRA = "smWrapWork"
+internal const val MESH_WORK_EXTRA = "smMeshWork"
 internal val ClassicRendererIdentityKey = SemanticsPropertyKey<String>("ClassicRendererIdentity")
 internal val LocalStaticBoardRecordObserver = staticCompositionLocalOf<(() -> Unit)?> { null }
 
 private val LocalRendererSession = staticCompositionLocalOf { ClassicRendererSession() }
 private val runIdPattern = Regex("[A-Za-z0-9_-]{1,32}")
 
+internal fun wrapWorkRequested(optIn: Boolean, mode: String?, runId: String?) =
+    optIn && mode == "reference" && runId != null && runIdPattern.matches(runId)
+
+internal fun useClassicMesh(mode: String, classic: Boolean, sdk: Int, hardware: Boolean) =
+    classic && mode == "canvas_mesh" && sdk >= 29 && hardware
+
 internal fun ClassicRendererOptions.Companion.resolve(mode: String?) = when (mode) {
+    "canvas_mesh" -> Reference.copy(mode = mode)
     "flat_clipped" -> Reference.copy(mode = mode, shadeBody = false)
     "flat_unclipped" -> Reference.copy(mode = mode, shadeBody = false, clipBody = false)
     "shaded_unclipped" -> Reference.copy(mode = mode, clipBody = false)
@@ -32,13 +43,32 @@ internal fun ClassicRendererOptions.Companion.resolve(mode: String?) = when (mod
     else -> Reference
 }
 
-internal fun rendererLaunchSelection(intent: Intent): ClassicRendererSession {
-    val runId = intent.getStringExtra(RENDERER_RUN_EXTRA)?.takeIf(runIdPattern::matches)
+internal fun rendererLaunchSelection(intent: Intent) = rendererLaunchSelection(
+    intent.getStringExtra(RENDERER_MODE_EXTRA), intent.getStringExtra(RENDERER_RUN_EXTRA),
+    intent.getBooleanExtra(WRAP_WORK_EXTRA, false),
+    intent.getBooleanExtra(MESH_WORK_EXTRA, false),
+)
+
+internal fun rendererLaunchSelection(mode: String?, requestedRunId: String?, wrapWork: Boolean = false,
+    meshWork: Boolean = false): ClassicRendererSession {
+    val runId = requestedRunId?.takeIf(runIdPattern::matches)
         ?: return ClassicRendererSession()
     return ClassicRendererSession(
-        ClassicRendererOptions.resolve(intent.getStringExtra(RENDERER_MODE_EXTRA)), runId,
+        ClassicRendererOptions.resolve(mode), runId,
+        wrapWorkRequested(wrapWork, mode, runId),
+        meshWork && (mode == "reference" || mode == "canvas_mesh"),
     )
 }
+
+internal fun createClassicMesh(pose: SnakeRenderPose, head: Bitmap, session: ClassicRendererSession): ClassicMeshLayer? =
+    if (session.runId != null && useClassicMesh(session.options.mode, true, Build.VERSION.SDK_INT, true)) {
+        ClassicMeshDrawing(pose, head, session.options.mode)
+    } else null
+
+internal fun effectiveClassicRenderer(session: ClassicRendererSession, mesh: ClassicMeshLayer?, canvas: Canvas) =
+    if (session.options.mode == "canvas_mesh" && mesh?.supports(canvas) != true) {
+        session.copy(options = ClassicRendererOptions.Reference)
+    } else session
 
 @Composable
 internal fun WithClassicRendererExperiment(intent: Intent, content: @Composable () -> Unit) {

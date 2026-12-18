@@ -1,0 +1,8 @@
+{
+  "active": 26,
+  "skipped": [
+    "diagnoseVisibleShadingParity",
+    "productionRendererTraceFixture",
+    "verifyCorrectedShadingParity"
+  ]
+}

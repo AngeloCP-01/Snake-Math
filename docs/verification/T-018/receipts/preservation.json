@@ -1,0 +1,25 @@
+{
+  "head": "87ce82caf63d7244c55933f608f18227ee185224",
+  "indexUnchanged": true,
+  "planningRecordsVerified": [
+    "docs/requirements/P-018-classic-wrap-responsiveness.md",
+    "docs/decisions/DD-031-classic-wrap-responsiveness.md",
+    "docs/requirements/T-018-classic-wrap-responsiveness.md"
+  ],
+  "approvedTaskChange": "Added Session B evidence only",
+  "originalArchiveVerified": true,
+  "modifiedBaselineFiles": [
+    "app/src/androidTest/java/com/acp/snakemath/core/ui/drawing/GameBoardTest.kt",
+    "app/src/androidTest/java/com/acp/snakemath/feature/classic/ClassicRendererReplayCourse.kt",
+    "app/src/androidTest/java/com/acp/snakemath/feature/classic/ClassicRendererReplayCourseTest.kt",
+    "app/src/androidTest/java/com/acp/snakemath/feature/classic/ClassicRendererTraceTest.kt",
+    "app/src/debug/java/com/acp/snakemath/core/ui/drawing/ClassicRendererExperiment.kt",
+    "app/src/main/java/com/acp/snakemath/core/ui/drawing/ClassicRendererOptions.kt",
+    "app/src/main/java/com/acp/snakemath/core/ui/drawing/GameBoard.kt",
+    "app/src/main/java/com/acp/snakemath/core/ui/drawing/SnakeDrawing.kt",
+    "app/src/testDebug/java/com/acp/snakemath/core/ui/drawing/ClassicRendererOptionsTest.kt",
+    "docs/issues/ISS-013-renderer-dense-frame-cost.md",
+    "docs/requirements/T-018-classic-wrap-responsiveness.md",
+    "docs/task-tracker.md"
+  ]
+}

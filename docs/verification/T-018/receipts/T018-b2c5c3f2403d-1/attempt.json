@@ -1,0 +1,145 @@
+{
+  "serial": "VIVO_Y04_SERIAL",
+  "visit": 1,
+  "role": "diagnosis",
+  "capturePass": 1,
+  "slot": 1,
+  "runId": "T018-b2c5c3f2403d-1",
+  "mode": "reference",
+  "scenario": "replay",
+  "seconds": 80,
+  "chunkSeconds": 7,
+  "startedUtc": "2026-12-15T12:03:48.626430+00:00",
+  "status": "captured",
+  "chunks": [
+    {
+      "directory": "chunk-01",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018-b2c5c3f2403d-1-01.pftrace",
+      "recorderPid": 19701,
+      "durationSeconds": 7,
+      "requestedSeconds": 10.125,
+      "acknowledgedSeconds": 10.563,
+      "closedSeconds": 17.594,
+      "bytes": 8519220,
+      "sha256": "f3eca485a77b33528687b34ae9894e5a0685fa164a72d2b805af2b64ac12eab2"
+    },
+    {
+      "directory": "chunk-02",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018-b2c5c3f2403d-1-02.pftrace",
+      "recorderPid": 19938,
+      "durationSeconds": 7,
+      "requestedSeconds": 17.672,
+      "acknowledgedSeconds": 17.969,
+      "closedSeconds": 25.125,
+      "bytes": 11283121,
+      "sha256": "46652fb4cbabb275a86f10eda5f5799bb3a3c42e73dbb949ef65ad8e8aef0d05"
+    },
+    {
+      "directory": "chunk-03",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018-b2c5c3f2403d-1-03.pftrace",
+      "recorderPid": 20118,
+      "durationSeconds": 7,
+      "requestedSeconds": 25.219,
+      "acknowledgedSeconds": 25.516,
+      "closedSeconds": 32.719,
+      "bytes": 12370447,
+      "sha256": "0e070ba4afcf833809a3109691b43d6b93e5e924df2cae2115a4b92560a0d709"
+    },
+    {
+      "directory": "chunk-04",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018-b2c5c3f2403d-1-04.pftrace",
+      "recorderPid": 20378,
+      "durationSeconds": 7,
+      "requestedSeconds": 32.813,
+      "acknowledgedSeconds": 33.078,
+      "closedSeconds": 40.235,
+      "bytes": 12100465,
+      "sha256": "d3db04e7573344be193df9cf051ddf2640b9b48bfcf353b230efd2a894b778eb"
+    },
+    {
+      "directory": "chunk-05",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018-b2c5c3f2403d-1-05.pftrace",
+      "recorderPid": 20424,
+      "durationSeconds": 7,
+      "requestedSeconds": 40.313,
+      "acknowledgedSeconds": 40.547,
+      "closedSeconds": 47.75,
+      "bytes": 12153197,
+      "sha256": "90a2112ff4d0d5188aee543463ee49cec3cb0a0b5e584911df4a0ce759adc145"
+    },
+    {
+      "directory": "chunk-06",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018-b2c5c3f2403d-1-06.pftrace",
+      "recorderPid": 20480,
+      "durationSeconds": 7,
+      "requestedSeconds": 47.844,
+      "acknowledgedSeconds": 48.11,
+      "closedSeconds": 55.235,
+      "bytes": 13095088,
+      "sha256": "1b55d286a33e56fc38cfbe8d9a4c694b657c6e7ceb417ee1e99b398a38fe5e7b"
+    },
+    {
+      "directory": "chunk-07",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018-b2c5c3f2403d-1-07.pftrace",
+      "recorderPid": 20552,
+      "durationSeconds": 7,
+      "requestedSeconds": 55.328,
+      "acknowledgedSeconds": 55.594,
+      "closedSeconds": 62.813,
+      "bytes": 12695106,
+      "sha256": "87d30c0a3c7bfcb9918255d816c4fca2fe777fe7bc48f7a8d342e7a37e9bd4fe"
+    },
+    {
+      "directory": "chunk-08",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018-b2c5c3f2403d-1-08.pftrace",
+      "recorderPid": 20626,
+      "durationSeconds": 7,
+      "requestedSeconds": 62.875,
+      "acknowledgedSeconds": 63.094,
+      "closedSeconds": 70.282,
+      "bytes": 13081182,
+      "sha256": "280cab289eabb4dca978c8b36ecebef9a46bf0fd11772114c7b64377516e2afe"
+    },
+    {
+      "directory": "chunk-09",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018-b2c5c3f2403d-1-09.pftrace",
+      "recorderPid": 20703,
+      "durationSeconds": 7,
+      "requestedSeconds": 70.36,
+      "acknowledgedSeconds": 70.594,
+      "closedSeconds": 77.813,
+      "bytes": 12834477,
+      "sha256": "583a6bd1e86e33a045dde0dcafcde78dd4884d18ba8fcac7d5561d6df8002e4e"
+    },
+    {
+      "directory": "chunk-10",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018-b2c5c3f2403d-1-10.pftrace",
+      "recorderPid": 20771,
+      "durationSeconds": 7,
+      "requestedSeconds": 77.891,
+      "acknowledgedSeconds": 78.141,
+      "closedSeconds": 85.297,
+      "bytes": 12918571,
+      "sha256": "7b1e73da94c74a894b5dd32a3fad256bcd8231a3ca5d1d24105bcb99c7ee48c1"
+    },
+    {
+      "directory": "chunk-11",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018-b2c5c3f2403d-1-11.pftrace",
+      "recorderPid": 20813,
+      "durationSeconds": 7,
+      "requestedSeconds": 85.391,
+      "acknowledgedSeconds": 85.61,
+      "closedSeconds": 92.828,
+      "bytes": 11417851,
+      "sha256": "37aaa6d6f64b1b03b94b37ca1d39352c64e2dbe1055d8d87450e63efcd98fe18"
+    }
+  ],
+  "replayRoute": "inside",
+  "manifestSha256": "59858bbfdde583cd5b72428d4de1364afbd27d8f32b390866ab231544d7f197a",
+  "installed": {
+    "app": "db42dd205e2c3d090d565b42145986999a691a747b32f6cb56e3d9f1da159fec",
+    "companion": "2094eb0b80371a53402598a8bc82dea5573c7283f459d02dd4e064983b59dc15"
+  },
+  "gateSeconds": 10.703,
+  "elapsedSeconds": 97.563
+}
