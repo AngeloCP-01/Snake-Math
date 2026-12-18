@@ -1,0 +1,4947 @@
+{
+  "serial": "emulator-5554",
+  "visit": 1,
+  "role": "qualification",
+  "capturePass": null,
+  "slot": null,
+  "runId": "T018ApiStampRetry-4",
+  "mode": "reference",
+  "scenario": "replay",
+  "seconds": 110,
+  "chunkSeconds": 7,
+  "startedUtc": "2026-12-14T11:37:32.293594+00:00",
+  "status": "captured",
+  "chunks": [
+    {
+      "directory": "chunk-01",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018ApiStampRetry-4-01.pftrace",
+      "recorderPid": 30469,
+      "durationSeconds": 7,
+      "requestedSeconds": 23.938,
+      "acknowledgedSeconds": 24.532,
+      "closedSeconds": 32.594,
+      "bytes": 4014282,
+      "sha256": "fa21181b3e999ff1c958c602bb89d180d61c99edc5a4301f728fb78253e5caa2"
+    },
+    {
+      "directory": "chunk-02",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018ApiStampRetry-4-02.pftrace",
+      "recorderPid": 30485,
+      "durationSeconds": 7,
+      "requestedSeconds": 32.735,
+      "acknowledgedSeconds": 33.454,
+      "closedSeconds": 41.188,
+      "bytes": 3349614,
+      "sha256": "b7ea54680d8c3c6fe044e62e666b870fa990db4257a87b1996911e1dd4d123fb"
+    },
+    {
+      "directory": "chunk-03",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018ApiStampRetry-4-03.pftrace",
+      "recorderPid": 30498,
+      "durationSeconds": 7,
+      "requestedSeconds": 41.407,
+      "acknowledgedSeconds": 42.157,
+      "closedSeconds": 51.579,
+      "bytes": 4675171,
+      "sha256": "49dfc0bb0122196cf71cd9292813b3a339a4bd1695552bf5908d35bedc3616b0"
+    },
+    {
+      "directory": "chunk-04",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018ApiStampRetry-4-04.pftrace",
+      "recorderPid": 30514,
+      "durationSeconds": 7,
+      "requestedSeconds": 51.688,
+      "acknowledgedSeconds": 52.204,
+      "closedSeconds": 60.063,
+      "bytes": 5832145,
+      "sha256": "45330be653ed6ccd1ca2f329c46a261432ba2ef1d4fb04510b151317e07fde1a"
+    },
+    {
+      "directory": "chunk-05",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018ApiStampRetry-4-05.pftrace",
+      "recorderPid": 30527,
+      "durationSeconds": 7,
+      "requestedSeconds": 60.141,
+      "acknowledgedSeconds": 60.766,
+      "closedSeconds": 68.579,
+      "bytes": 5083604,
+      "sha256": "74e4e7f38d89a585cae74cfbf358f2d99693d4f7f920f8002b6f7de2885e27e3"
+    },
+    {
+      "directory": "chunk-06",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018ApiStampRetry-4-06.pftrace",
+      "recorderPid": 30541,
+      "durationSeconds": 7,
+      "requestedSeconds": 68.657,
+      "acknowledgedSeconds": 69.219,
+      "closedSeconds": 77.032,
+      "bytes": 5222906,
+      "sha256": "c07c85edc8ad6f60b6e34d83601fa2472d87f42867f8890dc9e3bd7646bb3aca"
+    },
+    {
+      "directory": "chunk-07",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018ApiStampRetry-4-07.pftrace",
+      "recorderPid": 30554,
+      "durationSeconds": 7,
+      "requestedSeconds": 77.11,
+      "acknowledgedSeconds": 77.735,
+      "closedSeconds": 84.891,
+      "bytes": 4589206,
+      "sha256": "2daf0ff3070511f93a998f4d275cf443edbb668a9cf605a3893f01eae1a9c3cc"
+    },
+    {
+      "directory": "chunk-08",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018ApiStampRetry-4-08.pftrace",
+      "recorderPid": 30565,
+      "durationSeconds": 7,
+      "requestedSeconds": 84.985,
+      "acknowledgedSeconds": 85.641,
+      "closedSeconds": 93.547,
+      "bytes": 6075224,
+      "sha256": "144cfaaf17ed0071ffecc509d7a45b3fa558d48fc3d84e45aa4fce6640dfd095"
+    },
+    {
+      "directory": "chunk-09",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018ApiStampRetry-4-09.pftrace",
+      "recorderPid": 30578,
+      "durationSeconds": 7,
+      "requestedSeconds": 93.657,
+      "acknowledgedSeconds": 94.219,
+      "closedSeconds": 101.766,
+      "bytes": 4368605,
+      "sha256": "e7998932e810798a70a1287acbfcddfd8968f100094d2d242c21ac2a00ac5558"
+    },
+    {
+      "directory": "chunk-10",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018ApiStampRetry-4-10.pftrace",
+      "recorderPid": 30589,
+      "durationSeconds": 7,
+      "requestedSeconds": 101.86,
+      "acknowledgedSeconds": 102.532,
+      "closedSeconds": 110.938,
+      "bytes": 5919207,
+      "sha256": "e2b874726e90e57596f5189c78861a9c29b902ec7290f161e04efd85b2cbe3ba"
+    },
+    {
+      "directory": "chunk-11",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018ApiStampRetry-4-11.pftrace",
+      "recorderPid": 30602,
+      "durationSeconds": 7,
+      "requestedSeconds": 111.0,
+      "acknowledgedSeconds": 111.5,
+      "closedSeconds": 119.079,
+      "bytes": 6141407,
+      "sha256": "40499126fe6beefdfacacb762c4f7310ea5796952fd73918b6ca2b71d45d1072"
+    },
+    {
+      "directory": "chunk-12",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018ApiStampRetry-4-12.pftrace",
+      "recorderPid": 30615,
+      "durationSeconds": 7,
+      "requestedSeconds": 119.157,
+      "acknowledgedSeconds": 119.782,
+      "closedSeconds": 127.079,
+      "bytes": 5544397,
+      "sha256": "b2b8e64a94dd6c4034156ef2843a6e94e7da9ef278815f6eff47103007cd516d"
+    },
+    {
+      "directory": "chunk-13",
+      "remote": "/data/misc/perfetto-traces/snakemath-t018-T018ApiStampRetry-4-13.pftrace",
+      "recorderPid": 30626,
+      "durationSeconds": 7,
+      "requestedSeconds": 127.157,
+      "acknowledgedSeconds": 127.735,
+      "closedSeconds": 135.344,
+      "bytes": 6404697,
+      "sha256": "707bf204739b0723ce1f314a8b1aebdf7c243ba252d8df1d8da444a5b13321bc"
+    }
+  ],
+  "replayRoute": "wrap_xy",
+  "manifestSha256": "4d2a587ef52c5fe6128e557aa29620b37600d35079396c13a09d48161a4a6f65",
+  "installed": {
+    "app": "db42dd205e2c3d090d565b42145986999a691a747b32f6cb56e3d9f1da159fec",
+    "companion": "2094eb0b80371a53402598a8bc82dea5573c7283f459d02dd4e064983b59dc15"
+  },
+  "gateSeconds": 24.672,
+  "elapsedSeconds": 142.735,
+  "route": "wrap_xy",
+  "valid": false,
+  "issues": [
+    "fewer than 224 checked commits",
+    "less than 45 eligible seconds after lead-in",
+    "missing lap positions [1, 2, 11, 12, 13, 14, 15, 24, 25, 26, 35, 36, 43, 44, 45, 46, 47, 53, 54, 55, 56, 63, 64, 65, 66, 67, 75, 76, 77, 78, 79, 84, 85, 86, 87, 88, 96]",
+    "Missing phase exposure: x:RIGHT:crossing",
+    "Missing phase exposure: x:RIGHT:tail_exit",
+    "Missing phase exposure: x:RIGHT:recovery",
+    "Missing phase exposure: y:DOWN:approach",
+    "Missing phase exposure: y:DOWN:tail_exit",
+    "Missing phase exposure: y:UP:crossing"
+  ],
+  "selectedNs": 38397440300,
+  "broaderNs": 53939225200,
+  "excludedNs": 72016559700,
+  "copyCounts": {
+    "4": 152
+  },
+  "operations": {
+    "unfiltered": {
+      "s": 37936,
+      "d": 37936,
+      "h": 816,
+      "hd": 816,
+      "sh": 816,
+      "b": 816,
+      "r": 45696,
+      "sp": 3448774200,
+      "hp": 78158800,
+      "su": 4047209800
+    },
+    "included": {
+      "s": 37936,
+      "d": 37936,
+      "h": 816,
+      "hd": 816,
+      "sh": 816,
+      "b": 816,
+      "r": 45696,
+      "sp": 3448774200,
+      "hp": 78158800,
+      "su": 4047209800
+    },
+    "missing": [],
+    "excluded": [
+      "12:52624"
+    ],
+    "unfilteredDraws": 205,
+    "countedDraws": 204,
+    "exclusionReason": "Enclosing draw ended beyond the trace boundary and had no confirmed presentation"
+  },
+  "phaseExposureNs": {
+    "x:RIGHT:body": 13611521900,
+    "y:DOWN:crossing": 500687700,
+    "y:DOWN:body": 12722363500,
+    "x:LEFT:approach": 520289400,
+    "x:LEFT:crossing": 818755800,
+    "x:LEFT:body": 11332993000,
+    "y:DOWN:recovery": 638376900,
+    "y:UP:approach": 652000800,
+    "y:UP:body": 11553493300,
+    "x:LEFT:tail_exit": 687445700,
+    "x:LEFT:recovery": 503531200,
+    "x:RIGHT:approach": 251374000,
+    "y:UP:tail_exit": 695023700,
+    "y:UP:recovery": 593205600
+  },
+  "copyTransitions": 0,
+  "positionWork": {
+    "33": {
+      "s": 736,
+      "d": 736,
+      "h": 16,
+      "hd": 16,
+      "sh": 16,
+      "b": 16,
+      "r": 896,
+      "sp": 130218400,
+      "hp": 530000,
+      "su": 189767700,
+      "draws": 4
+    },
+    "37": {
+      "s": 184,
+      "d": 184,
+      "h": 4,
+      "hd": 4,
+      "sh": 4,
+      "b": 4,
+      "r": 224,
+      "sp": 13987500,
+      "hp": 216200,
+      "su": 15608300,
+      "draws": 1
+    },
+    "38": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 27491200,
+      "hp": 215300,
+      "su": 27823900,
+      "draws": 2
+    },
+    "39": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 23713400,
+      "hp": 134600,
+      "su": 30445400,
+      "draws": 2
+    },
+    "40": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 44277900,
+      "hp": 1301100,
+      "su": 49331600,
+      "draws": 2
+    },
+    "41": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 25902300,
+      "hp": 187700,
+      "su": 48450600,
+      "draws": 2
+    },
+    "42": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 33992200,
+      "hp": 823300,
+      "su": 51666700,
+      "draws": 2
+    },
+    "43": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 29226500,
+      "hp": 186700,
+      "su": 45053400,
+      "draws": 2
+    },
+    "44": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 108448300,
+      "hp": 12455800,
+      "su": 133360600,
+      "draws": 2
+    },
+    "48": {
+      "s": 184,
+      "d": 184,
+      "h": 4,
+      "hd": 4,
+      "sh": 4,
+      "b": 4,
+      "r": 224,
+      "sp": 38821600,
+      "hp": 74400,
+      "su": 15841400,
+      "draws": 1
+    },
+    "49": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 36362100,
+      "hp": 254700,
+      "su": 23097600,
+      "draws": 2
+    },
+    "50": {
+      "s": 372,
+      "d": 372,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 33898500,
+      "hp": 142300,
+      "su": 27001100,
+      "draws": 2
+    },
+    "51": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 34275500,
+      "hp": 1150100,
+      "su": 54497000,
+      "draws": 2
+    },
+    "52": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 17140900,
+      "hp": 346000,
+      "su": 31848000,
+      "draws": 2
+    },
+    "53": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 35402600,
+      "hp": 126900,
+      "su": 22723500,
+      "draws": 2
+    },
+    "54": {
+      "s": 184,
+      "d": 184,
+      "h": 4,
+      "hd": 4,
+      "sh": 4,
+      "b": 4,
+      "r": 224,
+      "sp": 12357600,
+      "hp": 3078300,
+      "su": 21217100,
+      "draws": 1
+    },
+    "57": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 22461000,
+      "hp": 258900,
+      "su": 33724600,
+      "draws": 2
+    },
+    "58": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 42623400,
+      "hp": 1744100,
+      "su": 37609800,
+      "draws": 2
+    },
+    "59": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 17761700,
+      "hp": 124100,
+      "su": 24888600,
+      "draws": 2
+    },
+    "60": {
+      "s": 372,
+      "d": 372,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 45116700,
+      "hp": 135300,
+      "su": 70986100,
+      "draws": 2
+    },
+    "61": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 44074800,
+      "hp": 212000,
+      "su": 42493900,
+      "draws": 2
+    },
+    "62": {
+      "s": 372,
+      "d": 372,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 31314800,
+      "hp": 288000,
+      "su": 87302500,
+      "draws": 2
+    },
+    "63": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 30003500,
+      "hp": 256100,
+      "su": 37638700,
+      "draws": 2
+    },
+    "64": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 43262000,
+      "hp": 165300,
+      "su": 37795600,
+      "draws": 2
+    },
+    "65": {
+      "s": 188,
+      "d": 188,
+      "h": 4,
+      "hd": 4,
+      "sh": 4,
+      "b": 4,
+      "r": 224,
+      "sp": 113111400,
+      "hp": 94000,
+      "su": 124504000,
+      "draws": 1
+    },
+    "68": {
+      "s": 188,
+      "d": 188,
+      "h": 4,
+      "hd": 4,
+      "sh": 4,
+      "b": 4,
+      "r": 224,
+      "sp": 8847300,
+      "hp": 1378100,
+      "su": 30760100,
+      "draws": 1
+    },
+    "69": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 14483500,
+      "hp": 313200,
+      "su": 33553300,
+      "draws": 2
+    },
+    "70": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 30773200,
+      "hp": 181500,
+      "su": 21850800,
+      "draws": 2
+    },
+    "71": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 23149100,
+      "hp": 213600,
+      "su": 51653200,
+      "draws": 2
+    },
+    "72": {
+      "s": 372,
+      "d": 372,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 28188100,
+      "hp": 158700,
+      "su": 27864700,
+      "draws": 2
+    },
+    "73": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 41938200,
+      "hp": 136700,
+      "su": 42785300,
+      "draws": 2
+    },
+    "74": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 21206800,
+      "hp": 186700,
+      "su": 32119700,
+      "draws": 2
+    },
+    "75": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 27155200,
+      "hp": 204900,
+      "su": 71533600,
+      "draws": 2
+    },
+    "76": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 31790900,
+      "hp": 7458900,
+      "su": 48876900,
+      "draws": 2
+    },
+    "80": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 45117100,
+      "hp": 335800,
+      "su": 50823900,
+      "draws": 2
+    },
+    "81": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 24701000,
+      "hp": 187600,
+      "su": 55815600,
+      "draws": 2
+    },
+    "82": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 32195100,
+      "hp": 148000,
+      "su": 80677800,
+      "draws": 2
+    },
+    "83": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 25569400,
+      "hp": 2647100,
+      "su": 25559700,
+      "draws": 2
+    },
+    "84": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 20532500,
+      "hp": 130400,
+      "su": 50528300,
+      "draws": 2
+    },
+    "85": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 37681300,
+      "hp": 158400,
+      "su": 41833300,
+      "draws": 2
+    },
+    "86": {
+      "s": 184,
+      "d": 184,
+      "h": 4,
+      "hd": 4,
+      "sh": 4,
+      "b": 4,
+      "r": 224,
+      "sp": 21285800,
+      "hp": 80100,
+      "su": 12882300,
+      "draws": 1
+    },
+    "89": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 8963200,
+      "hp": 119500,
+      "su": 49907900,
+      "draws": 2
+    },
+    "90": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 13178000,
+      "hp": 143900,
+      "su": 15201100,
+      "draws": 2
+    },
+    "91": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 12945600,
+      "hp": 124100,
+      "su": 47382600,
+      "draws": 2
+    },
+    "92": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 17880600,
+      "hp": 111600,
+      "su": 15314800,
+      "draws": 2
+    },
+    "93": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 13792400,
+      "hp": 128600,
+      "su": 22545600,
+      "draws": 2
+    },
+    "94": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 11408100,
+      "hp": 128500,
+      "su": 34694400,
+      "draws": 2
+    },
+    "95": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 11241800,
+      "hp": 129200,
+      "su": 27806800,
+      "draws": 2
+    },
+    "96": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 18036600,
+      "hp": 269000,
+      "su": 35757400,
+      "draws": 2
+    },
+    "1": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 26284500,
+      "hp": 199100,
+      "su": 22737500,
+      "draws": 2
+    },
+    "2": {
+      "s": 188,
+      "d": 188,
+      "h": 4,
+      "hd": 4,
+      "sh": 4,
+      "b": 4,
+      "r": 224,
+      "sp": 10870400,
+      "hp": 57800,
+      "su": 12976100,
+      "draws": 1
+    },
+    "3": {
+      "s": 188,
+      "d": 188,
+      "h": 4,
+      "hd": 4,
+      "sh": 4,
+      "b": 4,
+      "r": 224,
+      "sp": 13978700,
+      "hp": 84200,
+      "su": 13177100,
+      "draws": 1
+    },
+    "4": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 11987600,
+      "hp": 102200,
+      "su": 18481900,
+      "draws": 2
+    },
+    "5": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 14035700,
+      "hp": 117800,
+      "su": 39357200,
+      "draws": 2
+    },
+    "6": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 34601100,
+      "hp": 166500,
+      "su": 16889000,
+      "draws": 2
+    },
+    "7": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 33405300,
+      "hp": 108800,
+      "su": 29248300,
+      "draws": 2
+    },
+    "8": {
+      "s": 372,
+      "d": 372,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 32873000,
+      "hp": 147400,
+      "su": 34918200,
+      "draws": 2
+    },
+    "9": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 29507300,
+      "hp": 99900,
+      "su": 21594000,
+      "draws": 2
+    },
+    "10": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 11221100,
+      "hp": 163400,
+      "su": 27281100,
+      "draws": 2
+    },
+    "11": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 31461900,
+      "hp": 3653600,
+      "su": 34199900,
+      "draws": 2
+    },
+    "12": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 50368600,
+      "hp": 293300,
+      "su": 40087300,
+      "draws": 2
+    },
+    "16": {
+      "s": 188,
+      "d": 188,
+      "h": 4,
+      "hd": 4,
+      "sh": 4,
+      "b": 4,
+      "r": 224,
+      "sp": 9981400,
+      "hp": 1165400,
+      "su": 14839400,
+      "draws": 1
+    },
+    "17": {
+      "s": 564,
+      "d": 564,
+      "h": 12,
+      "hd": 12,
+      "sh": 12,
+      "b": 12,
+      "r": 672,
+      "sp": 38703000,
+      "hp": 229800,
+      "su": 44262700,
+      "draws": 3
+    },
+    "18": {
+      "s": 556,
+      "d": 556,
+      "h": 12,
+      "hd": 12,
+      "sh": 12,
+      "b": 12,
+      "r": 672,
+      "sp": 30348900,
+      "hp": 230600,
+      "su": 30392300,
+      "draws": 3
+    },
+    "19": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 37452400,
+      "hp": 169500,
+      "su": 40857900,
+      "draws": 2
+    },
+    "20": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 38081200,
+      "hp": 131500,
+      "su": 41015200,
+      "draws": 2
+    },
+    "21": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 26927800,
+      "hp": 126400,
+      "su": 39039100,
+      "draws": 2
+    },
+    "22": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 13284200,
+      "hp": 206000,
+      "su": 20724500,
+      "draws": 2
+    },
+    "23": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 21462900,
+      "hp": 157200,
+      "su": 21985200,
+      "draws": 2
+    },
+    "24": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 34551600,
+      "hp": 232600,
+      "su": 35194100,
+      "draws": 2
+    },
+    "25": {
+      "s": 184,
+      "d": 184,
+      "h": 4,
+      "hd": 4,
+      "sh": 4,
+      "b": 4,
+      "r": 224,
+      "sp": 52050200,
+      "hp": 76900,
+      "su": 42886000,
+      "draws": 1
+    },
+    "27": {
+      "s": 188,
+      "d": 188,
+      "h": 4,
+      "hd": 4,
+      "sh": 4,
+      "b": 4,
+      "r": 224,
+      "sp": 9018400,
+      "hp": 88200,
+      "su": 15284900,
+      "draws": 1
+    },
+    "28": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 27966600,
+      "hp": 123700,
+      "su": 15634500,
+      "draws": 2
+    },
+    "29": {
+      "s": 376,
+      "d": 376,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 17981800,
+      "hp": 114400,
+      "su": 39770300,
+      "draws": 2
+    },
+    "30": {
+      "s": 372,
+      "d": 372,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 17898200,
+      "hp": 108000,
+      "su": 27064100,
+      "draws": 2
+    },
+    "31": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 22118200,
+      "hp": 5548200,
+      "su": 27540100,
+      "draws": 2
+    },
+    "32": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 64949200,
+      "hp": 221900,
+      "su": 43310800,
+      "draws": 2
+    },
+    "34": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 14752000,
+      "hp": 189900,
+      "su": 26611900,
+      "draws": 2
+    },
+    "35": {
+      "s": 368,
+      "d": 368,
+      "h": 8,
+      "hd": 8,
+      "sh": 8,
+      "b": 8,
+      "r": 448,
+      "sp": 30857500,
+      "hp": 109600,
+      "su": 23225000,
+      "draws": 2
+    },
+    "36": {
+      "s": 184,
+      "d": 184,
+      "h": 4,
+      "hd": 4,
+      "sh": 4,
+      "b": 4,
+      "r": 224,
+      "sp": 8872600,
+      "hp": 57400,
+      "su": 8396500,
+      "draws": 1
+    }
+  },
+  "positionGaps": {
+    "37": [
+      319600900
+    ],
+    "38": [
+      267806200,
+      237350100
+    ],
+    "39": [
+      271383800,
+      289184800
+    ],
+    "40": [
+      355325500,
+      317876600
+    ],
+    "41": [
+      306422800,
+      327689200
+    ],
+    "42": [
+      1233761700,
+      583341600
+    ],
+    "48": [
+      500687700
+    ],
+    "49": [
+      505658400,
+      554777200
+    ],
+    "50": [
+      534999100,
+      652727400
+    ],
+    "51": [
+      629156100,
+      539253800
+    ],
+    "52": [
+      330374400
+    ],
+    "57": [
+      242538700,
+      344314100
+    ],
+    "58": [
+      216818500,
+      287909400
+    ],
+    "59": [
+      348168200,
+      1116861000
+    ],
+    "60": [
+      436178800,
+      459756000
+    ],
+    "61": [
+      467275100,
+      261387700
+    ],
+    "62": [
+      266710500,
+      335493500
+    ],
+    "68": [
+      298248500
+    ],
+    "69": [
+      269113500,
+      237284400
+    ],
+    "70": [
+      275306300,
+      234926700
+    ],
+    "71": [
+      235236100,
+      285053300
+    ],
+    "72": [
+      302234800,
+      516521000
+    ],
+    "73": [
+      444697300,
+      497351900
+    ],
+    "74": [
+      596031800
+    ],
+    "80": [
+      319581700,
+      318795200
+    ],
+    "81": [
+      370555800,
+      301566800
+    ],
+    "82": [
+      277735300,
+      396912900
+    ],
+    "83": [
+      334517700,
+      362983500
+    ],
+    "89": [
+      328402200
+    ],
+    "90": [
+      451981600,
+      336979100
+    ],
+    "91": [
+      382125000,
+      322397700
+    ],
+    "92": [
+      288578500,
+      358303400
+    ],
+    "93": [
+      347755400,
+      322984200
+    ],
+    "94": [
+      231306700,
+      306065900
+    ],
+    "95": [
+      256058300,
+      395942500
+    ],
+    "3": [
+      389274700
+    ],
+    "4": [
+      282699500,
+      482253900
+    ],
+    "5": [
+      462354000,
+      376555200
+    ],
+    "6": [
+      399030700,
+      391214600
+    ],
+    "7": [
+      283264200,
+      404181500
+    ],
+    "8": [
+      202742500,
+      300788700
+    ],
+    "9": [
+      165121200,
+      252256300
+    ],
+    "10": [
+      373830400
+    ],
+    "16": [
+      165084500
+    ],
+    "17": [
+      182137700,
+      192517600,
+      228698900
+    ],
+    "18": [
+      194954200,
+      245103900,
+      337409500
+    ],
+    "19": [
+      391524300,
+      273049900
+    ],
+    "20": [
+      217616400,
+      294082500
+    ],
+    "21": [
+      255183800,
+      267083100
+    ],
+    "22": [
+      248341300,
+      289242900
+    ],
+    "23": [
+      251374000
+    ],
+    "27": [
+      441238400
+    ],
+    "28": [
+      318423800,
+      391242400
+    ],
+    "29": [
+      367929000,
+      365752000
+    ],
+    "30": [
+      451498100,
+      418437700
+    ],
+    "31": [
+      327366100,
+      367657600
+    ],
+    "32": [
+      342924500,
+      250281100
+    ],
+    "33": [
+      259476800,
+      259578400
+    ],
+    "34": [
+      292338700
+    ]
+  },
+  "wholeRun": {
+    "p50Ns": 340888700,
+    "p95Ns": 646882000,
+    "p99Ns": 1116861000,
+    "maxNs": 1233761700,
+    "durationNs": 53939225200,
+    "count": 143,
+    "over100": 143,
+    "over500": 20,
+    "over100PerMinute": 159.06791334481386,
+    "over500PerMinute": 22.247260607666274
+  },
+  "overruns": 143,
+  "longGaps": [
+    {
+      "chunk": 1,
+      "start": 63360668583940,
+      "gapNs": 838146800,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 157160500,
+      "mainWaitNs": 465923800,
+      "commitOverlapNs": 168400,
+      "uploadOverlapNs": 3919000,
+      "swapOverlapNs": 5931600,
+      "wait": "unknown",
+      "fromDisplay": 15679706,
+      "toDisplay": 15679722
+    },
+    {
+      "chunk": 1,
+      "start": 63361506730740,
+      "gapNs": 1014951600,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 330083800,
+      "mainWaitNs": 387824900,
+      "commitOverlapNs": 47000,
+      "uploadOverlapNs": 6468000,
+      "swapOverlapNs": 7565300,
+      "wait": "unknown",
+      "fromDisplay": 15679722,
+      "toDisplay": 15679745
+    },
+    {
+      "chunk": 1,
+      "start": 63362521682340,
+      "gapNs": 646882000,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 194380800,
+      "mainWaitNs": 761728200,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 12030300,
+      "swapOverlapNs": 4199700,
+      "wait": "unknown",
+      "fromDisplay": 15679745,
+      "toDisplay": 15679762
+    },
+    {
+      "chunk": 1,
+      "start": 63363168564340,
+      "gapNs": 715545600,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 169105100,
+      "mainWaitNs": 381850500,
+      "commitOverlapNs": 46700,
+      "uploadOverlapNs": 5768700,
+      "swapOverlapNs": 7402300,
+      "wait": "unknown",
+      "fromDisplay": 15679762,
+      "toDisplay": 15679771
+    },
+    {
+      "chunk": 1,
+      "start": 63363884109940,
+      "gapNs": 500524300,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 149114500,
+      "mainWaitNs": 597383800,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 3276700,
+      "swapOverlapNs": 2685400,
+      "wait": "unknown",
+      "fromDisplay": 15679771,
+      "toDisplay": 15679794
+    },
+    {
+      "chunk": 2,
+      "start": 63371125022040,
+      "gapNs": 653445000,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 226612500,
+      "mainWaitNs": 1045918100,
+      "commitOverlapNs": 63400,
+      "uploadOverlapNs": 7681500,
+      "swapOverlapNs": 7755000,
+      "wait": "unknown",
+      "fromDisplay": 15679913,
+      "toDisplay": 15679929
+    },
+    {
+      "chunk": 2,
+      "start": 63371778467040,
+      "gapNs": 312287500,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 141352500,
+      "mainWaitNs": 323314500,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 2707400,
+      "swapOverlapNs": 7464400,
+      "wait": "unknown",
+      "fromDisplay": 15679929,
+      "toDisplay": 15679952
+    },
+    {
+      "chunk": 2,
+      "start": 63372090754540,
+      "gapNs": 408976300,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 125057600,
+      "mainWaitNs": 93440100,
+      "commitOverlapNs": 1327400,
+      "uploadOverlapNs": 3659300,
+      "swapOverlapNs": 9624000,
+      "wait": "unknown",
+      "fromDisplay": 15679952,
+      "toDisplay": 15679960
+    },
+    {
+      "chunk": 2,
+      "start": 63372499730840,
+      "gapNs": 351134200,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 79358200,
+      "mainWaitNs": 318282800,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 9316100,
+      "swapOverlapNs": 2408700,
+      "wait": "unknown",
+      "fromDisplay": 15679960,
+      "toDisplay": 15679983
+    },
+    {
+      "chunk": 2,
+      "start": 63372850865040,
+      "gapNs": 391919100,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 111425800,
+      "mainWaitNs": 129709000,
+      "commitOverlapNs": 55700,
+      "uploadOverlapNs": 4586100,
+      "swapOverlapNs": 6132400,
+      "wait": "unknown",
+      "fromDisplay": 15679983,
+      "toDisplay": 15679991
+    },
+    {
+      "chunk": 2,
+      "start": 63373242784140,
+      "gapNs": 446417500,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 53939300,
+      "mainWaitNs": 298110700,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 4778800,
+      "swapOverlapNs": 19808000,
+      "wait": "unknown",
+      "fromDisplay": 15679991,
+      "toDisplay": 15680006
+    },
+    {
+      "chunk": 3,
+      "start": 63377967803340,
+      "gapNs": 320569700,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 217828100,
+      "mainWaitNs": 78665000,
+      "commitOverlapNs": 53400,
+      "uploadOverlapNs": 4231300,
+      "swapOverlapNs": 8952300,
+      "wait": "unknown",
+      "fromDisplay": 15680207,
+      "toDisplay": 15680230
+    },
+    {
+      "chunk": 3,
+      "start": 63378288373040,
+      "gapNs": 278871100,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 76354500,
+      "mainWaitNs": 217842900,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 5388600,
+      "swapOverlapNs": 8421700,
+      "wait": "unknown",
+      "fromDisplay": 15680230,
+      "toDisplay": 15680246
+    },
+    {
+      "chunk": 3,
+      "start": 63378567244140,
+      "gapNs": 328445700,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 202061900,
+      "mainWaitNs": 39225100,
+      "commitOverlapNs": 231200,
+      "uploadOverlapNs": 5281500,
+      "swapOverlapNs": 6391100,
+      "wait": "unknown",
+      "fromDisplay": 15680246,
+      "toDisplay": 15680262
+    },
+    {
+      "chunk": 3,
+      "start": 63378895689840,
+      "gapNs": 415212400,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 88894200,
+      "mainWaitNs": 196443700,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 12522900,
+      "swapOverlapNs": 5678000,
+      "wait": "unknown",
+      "fromDisplay": 15680262,
+      "toDisplay": 15680275
+    },
+    {
+      "chunk": 3,
+      "start": 63379310902240,
+      "gapNs": 473939100,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 248371600,
+      "mainWaitNs": 91377900,
+      "commitOverlapNs": 57600,
+      "uploadOverlapNs": 7559500,
+      "swapOverlapNs": 4714800,
+      "wait": "unknown",
+      "fromDisplay": 15680275,
+      "toDisplay": 15680294
+    },
+    {
+      "chunk": 3,
+      "start": 63379784841340,
+      "gapNs": 438014700,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 152748400,
+      "mainWaitNs": 301331200,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 11040000,
+      "swapOverlapNs": 8243300,
+      "wait": "unknown",
+      "fromDisplay": 15680294,
+      "toDisplay": 15680309
+    },
+    {
+      "chunk": 3,
+      "start": 63380222856040,
+      "gapNs": 362272400,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 206023500,
+      "mainWaitNs": 149993700,
+      "commitOverlapNs": 99400,
+      "uploadOverlapNs": 2576700,
+      "swapOverlapNs": 5300900,
+      "wait": "unknown",
+      "fromDisplay": 15680309,
+      "toDisplay": 15680325
+    },
+    {
+      "chunk": 3,
+      "start": 63380585128440,
+      "gapNs": 285427600,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 90772800,
+      "mainWaitNs": 244410900,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 5382500,
+      "swapOverlapNs": 15025700,
+      "wait": "unknown",
+      "fromDisplay": 15680325,
+      "toDisplay": 15680333
+    },
+    {
+      "chunk": 3,
+      "start": 63380870556040,
+      "gapNs": 343888500,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 144626500,
+      "mainWaitNs": 125962900,
+      "commitOverlapNs": 1607600,
+      "uploadOverlapNs": 2481700,
+      "swapOverlapNs": 6312400,
+      "wait": "unknown",
+      "fromDisplay": 15680333,
+      "toDisplay": 15680348
+    },
+    {
+      "chunk": 3,
+      "start": 63381214444540,
+      "gapNs": 274279100,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 88268000,
+      "mainWaitNs": 211400000,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 3071400,
+      "swapOverlapNs": 10480700,
+      "wait": "unknown",
+      "fromDisplay": 15680348,
+      "toDisplay": 15680370
+    },
+    {
+      "chunk": 3,
+      "start": 63381488723640,
+      "gapNs": 336107600,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 64989700,
+      "mainWaitNs": 134335400,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 8763900,
+      "swapOverlapNs": 4736700,
+      "wait": "unknown",
+      "fromDisplay": 15680370,
+      "toDisplay": 15680378
+    },
+    {
+      "chunk": 3,
+      "start": 63381824831240,
+      "gapNs": 282048400,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 83010700,
+      "mainWaitNs": 204846100,
+      "commitOverlapNs": 2235200,
+      "uploadOverlapNs": 4825600,
+      "swapOverlapNs": 11548100,
+      "wait": "unknown",
+      "fromDisplay": 15680378,
+      "toDisplay": 15680400
+    },
+    {
+      "chunk": 3,
+      "start": 63382106879640,
+      "gapNs": 358660500,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 61903900,
+      "mainWaitNs": 137753600,
+      "commitOverlapNs": 568800,
+      "uploadOverlapNs": 4961000,
+      "swapOverlapNs": 5403000,
+      "wait": "unknown",
+      "fromDisplay": 15680400,
+      "toDisplay": 15680416
+    },
+    {
+      "chunk": 4,
+      "start": 63388547113440,
+      "gapNs": 386628000,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 85876400,
+      "mainWaitNs": 356152100,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 8182600,
+      "swapOverlapNs": 5187200,
+      "wait": "unknown",
+      "fromDisplay": 15680542,
+      "toDisplay": 15680565
+    },
+    {
+      "chunk": 4,
+      "start": 63388933741440,
+      "gapNs": 365387500,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 77507100,
+      "mainWaitNs": 248448900,
+      "commitOverlapNs": 6457500,
+      "uploadOverlapNs": 4220000,
+      "swapOverlapNs": 4096100,
+      "wait": "unknown",
+      "fromDisplay": 15680565,
+      "toDisplay": 15680574
+    },
+    {
+      "chunk": 4,
+      "start": 63389299128940,
+      "gapNs": 410816400,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 49200000,
+      "mainWaitNs": 297626000,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 6802100,
+      "swapOverlapNs": 10684800,
+      "wait": "unknown",
+      "fromDisplay": 15680574,
+      "toDisplay": 15680590
+    },
+    {
+      "chunk": 4,
+      "start": 63389709945340,
+      "gapNs": 563246000,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 87783900,
+      "mainWaitNs": 246314300,
+      "commitOverlapNs": 86700,
+      "uploadOverlapNs": 5867700,
+      "swapOverlapNs": 9947600,
+      "wait": "unknown",
+      "fromDisplay": 15680590,
+      "toDisplay": 15680606
+    },
+    {
+      "chunk": 4,
+      "start": 63390273191340,
+      "gapNs": 632044200,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 91041700,
+      "mainWaitNs": 441672600,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 10850200,
+      "swapOverlapNs": 6867500,
+      "wait": "unknown",
+      "fromDisplay": 15680606,
+      "toDisplay": 15680629
+    },
+    {
+      "chunk": 4,
+      "start": 63390905235540,
+      "gapNs": 489951300,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 361862900,
+      "mainWaitNs": 194390300,
+      "commitOverlapNs": 66100,
+      "uploadOverlapNs": 3033900,
+      "swapOverlapNs": 5517400,
+      "wait": "unknown",
+      "fromDisplay": 15680629,
+      "toDisplay": 15680645
+    },
+    {
+      "chunk": 4,
+      "start": 63391395186840,
+      "gapNs": 441107300,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 125212400,
+      "mainWaitNs": 328095900,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 6398700,
+      "swapOverlapNs": 6127900,
+      "wait": "unknown",
+      "fromDisplay": 15680645,
+      "toDisplay": 15680661
+    },
+    {
+      "chunk": 4,
+      "start": 63391836294140,
+      "gapNs": 355711900,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 64322700,
+      "mainWaitNs": 278284800,
+      "commitOverlapNs": 81700,
+      "uploadOverlapNs": 5660700,
+      "swapOverlapNs": 5134300,
+      "wait": "unknown",
+      "fromDisplay": 15680661,
+      "toDisplay": 15680678
+    },
+    {
+      "chunk": 4,
+      "start": 63392192006040,
+      "gapNs": 340888700,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 67648500,
+      "mainWaitNs": 273777100,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 6072700,
+      "swapOverlapNs": 9483200,
+      "wait": "unknown",
+      "fromDisplay": 15680678,
+      "toDisplay": 15680702
+    },
+    {
+      "chunk": 4,
+      "start": 63392532894740,
+      "gapNs": 431204600,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 90004600,
+      "mainWaitNs": 233993600,
+      "commitOverlapNs": 53200,
+      "uploadOverlapNs": 5884000,
+      "swapOverlapNs": 4146400,
+      "wait": "unknown",
+      "fromDisplay": 15680702,
+      "toDisplay": 15680718
+    },
+    {
+      "chunk": 4,
+      "start": 63392964099340,
+      "gapNs": 346832300,
+      "position": null,
+      "clean": true,
+      "phases": {},
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 89832900,
+      "mainWaitNs": 302753100,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 11620900,
+      "swapOverlapNs": 4028400,
+      "wait": "unknown",
+      "fromDisplay": 15680718,
+      "toDisplay": 15680735
+    },
+    {
+      "chunk": 5,
+      "start": 63396752729240,
+      "gapNs": 319600900,
+      "position": 37,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 72963100,
+      "mainWaitNs": 288695700,
+      "commitOverlapNs": 96600,
+      "uploadOverlapNs": 5438700,
+      "swapOverlapNs": 5360800,
+      "wait": "unknown",
+      "fromDisplay": 15680921,
+      "toDisplay": 15680931
+    },
+    {
+      "chunk": 5,
+      "start": 63397072330140,
+      "gapNs": 267806200,
+      "position": 38,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 55791800,
+      "mainWaitNs": 274357700,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 11663900,
+      "swapOverlapNs": 6035600,
+      "wait": "unknown",
+      "fromDisplay": 15680931,
+      "toDisplay": 15680955
+    },
+    {
+      "chunk": 5,
+      "start": 63397340136340,
+      "gapNs": 237350100,
+      "position": 38,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 66047100,
+      "mainWaitNs": 136991300,
+      "commitOverlapNs": 85700,
+      "uploadOverlapNs": 9147800,
+      "swapOverlapNs": 3092500,
+      "wait": "unknown",
+      "fromDisplay": 15680955,
+      "toDisplay": 15680972
+    },
+    {
+      "chunk": 5,
+      "start": 63397577486440,
+      "gapNs": 271383800,
+      "position": 39,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 51102200,
+      "mainWaitNs": 184524100,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 10797400,
+      "swapOverlapNs": 3261300,
+      "wait": "unknown",
+      "fromDisplay": 15680972,
+      "toDisplay": 15680982
+    },
+    {
+      "chunk": 5,
+      "start": 63397848870240,
+      "gapNs": 289184800,
+      "position": 39,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 109949600,
+      "mainWaitNs": 127358500,
+      "commitOverlapNs": 38300,
+      "uploadOverlapNs": 8015000,
+      "swapOverlapNs": 6360600,
+      "wait": "unknown",
+      "fromDisplay": 15680982,
+      "toDisplay": 15680998
+    },
+    {
+      "chunk": 5,
+      "start": 63398138055040,
+      "gapNs": 355325500,
+      "position": 40,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 91467200,
+      "mainWaitNs": 181807400,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 10805100,
+      "swapOverlapNs": 3989900,
+      "wait": "unknown",
+      "fromDisplay": 15680998,
+      "toDisplay": 15681007
+    },
+    {
+      "chunk": 5,
+      "start": 63398493380540,
+      "gapNs": 317876600,
+      "position": 40,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 83179300,
+      "mainWaitNs": 131006700,
+      "commitOverlapNs": 42200,
+      "uploadOverlapNs": 5714700,
+      "swapOverlapNs": 3796400,
+      "wait": "unknown",
+      "fromDisplay": 15681007,
+      "toDisplay": 15681030
+    },
+    {
+      "chunk": 5,
+      "start": 63398811257140,
+      "gapNs": 306422800,
+      "position": 41,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 56888400,
+      "mainWaitNs": 193433400,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 6194600,
+      "swapOverlapNs": 3481700,
+      "wait": "unknown",
+      "fromDisplay": 15681030,
+      "toDisplay": 15681046
+    },
+    {
+      "chunk": 5,
+      "start": 63399117679940,
+      "gapNs": 327689200,
+      "position": 41,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 58507300,
+      "mainWaitNs": 136407800,
+      "commitOverlapNs": 950600,
+      "uploadOverlapNs": 3500500,
+      "swapOverlapNs": 7762500,
+      "wait": "unknown",
+      "fromDisplay": 15681046,
+      "toDisplay": 15681054
+    },
+    {
+      "chunk": 5,
+      "start": 63399445369140,
+      "gapNs": 1233761700,
+      "position": 42,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 93245400,
+      "mainWaitNs": 243536000,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 8954600,
+      "swapOverlapNs": 22101800,
+      "wait": "unknown",
+      "fromDisplay": 15681054,
+      "toDisplay": 15681070
+    },
+    {
+      "chunk": 5,
+      "start": 63400679130840,
+      "gapNs": 583341600,
+      "position": 42,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 76161500,
+      "mainWaitNs": 1024218000,
+      "commitOverlapNs": 587400,
+      "uploadOverlapNs": 10807100,
+      "swapOverlapNs": 15376400,
+      "wait": "unknown",
+      "fromDisplay": 15681070,
+      "toDisplay": 15681086
+    },
+    {
+      "chunk": 6,
+      "start": 63405387818640,
+      "gapNs": 500687700,
+      "position": 48,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ],
+        "y": [
+          "DOWN",
+          "crossing"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 75410300,
+      "mainWaitNs": 290359300,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 4869400,
+      "swapOverlapNs": 8916500,
+      "wait": "unknown",
+      "fromDisplay": 15681258,
+      "toDisplay": 15681273
+    },
+    {
+      "chunk": 6,
+      "start": 63405888506340,
+      "gapNs": 505658400,
+      "position": 49,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ],
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 49488300,
+      "mainWaitNs": 426079400,
+      "commitOverlapNs": 44200,
+      "uploadOverlapNs": 6325000,
+      "swapOverlapNs": 10792000,
+      "wait": "unknown",
+      "fromDisplay": 15681273,
+      "toDisplay": 15681289
+    },
+    {
+      "chunk": 6,
+      "start": 63406394164740,
+      "gapNs": 554777200,
+      "position": 49,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ],
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 69074500,
+      "mainWaitNs": 337358700,
+      "commitOverlapNs": 86500,
+      "uploadOverlapNs": 19770500,
+      "swapOverlapNs": 2323600,
+      "wait": "unknown",
+      "fromDisplay": 15681289,
+      "toDisplay": 15681305
+    },
+    {
+      "chunk": 6,
+      "start": 63406948941940,
+      "gapNs": 534999100,
+      "position": 50,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ],
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 54909500,
+      "mainWaitNs": 414865000,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 6014000,
+      "swapOverlapNs": 10453900,
+      "wait": "unknown",
+      "fromDisplay": 15681305,
+      "toDisplay": 15681327
+    },
+    {
+      "chunk": 6,
+      "start": 63407483941040,
+      "gapNs": 652727400,
+      "position": 50,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ],
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 97501600,
+      "mainWaitNs": 358978200,
+      "commitOverlapNs": 1383800,
+      "uploadOverlapNs": 6240000,
+      "swapOverlapNs": 13479500,
+      "wait": "unknown",
+      "fromDisplay": 15681327,
+      "toDisplay": 15681335
+    },
+    {
+      "chunk": 6,
+      "start": 63408136668440,
+      "gapNs": 629156100,
+      "position": 51,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ],
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 104371300,
+      "mainWaitNs": 519830900,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 8129700,
+      "swapOverlapNs": 10733900,
+      "wait": "unknown",
+      "fromDisplay": 15681335,
+      "toDisplay": 15681350
+    },
+    {
+      "chunk": 6,
+      "start": 63408765824540,
+      "gapNs": 539253800,
+      "position": 51,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ],
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 70596100,
+      "mainWaitNs": 449685500,
+      "commitOverlapNs": 1553600,
+      "uploadOverlapNs": 8736600,
+      "swapOverlapNs": 2342000,
+      "wait": "unknown",
+      "fromDisplay": 15681350,
+      "toDisplay": 15681365
+    },
+    {
+      "chunk": 6,
+      "start": 63409305078340,
+      "gapNs": 330374400,
+      "position": 52,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ],
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 41405400,
+      "mainWaitNs": 444341200,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 5862700,
+      "swapOverlapNs": 7192000,
+      "wait": "unknown",
+      "fromDisplay": 15681365,
+      "toDisplay": 15681380
+    },
+    {
+      "chunk": 7,
+      "start": 63413338270340,
+      "gapNs": 242538700,
+      "position": 57,
+      "clean": true,
+      "phases": {
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 44654600,
+      "mainWaitNs": 238340400,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 4635500,
+      "swapOverlapNs": 9203200,
+      "wait": "unknown",
+      "fromDisplay": 15681552,
+      "toDisplay": 15681568
+    },
+    {
+      "chunk": 7,
+      "start": 63413580809040,
+      "gapNs": 344314100,
+      "position": 57,
+      "clean": true,
+      "phases": {
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 46110200,
+      "mainWaitNs": 105624900,
+      "commitOverlapNs": 39200,
+      "uploadOverlapNs": 6382200,
+      "swapOverlapNs": 7936500,
+      "wait": "unknown",
+      "fromDisplay": 15681568,
+      "toDisplay": 15681591
+    },
+    {
+      "chunk": 7,
+      "start": 63413925123140,
+      "gapNs": 216818500,
+      "position": 58,
+      "clean": true,
+      "phases": {
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 122726600,
+      "mainWaitNs": 165137100,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 2799500,
+      "swapOverlapNs": 7738800,
+      "wait": "unknown",
+      "fromDisplay": 15681591,
+      "toDisplay": 15681599
+    },
+    {
+      "chunk": 7,
+      "start": 63414141941640,
+      "gapNs": 287909400,
+      "position": 58,
+      "clean": true,
+      "phases": {
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 52943300,
+      "mainWaitNs": 114592100,
+      "commitOverlapNs": 133200,
+      "uploadOverlapNs": 4578000,
+      "swapOverlapNs": 3215600,
+      "wait": "unknown",
+      "fromDisplay": 15681599,
+      "toDisplay": 15681614
+    },
+    {
+      "chunk": 7,
+      "start": 63414429851040,
+      "gapNs": 348168200,
+      "position": 59,
+      "clean": true,
+      "phases": {
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 49726900,
+      "mainWaitNs": 161696200,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 6661200,
+      "swapOverlapNs": 12743200,
+      "wait": "unknown",
+      "fromDisplay": 15681614,
+      "toDisplay": 15681629
+    },
+    {
+      "chunk": 7,
+      "start": 63414778019240,
+      "gapNs": 1116861000,
+      "position": 59,
+      "clean": true,
+      "phases": {
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 116238700,
+      "mainWaitNs": 207081800,
+      "commitOverlapNs": 60300,
+      "uploadOverlapNs": 36680500,
+      "swapOverlapNs": 6940400,
+      "wait": "unknown",
+      "fromDisplay": 15681629,
+      "toDisplay": 15681652
+    },
+    {
+      "chunk": 7,
+      "start": 63415894880240,
+      "gapNs": 436178800,
+      "position": 60,
+      "clean": true,
+      "phases": {
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 265243700,
+      "mainWaitNs": 707689900,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 11320200,
+      "swapOverlapNs": 6233800,
+      "wait": "unknown",
+      "fromDisplay": 15681652,
+      "toDisplay": 15681668
+    },
+    {
+      "chunk": 7,
+      "start": 63416331059040,
+      "gapNs": 459756000,
+      "position": 60,
+      "clean": true,
+      "phases": {
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 77255200,
+      "mainWaitNs": 327049200,
+      "commitOverlapNs": 49100,
+      "uploadOverlapNs": 7357200,
+      "swapOverlapNs": 11805700,
+      "wait": "unknown",
+      "fromDisplay": 15681668,
+      "toDisplay": 15681684
+    },
+    {
+      "chunk": 7,
+      "start": 63416790815040,
+      "gapNs": 467275100,
+      "position": 61,
+      "clean": true,
+      "phases": {
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 76457200,
+      "mainWaitNs": 354923100,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 11470400,
+      "swapOverlapNs": 9114500,
+      "wait": "unknown",
+      "fromDisplay": 15681684,
+      "toDisplay": 15681708
+    },
+    {
+      "chunk": 7,
+      "start": 63417258090140,
+      "gapNs": 261387700,
+      "position": 61,
+      "clean": true,
+      "phases": {
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 152441200,
+      "mainWaitNs": 270834700,
+      "commitOverlapNs": 42500,
+      "uploadOverlapNs": 4064200,
+      "swapOverlapNs": 4161300,
+      "wait": "unknown",
+      "fromDisplay": 15681708,
+      "toDisplay": 15681718
+    },
+    {
+      "chunk": 7,
+      "start": 63417519477840,
+      "gapNs": 266710500,
+      "position": 62,
+      "clean": true,
+      "phases": {
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 44107200,
+      "mainWaitNs": 217377100,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 5173700,
+      "swapOverlapNs": 9118000,
+      "wait": "unknown",
+      "fromDisplay": 15681718,
+      "toDisplay": 15681727
+    },
+    {
+      "chunk": 7,
+      "start": 63417786188340,
+      "gapNs": 335493500,
+      "position": 62,
+      "clean": true,
+      "phases": {
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 90991600,
+      "mainWaitNs": 167636700,
+      "commitOverlapNs": 136700,
+      "uploadOverlapNs": 5853600,
+      "swapOverlapNs": 4242500,
+      "wait": "unknown",
+      "fromDisplay": 15681727,
+      "toDisplay": 15681743
+    },
+    {
+      "chunk": 8,
+      "start": 63421388082440,
+      "gapNs": 298248500,
+      "position": 68,
+      "clean": true,
+      "phases": {
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 56810900,
+      "mainWaitNs": 165158800,
+      "commitOverlapNs": 925300,
+      "uploadOverlapNs": 5711600,
+      "swapOverlapNs": 4903200,
+      "wait": "unknown",
+      "fromDisplay": 15681939,
+      "toDisplay": 15681963
+    },
+    {
+      "chunk": 8,
+      "start": 63421686330940,
+      "gapNs": 269113500,
+      "position": 69,
+      "clean": true,
+      "phases": {
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 57714800,
+      "mainWaitNs": 154036100,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 8149200,
+      "swapOverlapNs": 1540700,
+      "wait": "unknown",
+      "fromDisplay": 15681963,
+      "toDisplay": 15681980
+    },
+    {
+      "chunk": 8,
+      "start": 63421955444440,
+      "gapNs": 237284400,
+      "position": 69,
+      "clean": true,
+      "phases": {
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 82849800,
+      "mainWaitNs": 118285700,
+      "commitOverlapNs": 84400,
+      "uploadOverlapNs": 3982000,
+      "swapOverlapNs": 3234300,
+      "wait": "unknown",
+      "fromDisplay": 15681980,
+      "toDisplay": 15681988
+    },
+    {
+      "chunk": 8,
+      "start": 63422192728840,
+      "gapNs": 275306300,
+      "position": 70,
+      "clean": true,
+      "phases": {
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 67420800,
+      "mainWaitNs": 168244900,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 6912000,
+      "swapOverlapNs": 3390800,
+      "wait": "unknown",
+      "fromDisplay": 15681988,
+      "toDisplay": 15682019
+    },
+    {
+      "chunk": 8,
+      "start": 63422468035140,
+      "gapNs": 234926700,
+      "position": 70,
+      "clean": true,
+      "phases": {
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 54682800,
+      "mainWaitNs": 139754100,
+      "commitOverlapNs": 42700,
+      "uploadOverlapNs": 2453500,
+      "swapOverlapNs": 10819800,
+      "wait": "unknown",
+      "fromDisplay": 15682019,
+      "toDisplay": 15682027
+    },
+    {
+      "chunk": 8,
+      "start": 63422702961840,
+      "gapNs": 235236100,
+      "position": 71,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "approach"
+        ],
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 60344000,
+      "mainWaitNs": 168945000,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 3468100,
+      "swapOverlapNs": 9669600,
+      "wait": "unknown",
+      "fromDisplay": 15682027,
+      "toDisplay": 15682043
+    },
+    {
+      "chunk": 8,
+      "start": 63422938197940,
+      "gapNs": 285053300,
+      "position": 71,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "approach"
+        ],
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 43499300,
+      "mainWaitNs": 115358800,
+      "commitOverlapNs": 103300,
+      "uploadOverlapNs": 4333100,
+      "swapOverlapNs": 3734000,
+      "wait": "unknown",
+      "fromDisplay": 15682043,
+      "toDisplay": 15682066
+    },
+    {
+      "chunk": 8,
+      "start": 63423223251240,
+      "gapNs": 302234800,
+      "position": 72,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "crossing"
+        ],
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 54540700,
+      "mainWaitNs": 189823100,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 7021300,
+      "swapOverlapNs": 1748400,
+      "wait": "unknown",
+      "fromDisplay": 15682066,
+      "toDisplay": 15682090
+    },
+    {
+      "chunk": 8,
+      "start": 63423525486040,
+      "gapNs": 516521000,
+      "position": 72,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "crossing"
+        ],
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 58823900,
+      "mainWaitNs": 155286100,
+      "commitOverlapNs": 48200,
+      "uploadOverlapNs": 6228500,
+      "swapOverlapNs": 12161100,
+      "wait": "unknown",
+      "fromDisplay": 15682090,
+      "toDisplay": 15682100
+    },
+    {
+      "chunk": 8,
+      "start": 63424042007040,
+      "gapNs": 444697300,
+      "position": 73,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ],
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 94323600,
+      "mainWaitNs": 418477700,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 6795500,
+      "swapOverlapNs": 3595600,
+      "wait": "unknown",
+      "fromDisplay": 15682100,
+      "toDisplay": 15682116
+    },
+    {
+      "chunk": 8,
+      "start": 63424486704340,
+      "gapNs": 497351900,
+      "position": 73,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ],
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 50902000,
+      "mainWaitNs": 316095300,
+      "commitOverlapNs": 101500,
+      "uploadOverlapNs": 15685300,
+      "swapOverlapNs": 5860800,
+      "wait": "unknown",
+      "fromDisplay": 15682116,
+      "toDisplay": 15682132
+    },
+    {
+      "chunk": 8,
+      "start": 63424984056240,
+      "gapNs": 596031800,
+      "position": 74,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ],
+        "y": [
+          "DOWN",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 46544600,
+      "mainWaitNs": 424653500,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 7024700,
+      "swapOverlapNs": 6821800,
+      "wait": "unknown",
+      "fromDisplay": 15682132,
+      "toDisplay": 15682148
+    },
+    {
+      "chunk": 9,
+      "start": 63431361605440,
+      "gapNs": 319581700,
+      "position": 80,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ],
+        "y": [
+          "DOWN",
+          "recovery"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 79886100,
+      "mainWaitNs": 531229000,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 5999700,
+      "swapOverlapNs": 10559100,
+      "wait": "unknown",
+      "fromDisplay": 15682331,
+      "toDisplay": 15682347
+    },
+    {
+      "chunk": 9,
+      "start": 63431681187140,
+      "gapNs": 318795200,
+      "position": 80,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ],
+        "y": [
+          "DOWN",
+          "recovery"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 104054000,
+      "mainWaitNs": 167829600,
+      "commitOverlapNs": 6436800,
+      "uploadOverlapNs": 8906400,
+      "swapOverlapNs": 2605000,
+      "wait": "unknown",
+      "fromDisplay": 15682347,
+      "toDisplay": 15682363
+    },
+    {
+      "chunk": 9,
+      "start": 63431999982340,
+      "gapNs": 370555800,
+      "position": 81,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 81941900,
+      "mainWaitNs": 216705300,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 8814800,
+      "swapOverlapNs": 3611700,
+      "wait": "unknown",
+      "fromDisplay": 15682363,
+      "toDisplay": 15682387
+    },
+    {
+      "chunk": 9,
+      "start": 63432370538140,
+      "gapNs": 301566800,
+      "position": 81,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 130846600,
+      "mainWaitNs": 167713700,
+      "commitOverlapNs": 42700,
+      "uploadOverlapNs": 6230000,
+      "swapOverlapNs": 2482900,
+      "wait": "unknown",
+      "fromDisplay": 15682387,
+      "toDisplay": 15682396
+    },
+    {
+      "chunk": 9,
+      "start": 63432672104940,
+      "gapNs": 277735300,
+      "position": 82,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 88550600,
+      "mainWaitNs": 221624200,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 5881000,
+      "swapOverlapNs": 5890900,
+      "wait": "unknown",
+      "fromDisplay": 15682396,
+      "toDisplay": 15682412
+    },
+    {
+      "chunk": 9,
+      "start": 63432949840240,
+      "gapNs": 396912900,
+      "position": 82,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 49394000,
+      "mainWaitNs": 135052600,
+      "commitOverlapNs": 46700,
+      "uploadOverlapNs": 6500100,
+      "swapOverlapNs": 4339900,
+      "wait": "unknown",
+      "fromDisplay": 15682412,
+      "toDisplay": 15682421
+    },
+    {
+      "chunk": 9,
+      "start": 63433346753140,
+      "gapNs": 334517700,
+      "position": 83,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 45257700,
+      "mainWaitNs": 294328600,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 6859500,
+      "swapOverlapNs": 5048400,
+      "wait": "unknown",
+      "fromDisplay": 15682421,
+      "toDisplay": 15682444
+    },
+    {
+      "chunk": 9,
+      "start": 63433681270840,
+      "gapNs": 362983500,
+      "position": 83,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 67945300,
+      "mainWaitNs": 201256200,
+      "commitOverlapNs": 47400,
+      "uploadOverlapNs": 5233100,
+      "swapOverlapNs": 5346300,
+      "wait": "unknown",
+      "fromDisplay": 15682444,
+      "toDisplay": 15682457
+    },
+    {
+      "chunk": 10,
+      "start": 63438306694740,
+      "gapNs": 328402200,
+      "position": 89,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 44095400,
+      "mainWaitNs": 175879300,
+      "commitOverlapNs": 166500,
+      "uploadOverlapNs": 5355400,
+      "swapOverlapNs": 4441400,
+      "wait": "unknown",
+      "fromDisplay": 15682661,
+      "toDisplay": 15682676
+    },
+    {
+      "chunk": 10,
+      "start": 63438635096940,
+      "gapNs": 451981600,
+      "position": 90,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 23668100,
+      "mainWaitNs": 215099700,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 8942700,
+      "swapOverlapNs": 2068800,
+      "wait": "unknown",
+      "fromDisplay": 15682676,
+      "toDisplay": 15682699
+    },
+    {
+      "chunk": 10,
+      "start": 63439087078540,
+      "gapNs": 336979100,
+      "position": 90,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 68209200,
+      "mainWaitNs": 270893500,
+      "commitOverlapNs": 178700,
+      "uploadOverlapNs": 4088900,
+      "swapOverlapNs": 3797100,
+      "wait": "unknown",
+      "fromDisplay": 15682699,
+      "toDisplay": 15682715
+    },
+    {
+      "chunk": 10,
+      "start": 63439424057640,
+      "gapNs": 382125000,
+      "position": 91,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 68103900,
+      "mainWaitNs": 254497500,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 11090500,
+      "swapOverlapNs": 13085000,
+      "wait": "unknown",
+      "fromDisplay": 15682715,
+      "toDisplay": 15682723
+    },
+    {
+      "chunk": 10,
+      "start": 63439806182640,
+      "gapNs": 322397700,
+      "position": 91,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 46364800,
+      "mainWaitNs": 288661600,
+      "commitOverlapNs": 49100,
+      "uploadOverlapNs": 8213100,
+      "swapOverlapNs": 5539100,
+      "wait": "unknown",
+      "fromDisplay": 15682723,
+      "toDisplay": 15682738
+    },
+    {
+      "chunk": 10,
+      "start": 63440128580340,
+      "gapNs": 288578500,
+      "position": 92,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 72302600,
+      "mainWaitNs": 237906400,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 9791100,
+      "swapOverlapNs": 2855400,
+      "wait": "unknown",
+      "fromDisplay": 15682738,
+      "toDisplay": 15682753
+    },
+    {
+      "chunk": 10,
+      "start": 63440417158840,
+      "gapNs": 358303400,
+      "position": 92,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 92695200,
+      "mainWaitNs": 137420600,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 15115400,
+      "swapOverlapNs": 7108000,
+      "wait": "unknown",
+      "fromDisplay": 15682753,
+      "toDisplay": 15682768
+    },
+    {
+      "chunk": 10,
+      "start": 63440775462240,
+      "gapNs": 347755400,
+      "position": 93,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 41982300,
+      "mainWaitNs": 288227500,
+      "commitOverlapNs": 37300,
+      "uploadOverlapNs": 4204700,
+      "swapOverlapNs": 26338900,
+      "wait": "unknown",
+      "fromDisplay": 15682768,
+      "toDisplay": 15682783
+    },
+    {
+      "chunk": 10,
+      "start": 63441123217640,
+      "gapNs": 322984200,
+      "position": 93,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 100627400,
+      "mainWaitNs": 189871300,
+      "commitOverlapNs": 151400,
+      "uploadOverlapNs": 5197300,
+      "swapOverlapNs": 4426300,
+      "wait": "unknown",
+      "fromDisplay": 15682783,
+      "toDisplay": 15682806
+    },
+    {
+      "chunk": 10,
+      "start": 63441446201840,
+      "gapNs": 231306700,
+      "position": 94,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 37458100,
+      "mainWaitNs": 193611800,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 6133600,
+      "swapOverlapNs": 8572900,
+      "wait": "unknown",
+      "fromDisplay": 15682806,
+      "toDisplay": 15682814
+    },
+    {
+      "chunk": 10,
+      "start": 63441677508540,
+      "gapNs": 306065900,
+      "position": 94,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 70412200,
+      "mainWaitNs": 149394100,
+      "commitOverlapNs": 61300,
+      "uploadOverlapNs": 4979200,
+      "swapOverlapNs": 6728500,
+      "wait": "unknown",
+      "fromDisplay": 15682814,
+      "toDisplay": 15682829
+    },
+    {
+      "chunk": 10,
+      "start": 63441983574440,
+      "gapNs": 256058300,
+      "position": 95,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "approach"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 17397500,
+      "mainWaitNs": 234222200,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 4465800,
+      "swapOverlapNs": 4958800,
+      "wait": "unknown",
+      "fromDisplay": 15682829,
+      "toDisplay": 15682852
+    },
+    {
+      "chunk": 10,
+      "start": 63442239632740,
+      "gapNs": 395942500,
+      "position": 95,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "approach"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 51571700,
+      "mainWaitNs": 160154700,
+      "commitOverlapNs": 589700,
+      "uploadOverlapNs": 6039300,
+      "swapOverlapNs": 10215600,
+      "wait": "unknown",
+      "fromDisplay": 15682852,
+      "toDisplay": 15682861
+    },
+    {
+      "chunk": 11,
+      "start": 63447174879940,
+      "gapNs": 389274700,
+      "position": 3,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 40948600,
+      "mainWaitNs": 222450000,
+      "commitOverlapNs": 48800,
+      "uploadOverlapNs": 5858100,
+      "swapOverlapNs": 4528000,
+      "wait": "unknown",
+      "fromDisplay": 15682987,
+      "toDisplay": 15683002
+    },
+    {
+      "chunk": 11,
+      "start": 63447564154640,
+      "gapNs": 282699500,
+      "position": 4,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 32399100,
+      "mainWaitNs": 308934500,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 3954400,
+      "swapOverlapNs": 7841900,
+      "wait": "unknown",
+      "fromDisplay": 15683002,
+      "toDisplay": 15683017
+    },
+    {
+      "chunk": 11,
+      "start": 63447846854140,
+      "gapNs": 482253900,
+      "position": 4,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 45312400,
+      "mainWaitNs": 201246000,
+      "commitOverlapNs": 57000,
+      "uploadOverlapNs": 8622700,
+      "swapOverlapNs": 2270600,
+      "wait": "unknown",
+      "fromDisplay": 15683017,
+      "toDisplay": 15683032
+    },
+    {
+      "chunk": 11,
+      "start": 63448329108040,
+      "gapNs": 462354000,
+      "position": 5,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 47478800,
+      "mainWaitNs": 383695200,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 8582400,
+      "swapOverlapNs": 6703200,
+      "wait": "unknown",
+      "fromDisplay": 15683032,
+      "toDisplay": 15683054
+    },
+    {
+      "chunk": 11,
+      "start": 63448791462040,
+      "gapNs": 376555200,
+      "position": 5,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 56473500,
+      "mainWaitNs": 332156900,
+      "commitOverlapNs": 2563100,
+      "uploadOverlapNs": 4111500,
+      "swapOverlapNs": 8931200,
+      "wait": "unknown",
+      "fromDisplay": 15683054,
+      "toDisplay": 15683062
+    },
+    {
+      "chunk": 11,
+      "start": 63449168017240,
+      "gapNs": 399030700,
+      "position": 6,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 46636100,
+      "mainWaitNs": 331447200,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 5540400,
+      "swapOverlapNs": 2047800,
+      "wait": "unknown",
+      "fromDisplay": 15683062,
+      "toDisplay": 15683085
+    },
+    {
+      "chunk": 11,
+      "start": 63449567047940,
+      "gapNs": 391214600,
+      "position": 6,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 46062500,
+      "mainWaitNs": 246061800,
+      "commitOverlapNs": 87900,
+      "uploadOverlapNs": 3337400,
+      "swapOverlapNs": 11329300,
+      "wait": "unknown",
+      "fromDisplay": 15683085,
+      "toDisplay": 15683093
+    },
+    {
+      "chunk": 11,
+      "start": 63449958262540,
+      "gapNs": 283264200,
+      "position": 7,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "tail_exit"
+        ],
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 104157800,
+      "mainWaitNs": 274990700,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 3491900,
+      "swapOverlapNs": 2167400,
+      "wait": "unknown",
+      "fromDisplay": 15683093,
+      "toDisplay": 15683110
+    },
+    {
+      "chunk": 11,
+      "start": 63450241526740,
+      "gapNs": 404181500,
+      "position": 7,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "tail_exit"
+        ],
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 65200500,
+      "mainWaitNs": 158797900,
+      "commitOverlapNs": 49100,
+      "uploadOverlapNs": 7289700,
+      "swapOverlapNs": 7848700,
+      "wait": "unknown",
+      "fromDisplay": 15683110,
+      "toDisplay": 15683131
+    },
+    {
+      "chunk": 11,
+      "start": 63450645708240,
+      "gapNs": 202742500,
+      "position": 8,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "recovery"
+        ],
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 37664900,
+      "mainWaitNs": 350097300,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 6060600,
+      "swapOverlapNs": 1890600,
+      "wait": "unknown",
+      "fromDisplay": 15683131,
+      "toDisplay": 15683139
+    },
+    {
+      "chunk": 11,
+      "start": 63450848450740,
+      "gapNs": 300788700,
+      "position": 8,
+      "clean": true,
+      "phases": {
+        "x": [
+          "LEFT",
+          "recovery"
+        ],
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 62867300,
+      "mainWaitNs": 99442500,
+      "commitOverlapNs": 162400,
+      "uploadOverlapNs": 4898000,
+      "swapOverlapNs": 12094300,
+      "wait": "unknown",
+      "fromDisplay": 15683139,
+      "toDisplay": 15683155
+    },
+    {
+      "chunk": 11,
+      "start": 63451149239440,
+      "gapNs": 165121200,
+      "position": 9,
+      "clean": true,
+      "phases": {
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 82629700,
+      "mainWaitNs": 173744100,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 6213000,
+      "swapOverlapNs": 3952300,
+      "wait": "unknown",
+      "fromDisplay": 15683155,
+      "toDisplay": 15683170
+    },
+    {
+      "chunk": 11,
+      "start": 63451314360640,
+      "gapNs": 252256300,
+      "position": 9,
+      "clean": true,
+      "phases": {
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 49937200,
+      "mainWaitNs": 106781500,
+      "commitOverlapNs": 143000,
+      "uploadOverlapNs": 4859100,
+      "swapOverlapNs": 3641800,
+      "wait": "unknown",
+      "fromDisplay": 15683170,
+      "toDisplay": 15683193
+    },
+    {
+      "chunk": 11,
+      "start": 63451566616940,
+      "gapNs": 373830400,
+      "position": 10,
+      "clean": true,
+      "phases": {
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 32729500,
+      "mainWaitNs": 160976800,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 5213100,
+      "swapOverlapNs": 9038600,
+      "wait": "unknown",
+      "fromDisplay": 15683193,
+      "toDisplay": 15683201
+    },
+    {
+      "chunk": 12,
+      "start": 63455339648340,
+      "gapNs": 165084500,
+      "position": 16,
+      "clean": true,
+      "phases": {
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 30604300,
+      "mainWaitNs": 93096400,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 5592000,
+      "swapOverlapNs": 3430300,
+      "wait": "unknown",
+      "fromDisplay": 15683418,
+      "toDisplay": 15683434
+    },
+    {
+      "chunk": 12,
+      "start": 63455504732840,
+      "gapNs": 182137700,
+      "position": 17,
+      "clean": true,
+      "phases": {
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 49608000,
+      "mainWaitNs": 107652800,
+      "commitOverlapNs": 37800,
+      "uploadOverlapNs": 4288500,
+      "swapOverlapNs": 2407400,
+      "wait": "unknown",
+      "fromDisplay": 15683434,
+      "toDisplay": 15683443
+    },
+    {
+      "chunk": 12,
+      "start": 63455686870540,
+      "gapNs": 192517600,
+      "position": 17,
+      "clean": true,
+      "phases": {
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 36200700,
+      "mainWaitNs": 119769000,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 5064200,
+      "swapOverlapNs": 4960600,
+      "wait": "unknown",
+      "fromDisplay": 15683443,
+      "toDisplay": 15683458
+    },
+    {
+      "chunk": 12,
+      "start": 63455879388140,
+      "gapNs": 228698900,
+      "position": 17,
+      "clean": true,
+      "phases": {
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 41598300,
+      "mainWaitNs": 100510300,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 6817600,
+      "swapOverlapNs": 1566200,
+      "wait": "unknown",
+      "fromDisplay": 15683458,
+      "toDisplay": 15683474
+    },
+    {
+      "chunk": 12,
+      "start": 63456108087040,
+      "gapNs": 194954200,
+      "position": 18,
+      "clean": true,
+      "phases": {
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 65627400,
+      "mainWaitNs": 136239900,
+      "commitOverlapNs": 168100,
+      "uploadOverlapNs": 3927800,
+      "swapOverlapNs": 3561300,
+      "wait": "unknown",
+      "fromDisplay": 15683474,
+      "toDisplay": 15683488
+    },
+    {
+      "chunk": 12,
+      "start": 63456303041240,
+      "gapNs": 245103900,
+      "position": 18,
+      "clean": true,
+      "phases": {
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 35097800,
+      "mainWaitNs": 118063300,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 4330900,
+      "swapOverlapNs": 3528800,
+      "wait": "unknown",
+      "fromDisplay": 15683488,
+      "toDisplay": 15683503
+    },
+    {
+      "chunk": 12,
+      "start": 63456548145140,
+      "gapNs": 337409500,
+      "position": 18,
+      "clean": true,
+      "phases": {
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 44808800,
+      "mainWaitNs": 140185700,
+      "commitOverlapNs": 54000,
+      "uploadOverlapNs": 4213800,
+      "swapOverlapNs": 4909000,
+      "wait": "unknown",
+      "fromDisplay": 15683503,
+      "toDisplay": 15683519
+    },
+    {
+      "chunk": 12,
+      "start": 63456885554640,
+      "gapNs": 391524300,
+      "position": 19,
+      "clean": true,
+      "phases": {
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 64395100,
+      "mainWaitNs": 229456400,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 4828400,
+      "swapOverlapNs": 1899700,
+      "wait": "unknown",
+      "fromDisplay": 15683519,
+      "toDisplay": 15683542
+    },
+    {
+      "chunk": 12,
+      "start": 63457277078940,
+      "gapNs": 273049900,
+      "position": 19,
+      "clean": true,
+      "phases": {
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 56294400,
+      "mainWaitNs": 232901300,
+      "commitOverlapNs": 2135900,
+      "uploadOverlapNs": 12767800,
+      "swapOverlapNs": 8348500,
+      "wait": "unknown",
+      "fromDisplay": 15683542,
+      "toDisplay": 15683550
+    },
+    {
+      "chunk": 12,
+      "start": 63457550128840,
+      "gapNs": 217616400,
+      "position": 20,
+      "clean": true,
+      "phases": {
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 96999900,
+      "mainWaitNs": 171563900,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 11850800,
+      "swapOverlapNs": 4095900,
+      "wait": "unknown",
+      "fromDisplay": 15683550,
+      "toDisplay": 15683565
+    },
+    {
+      "chunk": 12,
+      "start": 63457767745240,
+      "gapNs": 294082500,
+      "position": 20,
+      "clean": true,
+      "phases": {
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 70691000,
+      "mainWaitNs": 126730400,
+      "commitOverlapNs": 167100,
+      "uploadOverlapNs": 8321000,
+      "swapOverlapNs": 5499000,
+      "wait": "unknown",
+      "fromDisplay": 15683565,
+      "toDisplay": 15683581
+    },
+    {
+      "chunk": 12,
+      "start": 63458061827740,
+      "gapNs": 255183800,
+      "position": 21,
+      "clean": true,
+      "phases": {
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 49132200,
+      "mainWaitNs": 150808200,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 6526800,
+      "swapOverlapNs": 14983900,
+      "wait": "unknown",
+      "fromDisplay": 15683581,
+      "toDisplay": 15683596
+    },
+    {
+      "chunk": 12,
+      "start": 63458317011540,
+      "gapNs": 267083100,
+      "position": 21,
+      "clean": true,
+      "phases": {
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 53299000,
+      "mainWaitNs": 151958400,
+      "commitOverlapNs": 3408000,
+      "uploadOverlapNs": 3600500,
+      "swapOverlapNs": 13057400,
+      "wait": "unknown",
+      "fromDisplay": 15683596,
+      "toDisplay": 15683611
+    },
+    {
+      "chunk": 12,
+      "start": 63458584094640,
+      "gapNs": 248341300,
+      "position": 22,
+      "clean": true,
+      "phases": {
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 43867100,
+      "mainWaitNs": 163191100,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 4331300,
+      "swapOverlapNs": 5547500,
+      "wait": "unknown",
+      "fromDisplay": 15683611,
+      "toDisplay": 15683626
+    },
+    {
+      "chunk": 12,
+      "start": 63458832435940,
+      "gapNs": 289242900,
+      "position": 22,
+      "clean": true,
+      "phases": {
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 80068200,
+      "mainWaitNs": 102147100,
+      "commitOverlapNs": 31300,
+      "uploadOverlapNs": 8477700,
+      "swapOverlapNs": 3845000,
+      "wait": "unknown",
+      "fromDisplay": 15683626,
+      "toDisplay": 15683641
+    },
+    {
+      "chunk": 12,
+      "start": 63459121678840,
+      "gapNs": 251374000,
+      "position": 23,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "approach"
+        ],
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 69773300,
+      "mainWaitNs": 194785900,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 6943900,
+      "swapOverlapNs": 4746500,
+      "wait": "unknown",
+      "fromDisplay": 15683641,
+      "toDisplay": 15683656
+    },
+    {
+      "chunk": 13,
+      "start": 63463802421740,
+      "gapNs": 441238400,
+      "position": 27,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 42579800,
+      "mainWaitNs": 230929000,
+      "commitOverlapNs": 1500300,
+      "uploadOverlapNs": 9442500,
+      "swapOverlapNs": 4550300,
+      "wait": "unknown",
+      "fromDisplay": 15683809,
+      "toDisplay": 15683817
+    },
+    {
+      "chunk": 13,
+      "start": 63464243660140,
+      "gapNs": 318423800,
+      "position": 28,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 71865600,
+      "mainWaitNs": 343798800,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 6162800,
+      "swapOverlapNs": 4959900,
+      "wait": "unknown",
+      "fromDisplay": 15683817,
+      "toDisplay": 15683839
+    },
+    {
+      "chunk": 13,
+      "start": 63464562083940,
+      "gapNs": 391242400,
+      "position": 28,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 63571600,
+      "mainWaitNs": 189677300,
+      "commitOverlapNs": 44800,
+      "uploadOverlapNs": 5187400,
+      "swapOverlapNs": 2215500,
+      "wait": "unknown",
+      "fromDisplay": 15683839,
+      "toDisplay": 15683855
+    },
+    {
+      "chunk": 13,
+      "start": 63464953326340,
+      "gapNs": 367929000,
+      "position": 29,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 36575000,
+      "mainWaitNs": 327696400,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 7724100,
+      "swapOverlapNs": 4474800,
+      "wait": "unknown",
+      "fromDisplay": 15683855,
+      "toDisplay": 15683866
+    },
+    {
+      "chunk": 13,
+      "start": 63465321255340,
+      "gapNs": 365752000,
+      "position": 29,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 43368200,
+      "mainWaitNs": 293561200,
+      "commitOverlapNs": 50400,
+      "uploadOverlapNs": 4525400,
+      "swapOverlapNs": 4107500,
+      "wait": "unknown",
+      "fromDisplay": 15683866,
+      "toDisplay": 15683878
+    },
+    {
+      "chunk": 13,
+      "start": 63465687007340,
+      "gapNs": 451498100,
+      "position": 30,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 41503700,
+      "mainWaitNs": 289730400,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 6376900,
+      "swapOverlapNs": 9201600,
+      "wait": "unknown",
+      "fromDisplay": 15683878,
+      "toDisplay": 15683901
+    },
+    {
+      "chunk": 13,
+      "start": 63466138505440,
+      "gapNs": 418437700,
+      "position": 30,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 61015300,
+      "mainWaitNs": 310603900,
+      "commitOverlapNs": 200300,
+      "uploadOverlapNs": 8021900,
+      "swapOverlapNs": 14375700,
+      "wait": "unknown",
+      "fromDisplay": 15683901,
+      "toDisplay": 15683909
+    },
+    {
+      "chunk": 13,
+      "start": 63466556943140,
+      "gapNs": 327366100,
+      "position": 31,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "tail_exit"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 75848400,
+      "mainWaitNs": 353239000,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 6449500,
+      "swapOverlapNs": 9057300,
+      "wait": "unknown",
+      "fromDisplay": 15683909,
+      "toDisplay": 15683939
+    },
+    {
+      "chunk": 13,
+      "start": 63466884309240,
+      "gapNs": 367657600,
+      "position": 31,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "tail_exit"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 83721500,
+      "mainWaitNs": 155847500,
+      "commitOverlapNs": 66700,
+      "uploadOverlapNs": 4112100,
+      "swapOverlapNs": 10610600,
+      "wait": "unknown",
+      "fromDisplay": 15683939,
+      "toDisplay": 15683940
+    },
+    {
+      "chunk": 13,
+      "start": 63467251966840,
+      "gapNs": 342924500,
+      "position": 32,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "recovery"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 101964300,
+      "mainWaitNs": 285832700,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 8816900,
+      "swapOverlapNs": 4762700,
+      "wait": "unknown",
+      "fromDisplay": 15683940,
+      "toDisplay": 15683962
+    },
+    {
+      "chunk": 13,
+      "start": 63467594891340,
+      "gapNs": 250281100,
+      "position": 32,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ],
+        "y": [
+          "UP",
+          "recovery"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 117035200,
+      "mainWaitNs": 132718000,
+      "commitOverlapNs": 42100,
+      "uploadOverlapNs": 4490500,
+      "swapOverlapNs": 2981700,
+      "wait": "unknown",
+      "fromDisplay": 15683962,
+      "toDisplay": 15683970
+    },
+    {
+      "chunk": 13,
+      "start": 63467845172440,
+      "gapNs": 259476800,
+      "position": 33,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 67381100,
+      "mainWaitNs": 156613900,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 7293900,
+      "swapOverlapNs": 9350800,
+      "wait": "unknown",
+      "fromDisplay": 15683970,
+      "toDisplay": 15683985
+    },
+    {
+      "chunk": 13,
+      "start": 63468104649240,
+      "gapNs": 259578400,
+      "position": 33,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 48457700,
+      "mainWaitNs": 150827200,
+      "commitOverlapNs": 61800,
+      "uploadOverlapNs": 3797600,
+      "swapOverlapNs": 7584000,
+      "wait": "unknown",
+      "fromDisplay": 15683985,
+      "toDisplay": 15684000
+    },
+    {
+      "chunk": 13,
+      "start": 63468364227640,
+      "gapNs": 292338700,
+      "position": 34,
+      "clean": true,
+      "phases": {
+        "x": [
+          "RIGHT",
+          "body"
+        ]
+      },
+      "copyTransition": false,
+      "copies": 4,
+      "overrun": true,
+      "recordNs": 50892800,
+      "mainWaitNs": 166124300,
+      "commitOverlapNs": 0,
+      "uploadOverlapNs": 6956300,
+      "swapOverlapNs": 3235800,
+      "wait": "unknown",
+      "fromDisplay": 15684000,
+      "toDisplay": 15684031
+    }
+  ],
+  "unlinkedWorkEvents": 2
+}

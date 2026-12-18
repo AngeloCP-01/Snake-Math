@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "visit": 1,
+  "api": 34,
+  "studioVisibleConfirmedBy": "Dev",
+  "apks": {
+    "debug": {
+      "path": "docs/verification/T-018/local/visit-1/app-debug.apk",
+      "sha256": "db42dd205e2c3d090d565b42145986999a691a747b32f6cb56e3d9f1da159fec"
+    },
+    "companion": {
+      "path": "docs/verification/T-018/local/visit-1/app-debug-androidTest.apk",
+      "sha256": "2094eb0b80371a53402598a8bc82dea5573c7283f459d02dd4e064983b59dc15"
+    },
+    "release": {
+      "path": "docs/verification/T-018/local/visit-1/app-release-unsigned.apk",
+      "sha256": "6bbfdb31fff9143d507c4b7424ec0b914f02c836aab9e61618ac6053220c6de6"
+    }
+  },
+  "identitySha256": "41aa77d4279f21ba100611f2e0584280dc7eab0dd3369ada85a4a3b4733dae45",
+  "isolationSha256": "58bfae395f91937288854ddafc06b4ca57a739e5d6898d9274b43a74c97d4f91",
+  "run": "T018ApiStampRetry",
+  "routes": {
+    "inside": {
+      "runId": "T018ApiStampRetry-1",
+      "selectedNs": 42570419400,
+      "copies": {
+        "1": 253
+      }
+    },
+    "wrap_x": {
+      "runId": "T018ApiStampRetry-2",
+      "selectedNs": 52222765100,
+      "copies": {
+        "2": 269
+      }
+    },
+    "wrap_y": {
+      "runId": "T018ApiStampRetry-3",
+      "selectedNs": 41976606800,
+      "copies": {
+        "2": 185
+      }
+    },
+    "wrap_xy": {
+      "runId": "T018ApiStampRetry-4",
+      "selectedNs": 38397440300,
+      "copies": {
+        "4": 152
+      }
+    }
+  }
+}

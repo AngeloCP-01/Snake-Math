@@ -1,0 +1,10 @@
+{
+  "active": 26,
+  "skipped": [
+    "diagnoseVisibleShadingParity",
+    "productionRendererTraceFixture",
+    "verifyCorrectedShadingParity"
+  ],
+  "reducedSuite": "T018ApiPhase1",
+  "nativeResolutionMethod": "visibleShadingMatchesReferenceAcrossSeams"
+}

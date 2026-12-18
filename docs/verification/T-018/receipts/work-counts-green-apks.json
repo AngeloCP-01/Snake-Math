@@ -1,0 +1,12 @@
+﻿[
+    {
+        "package":  "com.acp.snakemath",
+        "apk":  "app/build/outputs/apk/debug/app-debug.apk",
+        "sha256":  "32e3a6ae8aba3bd9de33a49f393f698fbd0ba7b6cc20e9ff6611d3299e4bf7a4"
+    },
+    {
+        "package":  "com.acp.snakemath.test",
+        "apk":  "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+        "sha256":  "0ca0ee6424262255f8862b96447f86d4ced053df54b2bf59fdf38423d4425eb0"
+    }
+]

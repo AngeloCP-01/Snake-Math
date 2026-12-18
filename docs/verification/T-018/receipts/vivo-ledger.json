@@ -1,0 +1,1091 @@
+{
+  "visits": {
+    "1": {
+      "segmentStarted": null,
+      "segmentBase": 124.53099999999995,
+      "status": "partial",
+      "totalLimitSeconds": 1200.0,
+      "activeSeconds": 181.375,
+      "reserveSeconds": 180,
+      "events": [
+        {
+          "action": "begin",
+          "details": [],
+          "at": 0.0,
+          "entry": "new"
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 0.015000000000327418,
+          "command": [
+            "get-serialno"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 0.09400000000005093,
+          "command": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 0.18699999999989814,
+          "command": [
+            "shell",
+            "dumpsys",
+            "display"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 0.35900000000037835,
+          "command": [
+            "shell",
+            "dumpsys",
+            "battery"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 0.46900000000005093,
+          "command": [
+            "shell",
+            "dumpsys",
+            "thermalservice"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 0.625,
+          "command": [
+            "shell",
+            "dumpsys",
+            "power"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 0.7650000000003274,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 0.9059999999999491,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~MxJ3aJ0MGIGOQdzRXXjHeA==/com.acp.snakemath-uq3YI6-HTsFv_dyXdhG-Rg==/base.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 1.155999999999949,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 1.3119999999998981,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~Mk1M__aEH8FN8UCzACcCqA==/com.acp.snakemath.test-1oYHn6219k-5FZm02OWTqA==/base.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 1.4530000000004293,
+          "command": [
+            "pull",
+            "/data/app/~~MxJ3aJ0MGIGOQdzRXXjHeA==/com.acp.snakemath-uq3YI6-HTsFv_dyXdhG-Rg==/base.apk",
+            "C:\\Users\\ThinkPad\\StudioProjects\\Snake-Math\\docs\\verification\\T-018\\local\\visit-1\\vivo-backups-6cbe230d2f\\debug.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 1.9840000000003783,
+          "command": [
+            "pull",
+            "/data/app/~~Mk1M__aEH8FN8UCzACcCqA==/com.acp.snakemath.test-1oYHn6219k-5FZm02OWTqA==/base.apk",
+            "C:\\Users\\ThinkPad\\StudioProjects\\Snake-Math\\docs\\verification\\T-018\\local\\visit-1\\vivo-backups-6cbe230d2f\\companion.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 2.125,
+          "command": [
+            "shell",
+            "settings",
+            "get"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 2.280999999999949,
+          "command": [
+            "shell",
+            "settings",
+            "get"
+          ]
+        },
+        {
+          "action": "restoration path verified",
+          "details": [],
+          "at": 2.42200000000048,
+          "context": {
+            "modes": [
+              "mActiveSfDisplayMode=DisplayMode{id=1, width=720, height=1600, xDpi=261.257, yDpi=260.512, peakRefreshRate=60.0, vsyncRate=60.0, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=16666667, supportedHdrTypes=[], group=0}"
+            ],
+            "battery": "Current Battery Service state:\n  AC powered: true\n  USB powered: false\n  Wireless powered: false\n  Dock powered: false\n  Max charging current: 0\n  Max charging voltage: 0\n  Charge counter: 2974380\n  engine: 0\n  soc decimal: 0\n  adapter power: 0\n  board temp status: 0\n  low bat status: 0\n  reverse wl chg status: 0\n  reverse wl chg exception: 0\n  chg shut vbat: 3200\n  last mode flag: 0\n  last mode keep time: 4\n  status: 2\n  health: 2\n  present: true\n  level: 59\n  scale: 100\n  voltage: 3967\n  temperature: 342\n  technology: Li-poly\n  Charging state: 0\n  Charging policy: 0",
+            "thermal": "IsStatusOverride: false\nThermalEventListeners:\n\tcallbacks: 5\n\tkilled: false\n\tbroadcasts count: -1\nThermalStatusListeners:\n\tcallbacks: 11\n\tkilled: false\n\tbroadcasts count: -1\nThermal Status: 0\nCached temperatures:\n\tTemperature{mValue=34.0, mType=2, mName=battery\n, mStatus=0}\n\tTemperature{mValue=37.0, mType=3, mName=skin-thmzone\n, mStatus=0}\n\tTemperature{mValue=39.0, mType=0, mName=soc-thmzone\n, mStatus=1}\n\tTemperature{mValue=38.0, mType=5, mName=pa-thmzone\n, mStatus=0}\n\tTemperature{mValue=38.0, mType=1, mName=gpu-thmzone\n, mStatus=0}\nHAL Ready: true\nHAL connection:\n\tThermalHAL 2.0 connected: yes\nCurrent temperatures from HAL:\n\tTemperature{mValue=38.0, mType=5, mName=pa-thmzone\n, mStatus=0}\n\tTemperature{mValue=40.0, mType=0, mName=soc-thmzone\n, mStatus=1}\n\tTemperature{mValue=37.0, mType=3, mName=skin-thmzone\n, mStatus=0}\n\tTemperature{mValue=39.0, mType=1, mName=gpu-thmzone\n, mStatus=0}\n\tTemperature{mValue=34.0, mType=2, mName=battery\n, mStatus=0}\nCurrent cooling devices from HAL:\n\tCoolingDevice{mValue=0, mType=2, mName=cpufreq-cpu6\n}\n\tCoolingDevice{mValue=0, mType=3, mName=devfreq-23100000.gpu\n}\n\tCoolingDevice{mValue=0, mType=2, mName=thermal-cpu-0\n}\n\tCoolingDevice{mValue=0, mType=2, mName=cpufreq-cpu0\n}\n\tCoolingDevice{mValue=0, mType=2, mName=thermal-cpu-1\n}\nTemperature static thresholds from HAL:\n\tTemperatureThreshold{mType=5, mName=pa-thmzone\n, mHotThrottlingThresholds=[30.0, 40.0, 45.0, 55.0, 65.0, 110.0, 120.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\n\tTemperatureThreshold{mType=0, mName=soc-thmzone\n, mHotThrottlingThresholds=[30.0, 35.0, 45.0, 55.0, 65.0, 110.0, 120.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\n\tTemperatureThreshold{mType=3, mName=skin-thmzone\n, mHotThrottlingThresholds=[38.0, 40.0, 42.0, 45.0, 48.0, 60.0, 80.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\n\tTemperatureThreshold{mType=1, mName=gpu-thmzone\n, mHotThrottlingThresholds=[30.0, 40.0, 45.0, 55.0, 65.0, 110.0, 120.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\n\tTemperatureThreshold{mType=2, mName=battery\n, mHotThrottlingThresholds=[30.0, 40.0, 45.0, 55.0, 65.0, 70.0, 120.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\nTemperature headroom thresholds:\n[NaN, 0.8333333, 0.9, 1.0, 1.1, 1.5, 2.1666667]",
+            "power": "POWER MANAGER (dumpsys power)\n\nPower Manager State:\n  Settings power_manager_constants:\n    no_cached_wake_locks=true\n  mDirty=0x0\n  mWakefulness=Awake\n  mWakefulnessChanging=false\n  mIsPowered=true\n  mPlugType=1\n  mBatteryLevel=59\n  mDreamsBatteryLevelDrain=0\n  mDockState=0\n  mStayOn=false\n  mProximityPositive=false\n  mBootCompleted=true\n  mSystemReady=true\n  mEnhancedDischargeTimeElapsed=0\n  mLastEnhancedDischargeTimeUpdatedElapsed=0\n  mEnhancedDischargePredictionIsPersonalized=false\n  mUseAutoSuspend=true\n  mHalAutoSuspendModeEnabled=false\n  mHalInteractiveModeEnabled=true\n  mWakeLockSummary=0x1\n  mNotifyLongScheduled=+896ms\n  mNotifyLongDispatched=-59s209ms\n  mNotifyLongNextCheck=(none)\n  mRequestWaitForNegativeProximity=false\n  mInterceptedPowerKeyForProximity=false\n  mSandmanScheduled=false\n  mBatteryLevelLow=false\n  mLightDeviceIdleMode=false\n  mDeviceIdleMode=false\n  mDeviceIdleWhitelist=[1000, 2000, 10072, 10076, 10081, 10091, 10092, 10099, 10106, 10107, 10121, 10126, 10131, 10147, 10162, 10175, 10180, 10192, 10196, 10217, 10224, 10232, 10273]\n  mDeviceIdleTempWhitelist=[]\n  mLowPowerStandbyActive=false\n  mLastWakeTime=65006517 (442044 ms ago)\n  mLastSleepTime=64957092 (491469 ms ago)\n  mLastSleepReason=timeout\n  mLastGlobalWakeTimeRealtime=133494166 (in 68045605 ms)\n  mLastGlobalSleepTimeRealtime=133444716 (in 67996155 ms)\n  mLastInteractivePowerHintTime=65153298 (295263 ms ago)\n  mLastScreenBrightnessBoostTime=0 (65448561 ms ago)\n  mScreenBrightnessBoostInProgress=false\n  mHoldingWakeLockSuspendBlocker=true\n  mHoldingDisplaySuspendBlocker=true\n  mLastFlipTime=0\n  mIsFaceDown=false\n\nSettings and Configuration:\n  mDecoupleHalAutoSuspendModeFromDisplayConfig=false\n  mDecoupleHalInteractiveModeFromDisplayConfig=false\n  mWakeUpWhenPluggedOrUnpluggedConfig=true\n  mWakeUpWhenPluggedOrUnpluggedInTheaterModeConfig=false\n  mTheaterModeEnabled=false\n  mKeepDreamingWhenUnplugging=false\n  mSuspendWhenScreenOffDueToProximityConfig=true\n  mDreamsSupportedConfig=true\n  mDreamsEnabledByDefaultConfig=true\n  mDreamsActivatedOnSleepByDefaultConfig=false\n  mDreamsActivatedOnDockByDefaultConfig=true\n  mDreamsEnabledOnBatteryConfig=false\n  mDreamsBatteryLevelMinimumWhenPoweredConfig=-1\n  mDreamsBatteryLevelMinimumWhenNotPoweredConfig=15\n  mDreamsBatteryLevelDrainCutoffConfig=5\n  mDreamsEnabledSetting=true\n  mDreamsActivateOnSleepSetting=false\n  mDreamsActivateOnDockSetting=true\n  mDozeAfterScreenOff=true\n  mBrightWhenDozingConfig=false\n  mMinimumScreenOffTimeoutConfig=5000\n  mMaximumScreenDimDurationConfig=7000\n  mMaximumScreenDimRatioConfig=0.20000005\n  mAttentiveTimeoutConfig=-1\n  mAttentiveTimeoutSetting=-1\n  mAttentiveWarningDurationConfig=30000\n  mScreenOffTimeoutSetting=300000\n  mSleepTimeoutSetting=-1\n  mMaximumScreenOffTimeoutFromDeviceAdmin=9223372036854775807 (enforced=false)\n  mStayOnWhilePluggedInSetting=0\n  mScreenBrightnessOverrideFromWindowManager=NaN\n  mUserActivityTimeoutOverrideFromWindowManager=-1\n  mUserInactiveOverrideFromWindowManager=false\n  mDozeScreenStateOverrideFromDreamManager=1\n  mDrawWakeLockOverrideFromSidekick=false\n  mDozeScreenBrightnessOverrideFromDreamManager=0\n  mScreenBrightnessMinimum=0.0\n  mScreenBrightnessMaximum=1.0\n  mScreenBrightnessDefault=0.39763778\n  mDoubleTapWakeEnabled=false\n  mButtonLightOn=true\n  mButtonLightAlwaysOn=false\n  mButtonLightSensorControl=false\n  buttonLightControlMode=0\n  isButtonLightSpecialScene=false\n  isButtonLightSpecialSceneException=false\n  isButtonNeedReflectGlobal=false\n  mForegroundProfile=0\n  mUserId=0\n  sMtkIpoManagerService=null\n  sMtkIpoManagerServiceClass=null\n\nAttentive timeout: -1 ms\nSleep timeout: -1 ms\nScreen off timeout: 300000 ms\nScreen dim duration: 7000 ms\n\nUID states (changing=false changed=false):\n  UID 1000:   ACTIVE  count=1 state=0\n  UID 1001:   ACTIVE  count=0 state=0\n  UID 1002:   ACTIVE  count=0 state=0\n  UID 1068:   ACTIVE  count=0 state=0\n  UID 1073:   ACTIVE  count=0 state=0\n  UID u0a0:   ACTIVE  count=0 state=0\n  UID u0a70: INACTIVE  count=0 state=10\n  UID u0a76: INACTIVE  count=0 state=10\n  UID u0a91:   ACTIVE  count=0 state=6\n  UID u0a93:   ACTIVE  count=0 state=0\n  UID u0a98: INACTIVE  count=0 state=19\n  UID u0a99: INACTIVE  count=0 state=10\n  UID u0a100: INACTIVE  count=0 state=10\n  UID u0a111:   ACTIVE  count=0 state=2\n  UID u0a113: INACTIVE  count=0 state=10\n  UID u0a140:   ACTIVE  count=0 state=3\n  UID u0a142:   ACTIVE  count=0 state=0\n  UID u0a145:   ACTIVE  count=0 state=6\n  UID u0a146: INACTIVE  count=0 state=10\n  UID u0a147: INACTIVE  count=0 state=10\n  UID u0a161: INACTIVE  count=0 state=10\n  UID u0a162: INACTIVE  count=0 state=10\n  UID u0a166:   ACTIVE  count=0 state=7\n  UID u0a175:   ACTIVE  count=0 state=0\n  UID u0a177: INACTIVE  count=0 state=19\n  UID u0a188:   ACTIVE  count=0 state=5\n  UID u0a196:   ACTIVE  count=0 state=3\n  UID u0a197:   ACTIVE  count=0 state=3\n  UID u0a224: INACTIVE  count=0 state=19\n  UID u0a226:   ACTIVE  count=0 state=5\n  UID u0a227: INACTIVE  count=0 state=19\n  UID u0a229: INACTIVE  count=0 state=19\n  UID u0a232: INACTIVE  count=0 state=10\n  UID u0a241:   ACTIVE  count=0 state=3\n  UID u0a258: INACTIVE  count=0 state=19\n  UID u0a277:   ACTIVE  count=0 state=0\n  UID u0a288: INACTIVE  count=0 state=8\n  UID u0i13:   ACTIVE  count=0 state=6\n  UID u0i44:   ACTIVE  count=0 state=7\n\nLooper state:\n  Looper (PowerManagerService, tid 86) {e44e806}\n    Message 0: { id=511302 when=+893ms what=4 target=android.os.Handler }\n    Message 1: { id=511617 when=+4s735ms what=1 target=android.os.Handler }\n    (Total messages: 2, polling=true, quitting=false)\n\nWake Locks: size=1\n  PARTIAL_WAKE_LOCK                 '*job*/@androidx.work.systemjobscheduler@com.workouttracker/androidx.work.impl.background.systemjob.SystemJobService' ACQ=-5m1s661ms LONG (uid=1000 pid=1597 ws=WorkSource{10288 com.workouttracker})\n\nFrozen Wake Locks: size=0\n\nSuspend Blockers: size=5\n  PowerManagerService.Booting: ref count=0 []\n  PowerManagerService.WakeLocks: ref count=1 [unknown: (12-15 19:35:50.252)]\n  PowerManagerService.Display: ref count=1 [holding display: (12-15 19:41:41.426)]\n  PowerManagerService.Broadcasts: ref count=0 []\n  PowerManagerService.WirelessChargerDetector: ref count=0 []\n\nDisplay Power: com.android.server.power.PowerManagerService$1@caccec7\n\nBattery saving stats:\n  Battery Saver is currently: OFF\n    Times full enabled: 0\n    Times adaptive enabled: 0\n  \n  Drain stats:\n                     Battery saver OFF                          ON\n  NonDoze NonIntr:    143m    352mAh( 11%)    147.2mAh/h          0m      0mAh(  0%)      0.0mAh/h\n             Intr:    424m   3850mAh( 65%)    544.5mAh/h          0m      0mAh(  0%)      0.0mAh/h\n  Deep    NonIntr:    980m    768mAh( 14%)     47.0mAh/h          0m      0mAh(  0%)      0.0mAh/h\n             Intr:      1m      0mAh(  0%)      0.0mAh/h          0m      0mAh(  0%)      0.0mAh/h\n  Light   NonIntr:    160m    218mAh(  2%)     81.7mAh/h          0m      0mAh(  0%)      0.0mAh/h\n             Intr:      4m     26mAh(  2%)    380.7mAh/h          0m      0mAh(  0%)      0.0mAh/h\n\nBattery saver policy (*NOTE* they only apply when battery saver is ON):\n  Settings: battery_saver_constants\n    value: \n  Settings: (overlay)\n    value: \n  DeviceConfig: battery_saver\n    location_mode: \n  mAccessibilityEnabled=false\n  mAutomotiveProjectionActive=false\n  mPolicyLevel=0\n  \n  Policy 'default full'\n    advertise_is_enabled=true\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=true\n    defer_keyvalue_backup=true\n    enable_firewall=true\n    enable_datasaver=false\n    disable_launch_boost=true\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=0.5\n    location_mode=3\n    force_all_apps_standby=true\n    force_background_check=true\n    disable_optional_sensors=true\n    disable_aod=true\n    soundtrigger_mode=1\n    enable_quick_doze=true\n    enable_night_mode=false\n  \n  Policy 'current full'\n    advertise_is_enabled=true\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=true\n    defer_keyvalue_backup=true\n    enable_firewall=true\n    enable_datasaver=false\n    disable_launch_boost=true\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=0.5\n    location_mode=3\n    force_all_apps_standby=true\n    force_background_check=true\n    disable_optional_sensors=true\n    disable_aod=true\n    soundtrigger_mode=1\n    enable_quick_doze=true\n    enable_night_mode=false\n  \n  Policy 'default adaptive'\n    advertise_is_enabled=false\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=false\n    defer_keyvalue_backup=false\n    enable_firewall=false\n    enable_datasaver=false\n    disable_launch_boost=false\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=1.0\n    location_mode=0\n    force_all_apps_standby=false\n    force_background_check=false\n    disable_optional_sensors=false\n    disable_aod=false\n    soundtrigger_mode=0\n    enable_quick_doze=false\n    enable_night_mode=false\n  \n  Policy 'current adaptive'\n    advertise_is_enabled=false\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=false\n    defer_keyvalue_backup=false\n    enable_firewall=false\n    enable_datasaver=false\n    disable_launch_boost=false\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=1.0\n    location_mode=0\n    force_all_apps_standby=false\n    force_background_check=false\n    disable_optional_sensors=false\n    disable_aod=false\n    soundtrigger_mode=0\n    enable_quick_doze=false\n    enable_night_mode=false\n  \n  Policy 'effective'\n    advertise_is_enabled=false\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=false\n    defer_keyvalue_backup=false\n    enable_firewall=false\n    enable_datasaver=false\n    disable_launch_boost=false\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=1.0\n    location_mode=0\n    force_all_apps_standby=false\n    force_background_check=false\n    disable_optional_sensors=false\n    disable_aod=false\n    soundtrigger_mode=0\n    enable_quick_doze=false\n    enable_night_mode=false\n\nBattery saver state machine:\n  Enabled=false\n    full=false\n    adaptive=false\n  mState=1\n  mLastChangedIntReason=0\n  mLastChangedStrReason=null\n  mBootCompleted=true\n  mSettingsLoaded=true\n  mBatteryStatusSet=true\n  mIsPowered=true\n  mBatteryLevel=59\n  mIsBatteryLevelLow=false\n  mSettingAutomaticBatterySaver=0\n  mSettingBatterySaverEnabled=false\n  mSettingBatterySaverEnabledSticky=false\n  mSettingBatterySaverStickyAutoDisableEnabled=true\n  mSettingBatterySaverStickyAutoDisableThreshold=90\n  mSettingBatterySaverTriggerThreshold=0\n  mBatterySaverStickyBehaviourDisabled=false\n  mBatterySaverTurnedOffNotificationEnabled=true\n  mDynamicPowerSavingsDefaultDisableThreshold=80\n  mDynamicPowerSavingsDisableThreshold=80\n  mDynamicPowerSavingsEnableBatterySaver=false\n  mLastAdaptiveBatterySaverChangedExternallyElapsed=0\nAttentionDetector:\n mIsSettingEnabled=false\n mMaxExtensionMillis=900000\n mPreDimCheckDurationMillis=2000\n mEffectivePostDimTimeout=0\n mLastUserActivityTime(excludingAttention)=65153298\n mAttentionServiceSupported=true\n mRequested=false\n\nProfile power states: size=0\nDisplay Group User Activity:\n  displayGroupId=0\n  userActivitySummary=0x2\n  lastUserActivityTime=65153298 (295271 ms ago)\n  lastUserActivityTimeNoChangeLights=65146978 (301591 ms ago)\n  mWakeLockSummary=0x1\n\nWireless Charger Detector State:\n  mGravitySensor=null\n  mPoweredWirelessly=false\n  mAtRest=false\n  mRestX=0.0, mRestY=0.0, mRestZ=0.0\n  mDetectionInProgress=false\n  mDetectionStartTime=0 (never)\n  mMustUpdateRestPosition=false\n  mTotalSamples=0\n  mMovingSamples=0\n  mFirstSampleX=0.0, mFirstSampleY=0.0, mFirstSampleZ=0.0\n  mLastSampleX=0.0, mLastSampleY=0.0, mLastSampleZ=0.0\n\nDisplayPowerController size = 1\nDisplayPowerController 0 :\n  mPendingScreenOnUnblocker=null\n  mScreenBrightnessRampAnimator.isAnimating()=false\n  mColorFadeOnAnimator.isStarted()=false\n  mColorFadeOffAnimator.isStarted()=false\nWakelockController State:\n  mDisplayId=0\n  mUnfinishedBusiness=false\n  mOnStateChangePending=false\n  mOnProximityPositiveMessages=false\n  mOnProximityNegativeMessages=false\n  mDisplayReadyLocked=true\n\nWake Lock Log\n  12-15 19:44:01.803 - 1000 (com.vivo.fuelsummary,...) - ACQ *job*/@.w.s.w/a.w.i.b.s.SystemJobService (partial)\n  12-15 19:48:28.376 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:28.380 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:28.381 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:28.381 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:28.384 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:28.385 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:28.386 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:28.390 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:28.390 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:28.391 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:30.761 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:30.762 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:30.762 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:30.792 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:30.792 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:30.793 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:30.797 - 1001 (com.android.unisoc.telephony.server,...) - ACQ RadioInteractor (partial)\n  12-15 19:48:30.805 - 1001 (com.android.unisoc.telephony.server,...) - REL RadioInteractor\n  12-15 19:48:30.845 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:30.845 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:30.845 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:30.876 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:30.876 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:30.877 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:31.380 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:31.381 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:31.381 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:31.383 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:31.384 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:31.384 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:31.389 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:31.390 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:31.391 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:31.392 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:31.392 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:31.393 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:34.385 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:34.386 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:34.386 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:34.389 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:34.389 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:34.389 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:34.395 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:34.395 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:34.396 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:34.397 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:34.397 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:34.398 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:37.389 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:37.390 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:37.390 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:37.393 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:37.394 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:37.394 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:37.398 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:37.398 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:37.400 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:37.401 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:37.401 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:37.402 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:40.392 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:40.394 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:40.394 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:40.396 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:40.398 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:40.398 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:40.401 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:40.402 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:40.404 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:40.406 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:40.406 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:40.407 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:43.401 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:43.403 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:43.403 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:43.406 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:43.407 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:43.407 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:43.411 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:43.411 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:43.413 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:43.416 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:43.417 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:43.418 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:46.408 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:46.409 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:46.409 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:46.412 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:46.414 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:46.414 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:46.418 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:46.418 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:46.420 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:46.422 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:46.422 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:46.423 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:49.414 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:49.416 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:49.416 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:49.418 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:49.419 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:49.419 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:49.425 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:49.425 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:49.426 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:49.426 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:49.427 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:49.428 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:52.420 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:52.421 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:52.421 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:52.424 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:52.425 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:52.425 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:52.429 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:52.430 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:52.431 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:52.434 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:52.434 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:52.435 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:55.426 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:55.427 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:55.427 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:55.430 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:55.431 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:55.431 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:55.438 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:55.438 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:55.439 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:55.439 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:55.440 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:55.441 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:58.432 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:58.433 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:58.433 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:58.436 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:58.437 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:58.437 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:58.443 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:58.443 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:58.444 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:58.446 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:48:58.446 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:58.447 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:49:00.003 - 1000 (com.vivo.fuelsummary,...) - ACQ *alarm* (partial)\n  12-15 19:49:00.005 - 1000 (com.vivo.fuelsummary,...) - REL *alarm*\n  12-15 19:49:01.436 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:01.438 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:49:01.438 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:01.440 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:01.442 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:49:01.442 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:01.445 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:49:01.446 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:01.447 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:49:01.448 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  12-15 19:49:01.448 - 1001 (com.android.unisoc.telephony.server,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:01.448 - 1001 (com.android.unisoc.telephony.server,...) - REL *telephony-radio*\n  -\n  Events: 159, Time-Resets: 13\n  Buffer, Bytes used: 509\n\nWakefulness Session Observer:\ndefault timeout: 300000\noverride timeout: -1\n  Wakefulness Session Power Group powerGroupId: 0\n    current wakefulness: 1\n    current user activity event: 2\n    current user activity duration: 301611\n    previous user activity event: 0\n    previous user activity duration: 302330\n    is in override timeout: false\n\nFaceDownDetector:\n  mFaceDown=false\n  mActive=true\n  mLastFlipTime=0\n  mSensorMaxLatencyMicros=2000000\n  mUserInteractionBackoffMillis=60000\n  mPreviousResultTime=0\n  mPreviousResultType=1\n  mMillisSaved=0\n  mZAccelerationThreshold=-9.5\n  mAccelerationThreshold=0.2\n  mTimeThreshold=PT1S\n  mEnabledOverride=true\nAmbientDisplaySuppressionController:\n ambientDisplaySuppressed=false\n mSuppressionTokens={}\n\nLow Power Standby Controller:\n  mIsActive=false\n  mIsEnabled=false\n  mSupportedConfig=false\n  mEnabledByDefaultConfig=false\n  mStandbyTimeoutConfig=0\n  mEnableCustomPolicy=false\n  Allowed UIDs=[]\n  \n  UID allowed reasons:\n\nScreenTimeoutOverridePolicy:\n  mScreenTimeoutOverrideConfig=-1\n  mLastAutoReleaseReason=-1\nPowerManagerFlags:\n enable_early_screen_timeout_detector:                 true (def:true)\n improve_wakelock_latency:                             false (def:false)"
+          }
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 2.4530000000004293,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 2.594000000000051,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~MxJ3aJ0MGIGOQdzRXXjHeA==/com.acp.snakemath-uq3YI6-HTsFv_dyXdhG-Rg==/base.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 2.7340000000003783,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 2.8900000000003274,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~Mk1M__aEH8FN8UCzACcCqA==/com.acp.snakemath.test-1oYHn6219k-5FZm02OWTqA==/base.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 3.0150000000003274,
+          "command": [
+            "install",
+            "-r",
+            "C:\\Users\\ThinkPad\\StudioProjects\\Snake-Math\\docs\\verification\\T-018\\local\\visit-1\\app-debug.apk"
+          ]
+        },
+        {
+          "action": "restoration reserve updated",
+          "details": [],
+          "at": 9.859000000000378
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 9.875,
+          "command": [
+            "install",
+            "-r",
+            "C:\\Users\\ThinkPad\\StudioProjects\\Snake-Math\\docs\\verification\\T-018\\local\\visit-1\\app-debug-androidTest.apk"
+          ]
+        },
+        {
+          "action": "restoration reserve updated",
+          "details": [],
+          "at": 12.530999999999949
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 12.54700000000048,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 12.719000000000051,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~71_dKzlbM5z2qbmKdjFP9g==/com.acp.snakemath-zHLyEQIB6A91EUVjjEeHgA==/base.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 12.875,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 13.04700000000048,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~ztx4ro8YHhs1EpGKTSQzvg==/com.acp.snakemath.test-Gow6ldrcVRjxL7XVvQxqsg==/base.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 13.155999999999949,
+          "command": [
+            "shell",
+            "dumpsys",
+            "display"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 13.265000000000327,
+          "command": [
+            "shell",
+            "dumpsys",
+            "battery"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 13.359000000000378,
+          "command": [
+            "shell",
+            "dumpsys",
+            "thermalservice"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 13.469000000000051,
+          "command": [
+            "shell",
+            "dumpsys",
+            "power"
+          ]
+        },
+        {
+          "action": "setup verified",
+          "details": [],
+          "at": 13.57800000000043,
+          "context": {
+            "modes": [
+              "mActiveSfDisplayMode=DisplayMode{id=1, width=720, height=1600, xDpi=261.257, yDpi=260.512, peakRefreshRate=60.0, vsyncRate=60.0, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=16666667, supportedHdrTypes=[], group=0}"
+            ],
+            "battery": "Current Battery Service state:\n  AC powered: true\n  USB powered: false\n  Wireless powered: false\n  Dock powered: false\n  Max charging current: 0\n  Max charging voltage: 0\n  Charge counter: 2974380\n  engine: 0\n  soc decimal: 0\n  adapter power: 0\n  board temp status: 0\n  low bat status: 0\n  reverse wl chg status: 0\n  reverse wl chg exception: 0\n  chg shut vbat: 3200\n  last mode flag: 0\n  last mode keep time: 4\n  status: 2\n  health: 2\n  present: true\n  level: 59\n  scale: 100\n  voltage: 3957\n  temperature: 341\n  technology: Li-poly\n  Charging state: 0\n  Charging policy: 0",
+            "thermal": "IsStatusOverride: false\nThermalEventListeners:\n\tcallbacks: 5\n\tkilled: false\n\tbroadcasts count: -1\nThermalStatusListeners:\n\tcallbacks: 9\n\tkilled: false\n\tbroadcasts count: -1\nThermal Status: 0\nCached temperatures:\n\tTemperature{mValue=34.0, mType=2, mName=battery\n, mStatus=0}\n\tTemperature{mValue=37.0, mType=3, mName=skin-thmzone\n, mStatus=0}\n\tTemperature{mValue=41.0, mType=0, mName=soc-thmzone\n, mStatus=1}\n\tTemperature{mValue=38.0, mType=5, mName=pa-thmzone\n, mStatus=0}\n\tTemperature{mValue=40.0, mType=1, mName=gpu-thmzone\n, mStatus=0}\nHAL Ready: true\nHAL connection:\n\tThermalHAL 2.0 connected: yes\nCurrent temperatures from HAL:\n\tTemperature{mValue=38.0, mType=5, mName=pa-thmzone\n, mStatus=0}\n\tTemperature{mValue=54.0, mType=0, mName=soc-thmzone\n, mStatus=2}\n\tTemperature{mValue=37.0, mType=3, mName=skin-thmzone\n, mStatus=0}\n\tTemperature{mValue=49.0, mType=1, mName=gpu-thmzone\n, mStatus=2}\n\tTemperature{mValue=34.0, mType=2, mName=battery\n, mStatus=0}\nCurrent cooling devices from HAL:\n\tCoolingDevice{mValue=0, mType=2, mName=cpufreq-cpu6\n}\n\tCoolingDevice{mValue=0, mType=3, mName=devfreq-23100000.gpu\n}\n\tCoolingDevice{mValue=0, mType=2, mName=thermal-cpu-0\n}\n\tCoolingDevice{mValue=0, mType=2, mName=cpufreq-cpu0\n}\n\tCoolingDevice{mValue=0, mType=2, mName=thermal-cpu-1\n}\nTemperature static thresholds from HAL:\n\tTemperatureThreshold{mType=5, mName=pa-thmzone\n, mHotThrottlingThresholds=[30.0, 40.0, 45.0, 55.0, 65.0, 110.0, 120.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\n\tTemperatureThreshold{mType=0, mName=soc-thmzone\n, mHotThrottlingThresholds=[30.0, 35.0, 45.0, 55.0, 65.0, 110.0, 120.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\n\tTemperatureThreshold{mType=3, mName=skin-thmzone\n, mHotThrottlingThresholds=[38.0, 40.0, 42.0, 45.0, 48.0, 60.0, 80.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\n\tTemperatureThreshold{mType=1, mName=gpu-thmzone\n, mHotThrottlingThresholds=[30.0, 40.0, 45.0, 55.0, 65.0, 110.0, 120.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\n\tTemperatureThreshold{mType=2, mName=battery\n, mHotThrottlingThresholds=[30.0, 40.0, 45.0, 55.0, 65.0, 70.0, 120.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\nTemperature headroom thresholds:\n[NaN, 0.8333333, 0.9, 1.0, 1.1, 1.5, 2.1666667]",
+            "power": "POWER MANAGER (dumpsys power)\n\nPower Manager State:\n  Settings power_manager_constants:\n    no_cached_wake_locks=true\n  mDirty=0x0\n  mWakefulness=Asleep\n  mWakefulnessChanging=false\n  mIsPowered=true\n  mPlugType=1\n  mBatteryLevel=59\n  mDreamsBatteryLevelDrain=0\n  mDockState=0\n  mStayOn=false\n  mProximityPositive=false\n  mBootCompleted=true\n  mSystemReady=true\n  mEnhancedDischargeTimeElapsed=0\n  mLastEnhancedDischargeTimeUpdatedElapsed=0\n  mEnhancedDischargePredictionIsPersonalized=false\n  mUseAutoSuspend=true\n  mHalAutoSuspendModeEnabled=true\n  mHalInteractiveModeEnabled=false\n  mWakeLockSummary=0x1\n  mNotifyLongScheduled=+48s175ms\n  mNotifyLongDispatched=-11s934ms\n  mNotifyLongNextCheck=(none)\n  mRequestWaitForNegativeProximity=false\n  mInterceptedPowerKeyForProximity=false\n  mSandmanScheduled=false\n  mBatteryLevelLow=false\n  mLightDeviceIdleMode=false\n  mDeviceIdleMode=false\n  mDeviceIdleWhitelist=[1000, 2000, 10072, 10076, 10081, 10091, 10092, 10099, 10106, 10107, 10121, 10126, 10131, 10147, 10162, 10175, 10180, 10192, 10196, 10217, 10224, 10232, 10273]\n  mDeviceIdleTempWhitelist=[1000, 10175, 10195, 10284]\n  mLowPowerStandbyActive=false\n  mLastWakeTime=65006517 (454875 ms ago)\n  mLastSleepTime=65453299 (8093 ms ago)\n  mLastSleepReason=timeout\n  mLastGlobalWakeTimeRealtime=133494166 (in 68032774 ms)\n  mLastGlobalSleepTimeRealtime=133940923 (in 68479531 ms)\n  mLastInteractivePowerHintTime=65153298 (308094 ms ago)\n  mLastScreenBrightnessBoostTime=0 (65461392 ms ago)\n  mScreenBrightnessBoostInProgress=false\n  mHoldingWakeLockSuspendBlocker=true\n  mHoldingDisplaySuspendBlocker=false\n  mLastFlipTime=0\n  mIsFaceDown=false\n\nSettings and Configuration:\n  mDecoupleHalAutoSuspendModeFromDisplayConfig=false\n  mDecoupleHalInteractiveModeFromDisplayConfig=false\n  mWakeUpWhenPluggedOrUnpluggedConfig=true\n  mWakeUpWhenPluggedOrUnpluggedInTheaterModeConfig=false\n  mTheaterModeEnabled=false\n  mKeepDreamingWhenUnplugging=false\n  mSuspendWhenScreenOffDueToProximityConfig=true\n  mDreamsSupportedConfig=true\n  mDreamsEnabledByDefaultConfig=true\n  mDreamsActivatedOnSleepByDefaultConfig=false\n  mDreamsActivatedOnDockByDefaultConfig=true\n  mDreamsEnabledOnBatteryConfig=false\n  mDreamsBatteryLevelMinimumWhenPoweredConfig=-1\n  mDreamsBatteryLevelMinimumWhenNotPoweredConfig=15\n  mDreamsBatteryLevelDrainCutoffConfig=5\n  mDreamsEnabledSetting=true\n  mDreamsActivateOnSleepSetting=false\n  mDreamsActivateOnDockSetting=true\n  mDozeAfterScreenOff=true\n  mBrightWhenDozingConfig=false\n  mMinimumScreenOffTimeoutConfig=5000\n  mMaximumScreenDimDurationConfig=7000\n  mMaximumScreenDimRatioConfig=0.20000005\n  mAttentiveTimeoutConfig=-1\n  mAttentiveTimeoutSetting=-1\n  mAttentiveWarningDurationConfig=30000\n  mScreenOffTimeoutSetting=300000\n  mSleepTimeoutSetting=-1\n  mMaximumScreenOffTimeoutFromDeviceAdmin=9223372036854775807 (enforced=false)\n  mStayOnWhilePluggedInSetting=0\n  mScreenBrightnessOverrideFromWindowManager=NaN\n  mUserActivityTimeoutOverrideFromWindowManager=-1\n  mUserInactiveOverrideFromWindowManager=false\n  mDozeScreenStateOverrideFromDreamManager=1\n  mDrawWakeLockOverrideFromSidekick=false\n  mDozeScreenBrightnessOverrideFromDreamManager=0\n  mScreenBrightnessMinimum=0.0\n  mScreenBrightnessMaximum=1.0\n  mScreenBrightnessDefault=0.39763778\n  mDoubleTapWakeEnabled=false\n  mButtonLightOn=true\n  mButtonLightAlwaysOn=false\n  mButtonLightSensorControl=false\n  buttonLightControlMode=0\n  isButtonLightSpecialScene=false\n  isButtonLightSpecialSceneException=false\n  isButtonNeedReflectGlobal=false\n  mForegroundProfile=0\n  mUserId=0\n  sMtkIpoManagerService=null\n  sMtkIpoManagerServiceClass=null\n\nAttentive timeout: -1 ms\nSleep timeout: -1 ms\nScreen off timeout: 300000 ms\nScreen dim duration: 7000 ms\n\nUID states (changing=false changed=false):\n  UID 1000:   ACTIVE  count=1 state=0\n  UID 1001:   ACTIVE  count=0 state=0\n  UID 1002:   ACTIVE  count=0 state=0\n  UID 1068:   ACTIVE  count=0 state=0\n  UID 1073:   ACTIVE  count=0 state=0\n  UID u0a0:   ACTIVE  count=0 state=0\n  UID u0a70: INACTIVE  count=0 state=10\n  UID u0a76: INACTIVE  count=0 state=10\n  UID u0a91:   ACTIVE  count=0 state=6\n  UID u0a92: INACTIVE  count=0 state=19\n  UID u0a93:   ACTIVE  count=0 state=5\n  UID u0a100: INACTIVE  count=0 state=10\n  UID u0a111:   ACTIVE  count=0 state=5\n  UID u0a113: INACTIVE  count=0 state=10\n  UID u0a140:   ACTIVE  count=0 state=5\n  UID u0a142:   ACTIVE  count=0 state=0\n  UID u0a145:   ACTIVE  count=0 state=5\n  UID u0a146: INACTIVE  count=0 state=10\n  UID u0a147:   ACTIVE  count=0 state=5\n  UID u0a161: INACTIVE  count=0 state=10\n  UID u0a162: INACTIVE  count=0 state=10\n  UID u0a166:   ACTIVE  count=0 state=7\n  UID u0a175:   ACTIVE  count=0 state=0\n  UID u0a188:   ACTIVE  count=0 state=5\n  UID u0a195:   ACTIVE  count=0 state=19\n  UID u0a196:   ACTIVE  count=0 state=5\n  UID u0a197:   ACTIVE  count=0 state=5\n  UID u0a226:   ACTIVE  count=0 state=5\n  UID u0a229:   ACTIVE  count=0 state=6\n  UID u0a232: INACTIVE  count=0 state=10\n  UID u0a241:   ACTIVE  count=0 state=5\n  UID u0a258: INACTIVE  count=0 state=19\n  UID u0a277:   ACTIVE  count=0 state=0\n  UID u0a284:   ACTIVE  count=0 state=19\n  UID u0a288: INACTIVE  count=0 state=8\n  UID u0i13:   ACTIVE  count=0 state=5\n  UID u0i44:   ACTIVE  count=0 state=7\n\nLooper state:\n  Looper (PowerManagerService, tid 86) {e44e806}\n    Message 0: { id=511947 when=+48s172ms what=4 target=android.os.Handler }\n    (Total messages: 1, polling=true, quitting=false)\n\nWake Locks: size=1\n  PARTIAL_WAKE_LOCK                 '*job*/@androidx.work.systemjobscheduler@com.workouttracker/androidx.work.impl.background.systemjob.SystemJobService' ACQ=-5m14s493ms LONG (uid=1000 pid=1597 ws=WorkSource{10288 com.workouttracker})\n\nFrozen Wake Locks: size=0\n\nSuspend Blockers: size=5\n  PowerManagerService.Booting: ref count=0 []\n  PowerManagerService.WakeLocks: ref count=1 [unknown: (12-15 19:35:50.252)]\n  PowerManagerService.Display: ref count=0 []\n  PowerManagerService.Broadcasts: ref count=0 []\n  PowerManagerService.WirelessChargerDetector: ref count=0 []\n\nDisplay Power: com.android.server.power.PowerManagerService$1@caccec7\n\nBattery saving stats:\n  Battery Saver is currently: OFF\n    Times full enabled: 0\n    Times adaptive enabled: 0\n  \n  Drain stats:\n                     Battery saver OFF                          ON\n  NonDoze NonIntr:    143m    352mAh( 11%)    147.2mAh/h          0m      0mAh(  0%)      0.0mAh/h\n             Intr:    424m   3850mAh( 65%)    544.5mAh/h          0m      0mAh(  0%)      0.0mAh/h\n  Deep    NonIntr:    980m    768mAh( 14%)     47.0mAh/h          0m      0mAh(  0%)      0.0mAh/h\n             Intr:      1m      0mAh(  0%)      0.0mAh/h          0m      0mAh(  0%)      0.0mAh/h\n  Light   NonIntr:    160m    218mAh(  2%)     81.7mAh/h          0m      0mAh(  0%)      0.0mAh/h\n             Intr:      4m     26mAh(  2%)    380.7mAh/h          0m      0mAh(  0%)      0.0mAh/h\n\nBattery saver policy (*NOTE* they only apply when battery saver is ON):\n  Settings: battery_saver_constants\n    value: \n  Settings: (overlay)\n    value: \n  DeviceConfig: battery_saver\n    location_mode: \n  mAccessibilityEnabled=false\n  mAutomotiveProjectionActive=false\n  mPolicyLevel=0\n  \n  Policy 'default full'\n    advertise_is_enabled=true\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=true\n    defer_keyvalue_backup=true\n    enable_firewall=true\n    enable_datasaver=false\n    disable_launch_boost=true\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=0.5\n    location_mode=3\n    force_all_apps_standby=true\n    force_background_check=true\n    disable_optional_sensors=true\n    disable_aod=true\n    soundtrigger_mode=1\n    enable_quick_doze=true\n    enable_night_mode=false\n  \n  Policy 'current full'\n    advertise_is_enabled=true\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=true\n    defer_keyvalue_backup=true\n    enable_firewall=true\n    enable_datasaver=false\n    disable_launch_boost=true\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=0.5\n    location_mode=3\n    force_all_apps_standby=true\n    force_background_check=true\n    disable_optional_sensors=true\n    disable_aod=true\n    soundtrigger_mode=1\n    enable_quick_doze=true\n    enable_night_mode=false\n  \n  Policy 'default adaptive'\n    advertise_is_enabled=false\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=false\n    defer_keyvalue_backup=false\n    enable_firewall=false\n    enable_datasaver=false\n    disable_launch_boost=false\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=1.0\n    location_mode=0\n    force_all_apps_standby=false\n    force_background_check=false\n    disable_optional_sensors=false\n    disable_aod=false\n    soundtrigger_mode=0\n    enable_quick_doze=false\n    enable_night_mode=false\n  \n  Policy 'current adaptive'\n    advertise_is_enabled=false\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=false\n    defer_keyvalue_backup=false\n    enable_firewall=false\n    enable_datasaver=false\n    disable_launch_boost=false\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=1.0\n    location_mode=0\n    force_all_apps_standby=false\n    force_background_check=false\n    disable_optional_sensors=false\n    disable_aod=false\n    soundtrigger_mode=0\n    enable_quick_doze=false\n    enable_night_mode=false\n  \n  Policy 'effective'\n    advertise_is_enabled=false\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=false\n    defer_keyvalue_backup=false\n    enable_firewall=false\n    enable_datasaver=false\n    disable_launch_boost=false\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=1.0\n    location_mode=0\n    force_all_apps_standby=false\n    force_background_check=false\n    disable_optional_sensors=false\n    disable_aod=false\n    soundtrigger_mode=0\n    enable_quick_doze=false\n    enable_night_mode=false\n\nBattery saver state machine:\n  Enabled=false\n    full=false\n    adaptive=false\n  mState=1\n  mLastChangedIntReason=0\n  mLastChangedStrReason=null\n  mBootCompleted=true\n  mSettingsLoaded=true\n  mBatteryStatusSet=true\n  mIsPowered=true\n  mBatteryLevel=59\n  mIsBatteryLevelLow=false\n  mSettingAutomaticBatterySaver=0\n  mSettingBatterySaverEnabled=false\n  mSettingBatterySaverEnabledSticky=false\n  mSettingBatterySaverStickyAutoDisableEnabled=true\n  mSettingBatterySaverStickyAutoDisableThreshold=90\n  mSettingBatterySaverTriggerThreshold=0\n  mBatterySaverStickyBehaviourDisabled=false\n  mBatterySaverTurnedOffNotificationEnabled=true\n  mDynamicPowerSavingsDefaultDisableThreshold=80\n  mDynamicPowerSavingsDisableThreshold=80\n  mDynamicPowerSavingsEnableBatterySaver=false\n  mLastAdaptiveBatterySaverChangedExternallyElapsed=0\nAttentionDetector:\n mIsSettingEnabled=false\n mMaxExtensionMillis=900000\n mPreDimCheckDurationMillis=2000\n mEffectivePostDimTimeout=0\n mLastUserActivityTime(excludingAttention)=65153298\n mAttentionServiceSupported=true\n mRequested=false\n\nProfile power states: size=0\nDisplay Group User Activity:\n  displayGroupId=0\n  userActivitySummary=0x0\n  lastUserActivityTime=65153298 (308101 ms ago)\n  lastUserActivityTimeNoChangeLights=65146978 (314421 ms ago)\n  mWakeLockSummary=0x1\n\nWireless Charger Detector State:\n  mGravitySensor=null\n  mPoweredWirelessly=false\n  mAtRest=false\n  mRestX=0.0, mRestY=0.0, mRestZ=0.0\n  mDetectionInProgress=false\n  mDetectionStartTime=0 (never)\n  mMustUpdateRestPosition=false\n  mTotalSamples=0\n  mMovingSamples=0\n  mFirstSampleX=0.0, mFirstSampleY=0.0, mFirstSampleZ=0.0\n  mLastSampleX=0.0, mLastSampleY=0.0, mLastSampleZ=0.0\n\nDisplayPowerController size = 1\nDisplayPowerController 0 :\n  mPendingScreenOnUnblocker=null\n  mScreenBrightnessRampAnimator.isAnimating()=false\n  mColorFadeOnAnimator.isStarted()=false\n  mColorFadeOffAnimator.isStarted()=false\nWakelockController State:\n  mDisplayId=0\n  mUnfinishedBusiness=false\n  mOnStateChangePending=false\n  mOnProximityPositiveMessages=false\n  mOnProximityNegativeMessages=false\n  mDisplayReadyLocked=true\n\nWake Lock Log\n  12-15 19:44:01.803 - 1000 (com.vivo.networkstate,...) - ACQ *job*/@.w.s.w/a.w.i.b.s.SystemJobService (partial)\n  12-15 19:48:52.420 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:52.421 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:48:52.421 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:52.424 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:52.425 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:48:52.425 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:52.429 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:48:52.430 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:52.431 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:48:52.434 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:48:52.434 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:52.435 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:48:55.426 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:55.427 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:48:55.427 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:55.430 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:55.431 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:48:55.431 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:55.438 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:48:55.438 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:55.439 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:48:55.439 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:48:55.440 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:55.441 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:48:58.432 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:58.433 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:48:58.433 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:58.436 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:58.437 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:48:58.437 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:58.443 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:48:58.443 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:58.444 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:48:58.446 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:48:58.446 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:48:58.447 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:00.003 - 1000 (com.vivo.networkstate,...) - ACQ *alarm* (partial)\n  12-15 19:49:00.005 - 1000 (com.vivo.networkstate,...) - REL *alarm*\n  12-15 19:49:01.436 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:01.438 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:01.438 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:01.440 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:01.442 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:01.442 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:01.445 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:01.446 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:01.447 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:01.448 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:01.448 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:01.448 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:04.442 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:04.443 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:04.444 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:04.446 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:04.448 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:04.448 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:04.450 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:04.450 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:04.452 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:04.455 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:04.455 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:04.456 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:07.447 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:07.448 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:07.448 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:07.450 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:07.452 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:07.452 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:07.455 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:07.455 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:07.456 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:07.457 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:07.457 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:07.458 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:08.292 - 1000 (com.vivo.networkstate,...) - ACQ ActivityManager-Sleep (partial)\n  12-15 19:49:08.372 - 1000 (com.vivo.networkstate,...) - ACQ com.vivo.fingerprintui:PowerUtils (partial)\n  12-15 19:49:08.409 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:08.412 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:08.413 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:08.443 - 1001 (com.spreadtrum.ims,...) - ACQ RadioInteractor (partial)\n  12-15 19:49:08.455 - 1001 (com.spreadtrum.ims,...) - REL RadioInteractor\n  12-15 19:49:08.461 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:08.466 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:08.466 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:08.468 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:08.474 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:08.513 - 1001 (com.spreadtrum.ims,...) - ACQ RadioInteractor (partial)\n  12-15 19:49:08.514 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:08.517 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:08.519 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:08.520 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:08.522 - 1001 (com.spreadtrum.ims,...) - REL RadioInteractor\n  12-15 19:49:08.523 - 1000 (com.vivo.networkstate,...) - REL ActivityManager-Sleep\n  12-15 19:49:08.525 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:08.529 - 1000 (com.vivo.networkstate,...) - REL com.vivo.fingerprintui:PowerUtils\n  12-15 19:49:08.539 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:08.539 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:08.546 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:08.546 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:08.549 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:08.591 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:08.592 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:08.592 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:08.628 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:08.628 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:08.630 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:08.888 - 10196 (com.google.android.gsf,...) - ACQ CallbackRunner (partial)\n  12-15 19:49:08.904 - 10196 (com.google.android.gsf,...) - REL CallbackRunner\n  12-15 19:49:08.911 - 1000 (com.vivo.networkstate,...) - ACQ WifiSuspend (partial)\n  12-15 19:49:08.946 - 1000 (com.vivo.networkstate,...) - REL WifiSuspend\n  12-15 19:49:09.180 - 1000 (com.vivo.networkstate,...) - ACQ PEM:AppRegulator (partial)\n  12-15 19:49:09.196 - 1000 (com.vivo.networkstate,...) - ACQ quickSystemState (partial)\n  12-15 19:49:09.207 - 1000 (com.vivo.networkstate,...) - REL PEM:AppRegulator\n  12-15 19:49:10.198 - 1000 (com.vivo.networkstate,...) - REL quickSystemState\n  12-15 19:49:10.451 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:10.452 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:10.452 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:10.454 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:10.456 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:10.456 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:10.459 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:10.459 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:10.460 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:10.461 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:10.462 - 1001 (com.spreadtrum.ims,...) - ACQ *telephony-radio* (partial)\n  12-15 19:49:10.462 - 1001 (com.spreadtrum.ims,...) - REL *telephony-radio*\n  12-15 19:49:12.284 - 1000 (com.vivo.networkstate,...) - ACQ *alarm* (partial)\n  12-15 19:49:12.288 - 10175 (com.vivo.pushservice) - ACQ WakeLockTag (partial)\n  12-15 19:49:12.290 - 1000 (com.vivo.networkstate,...) - REL *alarm*\n  12-15 19:49:12.332 - 10175 (com.vivo.pushservice) - REL WakeLockTag\n  12-15 19:49:12.797 - 10196 (com.google.android.gsf,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:49:12.891 - 10196 (com.google.android.gsf,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:49:12.956 - 10196 (com.google.android.gsf,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:49:12.993 - 10196 (com.google.android.gsf,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:49:13.045 - 10196 (com.google.android.gsf,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:49:13.084 - 10196 (com.google.android.gsf,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation (partial)\n  12-15 19:49:13.089 - 10196 (com.google.android.gsf,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation (partial)\n  12-15 19:49:13.128 - 10196 (com.google.android.gsf,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:49:13.163 - 10196 (com.google.android.gsf,...) - ACQ Icing (partial)\n  12-15 19:49:13.194 - 10196 (com.google.android.gsf,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation\n  12-15 19:49:13.249 - 10196 (com.google.android.gsf,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation\n  12-15 19:49:13.392 - 10196 (com.google.android.gsf,...) - REL Icing\n  12-15 19:49:14.944 - 10196 (com.google.android.gsf,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:49:15.063 - 10196 (com.google.android.gsf,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:49:15.108 - 10196 (com.google.android.gsf,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation (partial)\n  12-15 19:49:15.118 - 10196 (com.google.android.gsf,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:49:15.130 - 10196 (com.google.android.gsf,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation\n  12-15 19:49:15.208 - 10196 (com.google.android.gsf,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:49:15.308 - 10196 (com.google.android.gsf,...) - ACQ Icing (partial)\n  12-15 19:49:15.335 - 10196 (com.google.android.gsf,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation (partial)\n  12-15 19:49:15.367 - 10196 (com.google.android.gsf,...) - REL Icing\n  12-15 19:49:15.398 - 10196 (com.google.android.gsf,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation\n  12-15 19:49:15.422 - 10196 (com.google.android.gsf,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:49:15.429 - 10196 (com.google.android.gsf,...) - ACQ Icing (partial)\n  12-15 19:49:15.481 - 10196 (com.google.android.gsf,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:49:15.482 - 10196 (com.google.android.gsf,...) - REL Icing\n  12-15 19:49:15.547 - 10196 (com.google.android.gsf,...) - ACQ Icing (partial)\n  12-15 19:49:15.592 - 10196 (com.google.android.gsf,...) - REL Icing\n  -\n  Events: 159, Time-Resets: 12\n  Buffer, Bytes used: 503\n\nWakefulness Session Observer:\ndefault timeout: 300000\noverride timeout: -1\n  Wakefulness Session Power Group powerGroupId: 0\n    current wakefulness: 3\n    current user activity event: 2\n    current user activity duration: 314430\n    previous user activity event: 0\n    previous user activity duration: 315149\n    is in override timeout: false\n\nFaceDownDetector:\n  mFaceDown=false\n  mActive=false\n  mLastFlipTime=0\n  mSensorMaxLatencyMicros=2000000\n  mUserInteractionBackoffMillis=60000\n  mPreviousResultTime=0\n  mPreviousResultType=1\n  mMillisSaved=0\n  mZAccelerationThreshold=-9.5\n  mAccelerationThreshold=0.2\n  mTimeThreshold=PT1S\n  mEnabledOverride=true\nAmbientDisplaySuppressionController:\n ambientDisplaySuppressed=false\n mSuppressionTokens={}\n\nLow Power Standby Controller:\n  mIsActive=false\n  mIsEnabled=false\n  mSupportedConfig=false\n  mEnabledByDefaultConfig=false\n  mStandbyTimeoutConfig=0\n  mEnableCustomPolicy=false\n  Allowed UIDs=[]\n  \n  UID allowed reasons:\n\nScreenTimeoutOverridePolicy:\n  mScreenTimeoutOverrideConfig=-1\n  mLastAutoReleaseReason=-1\nPowerManagerFlags:\n enable_early_screen_timeout_detector:                 true (def:true)\n improve_wakelock_latency:                             false (def:false)"
+          }
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 13.640000000000327,
+          "command": [
+            "shell",
+            "am",
+            "instrument"
+          ]
+        },
+        {
+          "action": "visit stopped",
+          "details": [],
+          "at": 115.71900000000005,
+          "error": "V2430 command timed out: shell am instrument"
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 115.73400000000038,
+          "command": [
+            "get-serialno"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 115.76500000000033,
+          "command": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 115.875,
+          "command": [
+            "get-serialno"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 115.90599999999995,
+          "command": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 116.01500000000033,
+          "command": [
+            "shell",
+            "am",
+            "force-stop"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 116.25,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 116.39000000000033,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~71_dKzlbM5z2qbmKdjFP9g==/com.acp.snakemath-zHLyEQIB6A91EUVjjEeHgA==/base.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 116.53099999999995,
+          "command": [
+            "install",
+            "-r",
+            "C:\\Users\\ThinkPad\\StudioProjects\\Snake-Math\\docs\\verification\\T-018\\local\\visit-1\\vivo-backups-6cbe230d2f\\debug.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 121.375,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 121.5,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~ZvRFHR9EE2xJVjqM__vCQw==/com.acp.snakemath-PlvRWYrPLUNpoKf3FxFQ1Q==/base.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 121.65599999999995,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 121.8119999999999,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~ztx4ro8YHhs1EpGKTSQzvg==/com.acp.snakemath.test-Gow6ldrcVRjxL7XVvQxqsg==/base.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 121.92200000000048,
+          "command": [
+            "install",
+            "-r",
+            "C:\\Users\\ThinkPad\\StudioProjects\\Snake-Math\\docs\\verification\\T-018\\local\\visit-1\\vivo-backups-6cbe230d2f\\companion.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 123.78099999999995,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 123.92200000000048,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~H1h2Z9ATeQEOfn8d-NS3XA==/com.acp.snakemath.test-u204uOizZb60kprHOhjZcw==/base.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 124.04700000000048,
+          "command": [
+            "shell",
+            "settings",
+            "get"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 124.1869999999999,
+          "command": [
+            "shell",
+            "settings",
+            "get"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 124.29700000000048,
+          "command": [
+            "shell",
+            "settings",
+            "get"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 124.40599999999995,
+          "command": [
+            "shell",
+            "settings",
+            "get"
+          ]
+        },
+        {
+          "action": "restored",
+          "details": [],
+          "at": 124.51500000000033,
+          "installed": {
+            "debug": "4041c018c1340c0275b2e654054eac6ff457cf72ffc00df62b1f27a1adccaef9",
+            "companion": "880e31c7e2996be6ca78e0a087930c3f4c568ed5dbfb6c874100be0fdca9f47b"
+          },
+          "settings": {
+            "peak_refresh_rate": "90.0",
+            "screen_off_timeout": "300000"
+          }
+        },
+        {
+          "action": "exit",
+          "details": [],
+          "at": 124.53099999999995,
+          "restorationVerified": true
+        },
+        {
+          "action": "begin",
+          "details": [],
+          "at": 124.53099999999995,
+          "entry": "retry setup"
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 124.5619999999999,
+          "command": [
+            "get-serialno"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 124.60900000000038,
+          "command": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 124.73400000000038,
+          "command": [
+            "shell",
+            "dumpsys",
+            "display"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 124.89000000000033,
+          "command": [
+            "shell",
+            "dumpsys",
+            "battery"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 125.0,
+          "command": [
+            "shell",
+            "dumpsys",
+            "thermalservice"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 125.17100000000028,
+          "command": [
+            "shell",
+            "dumpsys",
+            "power"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 125.3119999999999,
+          "command": [
+            "shell",
+            "settings",
+            "get"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 125.46799999999985,
+          "command": [
+            "shell",
+            "settings",
+            "get"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 125.625,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 125.78099999999995,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~ZvRFHR9EE2xJVjqM__vCQw==/com.acp.snakemath-PlvRWYrPLUNpoKf3FxFQ1Q==/base.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 126.0619999999999,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 126.23400000000038,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~H1h2Z9ATeQEOfn8d-NS3XA==/com.acp.snakemath.test-u204uOizZb60kprHOhjZcw==/base.apk"
+          ]
+        },
+        {
+          "action": "restoration path verified",
+          "details": [],
+          "at": 126.39000000000033,
+          "context": {
+            "modes": [
+              "mActiveSfDisplayMode=DisplayMode{id=1, width=720, height=1600, xDpi=261.257, yDpi=260.512, peakRefreshRate=60.0, vsyncRate=60.0, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=16666667, supportedHdrTypes=[], group=0}"
+            ],
+            "battery": "Current Battery Service state:\n  AC powered: true\n  USB powered: false\n  Wireless powered: false\n  Dock powered: false\n  Max charging current: 0\n  Max charging voltage: 0\n  Charge counter: 3001080\n  engine: 0\n  soc decimal: 0\n  adapter power: 0\n  board temp status: 0\n  low bat status: 0\n  reverse wl chg status: 0\n  reverse wl chg exception: 0\n  chg shut vbat: 3200\n  last mode flag: 0\n  last mode keep time: 4\n  status: 2\n  health: 2\n  present: true\n  level: 59\n  scale: 100\n  voltage: 3984\n  temperature: 337\n  technology: Li-poly\n  Charging state: 0\n  Charging policy: 0",
+            "thermal": "IsStatusOverride: false\nThermalEventListeners:\n\tcallbacks: 5\n\tkilled: false\n\tbroadcasts count: -1\nThermalStatusListeners:\n\tcallbacks: 10\n\tkilled: false\n\tbroadcasts count: -1\nThermal Status: 0\nCached temperatures:\n\tTemperature{mValue=33.0, mType=2, mName=battery\n, mStatus=0}\n\tTemperature{mValue=38.0, mType=3, mName=skin-thmzone\n, mStatus=0}\n\tTemperature{mValue=40.0, mType=0, mName=soc-thmzone\n, mStatus=1}\n\tTemperature{mValue=38.0, mType=5, mName=pa-thmzone\n, mStatus=0}\n\tTemperature{mValue=39.0, mType=1, mName=gpu-thmzone\n, mStatus=0}\nHAL Ready: true\nHAL connection:\n\tThermalHAL 2.0 connected: yes\nCurrent temperatures from HAL:\n\tTemperature{mValue=38.0, mType=5, mName=pa-thmzone\n, mStatus=0}\n\tTemperature{mValue=40.0, mType=0, mName=soc-thmzone\n, mStatus=1}\n\tTemperature{mValue=38.0, mType=3, mName=skin-thmzone\n, mStatus=0}\n\tTemperature{mValue=39.0, mType=1, mName=gpu-thmzone\n, mStatus=0}\n\tTemperature{mValue=33.0, mType=2, mName=battery\n, mStatus=0}\nCurrent cooling devices from HAL:\n\tCoolingDevice{mValue=0, mType=2, mName=cpufreq-cpu6\n}\n\tCoolingDevice{mValue=0, mType=3, mName=devfreq-23100000.gpu\n}\n\tCoolingDevice{mValue=0, mType=2, mName=thermal-cpu-0\n}\n\tCoolingDevice{mValue=0, mType=2, mName=cpufreq-cpu0\n}\n\tCoolingDevice{mValue=0, mType=2, mName=thermal-cpu-1\n}\nTemperature static thresholds from HAL:\n\tTemperatureThreshold{mType=5, mName=pa-thmzone\n, mHotThrottlingThresholds=[30.0, 40.0, 45.0, 55.0, 65.0, 110.0, 120.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\n\tTemperatureThreshold{mType=0, mName=soc-thmzone\n, mHotThrottlingThresholds=[30.0, 35.0, 45.0, 55.0, 65.0, 110.0, 120.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\n\tTemperatureThreshold{mType=3, mName=skin-thmzone\n, mHotThrottlingThresholds=[38.0, 40.0, 42.0, 45.0, 48.0, 60.0, 80.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\n\tTemperatureThreshold{mType=1, mName=gpu-thmzone\n, mHotThrottlingThresholds=[30.0, 40.0, 45.0, 55.0, 65.0, 110.0, 120.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\n\tTemperatureThreshold{mType=2, mName=battery\n, mHotThrottlingThresholds=[30.0, 40.0, 45.0, 55.0, 65.0, 70.0, 120.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\nTemperature headroom thresholds:\n[NaN, 0.8333333, 0.9, 1.0, 1.1, 1.5, 2.1666667]",
+            "power": "POWER MANAGER (dumpsys power)\n\nPower Manager State:\n  Settings power_manager_constants:\n    no_cached_wake_locks=true\n  mDirty=0x0\n  mWakefulness=Asleep\n  mWakefulnessChanging=false\n  mIsPowered=true\n  mPlugType=1\n  mBatteryLevel=59\n  mDreamsBatteryLevelDrain=0\n  mDockState=0\n  mStayOn=false\n  mProximityPositive=false\n  mBootCompleted=true\n  mSystemReady=true\n  mEnhancedDischargeTimeElapsed=0\n  mLastEnhancedDischargeTimeUpdatedElapsed=0\n  mEnhancedDischargePredictionIsPersonalized=false\n  mUseAutoSuspend=true\n  mHalAutoSuspendModeEnabled=true\n  mHalInteractiveModeEnabled=false\n  mWakeLockSummary=0x1\n  mNotifyLongScheduled=+20s833ms\n  mNotifyLongDispatched=-36s50ms\n  mNotifyLongNextCheck=+20s833ms\n  mRequestWaitForNegativeProximity=false\n  mInterceptedPowerKeyForProximity=false\n  mSandmanScheduled=false\n  mBatteryLevelLow=false\n  mLightDeviceIdleMode=false\n  mDeviceIdleMode=false\n  mDeviceIdleWhitelist=[1000, 2000, 10072, 10076, 10081, 10091, 10092, 10099, 10106, 10107, 10121, 10126, 10131, 10147, 10162, 10175, 10180, 10192, 10196, 10217, 10224, 10232, 10273]\n  mDeviceIdleTempWhitelist=[]\n  mLowPowerStandbyActive=false\n  mLastWakeTime=65006517 (631686 ms ago)\n  mLastSleepTime=65453299 (184904 ms ago)\n  mLastSleepReason=timeout\n  mLastGlobalWakeTimeRealtime=133494166 (in 67855963 ms)\n  mLastGlobalSleepTimeRealtime=133940923 (in 68302720 ms)\n  mLastInteractivePowerHintTime=65468475 (169728 ms ago)\n  mLastScreenBrightnessBoostTime=0 (65638203 ms ago)\n  mScreenBrightnessBoostInProgress=false\n  mHoldingWakeLockSuspendBlocker=true\n  mHoldingDisplaySuspendBlocker=false\n  mLastFlipTime=0\n  mIsFaceDown=false\n\nSettings and Configuration:\n  mDecoupleHalAutoSuspendModeFromDisplayConfig=false\n  mDecoupleHalInteractiveModeFromDisplayConfig=false\n  mWakeUpWhenPluggedOrUnpluggedConfig=true\n  mWakeUpWhenPluggedOrUnpluggedInTheaterModeConfig=false\n  mTheaterModeEnabled=false\n  mKeepDreamingWhenUnplugging=false\n  mSuspendWhenScreenOffDueToProximityConfig=true\n  mDreamsSupportedConfig=true\n  mDreamsEnabledByDefaultConfig=true\n  mDreamsActivatedOnSleepByDefaultConfig=false\n  mDreamsActivatedOnDockByDefaultConfig=true\n  mDreamsEnabledOnBatteryConfig=false\n  mDreamsBatteryLevelMinimumWhenPoweredConfig=-1\n  mDreamsBatteryLevelMinimumWhenNotPoweredConfig=15\n  mDreamsBatteryLevelDrainCutoffConfig=5\n  mDreamsEnabledSetting=true\n  mDreamsActivateOnSleepSetting=false\n  mDreamsActivateOnDockSetting=true\n  mDozeAfterScreenOff=true\n  mBrightWhenDozingConfig=false\n  mMinimumScreenOffTimeoutConfig=5000\n  mMaximumScreenDimDurationConfig=7000\n  mMaximumScreenDimRatioConfig=0.20000005\n  mAttentiveTimeoutConfig=-1\n  mAttentiveTimeoutSetting=-1\n  mAttentiveWarningDurationConfig=30000\n  mScreenOffTimeoutSetting=300000\n  mSleepTimeoutSetting=-1\n  mMaximumScreenOffTimeoutFromDeviceAdmin=9223372036854775807 (enforced=false)\n  mStayOnWhilePluggedInSetting=0\n  mScreenBrightnessOverrideFromWindowManager=NaN\n  mUserActivityTimeoutOverrideFromWindowManager=7000\n  mUserInactiveOverrideFromWindowManager=false\n  mDozeScreenStateOverrideFromDreamManager=1\n  mDrawWakeLockOverrideFromSidekick=false\n  mDozeScreenBrightnessOverrideFromDreamManager=0\n  mScreenBrightnessMinimum=0.0\n  mScreenBrightnessMaximum=1.0\n  mScreenBrightnessDefault=0.39763778\n  mDoubleTapWakeEnabled=false\n  mButtonLightOn=true\n  mButtonLightAlwaysOn=false\n  mButtonLightSensorControl=false\n  buttonLightControlMode=0\n  isButtonLightSpecialScene=false\n  isButtonLightSpecialSceneException=false\n  isButtonNeedReflectGlobal=false\n  mForegroundProfile=0\n  mUserId=0\n  sMtkIpoManagerService=null\n  sMtkIpoManagerServiceClass=null\n\nAttentive timeout: -1 ms\nSleep timeout: -1 ms\nScreen off timeout: 7000 ms\nScreen dim duration: 1400 ms\n\nUID states (changing=false changed=false):\n  UID 1000:   ACTIVE  count=1 state=0\n  UID 1001:   ACTIVE  count=0 state=0\n  UID 1002:   ACTIVE  count=0 state=0\n  UID 1068:   ACTIVE  count=0 state=0\n  UID 1073:   ACTIVE  count=0 state=0\n  UID u0a0:   ACTIVE  count=0 state=0\n  UID u0a70: INACTIVE  count=0 state=10\n  UID u0a76: INACTIVE  count=0 state=10\n  UID u0a91:   ACTIVE  count=0 state=6\n  UID u0a93:   ACTIVE  count=0 state=5\n  UID u0a98: INACTIVE  count=0 state=19\n  UID u0a99: INACTIVE  count=0 state=10\n  UID u0a100: INACTIVE  count=0 state=10\n  UID u0a111:   ACTIVE  count=0 state=5\n  UID u0a113: INACTIVE  count=0 state=10\n  UID u0a140:   ACTIVE  count=0 state=5\n  UID u0a142:   ACTIVE  count=0 state=0\n  UID u0a145:   ACTIVE  count=0 state=5\n  UID u0a146: INACTIVE  count=0 state=10\n  UID u0a147: INACTIVE  count=0 state=10\n  UID u0a161: INACTIVE  count=0 state=10\n  UID u0a162: INACTIVE  count=0 state=10\n  UID u0a166:   ACTIVE  count=0 state=7\n  UID u0a175:   ACTIVE  count=0 state=0\n  UID u0a177: INACTIVE  count=0 state=19\n  UID u0a188:   ACTIVE  count=0 state=5\n  UID u0a195:   ACTIVE  count=0 state=19\n  UID u0a196:   ACTIVE  count=0 state=5\n  UID u0a197:   ACTIVE  count=0 state=5\n  UID u0a226:   ACTIVE  count=0 state=5\n  UID u0a227:   ACTIVE  count=0 state=19\n  UID u0a229:   ACTIVE  count=0 state=19\n  UID u0a232: INACTIVE  count=0 state=10\n  UID u0a241:   ACTIVE  count=0 state=5\n  UID u0a256: INACTIVE  count=0 state=19\n  UID u0a258: INACTIVE  count=0 state=19\n  UID u0a277:   ACTIVE  count=0 state=0\n  UID u0a288: INACTIVE  count=0 state=8\n  UID u0i13:   ACTIVE  count=0 state=5\n  UID u0i44:   ACTIVE  count=0 state=7\n  UID u0i429: INACTIVE  count=0 state=19\n\nLooper state:\n  Looper (PowerManagerService, tid 86) {e44e806}\n    Message 0: { id=512276 when=+20s829ms what=4 target=android.os.Handler }\n    (Total messages: 1, polling=true, quitting=false)\n\nWake Locks: size=1\n  PARTIAL_WAKE_LOCK                 '*job*/@androidx.work.systemjobscheduler@com.workouttracker/androidx.work.impl.background.systemjob.SystemJobService' ACQ=-8m11s304ms LONG (uid=1000 pid=1597 ws=WorkSource{10288 com.workouttracker})\n\nFrozen Wake Locks: size=0\n\nSuspend Blockers: size=5\n  PowerManagerService.Booting: ref count=0 []\n  PowerManagerService.WakeLocks: ref count=1 [unknown: (12-15 19:35:50.252)]\n  PowerManagerService.Display: ref count=0 []\n  PowerManagerService.Broadcasts: ref count=0 []\n  PowerManagerService.WirelessChargerDetector: ref count=0 []\n\nDisplay Power: com.android.server.power.PowerManagerService$1@caccec7\n\nBattery saving stats:\n  Battery Saver is currently: OFF\n    Times full enabled: 0\n    Times adaptive enabled: 0\n  \n  Drain stats:\n                     Battery saver OFF                          ON\n  NonDoze NonIntr:    143m    352mAh( 11%)    147.2mAh/h          0m      0mAh(  0%)      0.0mAh/h\n             Intr:    424m   3850mAh( 65%)    544.5mAh/h          0m      0mAh(  0%)      0.0mAh/h\n  Deep    NonIntr:    980m    768mAh( 14%)     47.0mAh/h          0m      0mAh(  0%)      0.0mAh/h\n             Intr:      1m      0mAh(  0%)      0.0mAh/h          0m      0mAh(  0%)      0.0mAh/h\n  Light   NonIntr:    160m    218mAh(  2%)     81.7mAh/h          0m      0mAh(  0%)      0.0mAh/h\n             Intr:      4m     26mAh(  2%)    380.7mAh/h          0m      0mAh(  0%)      0.0mAh/h\n\nBattery saver policy (*NOTE* they only apply when battery saver is ON):\n  Settings: battery_saver_constants\n    value: \n  Settings: (overlay)\n    value: \n  DeviceConfig: battery_saver\n    location_mode: \n  mAccessibilityEnabled=false\n  mAutomotiveProjectionActive=false\n  mPolicyLevel=0\n  \n  Policy 'default full'\n    advertise_is_enabled=true\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=true\n    defer_keyvalue_backup=true\n    enable_firewall=true\n    enable_datasaver=false\n    disable_launch_boost=true\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=0.5\n    location_mode=3\n    force_all_apps_standby=true\n    force_background_check=true\n    disable_optional_sensors=true\n    disable_aod=true\n    soundtrigger_mode=1\n    enable_quick_doze=true\n    enable_night_mode=false\n  \n  Policy 'current full'\n    advertise_is_enabled=true\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=true\n    defer_keyvalue_backup=true\n    enable_firewall=true\n    enable_datasaver=false\n    disable_launch_boost=true\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=0.5\n    location_mode=3\n    force_all_apps_standby=true\n    force_background_check=true\n    disable_optional_sensors=true\n    disable_aod=true\n    soundtrigger_mode=1\n    enable_quick_doze=true\n    enable_night_mode=false\n  \n  Policy 'default adaptive'\n    advertise_is_enabled=false\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=false\n    defer_keyvalue_backup=false\n    enable_firewall=false\n    enable_datasaver=false\n    disable_launch_boost=false\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=1.0\n    location_mode=0\n    force_all_apps_standby=false\n    force_background_check=false\n    disable_optional_sensors=false\n    disable_aod=false\n    soundtrigger_mode=0\n    enable_quick_doze=false\n    enable_night_mode=false\n  \n  Policy 'current adaptive'\n    advertise_is_enabled=false\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=false\n    defer_keyvalue_backup=false\n    enable_firewall=false\n    enable_datasaver=false\n    disable_launch_boost=false\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=1.0\n    location_mode=0\n    force_all_apps_standby=false\n    force_background_check=false\n    disable_optional_sensors=false\n    disable_aod=false\n    soundtrigger_mode=0\n    enable_quick_doze=false\n    enable_night_mode=false\n  \n  Policy 'effective'\n    advertise_is_enabled=false\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=false\n    defer_keyvalue_backup=false\n    enable_firewall=false\n    enable_datasaver=false\n    disable_launch_boost=false\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=1.0\n    location_mode=0\n    force_all_apps_standby=false\n    force_background_check=false\n    disable_optional_sensors=false\n    disable_aod=false\n    soundtrigger_mode=0\n    enable_quick_doze=false\n    enable_night_mode=false\n\nBattery saver state machine:\n  Enabled=false\n    full=false\n    adaptive=false\n  mState=1\n  mLastChangedIntReason=0\n  mLastChangedStrReason=null\n  mBootCompleted=true\n  mSettingsLoaded=true\n  mBatteryStatusSet=true\n  mIsPowered=true\n  mBatteryLevel=59\n  mIsBatteryLevelLow=false\n  mSettingAutomaticBatterySaver=0\n  mSettingBatterySaverEnabled=false\n  mSettingBatterySaverEnabledSticky=false\n  mSettingBatterySaverStickyAutoDisableEnabled=true\n  mSettingBatterySaverStickyAutoDisableThreshold=90\n  mSettingBatterySaverTriggerThreshold=0\n  mBatterySaverStickyBehaviourDisabled=false\n  mBatterySaverTurnedOffNotificationEnabled=true\n  mDynamicPowerSavingsDefaultDisableThreshold=80\n  mDynamicPowerSavingsDisableThreshold=80\n  mDynamicPowerSavingsEnableBatterySaver=false\n  mLastAdaptiveBatterySaverChangedExternallyElapsed=0\nAttentionDetector:\n mIsSettingEnabled=false\n mMaxExtensionMillis=900000\n mPreDimCheckDurationMillis=2000\n mEffectivePostDimTimeout=0\n mLastUserActivityTime(excludingAttention)=65468475\n mAttentionServiceSupported=true\n mRequested=false\n\nProfile power states: size=0\nDisplay Group User Activity:\n  displayGroupId=0\n  userActivitySummary=0x0\n  lastUserActivityTime=65153298 (484914 ms ago)\n  lastUserActivityTimeNoChangeLights=65146978 (491234 ms ago)\n  mWakeLockSummary=0x1\n\nWireless Charger Detector State:\n  mGravitySensor=null\n  mPoweredWirelessly=false\n  mAtRest=false\n  mRestX=0.0, mRestY=0.0, mRestZ=0.0\n  mDetectionInProgress=false\n  mDetectionStartTime=0 (never)\n  mMustUpdateRestPosition=false\n  mTotalSamples=0\n  mMovingSamples=0\n  mFirstSampleX=0.0, mFirstSampleY=0.0, mFirstSampleZ=0.0\n  mLastSampleX=0.0, mLastSampleY=0.0, mLastSampleZ=0.0\n\nDisplayPowerController size = 1\nDisplayPowerController 0 :\n  mPendingScreenOnUnblocker=null\n  mScreenBrightnessRampAnimator.isAnimating()=false\n  mColorFadeOnAnimator.isStarted()=false\n  mColorFadeOffAnimator.isStarted()=false\nWakelockController State:\n  mDisplayId=0\n  mUnfinishedBusiness=false\n  mOnStateChangePending=false\n  mOnProximityPositiveMessages=false\n  mOnProximityNegativeMessages=false\n  mDisplayReadyLocked=true\n\nWake Lock Log\n  12-15 19:44:01.803 - 1000 (com.android.bbklog,...) - ACQ *job*/@.w.s.w/a.w.i.b.s.SystemJobService (partial)\n  12-15 19:49:26.319 - 1000 (com.android.bbklog,...) - ACQ *job*/c.f.a/c.f.o.c.j.JobQueueService (partial)\n  12-15 19:49:27.156 - 1000 (com.android.bbklog,...) - ACQ *job*/c.f.a/c.f.o.a.u.c.UpdateService (partial)\n  12-15 19:49:27.157 - 1000 (com.android.bbklog,...) - ACQ *job*/c.f.a/c.f.o.a.u.c.UpdateService (partial)\n  12-15 19:49:27.160 - 1000 (com.android.bbklog,...) - REL *job*/c.f.a/c.f.o.a.u.c.UpdateService\n  12-15 19:49:27.206 - 1000 (com.android.bbklog,...) - REL *job*/c.f.a/c.f.o.a.u.c.UpdateService\n  12-15 19:49:27.688 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:49:27.707 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:49:27.840 - 1000 (com.android.bbklog,...) - REL *job*/c.f.a/c.f.o.c.j.JobQueueService\n  12-15 19:49:28.985 - 1000 (com.android.bbklog,...) - ACQ quickSystemState (partial)\n  12-15 19:49:29.987 - 1000 (com.android.bbklog,...) - REL quickSystemState\n  12-15 19:49:30.610 - 1000 (com.android.bbklog,...) - ACQ quickSystemState (partial)\n  12-15 19:49:31.611 - 1000 (com.android.bbklog,...) - REL quickSystemState\n  12-15 19:49:42.638 - 1000 (com.android.bbklog,...) - ACQ *alarm* (partial)\n  12-15 19:49:42.651 - 1000 (com.android.bbklog,...) - ACQ *job*/c.a.v/c.g.a.f.s.p.m.PhoneskyJobServiceMain (partial)\n  12-15 19:49:42.653 - 1000 (com.android.bbklog,...) - ACQ *job*/c.a.v/c.g.a.f.s.p.m.PhoneskyJobServiceMain (partial)\n  12-15 19:49:42.663 - 1000 (com.android.bbklog,...) - REL *job*/c.a.v/c.g.a.f.s.p.m.PhoneskyJobServiceMain\n  12-15 19:49:42.667 - 1000 (com.android.bbklog,...) - REL *alarm*\n  12-15 19:49:42.674 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:49:42.686 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy (partial)\n  12-15 19:49:42.690 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy (partial)\n  12-15 19:49:42.696 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:49:42.823 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy\n  12-15 19:49:42.825 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy\n  12-15 19:49:42.826 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:49:42.829 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:49:42.831 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:49:42.840 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy (partial)\n  12-15 19:49:42.846 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:49:42.847 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:49:42.855 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy (partial)\n  12-15 19:49:42.858 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:49:42.907 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy\n  12-15 19:49:42.909 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:49:42.911 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:49:42.913 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:49:42.920 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy (partial)\n  12-15 19:49:42.923 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:49:42.925 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy\n  12-15 19:49:42.926 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:49:42.939 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:49:42.977 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy\n  12-15 19:49:42.979 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:49:42.982 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:49:42.984 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:49:42.992 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:50:00.094 - 1000 (com.android.bbklog,...) - REL *job*/c.a.v/c.g.a.f.s.p.m.PhoneskyJobServiceMain\n  12-15 19:50:37.024 - 1001 (com.android.phone,...) - ACQ RadioInteractor (partial)\n  12-15 19:50:37.025 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)\n  12-15 19:50:37.026 - 1001 (com.android.phone,...) - REL *telephony-radio*\n  12-15 19:50:37.026 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)\n  12-15 19:50:37.029 - 1001 (com.android.phone,...) - REL RadioInteractor\n  12-15 19:50:37.032 - 1001 (com.android.phone,...) - REL *telephony-radio*\n  12-15 19:50:37.032 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)\n  12-15 19:50:37.033 - 1001 (com.android.phone,...) - REL *telephony-radio*\n  12-15 19:50:37.036 - 1001 (com.android.phone,...) - ACQ RadioInteractor (partial)\n  12-15 19:50:37.039 - 1001 (com.android.phone,...) - REL RadioInteractor\n  12-15 19:51:04.166 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:51:04.173 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation (partial)\n  12-15 19:51:04.184 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation (partial)\n  12-15 19:51:04.238 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:51:04.250 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation\n  12-15 19:51:04.257 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:51:04.293 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:51:04.324 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:51:04.325 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation\n  12-15 19:51:04.403 - 10196 (com.google.android.gms,...) - ACQ Icing (partial)\n  12-15 19:51:04.442 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:51:04.556 - 10196 (com.google.android.gms,...) - REL Icing\n  12-15 19:51:04.571 - 10196 (com.google.android.gms,...) - ACQ Icing (partial)\n  12-15 19:51:04.651 - 10196 (com.google.android.gms,...) - REL Icing\n  12-15 19:51:06.409 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:51:06.497 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:51:06.636 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation (partial)\n  12-15 19:51:06.640 - 10196 (com.google.android.gms,...) - ACQ Icing (partial)\n  12-15 19:51:06.657 - 10196 (com.google.android.gms,...) - REL Icing\n  12-15 19:51:06.674 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:51:06.675 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation (partial)\n  12-15 19:51:06.677 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation\n  12-15 19:51:06.682 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:51:06.701 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:51:06.712 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation\n  12-15 19:51:06.735 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:51:06.771 - 10196 (com.google.android.gms,...) - ACQ Icing (partial)\n  12-15 19:51:06.841 - 10196 (com.google.android.gms,...) - REL Icing\n  12-15 19:51:10.621 - 1000 (com.android.bbklog,...) - ACQ NetworkStats (partial)\n  12-15 19:51:10.655 - 1000 (com.android.bbklog,...) - REL NetworkStats\n  12-15 19:51:10.667 - 1000 (com.android.bbklog,...) - ACQ quickSystemState (partial)\n  12-15 19:51:10.688 - 1000 (com.android.bbklog,...) - ACQ NetworkStats (partial)\n  12-15 19:51:10.702 - 1000 (com.android.bbklog,...) - REL NetworkStats\n  12-15 19:51:11.668 - 1000 (com.android.bbklog,...) - REL quickSystemState\n  12-15 19:51:20.579 - 1000 (com.android.bbklog,...) - ACQ quickSystemState (partial)\n  12-15 19:51:21.581 - 1000 (com.android.bbklog,...) - REL quickSystemState\n  12-15 19:51:33.848 - 1000 (com.android.bbklog,...) - ACQ *alarm* (partial)\n  12-15 19:51:33.884 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:33.894 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy (partial)\n  12-15 19:51:33.898 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy (partial)\n  12-15 19:51:33.901 - 1000 (com.android.bbklog,...) - REL *alarm*\n  12-15 19:51:33.903 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:33.909 - 1000 (com.android.bbklog,...) - ACQ *job*/c.a.v/c.g.a.f.s.p.m.PhoneskyJobServiceMain (partial)\n  12-15 19:51:33.910 - 1000 (com.android.bbklog,...) - ACQ *job*/c.a.v/c.g.a.f.s.p.m.PhoneskyJobServiceMain (partial)\n  12-15 19:51:33.913 - 1000 (com.android.bbklog,...) - REL *job*/c.a.v/c.g.a.f.s.p.m.PhoneskyJobServiceMain\n  12-15 19:51:33.990 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy\n  12-15 19:51:33.993 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:33.998 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:34.001 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:34.011 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy (partial)\n  12-15 19:51:34.018 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:34.024 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy\n  12-15 19:51:34.027 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:34.031 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:34.037 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:34.048 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy (partial)\n  12-15 19:51:34.054 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:34.090 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy\n  12-15 19:51:34.092 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:34.095 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:34.097 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:34.111 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy (partial)\n  12-15 19:51:34.115 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:34.118 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy\n  12-15 19:51:34.119 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:34.122 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:34.124 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:34.129 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:34.176 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy\n  12-15 19:51:34.178 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:34.180 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:34.183 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:34.193 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:42.330 - 1000 (com.android.bbklog,...) - ACQ *alarm* (partial)\n  12-15 19:51:42.338 - 1000 (com.android.bbklog,...) - REL *alarm*\n  12-15 19:51:42.343 - 10175 (com.vivo.pushservice) - ACQ WakeLockTag (partial)\n  12-15 19:51:42.379 - 10175 (com.vivo.pushservice) - REL WakeLockTag\n  12-15 19:51:44.048 - 1000 (com.android.bbklog,...) - ACQ quickSystemState (partial)\n  12-15 19:51:44.707 - 1000 (com.android.bbklog,...) - REL *job*/c.a.v/c.g.a.f.s.p.m.PhoneskyJobServiceMain\n  12-15 19:51:45.050 - 1000 (com.android.bbklog,...) - REL quickSystemState\n  -\n  Events: 137, Time-Resets: 19\n  Buffer, Bytes used: 508\n\nWakefulness Session Observer:\ndefault timeout: 300000\noverride timeout: -1\n  Wakefulness Session Power Group powerGroupId: 0\n    current wakefulness: 3\n    current user activity event: 0\n    current user activity duration: 169763\n    previous user activity event: 2\n    previous user activity duration: 491243\n    is in override timeout: false\n\nFaceDownDetector:\n  mFaceDown=false\n  mActive=false\n  mLastFlipTime=0\n  mSensorMaxLatencyMicros=2000000\n  mUserInteractionBackoffMillis=60000\n  mPreviousResultTime=0\n  mPreviousResultType=1\n  mMillisSaved=0\n  mZAccelerationThreshold=-9.5\n  mAccelerationThreshold=0.2\n  mTimeThreshold=PT1S\n  mEnabledOverride=true\nAmbientDisplaySuppressionController:\n ambientDisplaySuppressed=false\n mSuppressionTokens={}\n\nLow Power Standby Controller:\n  mIsActive=false\n  mIsEnabled=false\n  mSupportedConfig=false\n  mEnabledByDefaultConfig=false\n  mStandbyTimeoutConfig=0\n  mEnableCustomPolicy=false\n  Allowed UIDs=[]\n  \n  UID allowed reasons:\n\nScreenTimeoutOverridePolicy:\n  mScreenTimeoutOverrideConfig=-1\n  mLastAutoReleaseReason=-1\nPowerManagerFlags:\n enable_early_screen_timeout_detector:                 true (def:true)\n improve_wakelock_latency:                             false (def:false)"
+          }
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 126.4369999999999,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 126.59299999999985,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~ZvRFHR9EE2xJVjqM__vCQw==/com.acp.snakemath-PlvRWYrPLUNpoKf3FxFQ1Q==/base.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 126.73400000000038,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 126.875,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~H1h2Z9ATeQEOfn8d-NS3XA==/com.acp.snakemath.test-u204uOizZb60kprHOhjZcw==/base.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 127.03099999999995,
+          "command": [
+            "install",
+            "-r",
+            "C:\\Users\\ThinkPad\\StudioProjects\\Snake-Math\\docs\\verification\\T-018\\local\\visit-1\\app-debug.apk"
+          ]
+        },
+        {
+          "action": "restoration reserve updated",
+          "details": [],
+          "at": 131.8119999999999
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 131.84299999999985,
+          "command": [
+            "install",
+            "-r",
+            "C:\\Users\\ThinkPad\\StudioProjects\\Snake-Math\\docs\\verification\\T-018\\local\\visit-1\\app-debug-androidTest.apk"
+          ]
+        },
+        {
+          "action": "restoration reserve updated",
+          "details": [],
+          "at": 134.3119999999999
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 134.32800000000043,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 134.5,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~27Z6yLaPETVqv8VFA5usMA==/com.acp.snakemath-yNJyFDzVRN-1whYzZZNPKg==/base.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 134.65599999999995,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 134.8119999999999,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~ikV5uYyszb0ntY7c6SCWVQ==/com.acp.snakemath.test-xUFCo6nBr3jCuupFqzDtXw==/base.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 134.92100000000028,
+          "command": [
+            "shell",
+            "dumpsys",
+            "display"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 135.03099999999995,
+          "command": [
+            "shell",
+            "dumpsys",
+            "battery"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 135.14000000000033,
+          "command": [
+            "shell",
+            "dumpsys",
+            "thermalservice"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 135.26500000000033,
+          "command": [
+            "shell",
+            "dumpsys",
+            "power"
+          ]
+        },
+        {
+          "action": "setup verified",
+          "details": [],
+          "at": 135.375,
+          "context": {
+            "modes": [
+              "mActiveSfDisplayMode=DisplayMode{id=1, width=720, height=1600, xDpi=261.257, yDpi=260.512, peakRefreshRate=60.0, vsyncRate=60.0, appVsyncOffsetNanos=1000000, presentationDeadlineNanos=16666667, supportedHdrTypes=[], group=0}"
+            ],
+            "battery": "Current Battery Service state:\n  AC powered: true\n  USB powered: false\n  Wireless powered: false\n  Dock powered: false\n  Max charging current: 0\n  Max charging voltage: 0\n  Charge counter: 3006420\n  engine: 0\n  soc decimal: 0\n  adapter power: 0\n  board temp status: 0\n  low bat status: 0\n  reverse wl chg status: 0\n  reverse wl chg exception: 0\n  chg shut vbat: 3200\n  last mode flag: 0\n  last mode keep time: 4\n  status: 2\n  health: 2\n  present: true\n  level: 59\n  scale: 100\n  voltage: 3941\n  temperature: 339\n  technology: Li-poly\n  Charging state: 0\n  Charging policy: 0",
+            "thermal": "IsStatusOverride: false\nThermalEventListeners:\n\tcallbacks: 5\n\tkilled: false\n\tbroadcasts count: -1\nThermalStatusListeners:\n\tcallbacks: 10\n\tkilled: false\n\tbroadcasts count: -1\nThermal Status: 0\nCached temperatures:\n\tTemperature{mValue=33.0, mType=2, mName=battery\n, mStatus=0}\n\tTemperature{mValue=38.0, mType=3, mName=skin-thmzone\n, mStatus=0}\n\tTemperature{mValue=45.0, mType=0, mName=soc-thmzone\n, mStatus=0}\n\tTemperature{mValue=38.0, mType=5, mName=pa-thmzone\n, mStatus=0}\n\tTemperature{mValue=42.0, mType=1, mName=gpu-thmzone\n, mStatus=1}\nHAL Ready: true\nHAL connection:\n\tThermalHAL 2.0 connected: yes\nCurrent temperatures from HAL:\n\tTemperature{mValue=38.0, mType=5, mName=pa-thmzone\n, mStatus=0}\n\tTemperature{mValue=52.0, mType=0, mName=soc-thmzone\n, mStatus=2}\n\tTemperature{mValue=38.0, mType=3, mName=skin-thmzone\n, mStatus=0}\n\tTemperature{mValue=49.0, mType=1, mName=gpu-thmzone\n, mStatus=2}\n\tTemperature{mValue=33.0, mType=2, mName=battery\n, mStatus=0}\nCurrent cooling devices from HAL:\n\tCoolingDevice{mValue=0, mType=2, mName=cpufreq-cpu6\n}\n\tCoolingDevice{mValue=0, mType=3, mName=devfreq-23100000.gpu\n}\n\tCoolingDevice{mValue=0, mType=2, mName=thermal-cpu-0\n}\n\tCoolingDevice{mValue=0, mType=2, mName=cpufreq-cpu0\n}\n\tCoolingDevice{mValue=0, mType=2, mName=thermal-cpu-1\n}\nTemperature static thresholds from HAL:\n\tTemperatureThreshold{mType=5, mName=pa-thmzone\n, mHotThrottlingThresholds=[30.0, 40.0, 45.0, 55.0, 65.0, 110.0, 120.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\n\tTemperatureThreshold{mType=0, mName=soc-thmzone\n, mHotThrottlingThresholds=[30.0, 35.0, 45.0, 55.0, 65.0, 110.0, 120.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\n\tTemperatureThreshold{mType=3, mName=skin-thmzone\n, mHotThrottlingThresholds=[38.0, 40.0, 42.0, 45.0, 48.0, 60.0, 80.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\n\tTemperatureThreshold{mType=1, mName=gpu-thmzone\n, mHotThrottlingThresholds=[30.0, 40.0, 45.0, 55.0, 65.0, 110.0, 120.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\n\tTemperatureThreshold{mType=2, mName=battery\n, mHotThrottlingThresholds=[30.0, 40.0, 45.0, 55.0, 65.0, 70.0, 120.0], mColdThrottlingThresholds=[0.0, -10.0, -20.0, -30.0, -35.0, -40.0, -45.0]}\nTemperature headroom thresholds:\n[NaN, 0.8333333, 0.9, 1.0, 1.1, 1.5, 2.1666667]",
+            "power": "POWER MANAGER (dumpsys power)\n\nPower Manager State:\n  Settings power_manager_constants:\n    no_cached_wake_locks=true\n  mDirty=0x0\n  mWakefulness=Asleep\n  mWakefulnessChanging=false\n  mIsPowered=true\n  mPlugType=1\n  mBatteryLevel=59\n  mDreamsBatteryLevelDrain=0\n  mDockState=0\n  mStayOn=false\n  mProximityPositive=false\n  mBootCompleted=true\n  mSystemReady=true\n  mEnhancedDischargeTimeElapsed=0\n  mLastEnhancedDischargeTimeUpdatedElapsed=0\n  mEnhancedDischargePredictionIsPersonalized=false\n  mUseAutoSuspend=true\n  mHalAutoSuspendModeEnabled=true\n  mHalInteractiveModeEnabled=false\n  mWakeLockSummary=0x1\n  mNotifyLongScheduled=+10s750ms\n  mNotifyLongDispatched=-46s133ms\n  mNotifyLongNextCheck=+10s750ms\n  mRequestWaitForNegativeProximity=false\n  mInterceptedPowerKeyForProximity=false\n  mSandmanScheduled=false\n  mBatteryLevelLow=false\n  mLightDeviceIdleMode=false\n  mDeviceIdleMode=false\n  mDeviceIdleWhitelist=[1000, 2000, 10072, 10076, 10081, 10091, 10092, 10099, 10106, 10107, 10121, 10126, 10131, 10147, 10162, 10175, 10180, 10192, 10196, 10217, 10224, 10232, 10273]\n  mDeviceIdleTempWhitelist=[1000, 10195, 10284]\n  mLowPowerStandbyActive=false\n  mLastWakeTime=65006517 (641768 ms ago)\n  mLastSleepTime=65453299 (194986 ms ago)\n  mLastSleepReason=timeout\n  mLastGlobalWakeTimeRealtime=133494166 (in 67845881 ms)\n  mLastGlobalSleepTimeRealtime=133940923 (in 68292638 ms)\n  mLastInteractivePowerHintTime=65468475 (179810 ms ago)\n  mLastScreenBrightnessBoostTime=0 (65648285 ms ago)\n  mScreenBrightnessBoostInProgress=false\n  mHoldingWakeLockSuspendBlocker=true\n  mHoldingDisplaySuspendBlocker=false\n  mLastFlipTime=0\n  mIsFaceDown=false\n\nSettings and Configuration:\n  mDecoupleHalAutoSuspendModeFromDisplayConfig=false\n  mDecoupleHalInteractiveModeFromDisplayConfig=false\n  mWakeUpWhenPluggedOrUnpluggedConfig=true\n  mWakeUpWhenPluggedOrUnpluggedInTheaterModeConfig=false\n  mTheaterModeEnabled=false\n  mKeepDreamingWhenUnplugging=false\n  mSuspendWhenScreenOffDueToProximityConfig=true\n  mDreamsSupportedConfig=true\n  mDreamsEnabledByDefaultConfig=true\n  mDreamsActivatedOnSleepByDefaultConfig=false\n  mDreamsActivatedOnDockByDefaultConfig=true\n  mDreamsEnabledOnBatteryConfig=false\n  mDreamsBatteryLevelMinimumWhenPoweredConfig=-1\n  mDreamsBatteryLevelMinimumWhenNotPoweredConfig=15\n  mDreamsBatteryLevelDrainCutoffConfig=5\n  mDreamsEnabledSetting=true\n  mDreamsActivateOnSleepSetting=false\n  mDreamsActivateOnDockSetting=true\n  mDozeAfterScreenOff=true\n  mBrightWhenDozingConfig=false\n  mMinimumScreenOffTimeoutConfig=5000\n  mMaximumScreenDimDurationConfig=7000\n  mMaximumScreenDimRatioConfig=0.20000005\n  mAttentiveTimeoutConfig=-1\n  mAttentiveTimeoutSetting=-1\n  mAttentiveWarningDurationConfig=30000\n  mScreenOffTimeoutSetting=300000\n  mSleepTimeoutSetting=-1\n  mMaximumScreenOffTimeoutFromDeviceAdmin=9223372036854775807 (enforced=false)\n  mStayOnWhilePluggedInSetting=0\n  mScreenBrightnessOverrideFromWindowManager=NaN\n  mUserActivityTimeoutOverrideFromWindowManager=7000\n  mUserInactiveOverrideFromWindowManager=false\n  mDozeScreenStateOverrideFromDreamManager=1\n  mDrawWakeLockOverrideFromSidekick=false\n  mDozeScreenBrightnessOverrideFromDreamManager=0\n  mScreenBrightnessMinimum=0.0\n  mScreenBrightnessMaximum=1.0\n  mScreenBrightnessDefault=0.39763778\n  mDoubleTapWakeEnabled=false\n  mButtonLightOn=true\n  mButtonLightAlwaysOn=false\n  mButtonLightSensorControl=false\n  buttonLightControlMode=0\n  isButtonLightSpecialScene=false\n  isButtonLightSpecialSceneException=false\n  isButtonNeedReflectGlobal=false\n  mForegroundProfile=0\n  mUserId=0\n  sMtkIpoManagerService=null\n  sMtkIpoManagerServiceClass=null\n\nAttentive timeout: -1 ms\nSleep timeout: -1 ms\nScreen off timeout: 7000 ms\nScreen dim duration: 1400 ms\n\nUID states (changing=false changed=false):\n  UID 1000:   ACTIVE  count=1 state=0\n  UID 1001:   ACTIVE  count=0 state=0\n  UID 1002:   ACTIVE  count=0 state=0\n  UID 1068:   ACTIVE  count=0 state=0\n  UID 1073:   ACTIVE  count=0 state=0\n  UID u0a0:   ACTIVE  count=0 state=0\n  UID u0a70: INACTIVE  count=0 state=10\n  UID u0a76: INACTIVE  count=0 state=10\n  UID u0a91:   ACTIVE  count=0 state=6\n  UID u0a92: INACTIVE  count=0 state=19\n  UID u0a93:   ACTIVE  count=0 state=5\n  UID u0a98: INACTIVE  count=0 state=19\n  UID u0a99: INACTIVE  count=0 state=10\n  UID u0a100: INACTIVE  count=0 state=10\n  UID u0a111:   ACTIVE  count=0 state=5\n  UID u0a113: INACTIVE  count=0 state=10\n  UID u0a140:   ACTIVE  count=0 state=5\n  UID u0a142:   ACTIVE  count=0 state=0\n  UID u0a145:   ACTIVE  count=0 state=5\n  UID u0a146: INACTIVE  count=0 state=10\n  UID u0a147:   ACTIVE  count=0 state=5\n  UID u0a161: INACTIVE  count=0 state=10\n  UID u0a162: INACTIVE  count=0 state=10\n  UID u0a166:   ACTIVE  count=0 state=7\n  UID u0a175:   ACTIVE  count=0 state=0\n  UID u0a177: INACTIVE  count=0 state=19\n  UID u0a188:   ACTIVE  count=0 state=5\n  UID u0a195:   ACTIVE  count=0 state=19\n  UID u0a196:   ACTIVE  count=0 state=5\n  UID u0a197:   ACTIVE  count=0 state=5\n  UID u0a226:   ACTIVE  count=0 state=5\n  UID u0a227:   ACTIVE  count=0 state=19\n  UID u0a229:   ACTIVE  count=0 state=6\n  UID u0a232: INACTIVE  count=0 state=10\n  UID u0a241:   ACTIVE  count=0 state=5\n  UID u0a256: INACTIVE  count=0 state=19\n  UID u0a258: INACTIVE  count=0 state=19\n  UID u0a277:   ACTIVE  count=0 state=0\n  UID u0a284:   ACTIVE  count=0 state=19\n  UID u0a288: INACTIVE  count=0 state=8\n  UID u0a302: INACTIVE  count=0 state=19\n  UID u0i13:   ACTIVE  count=0 state=5\n  UID u0i44:   ACTIVE  count=0 state=7\n  UID u0i429: INACTIVE  count=0 state=19\n\nLooper state:\n  Looper (PowerManagerService, tid 86) {e44e806}\n    Message 0: { id=512276 when=+10s749ms what=4 target=android.os.Handler }\n    (Total messages: 1, polling=true, quitting=false)\n\nWake Locks: size=1\n  PARTIAL_WAKE_LOCK                 '*job*/@androidx.work.systemjobscheduler@com.workouttracker/androidx.work.impl.background.systemjob.SystemJobService' ACQ=-8m21s384ms LONG (uid=1000 pid=1597 ws=WorkSource{10288 com.workouttracker})\n\nFrozen Wake Locks: size=0\n\nSuspend Blockers: size=5\n  PowerManagerService.Booting: ref count=0 []\n  PowerManagerService.WakeLocks: ref count=1 [unknown: (12-15 19:35:50.252)]\n  PowerManagerService.Display: ref count=0 []\n  PowerManagerService.Broadcasts: ref count=0 []\n  PowerManagerService.WirelessChargerDetector: ref count=0 []\n\nDisplay Power: com.android.server.power.PowerManagerService$1@caccec7\n\nBattery saving stats:\n  Battery Saver is currently: OFF\n    Times full enabled: 0\n    Times adaptive enabled: 0\n  \n  Drain stats:\n                     Battery saver OFF                          ON\n  NonDoze NonIntr:    143m    352mAh( 11%)    147.2mAh/h          0m      0mAh(  0%)      0.0mAh/h\n             Intr:    424m   3850mAh( 65%)    544.5mAh/h          0m      0mAh(  0%)      0.0mAh/h\n  Deep    NonIntr:    980m    768mAh( 14%)     47.0mAh/h          0m      0mAh(  0%)      0.0mAh/h\n             Intr:      1m      0mAh(  0%)      0.0mAh/h          0m      0mAh(  0%)      0.0mAh/h\n  Light   NonIntr:    160m    218mAh(  2%)     81.7mAh/h          0m      0mAh(  0%)      0.0mAh/h\n             Intr:      4m     26mAh(  2%)    380.7mAh/h          0m      0mAh(  0%)      0.0mAh/h\n\nBattery saver policy (*NOTE* they only apply when battery saver is ON):\n  Settings: battery_saver_constants\n    value: \n  Settings: (overlay)\n    value: \n  DeviceConfig: battery_saver\n    location_mode: \n  mAccessibilityEnabled=false\n  mAutomotiveProjectionActive=false\n  mPolicyLevel=0\n  \n  Policy 'default full'\n    advertise_is_enabled=true\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=true\n    defer_keyvalue_backup=true\n    enable_firewall=true\n    enable_datasaver=false\n    disable_launch_boost=true\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=0.5\n    location_mode=3\n    force_all_apps_standby=true\n    force_background_check=true\n    disable_optional_sensors=true\n    disable_aod=true\n    soundtrigger_mode=1\n    enable_quick_doze=true\n    enable_night_mode=false\n  \n  Policy 'current full'\n    advertise_is_enabled=true\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=true\n    defer_keyvalue_backup=true\n    enable_firewall=true\n    enable_datasaver=false\n    disable_launch_boost=true\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=0.5\n    location_mode=3\n    force_all_apps_standby=true\n    force_background_check=true\n    disable_optional_sensors=true\n    disable_aod=true\n    soundtrigger_mode=1\n    enable_quick_doze=true\n    enable_night_mode=false\n  \n  Policy 'default adaptive'\n    advertise_is_enabled=false\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=false\n    defer_keyvalue_backup=false\n    enable_firewall=false\n    enable_datasaver=false\n    disable_launch_boost=false\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=1.0\n    location_mode=0\n    force_all_apps_standby=false\n    force_background_check=false\n    disable_optional_sensors=false\n    disable_aod=false\n    soundtrigger_mode=0\n    enable_quick_doze=false\n    enable_night_mode=false\n  \n  Policy 'current adaptive'\n    advertise_is_enabled=false\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=false\n    defer_keyvalue_backup=false\n    enable_firewall=false\n    enable_datasaver=false\n    disable_launch_boost=false\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=1.0\n    location_mode=0\n    force_all_apps_standby=false\n    force_background_check=false\n    disable_optional_sensors=false\n    disable_aod=false\n    soundtrigger_mode=0\n    enable_quick_doze=false\n    enable_night_mode=false\n  \n  Policy 'effective'\n    advertise_is_enabled=false\n    disable_vibration=false\n    disable_animation=false\n    defer_full_backup=false\n    defer_keyvalue_backup=false\n    enable_firewall=false\n    enable_datasaver=false\n    disable_launch_boost=false\n    enable_brightness_adjustment=false\n    adjust_brightness_factor=1.0\n    location_mode=0\n    force_all_apps_standby=false\n    force_background_check=false\n    disable_optional_sensors=false\n    disable_aod=false\n    soundtrigger_mode=0\n    enable_quick_doze=false\n    enable_night_mode=false\n\nBattery saver state machine:\n  Enabled=false\n    full=false\n    adaptive=false\n  mState=1\n  mLastChangedIntReason=0\n  mLastChangedStrReason=null\n  mBootCompleted=true\n  mSettingsLoaded=true\n  mBatteryStatusSet=true\n  mIsPowered=true\n  mBatteryLevel=59\n  mIsBatteryLevelLow=false\n  mSettingAutomaticBatterySaver=0\n  mSettingBatterySaverEnabled=false\n  mSettingBatterySaverEnabledSticky=false\n  mSettingBatterySaverStickyAutoDisableEnabled=true\n  mSettingBatterySaverStickyAutoDisableThreshold=90\n  mSettingBatterySaverTriggerThreshold=0\n  mBatterySaverStickyBehaviourDisabled=false\n  mBatterySaverTurnedOffNotificationEnabled=true\n  mDynamicPowerSavingsDefaultDisableThreshold=80\n  mDynamicPowerSavingsDisableThreshold=80\n  mDynamicPowerSavingsEnableBatterySaver=false\n  mLastAdaptiveBatterySaverChangedExternallyElapsed=0\nAttentionDetector:\n mIsSettingEnabled=false\n mMaxExtensionMillis=900000\n mPreDimCheckDurationMillis=2000\n mEffectivePostDimTimeout=0\n mLastUserActivityTime(excludingAttention)=65468475\n mAttentionServiceSupported=true\n mRequested=false\n\nProfile power states: size=0\nDisplay Group User Activity:\n  displayGroupId=0\n  userActivitySummary=0x0\n  lastUserActivityTime=65153298 (494990 ms ago)\n  lastUserActivityTimeNoChangeLights=65146978 (501310 ms ago)\n  mWakeLockSummary=0x1\n\nWireless Charger Detector State:\n  mGravitySensor=null\n  mPoweredWirelessly=false\n  mAtRest=false\n  mRestX=0.0, mRestY=0.0, mRestZ=0.0\n  mDetectionInProgress=false\n  mDetectionStartTime=0 (never)\n  mMustUpdateRestPosition=false\n  mTotalSamples=0\n  mMovingSamples=0\n  mFirstSampleX=0.0, mFirstSampleY=0.0, mFirstSampleZ=0.0\n  mLastSampleX=0.0, mLastSampleY=0.0, mLastSampleZ=0.0\n\nDisplayPowerController size = 1\nDisplayPowerController 0 :\n  mPendingScreenOnUnblocker=null\n  mScreenBrightnessRampAnimator.isAnimating()=false\n  mColorFadeOnAnimator.isStarted()=false\n  mColorFadeOffAnimator.isStarted()=false\nWakelockController State:\n  mDisplayId=0\n  mUnfinishedBusiness=false\n  mOnStateChangePending=false\n  mOnProximityPositiveMessages=false\n  mOnProximityNegativeMessages=false\n  mDisplayReadyLocked=true\n\nWake Lock Log\n  12-15 19:44:01.803 - 1000 (com.android.providers.settings,...) - ACQ *job*/@.w.s.w/a.w.i.b.s.SystemJobService (partial)\n  12-15 19:49:42.653 - 1000 (com.android.providers.settings,...) - ACQ *job*/c.a.v/c.g.a.f.s.p.m.PhoneskyJobServiceMain (partial)\n  12-15 19:49:42.920 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy (partial)\n  12-15 19:49:42.926 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:49:42.939 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:49:42.977 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy\n  12-15 19:49:42.979 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:49:42.982 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:49:42.984 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:49:42.992 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:50:00.094 - 1000 (com.android.providers.settings,...) - REL *job*/c.a.v/c.g.a.f.s.p.m.PhoneskyJobServiceMain\n  12-15 19:50:37.024 - 1001 (com.android.providers.telephony,...) - ACQ RadioInteractor (partial)\n  12-15 19:50:37.025 - 1001 (com.android.providers.telephony,...) - ACQ *telephony-radio* (partial)\n  12-15 19:50:37.026 - 1001 (com.android.providers.telephony,...) - REL *telephony-radio*\n  12-15 19:50:37.026 - 1001 (com.android.providers.telephony,...) - ACQ *telephony-radio* (partial)\n  12-15 19:50:37.029 - 1001 (com.android.providers.telephony,...) - REL RadioInteractor\n  12-15 19:50:37.032 - 1001 (com.android.providers.telephony,...) - REL *telephony-radio*\n  12-15 19:50:37.032 - 1001 (com.android.providers.telephony,...) - ACQ *telephony-radio* (partial)\n  12-15 19:50:37.033 - 1001 (com.android.providers.telephony,...) - REL *telephony-radio*\n  12-15 19:50:37.036 - 1001 (com.android.providers.telephony,...) - ACQ RadioInteractor (partial)\n  12-15 19:50:37.039 - 1001 (com.android.providers.telephony,...) - REL RadioInteractor\n  12-15 19:51:04.166 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:51:04.173 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation (partial)\n  12-15 19:51:04.184 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation (partial)\n  12-15 19:51:04.238 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:51:04.250 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation\n  12-15 19:51:04.257 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:51:04.293 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:51:04.324 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:51:04.325 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation\n  12-15 19:51:04.403 - 10196 (com.google.android.gms,...) - ACQ Icing (partial)\n  12-15 19:51:04.442 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:51:04.556 - 10196 (com.google.android.gms,...) - REL Icing\n  12-15 19:51:04.571 - 10196 (com.google.android.gms,...) - ACQ Icing (partial)\n  12-15 19:51:04.651 - 10196 (com.google.android.gms,...) - REL Icing\n  12-15 19:51:06.409 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:51:06.497 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:51:06.636 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation (partial)\n  12-15 19:51:06.640 - 10196 (com.google.android.gms,...) - ACQ Icing (partial)\n  12-15 19:51:06.657 - 10196 (com.google.android.gms,...) - REL Icing\n  12-15 19:51:06.674 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:51:06.675 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation (partial)\n  12-15 19:51:06.677 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation\n  12-15 19:51:06.682 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:51:06.701 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:51:06.712 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation\n  12-15 19:51:06.735 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:51:06.771 - 10196 (com.google.android.gms,...) - ACQ Icing (partial)\n  12-15 19:51:06.841 - 10196 (com.google.android.gms,...) - REL Icing\n  12-15 19:51:10.621 - 1000 (com.android.providers.settings,...) - ACQ NetworkStats (partial)\n  12-15 19:51:10.655 - 1000 (com.android.providers.settings,...) - REL NetworkStats\n  12-15 19:51:10.667 - 1000 (com.android.providers.settings,...) - ACQ quickSystemState (partial)\n  12-15 19:51:10.688 - 1000 (com.android.providers.settings,...) - ACQ NetworkStats (partial)\n  12-15 19:51:10.702 - 1000 (com.android.providers.settings,...) - REL NetworkStats\n  12-15 19:51:11.668 - 1000 (com.android.providers.settings,...) - REL quickSystemState\n  12-15 19:51:20.579 - 1000 (com.android.providers.settings,...) - ACQ quickSystemState (partial)\n  12-15 19:51:21.581 - 1000 (com.android.providers.settings,...) - REL quickSystemState\n  12-15 19:51:33.848 - 1000 (com.android.providers.settings,...) - ACQ *alarm* (partial)\n  12-15 19:51:33.884 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:33.894 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy (partial)\n  12-15 19:51:33.898 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy (partial)\n  12-15 19:51:33.901 - 1000 (com.android.providers.settings,...) - REL *alarm*\n  12-15 19:51:33.903 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:33.909 - 1000 (com.android.providers.settings,...) - ACQ *job*/c.a.v/c.g.a.f.s.p.m.PhoneskyJobServiceMain (partial)\n  12-15 19:51:33.910 - 1000 (com.android.providers.settings,...) - ACQ *job*/c.a.v/c.g.a.f.s.p.m.PhoneskyJobServiceMain (partial)\n  12-15 19:51:33.913 - 1000 (com.android.providers.settings,...) - REL *job*/c.a.v/c.g.a.f.s.p.m.PhoneskyJobServiceMain\n  12-15 19:51:33.990 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy\n  12-15 19:51:33.993 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:33.998 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:34.001 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:34.011 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy (partial)\n  12-15 19:51:34.018 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:34.024 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy\n  12-15 19:51:34.027 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:34.031 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:34.037 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:34.048 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy (partial)\n  12-15 19:51:34.054 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:34.090 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy\n  12-15 19:51:34.092 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:34.095 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:34.097 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:34.111 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy (partial)\n  12-15 19:51:34.115 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:34.118 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy\n  12-15 19:51:34.119 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:34.122 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:34.124 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:34.129 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:34.176 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*/c.g.a.g/.g.c.GamesSyncServiceMainProxy\n  12-15 19:51:34.178 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:34.180 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:34.183 - 10196 (com.google.android.gms,...) - ACQ *gms_scheduler*:internal (partial)\n  12-15 19:51:34.193 - 10196 (com.google.android.gms,...) - REL *gms_scheduler*:internal\n  12-15 19:51:42.330 - 1000 (com.android.providers.settings,...) - ACQ *alarm* (partial)\n  12-15 19:51:42.338 - 1000 (com.android.providers.settings,...) - REL *alarm*\n  12-15 19:51:42.343 - 10175 (com.vivo.pushservice) - ACQ WakeLockTag (partial)\n  12-15 19:51:42.379 - 10175 (com.vivo.pushservice) - REL WakeLockTag\n  12-15 19:51:44.048 - 1000 (com.android.providers.settings,...) - ACQ quickSystemState (partial)\n  12-15 19:51:44.707 - 1000 (com.android.providers.settings,...) - REL *job*/c.a.v/c.g.a.f.s.p.m.PhoneskyJobServiceMain\n  12-15 19:51:45.050 - 1000 (com.android.providers.settings,...) - REL quickSystemState\n  12-15 19:52:16.223 - 1000 (com.android.providers.settings,...) - ACQ *job*/c.v.a/c.v.c.c.AbeJobService (partial)\n  12-15 19:52:16.225 - 1000 (com.android.providers.settings,...) - ACQ *job*/c.v.a/c.v.c.c.AbeJobService (partial)\n  12-15 19:52:16.229 - 1000 (com.android.providers.settings,...) - REL *job*/c.v.a/c.v.c.c.AbeJobService\n  12-15 19:52:16.230 - 1000 (com.android.providers.settings,...) - ACQ *job*/@.w.s.r.c/a.w.i.b.s.SystemJobService (partial)\n  12-15 19:52:16.231 - 1000 (com.android.providers.settings,...) - ACQ *job*/@.w.s.r.c/a.w.i.b.s.SystemJobService (partial)\n  12-15 19:52:16.237 - 1000 (com.android.providers.settings,...) - REL *job*/@.w.s.r.c/a.w.i.b.s.SystemJobService\n  12-15 19:52:16.969 - 1000 (com.android.providers.settings,...) - REL *job*/c.v.a/c.v.c.c.AbeJobService\n  12-15 19:52:17.543 - 1000 (com.android.providers.settings,...) - ACQ *job*/@.w.s.r.c/a.w.i.b.s.SystemJobService (partial)\n  12-15 19:52:17.544 - 1000 (com.android.providers.settings,...) - ACQ *job*/@.w.s.r.c/a.w.i.b.s.SystemJobService (partial)\n  12-15 19:52:17.547 - 1000 (com.android.providers.settings,...) - REL *job*/@.w.s.r.c/a.w.i.b.s.SystemJobService\n  12-15 19:52:17.549 - 1000 (com.android.providers.settings,...) - REL *job*/@.w.s.r.c/a.w.i.b.s.SystemJobService\n  12-15 19:52:17.574 - 1000 (com.android.providers.settings,...) - REL *job*/@.w.s.r.c/a.w.i.b.s.SystemJobService\n  12-15 19:52:20.057 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:52:20.064 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:52:20.104 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:52:20.110 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:52:20.162 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:52:20.164 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation (partial)\n  12-15 19:52:20.177 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation (partial)\n  12-15 19:52:20.211 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:52:20.269 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation\n  12-15 19:52:20.303 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation\n  12-15 19:52:20.381 - 10196 (com.google.android.gms,...) - ACQ Icing (partial)\n  12-15 19:52:20.808 - 10196 (com.google.android.gms,...) - REL Icing\n  12-15 19:52:22.085 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:52:22.154 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:52:22.189 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation (partial)\n  12-15 19:52:22.235 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:52:22.239 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation\n  12-15 19:52:22.279 - 10196 (com.google.android.gms,...) - ACQ Icing (partial)\n  12-15 19:52:22.288 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation (partial)\n  12-15 19:52:22.317 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:52:22.324 - 10196 (com.google.android.gms,...) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)\n  12-15 19:52:22.340 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation\n  12-15 19:52:22.380 - 10196 (com.google.android.gms,...) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation\n  12-15 19:52:22.483 - 10196 (com.google.android.gms,...) - REL Icing\n  12-15 19:52:22.502 - 10196 (com.google.android.gms,...) - ACQ Icing (partial)\n  12-15 19:52:22.581 - 10196 (com.google.android.gms,...) - REL Icing\n  -\n  Events: 139, Time-Resets: 19\n  Buffer, Bytes used: 510\n\nWakefulness Session Observer:\ndefault timeout: 300000\noverride timeout: -1\n  Wakefulness Session Power Group powerGroupId: 0\n    current wakefulness: 3\n    current user activity event: 0\n    current user activity duration: 179837\n    previous user activity event: 2\n    previous user activity duration: 501317\n    is in override timeout: false\n\nFaceDownDetector:\n  mFaceDown=false\n  mActive=false\n  mLastFlipTime=0\n  mSensorMaxLatencyMicros=2000000\n  mUserInteractionBackoffMillis=60000\n  mPreviousResultTime=0\n  mPreviousResultType=1\n  mMillisSaved=0\n  mZAccelerationThreshold=-9.5\n  mAccelerationThreshold=0.2\n  mTimeThreshold=PT1S\n  mEnabledOverride=true\nAmbientDisplaySuppressionController:\n ambientDisplaySuppressed=false\n mSuppressionTokens={}\n\nLow Power Standby Controller:\n  mIsActive=false\n  mIsEnabled=false\n  mSupportedConfig=false\n  mEnabledByDefaultConfig=false\n  mStandbyTimeoutConfig=0\n  mEnableCustomPolicy=false\n  Allowed UIDs=[]\n  \n  UID allowed reasons:\n\nScreenTimeoutOverridePolicy:\n  mScreenTimeoutOverrideConfig=-1\n  mLastAutoReleaseReason=-1\nPowerManagerFlags:\n enable_early_screen_timeout_detector:                 true (def:true)\n improve_wakelock_latency:                             false (def:false)"
+          }
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 135.42100000000028,
+          "command": [
+            "shell",
+            "am",
+            "instrument"
+          ]
+        },
+        {
+          "action": "visit stopped",
+          "details": [],
+          "at": 172.98400000000038,
+          "error": "V2430 command timed out: shell am instrument"
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 173.01500000000033,
+          "command": [
+            "get-serialno"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 173.0619999999999,
+          "command": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 173.15599999999995,
+          "command": [
+            "get-serialno"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 173.21799999999985,
+          "command": [
+            "shell",
+            "getprop",
+            "ro.product.model"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 173.3119999999999,
+          "command": [
+            "shell",
+            "am",
+            "force-stop"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 173.53099999999995,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 173.67100000000028,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~27Z6yLaPETVqv8VFA5usMA==/com.acp.snakemath-yNJyFDzVRN-1whYzZZNPKg==/base.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 173.84299999999985,
+          "command": [
+            "install",
+            "-r",
+            "C:\\Users\\ThinkPad\\StudioProjects\\Snake-Math\\docs\\verification\\T-018\\local\\visit-1\\vivo-backups-6cbe230d2f\\debug.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 177.96799999999985,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 178.10900000000038,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~_xu-htdycJL4jIVNZYyc8g==/com.acp.snakemath-SFodq7W-u6fAqugLVTyaqg==/base.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 178.26500000000033,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 178.40599999999995,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~ikV5uYyszb0ntY7c6SCWVQ==/com.acp.snakemath.test-xUFCo6nBr3jCuupFqzDtXw==/base.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 178.54600000000028,
+          "command": [
+            "install",
+            "-r",
+            "C:\\Users\\ThinkPad\\StudioProjects\\Snake-Math\\docs\\verification\\T-018\\local\\visit-1\\vivo-backups-6cbe230d2f\\companion.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 180.54600000000028,
+          "command": [
+            "shell",
+            "pm",
+            "path"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 180.70300000000043,
+          "command": [
+            "shell",
+            "sha256sum",
+            "/data/app/~~xFbkdnI5j3O18eGMRE1k3w==/com.acp.snakemath.test-ec56wGU_HsxY351Buy0s4g==/base.apk"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 180.84299999999985,
+          "command": [
+            "shell",
+            "settings",
+            "get"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 180.98400000000038,
+          "command": [
+            "shell",
+            "settings",
+            "get"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 181.10900000000038,
+          "command": [
+            "shell",
+            "settings",
+            "get"
+          ]
+        },
+        {
+          "action": "adb",
+          "details": [],
+          "at": 181.23400000000038,
+          "command": [
+            "shell",
+            "settings",
+            "get"
+          ]
+        },
+        {
+          "action": "restored",
+          "details": [],
+          "at": 181.35900000000038,
+          "installed": {
+            "debug": "4041c018c1340c0275b2e654054eac6ff457cf72ffc00df62b1f27a1adccaef9",
+            "companion": "880e31c7e2996be6ca78e0a087930c3f4c568ed5dbfb6c874100be0fdca9f47b"
+          },
+          "settings": {
+            "peak_refresh_rate": "90.0",
+            "screen_off_timeout": "300000"
+          }
+        },
+        {
+          "action": "exit",
+          "details": [],
+          "at": 181.375,
+          "restorationVerified": true
+        }
+      ],
+      "original": {
+        "debug": {
+          "path": "docs/verification/T-018/local/visit-1/vivo-backups-6cbe230d2f/debug.apk",
+          "sha256": "4041c018c1340c0275b2e654054eac6ff457cf72ffc00df62b1f27a1adccaef9"
+        },
+        "companion": {
+          "path": "docs/verification/T-018/local/visit-1/vivo-backups-6cbe230d2f/companion.apk",
+          "sha256": "880e31c7e2996be6ca78e0a087930c3f4c568ed5dbfb6c874100be0fdca9f47b"
+        }
+      },
+      "settings": {
+        "peak_refresh_rate": "90.0",
+        "screen_off_timeout": "300000"
+      },
+      "restorationPending": false
+    }
+  }
+}

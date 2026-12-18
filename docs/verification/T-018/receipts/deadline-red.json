@@ -1,0 +1,12 @@
+{
+  "runId": "T018ApiPhase2-1",
+  "placement": "inside",
+  "fixtureReceipt": "T018ApiPhase2-1/result.json",
+  "traceChunk": "chunk-14",
+  "initialHead": 31,
+  "checkedCommits": 199,
+  "lastCheckedHead": 230,
+  "laterObservedCommit": "SM.move.facts s=1 h=230 r=231 n=32 d=DOWN t=0 w=0 tw=0 x=3 y=4",
+  "analysis": "Commit ordinal contradicted the replay",
+  "disposition": "Failed qualification. Hold the evidence outside the comparison."
+}

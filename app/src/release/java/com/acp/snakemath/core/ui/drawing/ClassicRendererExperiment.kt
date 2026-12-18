@@ -3,6 +3,8 @@
 package com.acp.snakemath.core.ui.drawing
 
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -14,6 +16,10 @@ internal fun WithClassicRendererExperiment(intent: Intent, content: @Composable 
 
 @Composable
 internal fun classicRendererSession(isClassic: Boolean) = referenceSession
+
+internal fun createClassicMesh(pose: SnakeRenderPose, head: Bitmap, session: ClassicRendererSession): ClassicMeshLayer? = null
+
+internal fun effectiveClassicRenderer(session: ClassicRendererSession, mesh: ClassicMeshLayer?, canvas: Canvas) = session
 
 internal fun recordClassicRendererIdentity(session: ClassicRendererSession, tracing: Boolean) = Unit
 

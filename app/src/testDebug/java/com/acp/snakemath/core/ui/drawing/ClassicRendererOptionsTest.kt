@@ -1,9 +1,36 @@
 package com.acp.snakemath.core.ui.drawing
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ClassicRendererOptionsTest {
+    @Test fun meshRequiresSupportedClassicDraw() {
+        assertFalse(useClassicMesh("canvas_mesh", true, 28, true))
+        assertFalse(useClassicMesh("canvas_mesh", true, 34, false))
+        assertFalse(useClassicMesh("canvas_mesh", false, 34, true))
+        assertFalse(useClassicMesh("reference", true, 34, true))
+        assertTrue(useClassicMesh("canvas_mesh", true, 29, true))
+
+        assertEquals("canvas_mesh", rendererLaunchSelection("canvas_mesh", "T020-run").options.mode)
+        assertEquals("reference", rendererLaunchSelection("unknown", "T020-run").options.mode)
+        for (id in listOf(null, "", "bad id", "a".repeat(33))) {
+            assertEquals(ClassicRendererSession(), rendererLaunchSelection("canvas_mesh", id))
+        }
+    }
+
+    @Test fun repeatWorkRequiresExplicitReferenceOptInAndValidRunId() {
+        assertTrue(wrapWorkRequested(true, "reference", "T018-run"))
+        assertFalse(wrapWorkRequested(false, "reference", "T018-run"))
+        for (mode in listOf(null, "unknown", "visible_shading", "wrap_candidate")) {
+            assertFalse(wrapWorkRequested(true, mode, "T018-run"))
+        }
+        for (id in listOf(null, "", "bad id", "a".repeat(33))) {
+            assertFalse(wrapWorkRequested(true, "reference", id))
+        }
+    }
+
     @Test fun visibleShadingKeepsBothClipsAndAllArt() {
         assertEquals("visible_shading", ClassicRendererOptions.resolve("visible_shading").mode)
         assertEquals(

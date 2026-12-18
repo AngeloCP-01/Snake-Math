@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "runId": "T018OrdinaryBoard",
+  "serial": "emulator-5554",
+  "queued": 6,
+  "rejected": 7,
+  "apks": {
+    "debug": {
+      "path": "docs/verification/T-018/local/visit-1/app-debug.apk",
+      "sha256": "db42dd205e2c3d090d565b42145986999a691a747b32f6cb56e3d9f1da159fec"
+    },
+    "companion": {
+      "path": "docs/verification/T-018/local/visit-1/app-debug-androidTest.apk",
+      "sha256": "2094eb0b80371a53402598a8bc82dea5573c7283f459d02dd4e064983b59dc15"
+    },
+    "release": {
+      "path": "docs/verification/T-018/local/visit-1/app-release-unsigned.apk",
+      "sha256": "6bbfdb31fff9143d507c4b7424ec0b914f02c836aab9e61618ac6053220c6de6"
+    }
+  }
+}

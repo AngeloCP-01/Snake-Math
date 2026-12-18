@@ -1,0 +1,16 @@
+{
+  "serial": "VIVO_Y04_SERIAL",
+  "visit": 1,
+  "role": "diagnosis",
+  "capturePass": 1,
+  "slot": 4,
+  "runId": "T018-b2c5c3f2403d-4",
+  "mode": "reference",
+  "scenario": "replay",
+  "seconds": 80,
+  "chunkSeconds": 7,
+  "startedUtc": "2026-12-15T12:08:39.542031+00:00",
+  "replayRoute": "wrap_xy",
+  "appSha256": "db42dd205e2c3d090d565b42145986999a691a747b32f6cb56e3d9f1da159fec",
+  "companionSha256": "2094eb0b80371a53402598a8bc82dea5573c7283f459d02dd4e064983b59dc15"
+}
