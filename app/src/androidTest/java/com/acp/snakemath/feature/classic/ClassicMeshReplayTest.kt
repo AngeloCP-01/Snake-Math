@@ -31,19 +31,32 @@ import org.json.JSONObject
 import org.junit.Assume.assumeTrue
 import org.junit.Test
 
+internal fun validateClassicReplay(run: String, mode: String, placement: String, profile: String): Boolean {
+    require(profile in listOf("phone", "tablet"))
+    if (run.startsWith("T021-")) {
+        require(run.matches(Regex("T021-[a-f0-9]{16}")))
+        require(mode == "canvas_mesh" && placement == "wrap_xy")
+        return true
+    }
+    require(run.matches(Regex("T020-[a-f0-9]{16}")))
+    require(mode in listOf("reference", "canvas_mesh"))
+    return false
+}
+
 class ClassicMeshReplayTest {
     @Test fun twoMeasuredLaps() = runBlocking {
         val args = InstrumentationRegistry.getArguments()
         val placement = args.getString("smMeshPlacement")
-        assumeTrue("Opt-in T-020 trace fixture", placement != null)
+        val requestedRun = args.getString(RENDERER_RUN_EXTRA)
+        assumeTrue("Opt-in Classic mesh trace fixture", placement != null || requestedRun?.startsWith("T021-") == true)
         val run = requireNotNull(args.getString(RENDERER_RUN_EXTRA))
         val mode = requireNotNull(args.getString(RENDERER_MODE_EXTRA))
         val profile = requireNotNull(args.getString("smMeshProfile"))
-        require(run.matches(Regex("T020-[a-f0-9]{16}")))
-        require(mode in listOf("reference", "canvas_mesh") && profile in listOf("phone", "tablet"))
+        val timing = validateClassicReplay(run, mode, requireNotNull(placement), profile)
+        val series = if (timing) "t021" else "t020"
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val directory = File(context.filesDir, "t020").apply { mkdirs() }
-        check(File(directory, "$run.claim").createNewFile()) { "Use a fresh T-020 run ID" }
+        val directory = File(context.filesDir, series).apply { mkdirs() }
+        check(File(directory, "$run.claim").createNewFile()) { "Use a fresh Classic replay run ID" }
         val result = JSONObject().put("runId", run).put("mode", mode).put("profile", profile)
             .put("placement", placement)
         val completed = CompletableDeferred<Unit>()
@@ -65,7 +78,7 @@ class ClassicMeshReplayTest {
                         }
                         LaunchedEffect(owner) {
                             try {
-                                replay(owner, course, run, result)
+                                replay(owner, course, run, result, series, timing)
                                 completed.complete(Unit)
                             } catch (failure: Throwable) {
                                 completed.completeExceptionally(failure)
@@ -88,7 +101,14 @@ class ClassicMeshReplayTest {
         Unit
     }
 
-    private suspend fun replay(owner: GameViewModel, course: MatchedClassicCourse, run: String, result: JSONObject) {
+    private suspend fun replay(
+        owner: GameViewModel,
+        course: MatchedClassicCourse,
+        run: String,
+        result: JSONObject,
+        series: String,
+        timing: Boolean,
+    ) {
         val initial = owner.uiState.first { it.phase == GamePhase.READY && it.foregroundEligible }
         val session = initial.sessionId
         val board = course.config.board
@@ -98,12 +118,13 @@ class ClassicMeshReplayTest {
             .put("columns", board.columns).put("rows", board.rows).put("moves", moves)
         var history = course.config.initialSnake
         check(initial.classic.snake == history && initial.classic.apple == course.apple && Trace.isEnabled())
+        if (timing) result.put("clockStart", anchor(owner, "clock-start", run, session, initialHead))
         owner.turn(course.headingAt(0), session)
         for (step in 0 until course.lapSize * 3) {
             val before = owner.uiState.value
             check(before.phase == GamePhase.RUNNING && before.sessionId == session && before.foregroundEligible)
             val ordinal = initialHead + step
-            if (step == course.lapSize) mark("start", run, session, ordinal)
+            if (step == course.lapSize) mark(series, "start", run, session, ordinal)
             val direction = course.headingAt(step)
             val previous = history.first()
             val expected = board.neighbor(previous, direction)
@@ -124,19 +145,37 @@ class ClassicMeshReplayTest {
             check(after.history.headOrdinal == ordinal + 1 && after.classic.direction == direction)
             check(after.classic.snake == history && after.classic.apple == course.apple && after.classic.score == 0)
             check(after.interval.tickMillis == 240L)
-            moves.put(JSONObject().put("head", ordinal + 1).put("x", expected.x).put("y", expected.y)
+            val facts = JSONObject().put("head", ordinal + 1).put("x", expected.x).put("y", expected.y)
                 .put("direction", direction.name).put("wrapX", abs(expected.x - previous.x) > 1)
-                .put("wrapY", abs(expected.y - previous.y) > 1)
-                .put("tailX", abs(tail.x - nextTail.x) > 1).put("tailY", abs(tail.y - nextTail.y) > 1))
+                .put("wrapY", abs(expected.y - previous.y) > 1).put("tailX", abs(tail.x - nextTail.x) > 1)
+                .put("tailY", abs(tail.y - nextTail.y) > 1)
+            if (timing) {
+                check(before.interval.tickMillis == 240L && before.interval.elapsedMillis == 0L &&
+                    after.interval.elapsedMillis == 0L)
+                facts.put("incomingStartMs", checkNotNull(before.interval.startedAtMillis))
+                    .put("outgoingStartMs", checkNotNull(after.interval.startedAtMillis))
+            }
+            moves.put(facts)
         }
         val end = initialHead + course.lapSize * 3
         check(owner.uiState.value.history.headOrdinal == end && history == course.config.initialSnake)
-        mark("end", run, session, end)
+        mark(series, "end", run, session, end)
         owner.pause(session)
+        if (timing) result.put("clockEnd", anchor(owner, "clock-end", run, session, end))
     }
 
-    private fun mark(boundary: String, run: String, session: Long, head: Long) {
-        Trace.beginSection("SM.t020.$boundary run=$run s=$session h=$head")
+    private fun anchor(owner: GameViewModel, boundary: String, run: String, session: Long, head: Long): JSONObject {
+        val beforeMs = owner.currentTimeMillis()
+        val beforeNs = SystemClock.elapsedRealtimeNanos()
+        mark("t021", boundary, run, session, head)
+        val afterNs = SystemClock.elapsedRealtimeNanos()
+        val afterMs = owner.currentTimeMillis()
+        return JSONObject().put("beforeMs", beforeMs).put("afterMs", afterMs)
+            .put("beforeNs", beforeNs).put("afterNs", afterNs)
+    }
+
+    private fun mark(series: String, boundary: String, run: String, session: Long, head: Long) {
+        Trace.beginSection("SM.$series.$boundary run=$run s=$session h=$head")
         Trace.endSection()
     }
 }

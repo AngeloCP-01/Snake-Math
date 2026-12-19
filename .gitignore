@@ -8,6 +8,12 @@ local.properties
 .idea/
 *.iml
 
+# Local skill installs. Keep the repository's shared find-skills copies visible.
+/.agents/skills/*
+!/.agents/skills/find-skills/
+/.claude/skills/*
+!/.claude/skills/find-skills/
+
 # Local operating-system files
 .DS_Store
 Thumbs.db

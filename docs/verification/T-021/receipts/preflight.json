@@ -1,0 +1,124 @@
+{
+  "processorSha256": "3acc5aca1c764541033a82ba3bb0a47524b5c3c0aa194eea8d9a7b0cdb346bdc",
+  "source": "T-020 preserved wrap_xy canvas_mesh traces",
+  "handoff": "The inner queueBuffer slice bounds buffer post when its same-frame BLAST queue and acquire are both present. The app frame end and display time can tighten the upper bound. Missing or ambiguous proof leaves the split unknown.",
+  "clock": "Processor BOOTTIME snapshots identify the trace domain. The historical fixture did not collect owner-clock anchors. T-021 measures both brackets and retains 1 ms precision.",
+  "profiles": {
+    "phone": {
+      "runId": "T020-13ea21c2b6934158",
+      "traceSha256": "6c0408396714c769428a2b32f1c1eae48fd55ed52e21045917c8575e12ba6cf6",
+      "evidenceHealth": {
+        "loss": 0,
+        "import_errors": 0,
+        "import_notices": 5,
+        "depth_errors": 0
+      },
+      "traceClock": "BOOTTIME",
+      "matchedPositiveFrames": 1420,
+      "boundedHandoffs": 1420,
+      "missingHandoffs": 0,
+      "handoffWidthsNs": [
+        473800,
+        13241000
+      ],
+      "supportsBoundedHandoff": true,
+      "example": {
+        "appUpid": 297,
+        "appToken": 17903625,
+        "displayToken": 17903650,
+        "displayUpid": 2,
+        "head": 126,
+        "frameScope": "Choreographer#doFrame 17903625",
+        "renderEvent": "DrawFrames 17903625",
+        "chain": [
+          "eglSwapBuffersWithDamageKHR",
+          "queueBuffer",
+          "queueBuffer",
+          "VRI[MainActivity]#0(BLAST Consumer)0: 1",
+          "acquireBuffer"
+        ],
+        "sliceIds": {
+          "scope_id": 455242,
+          "pose_id": 455484,
+          "render_id": 455943,
+          "swap_id": 456693,
+          "queue_id": 456705,
+          "post_id": 456709,
+          "queued_id": 456710,
+          "acquire_id": 456713,
+          "app_id": 455243,
+          "display_id": 456939
+        },
+        "queueSpanNs": [
+          74116361470940,
+          74116362163240
+        ],
+        "appFrameEndNs": 74116371047640,
+        "handoffBoundsNs": [
+          74116361470940,
+          74116362163240
+        ],
+        "presentationNs": 74116389264340,
+        "layer": "TX - com.acp.snakemath/com.acp.snakemath.app.MainActivity#21008"
+      }
+    },
+    "tablet": {
+      "runId": "T020-3fb3880f806f43cb",
+      "traceSha256": "d76e7cb3439733100b41602b7f00adc3ba8030f71931212c9b7a82beca0fcfab",
+      "evidenceHealth": {
+        "loss": 0,
+        "import_errors": 0,
+        "import_notices": 4,
+        "depth_errors": 0
+      },
+      "traceClock": "BOOTTIME",
+      "matchedPositiveFrames": 1627,
+      "boundedHandoffs": 1627,
+      "missingHandoffs": 0,
+      "handoffWidthsNs": [
+        440900,
+        28965300
+      ],
+      "supportsBoundedHandoff": true,
+      "example": {
+        "appUpid": 374,
+        "appToken": 989869,
+        "displayToken": 989893,
+        "displayUpid": 243,
+        "head": 126,
+        "frameScope": "Choreographer#doFrame 989869",
+        "renderEvent": "DrawFrames 989869",
+        "chain": [
+          "eglSwapBuffersWithDamageKHR",
+          "queueBuffer",
+          "queueBuffer",
+          "VRI[MainActivity]#0(BLAST Consumer)0: 2",
+          "acquireBuffer"
+        ],
+        "sliceIds": {
+          "scope_id": 262621,
+          "pose_id": 262791,
+          "render_id": 262942,
+          "swap_id": 263166,
+          "queue_id": 263215,
+          "post_id": 263217,
+          "queued_id": 263218,
+          "acquire_id": 263221,
+          "app_id": 262622,
+          "display_id": 263333
+        },
+        "queueSpanNs": [
+          32751494772260,
+          32751496034060
+        ],
+        "appFrameEndNs": 32751507715460,
+        "handoffBoundsNs": [
+          32751494772260,
+          32751496034060
+        ],
+        "presentationNs": 32751532120760,
+        "layer": "TX - com.acp.snakemath/com.acp.snakemath.app.MainActivity#11223"
+      }
+    }
+  }
+}

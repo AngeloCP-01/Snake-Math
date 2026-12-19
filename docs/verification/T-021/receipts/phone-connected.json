@@ -1,0 +1,25 @@
+{
+  "profile": "phone",
+  "api": 34,
+  "nativeResolution": "1440x3120",
+  "studioVisible": true,
+  "soleTarget": true,
+  "gradleExit": 0,
+  "apk": {
+    "debug": "16628a6c2fbd67e3c11de0c32edb64cfb5a843d8c39d837d64a46313684ff2cb",
+    "companion": "496789d92cc0d8128de5548af04992321829eeb35c1cfeed95071ff3d01ddd93"
+  },
+  "tests": 116,
+  "passed": 109,
+  "errors": 0,
+  "failures": [],
+  "optInSkipped": [
+    "com.acp.snakemath.feature.classic.ClassicEdgeTraceTest#productionEdgeTraceFixture",
+    "com.acp.snakemath.feature.classic.ClassicGameScreenTest#captureClassicStatesForNativeReview",
+    "com.acp.snakemath.feature.classic.ClassicMeshReplayTest#twoMeasuredLaps",
+    "com.acp.snakemath.feature.classic.ClassicPlaybackMeasurementTest#productionPlaybackFixture",
+    "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest#diagnoseVisibleShadingParity",
+    "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest#verifyCorrectedShadingParity",
+    "com.acp.snakemath.feature.classic.ClassicRendererTraceTest#productionRendererTraceFixture"
+  ]
+}

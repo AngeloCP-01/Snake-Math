@@ -7,6 +7,28 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ClassicMeshCourseTest {
+    @Test fun timingReplayRequiresMeshAndBothAxes() {
+        val run = "T021-0123456789abcdef"
+        for (profile in listOf("phone", "tablet")) {
+            validateClassicReplay(run, "canvas_mesh", "wrap_xy", profile)
+        }
+        validateClassicReplay("T020-0123456789abcdef", "reference", "inside", "phone")
+
+        val rejected = listOf(
+            listOf(run, "reference", "wrap_xy", "phone"),
+            listOf(run, "canvas_mesh", "wrap_x", "phone"),
+            listOf(run, "canvas_mesh", "wrap_y", "tablet"),
+            listOf(run, "canvas_mesh", "wrap_xy", "unknown"),
+            listOf(run.dropLast(1), "canvas_mesh", "wrap_xy", "phone"),
+            listOf("T021-0123456789abcdeF", "canvas_mesh", "wrap_xy", "phone"),
+        )
+        for ((id, mode, placement, profile) in rejected) {
+            assertThrows(IllegalArgumentException::class.java) {
+                validateClassicReplay(id, mode, placement, profile)
+            }
+        }
+    }
+
     @Test fun sameLapOnBothBoards() {
         for (placement in listOf("inside", "wrap_x", "wrap_y", "wrap_xy")) {
             val phone = matchedClassicCourse(BoardSize(12, 16), placement)
