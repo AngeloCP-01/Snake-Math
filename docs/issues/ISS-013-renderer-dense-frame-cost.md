@@ -166,4 +166,8 @@ A fresh Vivo session completed all eight captures. Seven runs missed at least on
 
 The debug mesh reduced four-copy shading submissions from 224 paths to 4–6 triangle batches on both native-resolution emulators. Each profile met the interior stall-rate criterion in both repeats. Interior mesh p95 displayed gaps were 53.6–66.7 ms on Pixel 6 Pro API 34 and 47.1–49.8 ms on Pixel Tablet API 36. Neither emulator met the absolute display or tick targets, and some wrap traces lacked full presentation coverage. The timing issue remains open. [T-020 findings](../verification/T-020/findings.md)
 
-The proposed follow-up measures tick due to commit, commit to frame submission, and submission to display on matched wrap runs. Attribution and approval are pending. [Diagnostic proposal outline](../verification/T-020/findings.md#proposed-follow-up)
+### T-021 two-axis timing diagnosis (2026-12-19)
+
+All four debug mesh attempts ran. [Packet loss](ISS-025-classic-phone-trace-packet-loss.md) disqualified phone repeat 1, leaving 576 of 768 transitions eligible. In phone repeat 2, publication to buffer handoff took more than half the wait on 54 of 192 slow moves. The corresponding tablet counts were 11 and 14. No stage reached the required 97 wins in any eligible repeat. The tablet result is mixed and phone repeatability remains unresolved.
+
+Session A reproduced both report files byte for byte and independently checked the deadline, frame identity and timing votes. The evidence supports no common stage recommendation. The four-attempt allowance is exhausted and performance acceptance remains open. [DD-035](../decisions/DD-035-classic-wrap-timing.md) · [Findings](../verification/T-021/findings.md) · [Worklog](../worklog/T-021-2026-12-19.md)
