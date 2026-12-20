@@ -1,0 +1,233 @@
+python -m unittest discover -s docs/verification/T-022 -p 'test_*.py'
+Exit code 1
+
+FFFFFFFFFFFFFFFFFFF............
+======================================================================
+FAIL: test_each_target_can_fail_independently (test_pacing.AbsoluteTest.test_each_target_can_fail_independently) (target='oneRefresh')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 106, in test_each_target_can_fail_independently
+    self.assertEqual([key for key, passed in result.items() if not passed], [target])
+AssertionError: Lists differ: [] != ['oneRefresh']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'oneRefresh'
+
+- []
++ ['oneRefresh']
+
+======================================================================
+FAIL: test_each_target_can_fail_independently (test_pacing.AbsoluteTest.test_each_target_can_fail_independently) (target='twoRefreshes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 106, in test_each_target_can_fail_independently
+    self.assertEqual([key for key, passed in result.items() if not passed], [target])
+AssertionError: Lists differ: [] != ['twoRefreshes']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'twoRefreshes'
+
+- []
++ ['twoRefreshes']
+
+======================================================================
+FAIL: test_each_target_can_fail_independently (test_pacing.AbsoluteTest.test_each_target_can_fail_independently) (target='displayGaps')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 106, in test_each_target_can_fail_independently
+    self.assertEqual([key for key, passed in result.items() if not passed], [target])
+AssertionError: Lists differ: [] != ['displayGaps']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'displayGaps'
+
+- []
++ ['displayGaps']
+
+======================================================================
+FAIL: test_each_target_can_fail_independently (test_pacing.AbsoluteTest.test_each_target_can_fail_independently) (target='poseGaps')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 106, in test_each_target_can_fail_independently
+    self.assertEqual([key for key, passed in result.items() if not passed], [target])
+AssertionError: Lists differ: [] != ['poseGaps']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'poseGaps'
+
+- []
++ ['poseGaps']
+
+======================================================================
+FAIL: test_each_target_can_fail_independently (test_pacing.AbsoluteTest.test_each_target_can_fail_independently) (target='tickP95')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 106, in test_each_target_can_fail_independently
+    self.assertEqual([key for key, passed in result.items() if not passed], [target])
+AssertionError: Lists differ: [] != ['tickP95']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'tickP95'
+
+- []
++ ['tickP95']
+
+======================================================================
+FAIL: test_each_target_can_fail_independently (test_pacing.AbsoluteTest.test_each_target_can_fail_independently) (target='firstMotion')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 106, in test_each_target_can_fail_independently
+    self.assertEqual([key for key, passed in result.items() if not passed], [target])
+AssertionError: Lists differ: [] != ['firstMotion']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'firstMotion'
+
+- []
++ ['firstMotion']
+
+======================================================================
+FAIL: test_each_target_can_fail_independently (test_pacing.AbsoluteTest.test_each_target_can_fail_independently) (target='turns')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 106, in test_each_target_can_fail_independently
+    self.assertEqual([key for key, passed in result.items() if not passed], [target])
+AssertionError: Lists differ: [] != ['turns']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'turns'
+
+- []
++ ['turns']
+
+======================================================================
+FAIL: test_each_target_can_fail_independently (test_pacing.AbsoluteTest.test_each_target_can_fail_independently) (target='noCatchUp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 106, in test_each_target_can_fail_independently
+    self.assertEqual([key for key, passed in result.items() if not passed], [target])
+AssertionError: Lists differ: [] != ['noCatchUp']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'noCatchUp'
+
+- []
++ ['noCatchUp']
+
+======================================================================
+FAIL: test_inclusive_thresholds_and_nearest_rank (test_pacing.AbsoluteTest.test_inclusive_thresholds_and_nearest_rank)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 87, in test_inclusive_thresholds_and_nearest_rank
+    self.assertEqual(self.score(), dict(
+AssertionError: {} != {'oneRefresh': True, 'twoRefreshes': True,[106 chars]True}
+- {}
++ {'displayGaps': True,
++  'firstMotion': True,
++  'noCatchUp': True,
++  'oneRefresh': True,
++  'poseGaps': True,
++  'tickP95': True,
++  'turns': True,
++  'twoRefreshes': True}
+
+======================================================================
+FAIL: test_incomplete_or_inconsistent_observations (test_pacing.AbsoluteTest.test_incomplete_or_inconsistent_observations) (field='intervals')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 118, in test_incomplete_or_inconsistent_observations
+    with self.subTest(field=next(iter(malformed))), self.assertRaises(ValueError):
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_incomplete_or_inconsistent_observations (test_pacing.AbsoluteTest.test_incomplete_or_inconsistent_observations) (field='pose_gaps')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 118, in test_incomplete_or_inconsistent_observations
+    with self.subTest(field=next(iter(malformed))), self.assertRaises(ValueError):
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_incomplete_or_inconsistent_observations (test_pacing.AbsoluteTest.test_incomplete_or_inconsistent_observations) (field='ticks')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 118, in test_incomplete_or_inconsistent_observations
+    with self.subTest(field=next(iter(malformed))), self.assertRaises(ValueError):
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_incomplete_or_inconsistent_observations (test_pacing.AbsoluteTest.test_incomplete_or_inconsistent_observations) (field='motion')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 118, in test_incomplete_or_inconsistent_observations
+    with self.subTest(field=next(iter(malformed))), self.assertRaises(ValueError):
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_incomplete_or_inconsistent_observations (test_pacing.AbsoluteTest.test_incomplete_or_inconsistent_observations) (field='motion')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 118, in test_incomplete_or_inconsistent_observations
+    with self.subTest(field=next(iter(malformed))), self.assertRaises(ValueError):
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_incomplete_or_inconsistent_observations (test_pacing.AbsoluteTest.test_incomplete_or_inconsistent_observations) (field='refresh')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 118, in test_incomplete_or_inconsistent_observations
+    with self.subTest(field=next(iter(malformed))), self.assertRaises(ValueError):
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_incomplete_or_inconsistent_observations (test_pacing.AbsoluteTest.test_incomplete_or_inconsistent_observations) (field='turns_ok')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 118, in test_incomplete_or_inconsistent_observations
+    with self.subTest(field=next(iter(malformed))), self.assertRaises(ValueError):
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_incomplete_or_inconsistent_observations (test_pacing.AbsoluteTest.test_incomplete_or_inconsistent_observations) (field='no_catch_up')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 118, in test_incomplete_or_inconsistent_observations
+    with self.subTest(field=next(iter(malformed))), self.assertRaises(ValueError):
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_proven_missing_motion_fails_the_target (test_pacing.AbsoluteTest.test_proven_missing_motion_fails_the_target)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 112, in test_proven_missing_motion_fails_the_target
+    self.assertIs(self.score(motion=[10_000_000] * 191 + [None]).get("firstMotion"), False)
+AssertionError: None is not False
+
+======================================================================
+FAIL: test_too_early_tick (test_pacing.AbsoluteTest.test_too_early_tick)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 109, in test_too_early_tick
+    self.assertIs(self.score(ticks=[229_899_999] * 192).get("tickP95"), False)
+AssertionError: None is not False
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.012s
+
+FAILED (failures=19)

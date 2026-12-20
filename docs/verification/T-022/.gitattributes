@@ -1,0 +1,8 @@
+# Preserve the hash-bound analysis inputs and saved report bytes across checkouts.
+*.sql -text
+*.pbtxt -text
+findings.md -text
+receipts/*.json -text whitespace=cr-at-eol
+receipts/*.csv -text whitespace=cr-at-eol
+receipts/*-visual/*.csv -text whitespace=cr-at-eol
+receipts/*-visual/*.json -text whitespace=cr-at-eol

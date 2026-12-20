@@ -1,0 +1,117 @@
+{
+  "complete": false,
+  "measuredMoves": 0,
+  "pairs": [
+    {
+      "absolute": null,
+      "absoluteByScene": {},
+      "changes": {
+        "A→C": null,
+        "A→D": null,
+        "A→E": null,
+        "B→C": null,
+        "C→D": null,
+        "C→E": null
+      },
+      "observations": {},
+      "profile": "phone",
+      "ratio": null,
+      "repeat": 1
+    },
+    {
+      "absolute": null,
+      "absoluteByScene": {},
+      "changes": {
+        "A→C": null,
+        "A→D": null,
+        "A→E": null,
+        "B→C": null,
+        "C→D": null,
+        "C→E": null
+      },
+      "observations": {},
+      "profile": "phone",
+      "ratio": null,
+      "repeat": 2
+    },
+    {
+      "absolute": null,
+      "absoluteByScene": {},
+      "changes": {
+        "A→C": null,
+        "A→D": null,
+        "A→E": null,
+        "B→C": null,
+        "C→D": null,
+        "C→E": null
+      },
+      "observations": {},
+      "profile": "tablet",
+      "ratio": null,
+      "repeat": 1
+    },
+    {
+      "absolute": null,
+      "absoluteByScene": {},
+      "changes": {
+        "A→C": null,
+        "A→D": null,
+        "A→E": null,
+        "B→C": null,
+        "C→D": null,
+        "C→E": null
+      },
+      "observations": {},
+      "profile": "tablet",
+      "ratio": null,
+      "repeat": 2
+    }
+  ],
+  "qualifications": [
+    {
+      "apk": {
+        "pacing": "540a5d25233974d321c4688993849b6dfbc10dcee8dea2c568f734f82306bae7",
+        "pacingAndroidTest": "3b56bc37a121cf272635b9037b291c71cd2e7fb1ae380868115805d6d949c4cb"
+      },
+      "coverageErrors": [
+        "Missing or out-of-order t022.clock-start"
+      ],
+      "fixtureSha256": "a883d78f06fcbc1e83b80394ed37cfff7229a989817e386764d91fd28955c2c9",
+      "hardware": {
+        "api": 36,
+        "columns": 20,
+        "graphics": "OpenGL ES translator",
+        "refresh": 60.000004,
+        "refreshNs": 16666666,
+        "size": [
+          2560,
+          1600
+        ],
+        "studioVisible": true
+      },
+      "health": {
+        "depth_errors": 0,
+        "import_errors": 0,
+        "import_notices": 2,
+        "loss": 0
+      },
+      "inputs": {
+        "events.sql": "357de90691c55e9a6276d76a27b54d1008e49a4dbb722ab63c4194683275a162",
+        "frames.sql": "fbe2ca15022f439e2ea649e1b807248e6ea75fececbda9e08b5eccac6e19e307",
+        "processor": "3acc5aca1c764541033a82ba3bb0a47524b5c3c0aa194eea8d9a7b0cdb346bdc",
+        "qualify.pbtxt": "b88feaec9d5657c41e94ea0de6963a662980ae572dcdd8cb73c654f6f6d0f15b",
+        "trace.pbtxt": "9da7f8a9e066f8ebd0dccfcf61254297bc2ff1301729b1a34b38c9f3dca22c46"
+      },
+      "kind": "qualify",
+      "moveCount": 0,
+      "profile": "tablet",
+      "repeat": 0,
+      "runId": "T022-d4ab1023b6f8489c",
+      "scene": "E",
+      "status": "captured",
+      "traceSha256": "9f010a8a4999c1e515b48dd41eb210a7a360cd6b036f51e017b0b7acd3db40c0"
+    }
+  ],
+  "runs": [],
+  "supportsCandidate": null
+}

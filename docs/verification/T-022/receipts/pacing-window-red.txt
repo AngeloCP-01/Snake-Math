@@ -1,0 +1,140 @@
+python -m unittest discover -s docs/verification/T-022 -p 'test_*.py'
+Exit code 1
+
+FFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_clipped_excess (test_pacing.PresentationTest.test_clipped_excess)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 8, in test_clipped_excess
+    self.assertEqual(excess_ns([0, 50_000_000, 100_000_000], 30_000_000, 80_000_000, 10_000_000), 29_900_000)
+AssertionError: None != 29900000
+
+======================================================================
+FAIL: test_invalid_presentations (test_pacing.PresentationTest.test_invalid_presentations) (stamps=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 18, in test_invalid_presentations
+    with self.subTest(stamps=stamps), self.assertRaises(ValueError):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_presentations (test_pacing.PresentationTest.test_invalid_presentations) (stamps=[0])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 18, in test_invalid_presentations
+    with self.subTest(stamps=stamps), self.assertRaises(ValueError):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_presentations (test_pacing.PresentationTest.test_invalid_presentations) (stamps=[0, 29])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 18, in test_invalid_presentations
+    with self.subTest(stamps=stamps), self.assertRaises(ValueError):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_presentations (test_pacing.PresentationTest.test_invalid_presentations) (stamps=[0, 20, 10, 30])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 18, in test_invalid_presentations
+    with self.subTest(stamps=stamps), self.assertRaises(ValueError):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_presentations (test_pacing.PresentationTest.test_invalid_presentations) (stamps=[0, 10, 10, 30])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 18, in test_invalid_presentations
+    with self.subTest(stamps=stamps), self.assertRaises(ValueError):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_presentations (test_pacing.PresentationTest.test_invalid_presentations) (stamps=[0, 1.5, 30])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 18, in test_invalid_presentations
+    with self.subTest(stamps=stamps), self.assertRaises(ValueError):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_moving_grass_cannot_mask_repeated_snake_or_frozen_tail_of_window (test_pacing.PresentationTest.test_moving_grass_cannot_mask_repeated_snake_or_frozen_tail_of_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 30, in test_moving_grass_cannot_mask_repeated_snake_or_frozen_tail_of_window
+    self.assertEqual(pose_gaps_ns(stamps, snake, 0, 120_000_000), [110_000_000, 10_000_000])
+AssertionError: None != [110000000, 10000000]
+
+======================================================================
+FAIL: test_nonpositive_durations (test_pacing.PresentationTest.test_nonpositive_durations) (values=(1, 1, 10))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 23, in test_nonpositive_durations
+    with self.subTest(values=(start, end, refresh)), self.assertRaises(ValueError):
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_nonpositive_durations (test_pacing.PresentationTest.test_nonpositive_durations) (values=(2, 1, 10))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 23, in test_nonpositive_durations
+    with self.subTest(values=(start, end, refresh)), self.assertRaises(ValueError):
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_nonpositive_durations (test_pacing.PresentationTest.test_nonpositive_durations) (values=(0, 2, 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 23, in test_nonpositive_durations
+    with self.subTest(values=(start, end, refresh)), self.assertRaises(ValueError):
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_nonpositive_durations (test_pacing.PresentationTest.test_nonpositive_durations) (values=(0, 2, -1))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 23, in test_nonpositive_durations
+    with self.subTest(values=(start, end, refresh)), self.assertRaises(ValueError):
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unknown_pose_coverage (test_pacing.PresentationTest.test_unknown_pose_coverage) (snake=(1, 2))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 34, in test_unknown_pose_coverage
+    with self.subTest(snake=snake), self.assertRaises(ValueError):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unknown_pose_coverage (test_pacing.PresentationTest.test_unknown_pose_coverage) (snake=(1, None, 2))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 34, in test_unknown_pose_coverage
+    with self.subTest(snake=snake), self.assertRaises(ValueError):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_window_inside_a_freeze (test_pacing.PresentationTest.test_window_inside_a_freeze)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 14, in test_window_inside_a_freeze
+    self.assertEqual(excess_ns([0, 100_000_000], 30_000_000, 80_000_000, 10_000_000), 50_000_000)
+AssertionError: None != 50000000
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+FAILED (failures=15)

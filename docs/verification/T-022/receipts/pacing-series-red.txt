@@ -1,0 +1,117 @@
+python -m unittest discover -s docs/verification/T-022 -p 'test_*.py'
+Exit code 1
+
+.................FFFFFFFFFFFFF
+======================================================================
+FAIL: test_duplicate_slot_or_invalid_identity (test_pacing.SeriesTest.test_duplicate_slot_or_invalid_identity) (extra={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 182, in test_duplicate_slot_or_invalid_identity
+    with self.subTest(extra=extra), self.assertRaises(ValueError):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_duplicate_slot_or_invalid_identity (test_pacing.SeriesTest.test_duplicate_slot_or_invalid_identity) (extra={'profile': 'unknown'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 182, in test_duplicate_slot_or_invalid_identity
+    with self.subTest(extra=extra), self.assertRaises(ValueError):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_duplicate_slot_or_invalid_identity (test_pacing.SeriesTest.test_duplicate_slot_or_invalid_identity) (extra={'repeat': 3})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 182, in test_duplicate_slot_or_invalid_identity
+    with self.subTest(extra=extra), self.assertRaises(ValueError):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_duplicate_slot_or_invalid_identity (test_pacing.SeriesTest.test_duplicate_slot_or_invalid_identity) (extra={'scene': 'F'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 182, in test_duplicate_slot_or_invalid_identity
+    with self.subTest(extra=extra), self.assertRaises(ValueError):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_incomplete_series (test_pacing.SeriesTest.test_incomplete_series) (size=19)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 178, in test_incomplete_series
+    self.assertIs(compare_series(runs).get("complete"), False)
+AssertionError: None is not False
+
+======================================================================
+FAIL: test_incomplete_series (test_pacing.SeriesTest.test_incomplete_series) (size=18)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 178, in test_incomplete_series
+    self.assertIs(compare_series(runs).get("complete"), False)
+AssertionError: None is not False
+
+======================================================================
+FAIL: test_incomplete_series (test_pacing.SeriesTest.test_incomplete_series) (size=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 178, in test_incomplete_series
+    self.assertIs(compare_series(runs).get("complete"), False)
+AssertionError: None is not False
+
+======================================================================
+FAIL: test_lost_packets_exclude_one_run_and_leave_other_pairs_intact (test_pacing.SeriesTest.test_lost_packets_exclude_one_run_and_leave_other_pairs_intact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 160, in test_lost_packets_exclude_one_run_and_leave_other_pairs_intact
+    self.assertIs(result.get("complete"), False)
+AssertionError: None is not False
+
+======================================================================
+FAIL: test_missing_target_never_passes (test_pacing.SeriesTest.test_missing_target_never_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 187, in test_missing_target_never_passes
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_one_heavier_load_fails_a_complete_series_without_pooling (test_pacing.SeriesTest.test_one_heavier_load_fails_a_complete_series_without_pooling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 143, in test_one_heavier_load_fails_a_complete_series_without_pooling
+    self.assertIs(result.get("complete"), True)
+AssertionError: None is not True
+
+======================================================================
+FAIL: test_proven_miss_retained_in_absolute_result (test_pacing.SeriesTest.test_proven_miss_retained_in_absolute_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 152, in test_proven_miss_retained_in_absolute_result
+    self.assertIs(result.get("complete"), True)
+AssertionError: None is not True
+
+======================================================================
+FAIL: test_short_baseline_remains_open_in_complete_series (test_pacing.SeriesTest.test_short_baseline_remains_open_in_complete_series)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 171, in test_short_baseline_remains_open_in_complete_series
+    self.assertIs(result.get("complete"), True)
+AssertionError: None is not True
+
+======================================================================
+FAIL: test_success_with_zero_observed_over_known_duration_and_b_ignored (test_pacing.SeriesTest.test_success_with_zero_observed_over_known_duration_and_b_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 136, in test_success_with_zero_observed_over_known_duration_and_b_ignored
+    self.assertIs(result.get("complete"), True)
+AssertionError: None is not True
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.008s
+
+FAILED (failures=13)

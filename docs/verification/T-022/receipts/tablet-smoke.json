@@ -1,0 +1,14 @@
+{
+  "runId": "T022-3766e9450b6e4068",
+  "kind": "smoke",
+  "scene": "A",
+  "profile": "tablet",
+  "apk": {
+    "pacing": "540a5d25233974d321c4688993849b6dfbc10dcee8dea2c568f734f82306bae7",
+    "pacingAndroidTest": "3b56bc37a121cf272635b9037b291c71cd2e7fb1ae380868115805d6d949c4cb",
+    "debug": "b54545a4f13ff3dbaba6a09828c8c311652f4464dd2a57176f2d82706b1c7140",
+    "debugAndroidTest": "496789d92cc0d8128de5548af04992321829eeb35c1cfeed95071ff3d01ddd93",
+    "release": "890e5068c1f9f98147f8db98fddf3b16fb106b57ae211a091a49ad3a91788aea"
+  },
+  "fixtureSha256": "df29a32d110a527c54ab98c6d55bd6f50ab29d6dbfeb4bf43411379eac4bfebc"
+}

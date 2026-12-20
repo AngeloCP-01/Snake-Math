@@ -1,0 +1,43 @@
+{
+  "profile": "tablet",
+  "debug": {
+    "total": 116,
+    "passed": 108,
+    "failed": {
+      "visibleShadingMatchesReferenceAcrossSeams": "java.lang.AssertionError: Pixel mismatch at width=252.0.dp head=39 phase=1.0"
+    },
+    "assumptions": [
+      "productionEdgeTraceFixture",
+      "captureClassicStatesForNativeReview",
+      "twoMeasuredLaps",
+      "productionPlaybackFixture",
+      "verifyCorrectedShadingParity",
+      "diagnoseVisibleShadingParity",
+      "productionRendererTraceFixture"
+    ]
+  },
+  "pacingGradle": {
+    "total": 4,
+    "passed": 4,
+    "failed": {},
+    "assumptions": []
+  },
+  "nativeStatusCodes": {
+    "loadsAnimateOnceBehindStationarySnake": "0",
+    "foregroundLossFreezesLoadedBoardUntilResume": "0",
+    "boundedCopiesMatchMesh": "0",
+    "skipsInvisibleSubmissions": "0",
+    "replay": "-4",
+    "rejectsInvalidSceneOrRun": "0"
+  },
+  "smokeRun": "T022-3766e9450b6e4068",
+  "referenceReplayMoves": 8,
+  "boardLogSha256": "f4af501ff89b7cb66d4486373839de2d7ec6c7cb46485b718fb6e86674a6132d",
+  "ordinaryPlayScreens": [
+    "5124e903466e1f98799befc3cfa3974ae1b26e5e4f351acac5527f1e9629731e",
+    "3bac95f944dea352c35175cbfbb955c7bb108da6821a8999d5374aab1650019a",
+    "e60299f0d3a72f3febd8c1c2e54baadc0cb63f942f3358f6fa8ce7c3fb5749d7",
+    "033357707f944e56b464fa3645d9b731bed8e4398792ca33f86a9fba7f156f48",
+    "382d35b3700d9baf2359cef400fe34a9acc8b58a00fdd6734fc289ce05a35af8"
+  ]
+}

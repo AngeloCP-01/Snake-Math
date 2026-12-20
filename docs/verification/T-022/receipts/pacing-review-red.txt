@@ -1,0 +1,25 @@
+python -m unittest discover -s docs/verification/T-022 -p 'test_*.py'
+Exit code 1
+
+.......................F..F
+======================================================================
+FAIL: test_reused_run_id_across_slots (test_pacing.SeriesTest.test_reused_run_id_across_slots)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 192, in test_reused_run_id_across_slots
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unknown_coverage_is_not_a_clean_trace (test_pacing.SeriesTest.test_unknown_coverage_is_not_a_clean_trace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 197, in test_unknown_coverage_is_not_a_clean_trace
+    self.assertIs(compare_series(self.runs)["complete"], False)
+AssertionError: True is not False
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.006s
+
+FAILED (failures=2)

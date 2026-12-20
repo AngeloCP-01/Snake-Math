@@ -1,0 +1,38 @@
+[
+    {
+        "pose":  "head50",
+        "pair":  "AB",
+        "pixels":  2323193,
+        "changed":  70947,
+        "over8":  988,
+        "over32":  0,
+        "maxChannelDelta":  29
+    },
+    {
+        "pose":  "head50",
+        "pair":  "BC",
+        "pixels":  2323193,
+        "changed":  0,
+        "over8":  0,
+        "over32":  0,
+        "maxChannelDelta":  0
+    },
+    {
+        "pose":  "wrap_xy",
+        "pair":  "AB",
+        "pixels":  2323193,
+        "changed":  67428,
+        "over8":  302,
+        "over32":  1,
+        "maxChannelDelta":  39
+    },
+    {
+        "pose":  "wrap_xy",
+        "pair":  "BC",
+        "pixels":  2323193,
+        "changed":  0,
+        "over8":  0,
+        "over32":  0,
+        "maxChannelDelta":  0
+    }
+]

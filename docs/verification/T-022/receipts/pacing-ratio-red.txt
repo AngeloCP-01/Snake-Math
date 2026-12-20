@@ -1,0 +1,149 @@
+python -m unittest discover -s docs/verification/T-022 -p 'test_*.py'
+Exit code 1
+
+......FFFFFFFFFFFFFF.FF
+======================================================================
+FAIL: test_boundary_and_heavier_load (test_pacing.RatioTest.test_boundary_and_heavier_load)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 44, in test_boundary_and_heavier_load
+    self.assertIs(meets_ratio(self.baseline, self.candidates), True)
+AssertionError: None is not True
+
+======================================================================
+FAIL: test_exactly_c_d_e (test_pacing.RatioTest.test_exactly_c_d_e) (keys='CD')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 62, in test_exactly_c_d_e
+    with self.subTest(keys=keys), self.assertRaises(ValueError):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_exactly_c_d_e (test_pacing.RatioTest.test_exactly_c_d_e) (keys='BCDE')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 62, in test_exactly_c_d_e
+    with self.subTest(keys=keys), self.assertRaises(ValueError):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_exactly_c_d_e (test_pacing.RatioTest.test_exactly_c_d_e) (keys='BDE')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 62, in test_exactly_c_d_e
+    with self.subTest(keys=keys), self.assertRaises(ValueError):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_exposure_even_when_baseline_is_short (test_pacing.RatioTest.test_invalid_exposure_even_when_baseline_is_short) (bad=(0, 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 67, in test_invalid_exposure_even_when_baseline_is_short
+    with self.subTest(bad=bad), self.assertRaises(ValueError):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_exposure_even_when_baseline_is_short (test_pacing.RatioTest.test_invalid_exposure_even_when_baseline_is_short) (bad=(0, 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 69, in test_invalid_exposure_even_when_baseline_is_short
+    with self.subTest(bad=bad), self.assertRaises(ValueError):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_exposure_even_when_baseline_is_short (test_pacing.RatioTest.test_invalid_exposure_even_when_baseline_is_short) (bad=(0, -1))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 67, in test_invalid_exposure_even_when_baseline_is_short
+    with self.subTest(bad=bad), self.assertRaises(ValueError):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_exposure_even_when_baseline_is_short (test_pacing.RatioTest.test_invalid_exposure_even_when_baseline_is_short) (bad=(0, -1))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 69, in test_invalid_exposure_even_when_baseline_is_short
+    with self.subTest(bad=bad), self.assertRaises(ValueError):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_exposure_even_when_baseline_is_short (test_pacing.RatioTest.test_invalid_exposure_even_when_baseline_is_short) (bad=(-1, 1))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 67, in test_invalid_exposure_even_when_baseline_is_short
+    with self.subTest(bad=bad), self.assertRaises(ValueError):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_exposure_even_when_baseline_is_short (test_pacing.RatioTest.test_invalid_exposure_even_when_baseline_is_short) (bad=(-1, 1))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 69, in test_invalid_exposure_even_when_baseline_is_short
+    with self.subTest(bad=bad), self.assertRaises(ValueError):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_exposure_even_when_baseline_is_short (test_pacing.RatioTest.test_invalid_exposure_even_when_baseline_is_short) (bad=(2, 1))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 67, in test_invalid_exposure_even_when_baseline_is_short
+    with self.subTest(bad=bad), self.assertRaises(ValueError):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_exposure_even_when_baseline_is_short (test_pacing.RatioTest.test_invalid_exposure_even_when_baseline_is_short) (bad=(2, 1))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 69, in test_invalid_exposure_even_when_baseline_is_short
+    with self.subTest(bad=bad), self.assertRaises(ValueError):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_exposure_even_when_baseline_is_short (test_pacing.RatioTest.test_invalid_exposure_even_when_baseline_is_short) (bad=(1, 1.5))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 67, in test_invalid_exposure_even_when_baseline_is_short
+    with self.subTest(bad=bad), self.assertRaises(ValueError):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_exposure_even_when_baseline_is_short (test_pacing.RatioTest.test_invalid_exposure_even_when_baseline_is_short) (bad=(1, 1.5))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 69, in test_invalid_exposure_even_when_baseline_is_short
+    with self.subTest(bad=bad), self.assertRaises(ValueError):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unequal_exposure (test_pacing.RatioTest.test_unequal_exposure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 53, in test_unequal_exposure
+    self.assertIs(meets_ratio(self.baseline, self.candidates), True)
+AssertionError: None is not True
+
+======================================================================
+FAIL: test_zero_observed_excess (test_pacing.RatioTest.test_zero_observed_excess)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/verification/T-022/test_pacing.py", line 58, in test_zero_observed_excess
+    self.assertIs(meets_ratio(self.baseline, dict.fromkeys("CDE", (0, 50_000_000_000))), True)
+AssertionError: None is not True
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.007s
+
+FAILED (failures=16)

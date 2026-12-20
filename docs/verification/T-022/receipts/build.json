@@ -1,0 +1,18 @@
+{
+  "apk": {
+    "pacing": "540a5d25233974d321c4688993849b6dfbc10dcee8dea2c568f734f82306bae7",
+    "pacingAndroidTest": "3b56bc37a121cf272635b9037b291c71cd2e7fb1ae380868115805d6d949c4cb",
+    "debug": "b54545a4f13ff3dbaba6a09828c8c311652f4464dd2a57176f2d82706b1c7140",
+    "debugAndroidTest": "496789d92cc0d8128de5548af04992321829eeb35c1cfeed95071ff3d01ddd93",
+    "release": "890e5068c1f9f98147f8db98fddf3b16fb106b57ae211a091a49ad3a91788aea"
+  },
+  "manifests": {
+    "pacing": "b1fad804c9cf5d179dab7d1a5e1ead1729ab0bfdb487b71eb5bde697d4cb426a",
+    "pacingAndroidTest": "8f3d0cfefa0c21f4ee66a8891e6fe074d5c9ceb804cd3e725675923ec22dd7ac",
+    "debug": "20a5281557a755e95ac5aed998da853874f74d738b42a77504c40761b3e32516",
+    "debugAndroidTest": "0331bfec21d1eff412a9358704daa15361963dd8370218a97c11d21e6f412ef7",
+    "release": "95e72e95c7ebe54c9868c0e0309bb3c17e2267655758658caba27228abbf8a6e"
+  },
+  "matchingSignatures": true,
+  "isolation": "passed"
+}

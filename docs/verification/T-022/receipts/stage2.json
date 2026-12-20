@@ -1,0 +1,88 @@
+[
+  {
+    "name": "stage2-red",
+    "total": 31,
+    "result": "FAILED (failures=14)",
+    "failures": [
+      "test_markers",
+      "test_signers",
+      "test_target",
+      "test_only_ordered_fresh_chunks"
+    ],
+    "examples": [
+      "ValueError not raised",
+      "None != b'{\"runId\":\"T022-0123456789abcdef\",\"scene\":\"A\"}'"
+    ]
+  },
+  {
+    "name": "stage2-checks",
+    "total": 31,
+    "result": "OK",
+    "failures": [],
+    "examples": []
+  },
+  {
+    "name": "stage2-fixture-red",
+    "total": 34,
+    "result": "FAILED (failures=17)",
+    "failures": [
+      "test_binary_manifest_conflicts",
+      "test_stale_companion",
+      "test_stale_wrong_scene_or_wrong_course"
+    ],
+    "examples": [
+      "ValueError not raised"
+    ]
+  },
+  {
+    "name": "stage2-fixture-green",
+    "total": 34,
+    "result": "OK",
+    "failures": [],
+    "examples": []
+  },
+  {
+    "name": "stage2-extra-red",
+    "total": 34,
+    "result": "FAILED (failures=9)",
+    "failures": [
+      "test_markers"
+    ],
+    "examples": [
+      "ValueError not raised"
+    ]
+  },
+  {
+    "name": "stage2-extra-green",
+    "total": 34,
+    "result": "OK",
+    "failures": [],
+    "examples": []
+  },
+  {
+    "name": "boundary-red",
+    "total": 34,
+    "result": "FAILED (failures=4)",
+    "failures": [
+      "test_stale_wrong_scene_or_wrong_course"
+    ],
+    "examples": [
+      "ValueError not raised"
+    ]
+  },
+  {
+    "name": "boundary-green",
+    "total": 34,
+    "result": "OK",
+    "failures": [],
+    "examples": []
+  },
+  {
+    "name": "stage2-debug",
+    "build": "BUILD SUCCESSFUL in 2m 47s"
+  },
+  {
+    "name": "stage2-app",
+    "build": "BUILD SUCCESSFUL in 1m 36s"
+  }
+]

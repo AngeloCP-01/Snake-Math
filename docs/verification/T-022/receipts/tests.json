@@ -1,0 +1,197 @@
+{
+  "debug": {
+    "tests": 118,
+    "errors": 0,
+    "skipped": 0,
+    "failures": 0,
+    "lint": "0 errors, 33 warnings"
+  },
+  "pacing": {
+    "tests": 87,
+    "errors": 0,
+    "skipped": 0,
+    "failures": 0,
+    "lint": "0 errors, 33 warnings"
+  },
+  "host": {
+    "T-022": {
+      "tests": 70,
+      "result": "OK",
+      "assertions": []
+    },
+    "T-021": {
+      "tests": 67,
+      "result": "OK",
+      "assertions": []
+    },
+    "T-020": {
+      "tests": 10,
+      "result": "OK",
+      "assertions": []
+    }
+  },
+  "hostDevelopment": {
+    "review2-red": {
+      "tests": 34,
+      "result": "FAILED (failures=9)",
+      "assertions": [
+        "test_markers",
+        "test_stale_wrong_scene_or_wrong_course"
+      ]
+    },
+    "review2-green": {
+      "tests": 34,
+      "result": "OK",
+      "assertions": []
+    },
+    "objects-red": {
+      "tests": 34,
+      "result": "FAILED (failures=3)",
+      "assertions": [
+        "test_stale_wrong_scene_or_wrong_course"
+      ]
+    },
+    "objects-green": {
+      "tests": 34,
+      "result": "OK",
+      "assertions": []
+    },
+    "attempt-red": {
+      "tests": 42,
+      "result": "FAILED (failures=6, errors=2)",
+      "assertions": [
+        "test_bad_historical_phone_must_remain_excluded",
+        "test_changed_inputs_or_unsafe_cleanup_stop",
+        "test_exclusive",
+        "test_failed_qualification_stops",
+        "test_interruption_is_spent",
+        "test_one_deadline_includes_cleanup",
+        "test_ready_gate_is_bound_to_the_run",
+        "test_two_qualifications_then_twenty_slots"
+      ]
+    },
+    "report-audit-red": {
+      "tests": 13,
+      "result": "FAILED (failures=6)",
+      "assertions": [
+        "test_missing_token_and_duplicate_dropped_token",
+        "test_paused_draw_with_scope_already_started_does_not_contaminate_measurement",
+        "test_pose_gap_starts_before_repeated_startup_frame"
+      ]
+    },
+    "report-audit-green": {
+      "tests": 13,
+      "result": "OK",
+      "assertions": []
+    },
+    "stage4-review-red": {
+      "tests": 62,
+      "result": "FAILED (failures=2, errors=1)",
+      "assertions": [
+        "test_crash_recovered_before_install",
+        "test_pose_gap_starts_before_repeated_startup_frame",
+        "test_swapped_visual_evidence"
+      ]
+    },
+    "stage4-review-green": {
+      "tests": 62,
+      "result": "OK",
+      "assertions": []
+    },
+    "whole-capture-red": {
+      "tests": 25,
+      "result": "FAILED (failures=12)",
+      "assertions": [
+        "test_missing_ledger_cannot_replace_published_failure",
+        "test_published_failure_cannot_be_promoted_by_ledger_or_reanalysis",
+        "test_published_prefix_allows_new_attempts_but_cannot_be_shortened_or_changed"
+      ]
+    },
+    "whole-capture-green": {
+      "tests": 25,
+      "result": "OK",
+      "assertions": []
+    },
+    "whole-report-draw-red": {
+      "tests": 15,
+      "result": "FAILED (failures=3)",
+      "assertions": [
+        "test_dropped_draw_cannot_hide_backward_animation_time",
+        "test_dropped_draws_prove_animation_but_do_not_count_as_presented_changes"
+      ]
+    },
+    "whole-report-draw-green": {
+      "tests": 15,
+      "result": "OK",
+      "assertions": []
+    },
+    "whole-host-edge-red": {
+      "tests": 68,
+      "result": "FAILED (failures=2)",
+      "assertions": [
+        "test_moving_grass_cannot_mask_repeated_snake_or_frozen_tail_of_window",
+        "test_positive_pose_repeating_across_end_needs_a_later_changed_pose"
+      ]
+    },
+    "whole-host-edge-green": {
+      "tests": 68,
+      "result": "OK",
+      "assertions": []
+    },
+    "whole-capture-sibling-red": {
+      "tests": 26,
+      "result": "FAILED (failures=1)",
+      "assertions": [
+        "test_ledger_must_match_both_sibling_receipts"
+      ]
+    },
+    "whole-capture-sibling-green": {
+      "tests": 26,
+      "result": "OK",
+      "assertions": []
+    },
+    "whole-host-final": {
+      "tests": 69,
+      "result": "OK",
+      "assertions": []
+    },
+    "iss028-red": {
+      "tests": 70,
+      "result": "FAILED (failures=2)",
+      "assertions": [
+        "test_repeated_exclusion_cannot_replace_qualified_report_or_ledger"
+      ]
+    },
+    "iss028-green": {
+      "tests": 70,
+      "result": "OK",
+      "assertions": []
+    }
+  },
+  "initialNativeFailures": {
+    "head50": {
+      "total": 1,
+      "passed": 0,
+      "failed": {
+        "skipsInvisibleSubmissions": "java.lang.AssertionError: head50 spots B=192 C=192"
+      },
+      "assumptions": []
+    },
+    "animation": {
+      "total": 1,
+      "passed": 0,
+      "failed": {
+        "loadsAnimateOnceBehindStationarySnake": "java.lang.AssertionError: D at 0 expected:<[GridPoint(x=5, y=0), GridPoint(x=6, y=10), GridPoint(x=9, y=8), GridPoint(x=0, y=7), GridPoint(x=6, y=3), GridPoint(x=8, y=7), GridPoint(x=4, y=8), GridPoint(x=5, y=2), GridPoint(x=6, y=12), GridPoint(x=3, y=7), GridPoint(x=5, y=11), GridPoint(x=6, y=5), GridPoint(x=11, y=7), GridPoint(x=5, y=4)]> but was:<[]>"
+      },
+      "assumptions": []
+    },
+    "phone": {
+      "total": 3,
+      "passed": 2,
+      "failed": {
+        "boundedCopiesMatchMesh": "androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 2000 ms"
+      },
+      "assumptions": []
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "inputs": {
+    "trace.pbtxt": "9da7f8a9e066f8ebd0dccfcf61254297bc2ff1301729b1a34b38c9f3dca22c46",
+    "qualify.pbtxt": "b88feaec9d5657c41e94ea0de6963a662980ae572dcdd8cb73c654f6f6d0f15b",
+    "events.sql": "357de90691c55e9a6276d76a27b54d1008e49a4dbb722ab63c4194683275a162",
+    "frames.sql": "fbe2ca15022f439e2ea649e1b807248e6ea75fececbda9e08b5eccac6e19e307",
+    "processor": "3acc5aca1c764541033a82ba3bb0a47524b5c3c0aa194eea8d9a7b0cdb346bdc"
+  },
+  "historical": [
+    {
+      "runId": "T021-7de76c447e774068",
+      "traceSha256": "1e44839e047ee63fd97f23aa189a1a07b8c3fd927f97714b1d669d18660ff5ed",
+      "loss": 1,
+      "eligible": false
+    },
+    {
+      "runId": "T021-ad35f725ac754d4a",
+      "traceSha256": "2f22c00d1ec4fb11b65619abb089cdefbb64663eed90680c8eab725c5d6f27db",
+      "loss": 0,
+      "eligible": true
+    },
+    {
+      "runId": "T021-034d2f1f06bd4def",
+      "traceSha256": "5aa54e36d3106ef41fb17cfee6345d97b5675460d9207250bca9b92eb3269fad",
+      "loss": 0,
+      "eligible": true
+    },
+    {
+      "runId": "T021-e0799245fe404b6b",
+      "traceSha256": "6d843831f3fc4da1769fe2c205fa013b39bf7d2607f3b82b612b928bd93b2d1d",
+      "loss": 0,
+      "eligible": true
+    }
+  ]
+}

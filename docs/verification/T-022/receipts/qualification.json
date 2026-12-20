@@ -1,0 +1,85 @@
+{
+  "runId": "T022-d4ab1023b6f8489c",
+  "slot": 0,
+  "qualified": false,
+  "elapsedIncludingCleanupSeconds": 10.25,
+  "cleanupUnconfirmed": false,
+  "installed": {
+    "pacing": "540a5d25233974d321c4688993849b6dfbc10dcee8dea2c568f734f82306bae7",
+    "pacingAndroidTest": "3b56bc37a121cf272635b9037b291c71cd2e7fb1ae380868115805d6d949c4cb"
+  },
+  "host": {
+    "cpuCount": 12,
+    "freeBytes": 59748716544,
+    "deviceFreeKiB": 7816724,
+    "platform": "nt"
+  },
+  "observedFixture": {
+    "status": "passed",
+    "moves": 12,
+    "clockStart": {
+      "beforeMs": 97122657,
+      "afterMs": 97122657,
+      "beforeNs": 97122657333860,
+      "afterNs": 97122657382360
+    },
+    "firstHead": 35,
+    "closingHead": 43
+  },
+  "slices": {
+    "traceStart": 97122652910058,
+    "traceEnd": 97128410641160,
+    "firstAppMarker": 97122695103960,
+    "clockStart": 0,
+    "plan31": 0,
+    "measureStart": 1,
+    "measureEnd": 1,
+    "clockEnd": 1,
+    "sceneCount": 115,
+    "commits": 12,
+    "plans": 12
+  },
+  "stats": [
+    {
+      "name": "frame_timeline_event_parser_errors",
+      "minValue": "2",
+      "maxValue": "2",
+      "severity": "info"
+    },
+    {
+      "name": "frame_timeline_unpaired_end_event",
+      "minValue": "0",
+      "maxValue": "0",
+      "severity": "info"
+    },
+    {
+      "name": "ftrace_cpu_now_ts_begin",
+      "minValue": "97122683528000",
+      "maxValue": "97122685401000",
+      "severity": "info"
+    },
+    {
+      "name": "ftrace_setup_errors",
+      "minValue": "37",
+      "maxValue": "37",
+      "severity": "notice"
+    }
+  ],
+  "query": "SELECT (SELECT start_ts FROM trace_bounds) AS traceStart,\n(SELECT end_ts FROM trace_bounds) AS traceEnd, min(ts) AS firstAppMarker,\nsum(name GLOB 'SM.t022.clock-start*') AS clockStart,\nsum(name GLOB 'SM.plan.facts * h=31 *') AS plan31,\nsum(name GLOB 'SM.t022.start*') AS measureStart,\nsum(name GLOB 'SM.t022.end*') AS measureEnd,\nsum(name GLOB 'SM.t022.clock-end*') AS clockEnd,\nsum(name GLOB 'SM.t022.scene*') AS sceneCount,\nsum(name GLOB 'SM.move.facts*') AS commits,\nsum(name GLOB 'SM.plan.facts*') AS plans\nFROM slice WHERE name GLOB 'SM.*';",
+  "statsQuery": "SELECT name, min(value) AS minValue, max(value) AS maxValue, severity FROM stats WHERE name GLOB 'frame_timeline*' OR name='ftrace_cpu_now_ts_begin' OR name='ftrace_setup_errors' OR severity='data_loss' AND value>0 GROUP BY name, severity;",
+  "firstOwnerEvent": "SM.move.facts s=1 h=31 r=32 n=32 d=UP t=0 w=0 tw=0 x=16 y=14",
+  "analysis": {
+    "coverageErrors": [
+      "Missing or out-of-order t022.clock-start"
+    ],
+    "moves": [],
+    "health": {
+      "loss": 0,
+      "import_errors": 0,
+      "import_notices": 2,
+      "depth_errors": 0
+    },
+    "upid": 1
+  },
+  "stop": "No further qualifications or timed recordings"
+}

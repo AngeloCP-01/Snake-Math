@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-20",
+  "stage": "Session A independent review",
+  "baseline": "3f16e1c78ebbbaa426ccd21d2d4902ccd95ef40d",
+  "submittedManifestSha256": "c2492b41d37953306c94ac3337d14f7a6d119abbf3f6791a482e7340db1724f5",
+  "verifiedEntries": 73,
+  "hostTestsPassed": {
+    "T-022": 70,
+    "T-021": 67,
+    "T-020": 10
+  },
+  "unit": {
+    "Debug": {
+      "tests": 118,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "lint": "0 errors, 33 warnings"
+    },
+    "Pacing": {
+      "tests": 87,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "lint": "0 errors, 33 warnings"
+    }
+  },
+  "rebuild": {
+    "apk": {
+      "pacing": "5a3f22d776704a98dbb1fef8734c0d54e561b457eb254fde26786c038aae0293",
+      "pacingAndroidTest": "3b56bc37a121cf272635b9037b291c71cd2e7fb1ae380868115805d6d949c4cb",
+      "debug": "ddbee1a0fc64b4d7659ef440e750f0848908f7e51843460cdea27dfbec3848cb",
+      "debugAndroidTest": "a5ae4940eb6f90ff3a9e832ac3ecc717e2e170dbb7b42be97a02aa9196616b2c",
+      "release": "36b37dcd75ad84e7b64652080c073145d3eaee34695f18158a4cb1d947bf9bc2"
+    },
+    "manifests": {
+      "pacing": "b1fad804c9cf5d179dab7d1a5e1ead1729ab0bfdb487b71eb5bde697d4cb426a",
+      "pacingAndroidTest": "8f3d0cfefa0c21f4ee66a8891e6fe074d5c9ceb804cd3e725675923ec22dd7ac",
+      "debug": "20a5281557a755e95ac5aed998da853874f74d738b42a77504c40761b3e32516",
+      "debugAndroidTest": "0331bfec21d1eff412a9358704daa15361963dd8370218a97c11d21e6f412ef7",
+      "release": "95e72e95c7ebe54c9868c0e0309bb3c17e2267655758658caba27228abbf8a6e"
+    },
+    "matchingSignatures": true,
+    "isolation": "passed"
+  },
+  "sessionBBuildReceiptSha256": "6188ce8fdbcf2a767d21c61d834221116af2fef8f40afdb3f3fa3cc0a0d15f6c",
+  "apkMatches": {
+    "pacing": false,
+    "pacingAndroidTest": true,
+    "debug": false,
+    "debugAndroidTest": false,
+    "release": false
+  },
+  "offlineReportOutputs": {
+    "findings.md": "da583df01c6bb9f96a33b4e95a4d881f371b0aa8579bacb09f293346e2733cec",
+    "receipts/summary.json": "26e60855a41351a38906b9c3fdd07499d8b966954ff003009e260cba44101baa",
+    "receipts/moves.csv": "2bdda498d9f0206282a880a0f568302fd3c9eaeee42f599d73d4f4d27d694855"
+  },
+  "freshDeviceRuns": 0,
+  "freshCaptures": 0
+}
