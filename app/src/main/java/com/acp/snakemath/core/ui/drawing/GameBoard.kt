@@ -39,6 +39,9 @@ fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> 
     val isClassic = classicRunning != null
     val session = classicRendererSession(isClassic)
     val board = pose.history.board
+    val variant = if (HAS_BOARD_VARIANT && classicRunning != null) {
+        rememberBoardVariant(board, pose.history.sessionId, classicRunning)
+    } else null
     val observer = staticBoardRecordObserver()
     val shadingObserver = shadingDrawObserver()
     val workObserver = wrapWorkObserver()
@@ -64,6 +67,7 @@ fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> 
     val moving = Modifier.drawWithCache {
         val layout = style.fit(this, board)
         val candidate = if (isClassic) createClassicMesh(pose, head, session) else null
+        if (HAS_BOARD_VARIANT && layout != null) variant?.prepare(candidate, layout.cellPx)
         val snake by lazy(LazyThreadSafetyMode.NONE) { SnakeDrawing(head, pose, session.options, probe) }
         val appleDrawing = AppleDrawing(font)
         val drawing = layout?.takeUnless { session.options.retainBoard }?.let { style.drawing(this, it, board) }
@@ -88,6 +92,7 @@ fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> 
                     canvas.clipRect(grid.left.toFloat(), grid.top.toFloat(), grid.right.toFloat(), grid.bottom.toFloat())
                     canvas.translate(grid.left.toFloat(), grid.top.toFloat())
                     canvas.scale(cell, cell)
+                    if (HAS_BOARD_VARIANT) variant?.draw(canvas, mesh)
                     // Phase is read only in drawing; immutable resources remain cached.
                     val phase = fraction()
                     val geometry = ClassicTrace.prepare(tracing) {
@@ -102,7 +107,10 @@ fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> 
                         }
                     }
                     val shadowStart = if (work == null) 0L else System.nanoTime()
-                    copies { if (mesh != null) mesh.shadow(canvas) else snake.shadow(canvas, work) }
+                    copies { translation ->
+                        if (mesh != null) mesh.shadow(canvas, translation, board, cell.toDouble())
+                        else snake.shadow(canvas, work)
+                    }
                     work?.layersRecorded(shadowStart)
                     var fixed = 0
                     var moving = 0
@@ -126,13 +134,17 @@ fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> 
                     }
                     apples.forEach { appleDrawing.draw(canvas, it) }
                     val headStart = if (work == null) 0L else System.nanoTime()
-                    copies { if (mesh != null) mesh.head(canvas) else snake.head(canvas, geometry, options, work, meshWork) }
+                    copies { translation ->
+                        if (mesh != null) mesh.head(canvas, translation, board, cell.toDouble())
+                        else snake.head(canvas, geometry, options, work, meshWork)
+                    }
                     work?.layersRecorded(headStart)
                     canvas.restore()
                     if (work != null) {
                         if (tracing) work.record()
                         workObserver?.invoke(work)
                     }
+                    if (HAS_BOARD_VARIANT && meshWork != null) variant?.record(meshWork, tracing)
                     meshWork?.finish(phase, translations.size, tracing, meshObserver)
                     probe?.finish(effective, pose, apples, size.width, size.height, layout, phase, translations)
                     if (tracing) work?.recordCompletion(workCompletion)

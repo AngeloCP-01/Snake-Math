@@ -5,6 +5,7 @@ import android.graphics.BitmapShader
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.RectF
 import android.graphics.Shader
 import android.os.Build
 import com.acp.snakemath.core.model.BoardSize
@@ -15,6 +16,10 @@ internal class ClassicMeshDrawing(
     private val bitmap: Bitmap,
     private val mode: String,
 ) : ClassicMeshLayer {
+    override var boundedCopies = false
+    private val outlineBounds = RectF()
+    private val headBounds = RectF()
+    private val spotBounds = mutableListOf<RectF>()
     private val route by lazy(LazyThreadSafetyMode.NONE) { ClassicMeshRoute(pose) }
     private val sections by lazy(LazyThreadSafetyMode.NONE) { SnakeBodySections(route::at) }
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
@@ -55,6 +60,11 @@ internal class ClassicMeshDrawing(
             outline.addPath(temporary)
             tail.prepare(frame.tail)
             head.prepare(frame.head)
+            if (boundedCopies) {
+                // Use the exact Float path sent to Canvas, including the extrapolated tail.
+                @Suppress("DEPRECATION") // Single-argument overload needs API 36.
+                outline.computeBounds(outlineBounds, true)
+            }
             preparedHead = geometry.headDistance
             preparedTail = geometry.tailDistance
         }
@@ -63,30 +73,38 @@ internal class ClassicMeshDrawing(
         while (distance > start + Tokens.BODY_WIDTH * .85) {
             if (spotCount == spots.size) spots.add(SnakeSpot())
             spots[spotCount].prepare(geometry, distance, spotCount)
+            if (boundedCopies) {
+                if (spotCount == spotBounds.size) spotBounds.add(RectF())
+                spots[spotCount].bounds(spotBounds[spotCount])
+            }
             work?.spotPrepared()
             spotCount++
             distance -= Tokens.BODY_WIDTH * .9
         }
         headArt.prepare(geometry)
+        if (boundedCopies) headArt.bounds(headBounds)
         work?.headPrepared()
         return geometry
     }
 
     override fun artBounds() = route.bounds(geometry).expanded(headArt.artExtent)
 
-    override fun shadow(canvas: Canvas) {
-        if (outline.isEmpty) return
+    override fun shadow(canvas: Canvas, translation: RoutePoint, board: BoardSize, cellPx: Double) {
+        if (outline.isEmpty || boundedCopies &&
+            outlineBounds.outside(translation, board, cellPx, Tokens.SHADOW_OFFSET)) return
         canvas.save()
         canvas.translate(0f, Tokens.SHADOW_OFFSET.toFloat())
         paint.color = Tokens.SNAKE_SHADOW
         canvas.drawPath(outline, paint)
+        work?.shadowDrawn()
         canvas.restore()
     }
 
     override fun body(canvas: Canvas, translation: RoutePoint, board: BoardSize, cellPx: Double) {
-        if (outline.isEmpty) return
+        if (outline.isEmpty || boundedCopies && outlineBounds.outside(translation, board, cellPx)) return
         paint.color = Tokens.SNAKE_BASE
         canvas.drawPath(outline, paint)
+        work?.baseDrawn()
         canvas.save()
         canvas.clipPath(outline)
         val clip = BoardRect(-translation.x, -translation.y,
@@ -94,11 +112,30 @@ internal class ClassicMeshDrawing(
         drawBuffer(canvas, middle, clip)
         drawBuffer(canvas, tail, clip)
         drawBuffer(canvas, head, clip)
-        for (index in 0 until spotCount) spots[index].draw(canvas, paint)
+        for (index in 0 until spotCount) {
+            if (boundedCopies && spotBounds[index].outside(translation, board, cellPx)) continue
+            spots[index].draw(canvas, paint)
+            work?.spotDrawn()
+        }
         canvas.restore()
     }
 
-    override fun head(canvas: Canvas) = headArt.draw(canvas, paint)
+    override fun head(canvas: Canvas, translation: RoutePoint, board: BoardSize, cellPx: Double) {
+        if (boundedCopies && headBounds.outside(translation, board, cellPx)) return
+        headArt.draw(canvas, paint)
+        work?.headDrawn()
+    }
+
+    /** Strict separation only. Reserve two device pixels for AA, filtering and clip rounding. */
+    private fun RectF.outside(translation: RoutePoint, board: BoardSize, cellPx: Double,
+        offsetY: Double = 0.0): Boolean {
+        if (isEmpty || !left.isFinite() || !top.isFinite() || !right.isFinite() || !bottom.isFinite() ||
+            !cellPx.isFinite() || cellPx <= 0 || !translation.x.isFinite() || !translation.y.isFinite()) return false
+        val margin = 2.0 / cellPx
+        val dy = translation.y + offsetY
+        return right + translation.x < -margin || left + translation.x > board.columns + margin ||
+            bottom + dy < -margin || top + dy > board.rows + margin
+    }
 
     private fun addOutline(values: List<BodySection>, path: Path) {
         pathBuilder.setSections(values)

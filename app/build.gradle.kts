@@ -28,6 +28,20 @@ android {
     buildFeatures {
         compose = true
     }
+
+    buildTypes {
+        create("pacing") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".pacing"
+            signingConfig = signingConfigs.getByName("debug")
+            isDebuggable = false
+            matchingFallbacks += "release"
+        }
+    }
+    sourceSets.getByName("pacing").kotlin.directories += "src/debug/java/com/acp/snakemath/core/ui/drawing"
+    if (providers.gradleProperty("smPacing").orNull == "true") {
+        testBuildType = "pacing"
+    }
 }
 
 dependencies {

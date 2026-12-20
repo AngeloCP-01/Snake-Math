@@ -23,6 +23,24 @@ internal class ClassicMeshWork private constructor(val requestedMode: String, va
         private set
     var copies = 0
         private set
+    var shadows = 0
+        private set
+    var bases = 0
+        private set
+    var spots = 0
+        private set
+    var heads = 0
+        private set
+    var requestedScene: Char? = null
+    var effectiveScene: Char? = null
+    var objectCount = 0
+    var movingCount = 0
+    var activeNs = 0L
+
+    fun shadowDrawn() { shadows++ }
+    fun baseDrawn() { bases++ }
+    fun spotDrawn() { spots++ }
+    fun headDrawn() { heads++ }
 
     fun pathDrawn() { paths++ }
     fun meshDrawn(intervals: Int) { calls++; triangles += intervals * 2 }

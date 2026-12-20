@@ -8,6 +8,7 @@ import android.graphics.Path
 import android.graphics.RectF
 import com.acp.snakemath.core.ui.theme.GameDrawingTokens as Tokens
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.sin
 
 internal class SnakeRibbonPath {
@@ -50,6 +51,12 @@ internal class SnakeSpot {
     private var radiusY = 0f
     private var color = 0
 
+    /** A circle of the major radius encloses the ellipse at every rotation. */
+    fun bounds(out: RectF) {
+        val extent = maxOf(radiusX, radiusY)
+        out.set(x - extent, y - extent, x + extent, y + extent)
+    }
+
     fun prepare(geometry: SnakeGeometry, distance: Double, index: Int) {
         val p = sampleRoute(geometry, distance)
         val lane = (if (index % 2 == 0) -.24 else .23) * Tokens.BODY_WIDTH
@@ -82,6 +89,12 @@ internal class SnakeHead(private val bitmap: Bitmap) {
     private var angle = 0f
     val artExtent = maxOf(Tokens.BODY_WIDTH,
         Tokens.BODY_WIDTH * Tokens.HEAD_HEIGHT * maxOf(1.0, bitmap.width.toDouble() / bitmap.height)) + .5
+
+    /** Enclose the entire anchored atlas, including the tongue, even mid-turn. */
+    fun bounds(out: RectF) {
+        val extent = hypot(maxOf(-rect.left, rect.right), maxOf(-rect.top, rect.bottom))
+        out.set(x - extent, y - extent, x + extent, y + extent)
+    }
 
     fun prepare(geometry: SnakeGeometry) {
         val point = sampleRoute(geometry, geometry.headDistance).point

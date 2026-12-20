@@ -73,7 +73,9 @@ internal fun effectiveClassicRenderer(session: ClassicRendererSession, mesh: Cla
 @Composable
 internal fun WithClassicRendererExperiment(intent: Intent, content: @Composable () -> Unit) {
     val selection = remember(intent) { rendererLaunchSelection(intent) }
-    CompositionLocalProvider(LocalRendererSession provides selection, content = content)
+    CompositionLocalProvider(LocalRendererSession provides selection) {
+        WithBoardVariant(intent, selection, content)
+    }
 }
 
 @Composable
