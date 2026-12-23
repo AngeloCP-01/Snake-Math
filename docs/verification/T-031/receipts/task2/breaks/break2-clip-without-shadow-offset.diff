@@ -1,0 +1,6 @@
+236c236,238
+<         val clip = clips.getOrPut(copy) { outlineClip(copy, board, cellPx) }
+---
+>         val clip = clips.getOrPut(copy) {
+>             BoardRect(-copy.x, -copy.y, board.columns - copy.x, board.rows - copy.y).expanded(2.0 / cellPx)
+>         }

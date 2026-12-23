@@ -1,0 +1,16 @@
+
+com.acp.snakemath.core.ui.drawing.ClassicMeshBoardTest:
+Error in boundedCopiesKeepEveryBoardPixel(com.acp.snakemath.core.ui.drawing.ClassicMeshBoardTest):
+java.lang.AssertionError: expected:<[]> but was:<[tail-edge at 0.8819829: 3 solid 3x3 differences]>
+
+
+Time: 204.775
+There was 1 failure:
+1) boundedCopiesKeepEveryBoardPixel(com.acp.snakemath.core.ui.drawing.ClassicMeshBoardTest)
+java.lang.AssertionError: expected:<[]> but was:<[tail-edge at 0.8819829: 3 solid 3x3 differences]>
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+T031_DONE

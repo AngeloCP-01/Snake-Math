@@ -7,13 +7,11 @@ import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -48,6 +46,7 @@ import com.acp.snakemath.feature.game.ClassicGameRoute
 import com.acp.snakemath.feature.game.GamePhase
 import com.acp.snakemath.feature.game.GameViewModel
 import com.acp.snakemath.testutil.FakeBestScoreRepository
+import com.acp.snakemath.testutil.captureWindow
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -178,11 +177,11 @@ class ClassicCricketScreenTest {
         val paused = owner.uiState.value
         assertEquals(.5f, paused.interval.fractionAt(15_240L), 0f)
         assertSame(spawned.classic, paused.classic)
-        val pauseImage = rule.onRoot().captureToImage().asAndroidBitmap()
+        val pauseImage = rule.captureWindow(rule.onRoot())
         saveStill("paused", pauseImage)
         rule.runOnUiThread { now = 50_000L }
         settle()
-        assertTrue(pauseImage.sameAs(rule.onRoot().captureToImage().asAndroidBitmap()))
+        assertTrue(pauseImage.sameAs(rule.captureWindow(rule.onRoot())))
         rule.onNodeWithText("RESUME").performClick()
         settle()
 
@@ -209,7 +208,7 @@ class ClassicCricketScreenTest {
         if (saveStills) {
             rule.runOnUiThread { now = 50_540L }
             settle()
-            saveStill("top-edge-hop", rule.onNodeWithTag("classic_board").captureToImage().asAndroidBitmap())
+            saveStill("top-edge-hop", rule.captureWindow(rule.onNodeWithTag("classic_board")))
         }
 
         rule.onNodeWithTag("classic_board").performTouchInput { swipeUp() }
@@ -221,7 +220,7 @@ class ClassicCricketScreenTest {
         assertSame(lastValid.history, owner.uiState.value.history)
         val resultsPane = SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "GAME OVER")
         rule.onNode(hasText("2") and hasAnyAncestor(resultsPane)).assertIsDisplayed()
-        if (saveStills) saveStill("results", rule.onRoot().captureToImage().asAndroidBitmap())
+        if (saveStills) saveStill("results", rule.captureWindow(rule.onRoot()))
 
         rule.onNodeWithText("TRY AGAIN").performClick()
         settle()
@@ -265,7 +264,7 @@ class ClassicCricketScreenTest {
     }
 
     private fun cricketPixels(still: String): Int {
-        val board = rule.onNodeWithTag("classic_board").captureToImage().asAndroidBitmap()
+        val board = rule.captureWindow(rule.onNodeWithTag("classic_board"))
         saveStill(still, board)
         val pixels = IntArray(board.width * board.height)
         board.getPixels(pixels, 0, board.width, 0, 0, board.width, board.height)

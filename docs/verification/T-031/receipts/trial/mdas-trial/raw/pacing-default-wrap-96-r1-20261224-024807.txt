@@ -1,0 +1,118 @@
+# build=pacing mode=default course=wrap cells=96 repeat=1
+# sampled_seconds=25.06
+# fixture={"cells":96,"finalCells":98,"score":20,"lives":3,"questions":5,"mode":"default","course":"wrap","elapsedMs":35044,"moves":123,"wrapsX":4,"wrapsY":5}
+# sample_wraps_x=3 sample_wraps_y=3
+# renderer mode=default effective=canvas_mesh scene=null culled=all frames=35 copiesToFrames=20:21/25:14
+# pc_top=qemu-system-x86_64 17.9%; RobloxPlayerBeta 9%; studio64 1%; powershell 0.8%; audiodg 0.4%; Lark 0.3% | RobloxPlayerBeta processes=1 withWindow=1
+# conditions roblox_before=visible roblox_after=visible roblox_cpu_pct=9.6 free_gb_before=1.75 free_gb_after=2.05 span_s=30
+SurfaceFlinger TimeStats:
+Legacy stats are as follows:
+statsStart = 1798051703
+statsEnd = 1798051728
+totalFrames = 815
+missedFrames = 163
+clientCompositionFrames = 0
+clientCompositionReusedFrames = 0
+refreshRateSwitches = 0
+compositionStrategyChanges = 0
+compositionStrategyPredicted = 0
+compositionStrategyPredictionSucceeded = 0
+compositionStrategyPredictionFailed = 0
+displayOnTime = 25194 ms
+displayConfigStats is as below:
+totalP2PTime = 24999 ms
+presentToPresent histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=2 7ms=5 8ms=8 9ms=10 10ms=15 11ms=32 12ms=27 13ms=31 14ms=27 15ms=24 16ms=25 17ms=17 18ms=12 19ms=15 20ms=11 21ms=8 22ms=14 23ms=13 24ms=14 25ms=24 26ms=16 27ms=16 28ms=18 29ms=15 30ms=11 31ms=23 32ms=23 33ms=24 34ms=31 36ms=46 38ms=31 40ms=41 42ms=29 44ms=21 46ms=20 48ms=24 50ms=16 54ms=23 58ms=8 62ms=19 66ms=6 70ms=3 74ms=5 78ms=2 82ms=5 86ms=1 90ms=1 94ms=1 98ms=0 102ms=0 106ms=0 110ms=0 114ms=1 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+averageFrameDuration = 9.637 ms
+frameDuration histogram is as below:
+0ms=0 1ms=0 2ms=20 3ms=28 4ms=49 5ms=73 6ms=93 7ms=85 8ms=72 9ms=56 10ms=55 11ms=42 12ms=41 13ms=29 14ms=32 15ms=35 16ms=22 17ms=18 18ms=13 19ms=13 20ms=4 21ms=8 22ms=8 23ms=1 24ms=4 25ms=3 26ms=1 27ms=2 28ms=1 29ms=3 30ms=1 31ms=0 32ms=0 33ms=2 34ms=1 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 50ms=0 54ms=0 58ms=0 62ms=0 66ms=0 70ms=0 74ms=0 78ms=0 82ms=0 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+averageRenderEngineTiming = 0.000 ms
+renderEngineTiming histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 33ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 50ms=0 54ms=0 58ms=0 62ms=0 66ms=0 70ms=0 74ms=0 78ms=0 82ms=0 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+
+Global aggregated jank payload (Timeline stats):
+displayRefreshRate = 60 fps
+renderRate = 60 fps
+totalTimelineFrames = 816
+jankyFrames = 758
+sfLongCpuJankyFrames = 236
+sfLongGpuJankyFrames = 0
+sfUnattributedJankyFrames = 1
+appUnattributedJankyFrames = 666
+sfSchedulingJankyFrames = 0
+sfPredictionErrorJankyFrames = 311
+appBufferStuffingJankyFrames = 816
+sfDeadlineMisses histogram is as below:
+0ms=74 1ms=31 2ms=26 3ms=33 4ms=34 5ms=12 6ms=15 7ms=13 8ms=17 9ms=9 10ms=3 11ms=7 12ms=7 13ms=1 14ms=4 15ms=3 16ms=0 17ms=2 18ms=1 19ms=1 20ms=1 21ms=1 22ms=0 23ms=0 24ms=2 25ms=0 26ms=0 27ms=0 28ms=1 29ms=0 30ms=0 31ms=0 32ms=1 33ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 50ms=0 54ms=0 58ms=0 62ms=0 66ms=0 70ms=0 74ms=0 78ms=0 82ms=0 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+sfPredictionErrors histogram is as below:
+0ms=122 1ms=99 2ms=97 3ms=107 4ms=74 5ms=55 6ms=43 7ms=44 8ms=30 9ms=22 10ms=12 11ms=11 12ms=17 13ms=9 14ms=7 15ms=4 16ms=5 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 33ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 50ms=0 54ms=0 58ms=0 62ms=0 66ms=0 70ms=0 74ms=0 78ms=0 82ms=0 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+
+displayRefreshRate = 60 fps
+renderRate = 60 fps
+uid = 10283
+layerName = com.acp.snakemath.pacing/com.acp.snakemath.app.MainActivity#98929
+packageName = 
+gameMode = Unsupported
+totalFrames = 814
+droppedFrames = 0
+lateAcquireFrames = 0
+badDesiredPresentFrames = 0
+Jank payload for this layer:
+totalTimelineFrames = 813
+jankyFrames = 755
+sfLongCpuJankyFrames = 235
+sfLongGpuJankyFrames = 0
+sfUnattributedJankyFrames = 1
+appUnattributedJankyFrames = 663
+sfSchedulingJankyFrames = 0
+sfPredictionErrorJankyFrames = 310
+appBufferStuffingJankyFrames = 813
+SetFrateRate vote for this layer:
+frameRate = 0.00
+frameRateCompatibility = Undefined
+seamlessness = Undefined
+averageFPS = 32.561
+present2present histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=2 7ms=5 8ms=8 9ms=10 10ms=15 11ms=32 12ms=27 13ms=31 14ms=27 15ms=24 16ms=25 17ms=17 18ms=12 19ms=15 20ms=11 21ms=8 22ms=14 23ms=13 24ms=14 25ms=24 26ms=16 27ms=16 28ms=18 29ms=15 30ms=11 31ms=23 32ms=23 33ms=24 34ms=31 36ms=46 38ms=31 40ms=41 42ms=29 44ms=21 46ms=20 48ms=24 50ms=16 54ms=23 58ms=8 62ms=19 66ms=6 70ms=3 74ms=5 78ms=2 82ms=5 86ms=1 90ms=1 94ms=1 98ms=0 102ms=0 106ms=0 110ms=0 114ms=1 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+latch2present histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=0 4ms=0 5ms=21 6ms=18 7ms=30 8ms=46 9ms=65 10ms=73 11ms=71 12ms=73 13ms=69 14ms=44 15ms=42 16ms=40 17ms=36 18ms=32 19ms=23 20ms=22 21ms=20 22ms=17 23ms=9 24ms=7 25ms=12 26ms=4 27ms=5 28ms=6 29ms=5 30ms=8 31ms=3 32ms=4 33ms=1 34ms=4 36ms=1 38ms=1 40ms=0 42ms=1 44ms=1 46ms=0 48ms=0 50ms=0 54ms=0 58ms=0 62ms=0 66ms=0 70ms=0 74ms=0 78ms=0 82ms=0 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+desired2present histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=2 15ms=2 16ms=3 17ms=5 18ms=8 19ms=3 20ms=14 21ms=5 22ms=20 23ms=25 24ms=16 25ms=20 26ms=33 27ms=35 28ms=41 29ms=38 30ms=38 31ms=59 32ms=44 33ms=39 34ms=29 36ms=65 38ms=58 40ms=41 42ms=45 44ms=19 46ms=25 48ms=12 50ms=16 54ms=20 58ms=10 62ms=11 66ms=4 70ms=0 74ms=4 78ms=4 82ms=0 86ms=1 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+present2presentDelta histogram is as below:
+0ms=8 1ms=16 2ms=20 3ms=13 4ms=20 5ms=23 6ms=17 7ms=14 8ms=15 9ms=15 10ms=18 11ms=14 12ms=15 13ms=17 14ms=21 15ms=23 16ms=27 17ms=21 18ms=26 19ms=35 20ms=28 21ms=32 22ms=25 23ms=22 24ms=30 25ms=24 26ms=20 27ms=14 28ms=23 29ms=19 30ms=18 31ms=12 32ms=14 33ms=11 34ms=22 36ms=23 38ms=17 40ms=20 42ms=11 44ms=6 46ms=7 48ms=5 50ms=2 54ms=9 58ms=6 62ms=7 66ms=6 70ms=2 74ms=0 78ms=0 82ms=0 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+appDeadlineDeltas histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=1 33ms=0 34ms=4 36ms=10 38ms=14 40ms=9 42ms=9 44ms=5 46ms=2 48ms=12 50ms=13 54ms=185 58ms=78 62ms=26 66ms=25 70ms=125 74ms=60 78ms=10 82ms=6 86ms=40 90ms=31 94ms=11 98ms=5 102ms=15 106ms=14 110ms=7 114ms=2 118ms=4 122ms=7 126ms=6 130ms=4 134ms=3 138ms=2 142ms=2 146ms=1 150ms=0 200ms=7 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+acquire2present histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=0 4ms=0 5ms=5 6ms=11 7ms=21 8ms=27 9ms=41 10ms=48 11ms=45 12ms=51 13ms=61 14ms=38 15ms=63 16ms=40 17ms=33 18ms=46 19ms=37 20ms=30 21ms=27 22ms=26 23ms=22 24ms=16 25ms=26 26ms=10 27ms=11 28ms=7 29ms=7 30ms=14 31ms=6 32ms=4 33ms=5 34ms=5 36ms=4 38ms=7 40ms=4 42ms=4 44ms=3 46ms=2 48ms=0 50ms=4 54ms=2 58ms=1 62ms=0 66ms=0 70ms=0 74ms=0 78ms=0 82ms=0 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+post2present histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=1 14ms=3 15ms=4 16ms=4 17ms=6 18ms=12 19ms=12 20ms=12 21ms=8 22ms=18 23ms=20 24ms=23 25ms=26 26ms=40 27ms=40 28ms=53 29ms=43 30ms=44 31ms=45 32ms=38 33ms=35 34ms=32 36ms=56 38ms=50 40ms=37 42ms=40 44ms=21 46ms=13 48ms=15 50ms=16 54ms=15 58ms=10 62ms=12 66ms=2 70ms=1 74ms=2 78ms=4 82ms=0 86ms=1 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+post2acquire histogram is as below:
+0ms=23 1ms=0 2ms=1 3ms=1 4ms=1 5ms=7 6ms=11 7ms=26 8ms=25 9ms=42 10ms=48 11ms=47 12ms=64 13ms=59 14ms=51 15ms=46 16ms=56 17ms=44 18ms=34 19ms=36 20ms=26 21ms=27 22ms=25 23ms=13 24ms=21 25ms=15 26ms=12 27ms=9 28ms=5 29ms=7 30ms=8 31ms=4 32ms=1 33ms=5 34ms=1 36ms=3 38ms=4 40ms=1 42ms=0 44ms=3 46ms=0 48ms=0 50ms=1 54ms=1 58ms=0 62ms=0 66ms=0 70ms=0 74ms=0 78ms=0 82ms=0 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+
+displayRefreshRate = 60 fps
+renderRate = 60 fps
+uid = 10283
+layerName = none
+packageName = 
+gameMode = Unsupported
+totalFrames = 0
+droppedFrames = 0
+lateAcquireFrames = 0
+badDesiredPresentFrames = 0
+Jank payload for this layer:
+totalTimelineFrames = 3
+jankyFrames = 3
+sfLongCpuJankyFrames = 1
+sfLongGpuJankyFrames = 0
+sfUnattributedJankyFrames = 0
+appUnattributedJankyFrames = 3
+sfSchedulingJankyFrames = 0
+sfPredictionErrorJankyFrames = 1
+appBufferStuffingJankyFrames = 3
+SetFrateRate vote for this layer:
+frameRate = 0.00
+frameRateCompatibility = Undefined
+seamlessness = Undefined
+appDeadlineDeltas histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 33ms=1 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 50ms=0 54ms=1 58ms=0 62ms=0 66ms=0 70ms=0 74ms=1 78ms=0 82ms=0 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+

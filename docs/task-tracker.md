@@ -5,7 +5,9 @@
 
 ## Current position
 
-- **T-027 Partial (2026-12-24).** MDAS Learning is playable at all three levels, with letters on the apples. A long snake that crosses several edges at once still draws below 30 fps. [T-031](requirements/T-031-long-snake-edge-crossings.md) works on that next. [Worklog](worklog/T-027-2026-12-24.md) · [P-027](requirements/P-027-mdas-gameplay.md) · [T-027](requirements/T-027-mdas-gameplay.md) · [ISS-031](issues/ISS-031-long-wrap-frame-rate.md)
+- **T-031 Partial (2026-12-24).** Edge crossings of a long snake are 1.2 to 2.5 times faster in the emulator. Only MDAS with a very long snake is still just under 30 fps. [Worklog](worklog/T-031-2026-12-24.md) · [T-031](requirements/T-031-long-snake-edge-crossings.md) · [DD-054](decisions/DD-054-draw-the-snake-without-outlines.md) · [ISS-031](issues/ISS-031-long-wrap-frame-rate.md)
+
+- **T-027 Partial (2026-12-24).** MDAS Learning is playable at all three levels, with letters on the apples. A long snake that crosses several edges at once still draws below 30 fps. [T-031](requirements/T-031-long-snake-edge-crossings.md) worked on that. [Worklog](worklog/T-027-2026-12-24.md) · [P-027](requirements/P-027-mdas-gameplay.md) · [T-027](requirements/T-027-mdas-gameplay.md) · [ISS-031](issues/ISS-031-long-wrap-frame-rate.md)
 
 - **T-025 Done (2026-12-23).** The MDAS engine for Milestone 5 is built, reviewed and tested. It has no screen yet. [Worklog](worklog/T-025-2026-12-23.md) [P-025](requirements/P-025-mdas-engine.md) · [T-025](requirements/T-025-mdas-engine.md) · [DD-040](decisions/DD-040-mdas-number-ranges.md) · [DD-041](decisions/DD-041-mdas-answer-placement.md) · [DD-042](decisions/DD-042-mdas-separate-engine.md)
 
@@ -247,7 +249,7 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 - [ ] **M7.6** Optimize rendering if necessary.
 - [ ] **M7.7** Finalize portfolio documentation.
 - [ ] **Settings screen.** Switches for sound effects, music and vibration. Dev left these choices to Claude on 2026-12-23. Planned, starts after T-028. [P-029](requirements/P-029-settings.md) · [T-029](requirements/T-029-settings.md) · [DD-050](decisions/DD-050-settings-first-version.md) · [DD-051](decisions/DD-051-sound-music-vibration-beside-the-game.md)
-- [ ] **Edge crossings of a long snake.** A long snake that crosses several edges at once draws below 30 fps. Planned, starts after T-027. [ISS-031](issues/ISS-031-long-wrap-frame-rate.md) · [P-031](requirements/P-031-long-snake-edge-crossings.md) · [T-031](requirements/T-031-long-snake-edge-crossings.md) · [DD-054](decisions/DD-054-draw-the-snake-without-outlines.md)
+- [ ] **Edge crossings of a long snake.** **Partial (2026-12-24):** Classic now holds 30 fps. MDAS draws 28 fps at 96 cells, up from 11. [Worklog](worklog/T-031-2026-12-24.md) [ISS-031](issues/ISS-031-long-wrap-frame-rate.md) · [P-031](requirements/P-031-long-snake-edge-crossings.md) · [T-031](requirements/T-031-long-snake-edge-crossings.md) · [DD-054](decisions/DD-054-draw-the-snake-without-outlines.md)
 - [ ] **Move timing.** Even a 3-cell snake can miss 95% of the 240 ms schedule. Planned, starts after T-031. [P-028](requirements/P-028-move-timing.md) · [T-028](requirements/T-028-move-timing.md) · [DD-049](decisions/DD-049-absorb-short-move-delays.md) [T-024 worklog](worklog/T-024-2026-12-23.md#unresolved)
 - [ ] **Button design.** Dev asked on 2026-12-23 for buttons that look like buttons instead of plain text, following the design system. It covers RESTART, HOME, SETTINGS, Back and Pause. Planned, starts after T-029. [P-030](requirements/P-030-button-design.md) · [T-030](requirements/T-030-button-design.md) · [DD-053](decisions/DD-053-raised-secondary-buttons.md)
 

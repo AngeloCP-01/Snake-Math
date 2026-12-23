@@ -1,0 +1,12 @@
+build,mode,course,cells,repeat,fps,gaps,over100,over250,longest_ms,moves,expected_moves,result
+pacing,default,interior,3,1,39.3,987,0,0,86,126,146.0,fail:moves
+pacing,default,wrap,32,1,25.1,629,3,0,200,118,146.1,fail:fps+moves
+pacing,default,wrap,64,1,15.0,376,20,0,150,105,146.1,fail:fps+over100+moves
+pacing,default,wrap,96,1,11.6,290,71,0,200,98,146.2,fail:fps+over100+moves
+pacing,default,interior,96,1,29.1,728,3,0,122,122,146.6,fail:fps+moves
+pacing,default,interior,3,2,33.7,845,2,0,142,125,145.9,fail:moves
+pacing,default,wrap,32,2,23.3,584,4,0,138,116,146.0,fail:fps+moves
+pacing,default,wrap,64,2,14.8,371,19,0,250,103,146.3,fail:fps+over100+moves
+pacing,default,wrap,96,2,10.6,265,99,0,200,92,146.3,fail:fps+over100+moves
+pacing,default,interior,96,2,29.3,734,0,0,98,122,145.9,fail:fps+moves
+pacing,default,interior,3,2,34.0,853,0,0,98,124,146.0,fail:moves

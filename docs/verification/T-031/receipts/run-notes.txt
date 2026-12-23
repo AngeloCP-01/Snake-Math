@@ -1,0 +1,62 @@
+T-031 Task 1 timing runs (receipts/trial/). Written before the first timing run, 2026-12-24 02:45.
+
+Base revision 501b048. APKs saved in build/t031/ (not in Git):
+  before (unchanged app)
+    9cd6d72dd846b5a251fdb3ff216915c9b5d390c6198a92b3b1b24c0e23378c45  app-pacing.apk
+    eb81b346192a09d47d821452a2f0e5b4943ab814e3d8349ec4601bc6e0c370b3  app-pacing-androidTest.apk
+  trial (501b048 plus the two calls for all copies and the trial drawing)
+    7d1414112915aaf25d579b76d993a8b98f403e06894bdc35f9f88e20d72835e0  app-pacing.apk
+    eb81b346192a09d47d821452a2f0e5b4943ab814e3d8349ec4601bc6e0c370b3  app-pacing-androidTest.apk
+
+Standing conditions: Ryzen 5 5500U (12 logical processors), Balanced power plan. A Roblox game window is
+open and not minimized. An AutoClicker window is open. Android Studio is minimized. Idle Java daemons are
+running. Measured over 10 s before the first run: Roblox 5.7% of all cores, the idle emulator 5.4%. About
+2.1 GB of memory is free.
+
+A run counts as disturbed if, at either probe around the sample, free memory is under 0.5 GB; or Roblox
+used more than 10% of all cores over the sample; or a build ran; or the run's dump names another program
+that took clearly more CPU than at rest. This is the rule from T-027's notes (receipts/mdas-run-notes.txt),
+which is T-024's rule without its "Roblox is not minimized" clause: the visible window is how the PC is
+being used, so it would mark every run. A disturbed row is kept and marked, and one replacement run is
+made. No row is removed.
+
+Order: before (repeat 1), trial (repeat 1), trial (repeat 2), before (repeat 2). Each round times MDAS
+wrap 96, then Classic wrap 96.
+
+After the runs (added 2026-12-24):
+  Disturbed: receipts/trial/classic-before, repeat 2, the first of the two repeat 2 rows.
+  This row is 23.3 fps (raw file ...-025246.txt). Roblox used 10.2% of all cores. It is kept.
+  Replacement: the second repeat 2 row (22.8 fps, raw file ...-025343.txt), made straight after.
+  Not disturbed, but at the limit: mdas-no-body-layer, Roblox 10.0% (the rule says more than 10%).
+
+Task 3 runs. Written after the quick check and before the first real run, 2026-12-24 04:04.
+
+APKs (build/t031/, not in Git):
+  before (the same pair as Task 1)
+    9cd6d72dd846b5a251fdb3ff216915c9b5d390c6198a92b3b1b24c0e23378c45  app-pacing.apk
+    eb81b346192a09d47d821452a2f0e5b4943ab814e3d8349ec4601bc6e0c370b3  app-pacing-androidTest.apk
+  after (final T-031 code, on top of 501b048)
+    a71d17803b31c6c6adc93e891b82e5ff91af7aad8f212994c4786ccf81166840  app-pacing.apk
+    532b149dac0521461f361a0dfd23dc00da70d683bd1d078b3862450c1197b4a2  app-pacing-androidTest.apk
+
+Quick check before the runs (receipts/quick-check/, not a target row): the after build drew 28.9 fps at
+MDAS wrap 96, under 30. The trial APK drew 34.9 fps a few minutes later (trial-recheck.csv). No plain
+mistake was found in the new code (no allocation in the drawing loops, no part drawn twice, no buffer
+refilled each frame), so nothing was changed. The strip draws 6 triangles for each interval; the trial
+drew 2.
+
+Standing conditions as above, except free memory is about 1.5 GB. Runs are made with
+docs/verification/T-024/measure.sh. The same disturbed-run rule applies.
+Order: repeat 1: before MDAS, after MDAS, after Classic, before Classic.
+       repeat 2: before Classic, after Classic, after MDAS, before MDAS.
+
+Task 3, after repeat 1:
+  Disturbed: receipts/classic-before, interior 3, repeat 1, the first row (39.8 fps). Android Studio
+  (studio64) took 7.9% of all cores; in the other runs it took 3% or less. It is kept.
+  Replacement: the second interior 3, repeat 1 row, made straight after repeat 1.
+
+Task 3, after repeat 2:
+  Disturbed: receipts/mdas-before, interior 3, repeat 2, the first row (33.8 fps). Android Studio took
+  4.8% of all cores, more than the 3% or less of the unmarked runs. It is kept.
+  Replacement: the second interior 3, repeat 2 row, made straight after repeat 2.
+  No other run met the rule in either repeat. No repeat was interrupted.

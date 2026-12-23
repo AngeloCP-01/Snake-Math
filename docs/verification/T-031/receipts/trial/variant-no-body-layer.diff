@@ -1,0 +1,8 @@
+54c54
+<     private val onBody = Paint(Paint.ANTI_ALIAS_FLAG).apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP) }
+---
+>     private val onBody = Paint(Paint.ANTI_ALIAS_FLAG)
+175c175
+<         canvas.saveLayer(0f, 0f, board.columns.toFloat(), board.rows.toFloat(), null)
+---
+>         canvas.save()

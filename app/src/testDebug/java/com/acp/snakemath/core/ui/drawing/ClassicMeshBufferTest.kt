@@ -21,6 +21,49 @@ class ClassicMeshBufferTest {
         assertTrue(chunk.visibleRanges(BoardRect(-1.0, -1.0, 2.0, 2.0)).isEmpty())
     }
 
+    @Test fun straightRunsKeepOneSectionPerCellAndTheSameShape() {
+        val board = BoardSize(12, 16)
+        // Five cells right, then five down, over and over: straight runs and bends in both directions.
+        val cells = (0 until 96).map { index ->
+            val turns = index / 5
+            val along = index % 5
+            GridPoint((turns / 2 * 5 + if (turns % 2 == 0) along else 5) % board.columns,
+                ((turns + 1) / 2 * 5 - if (turns % 2 == 0) 0 else 5 - along).mod(board.rows))
+        }.distinct().take(24).asReversed()
+        val heading = Direction.entries.single { board.neighbor(cells[1], it) == cells[0] }
+        val pose = SnakeRenderPose(RenderHistoryReducer.reset(1, board, cells), heading,
+            PlannedMove(heading, board.neighbor(cells.first(), heading), false, false), false)
+        val sections = SnakeBodySections(pose)
+        val frame = sections.at(buildSnakeGeometry(pose, .5f))
+        for (all in listOf(frame.tail, frame.middle, frame.head)) {
+            val kept = mutableListOf<BodySection>()
+            all.withoutStraightRepeats(kept)
+            assertEquals(all.first(), kept.first())
+            assertEquals(all.last(), kept.last())
+            for (section in all) {
+                val after = kept.indexOfFirst { it.distance >= section.distance }
+                if (kept[after] == section) continue
+                val a = kept[after - 1]
+                val b = kept[after]
+                assertTrue(b.distance - a.distance <= 1.0 + 1e-9)
+                val t = (section.distance - a.distance) / (b.distance - a.distance)
+                assertEquals(a.radius + (b.radius - a.radius) * t, section.radius, 1e-6)
+                for (side in listOf(-1, 1)) {
+                    fun x(s: BodySection) = s.point.x + side * s.radius * s.normal.x
+                    fun y(s: BodySection) = s.point.y + side * s.radius * s.normal.y
+                    assertEquals(x(a) + (x(b) - x(a)) * t, x(section), 1e-5)
+                    assertEquals(y(a) + (y(b) - y(a)) * t, y(section), 1e-5)
+                }
+            }
+        }
+        val kept = mutableListOf<BodySection>()
+        frame.middle.withoutStraightRepeats(kept)
+        assertTrue("${kept.size} of ${frame.middle.size}", kept.size < frame.middle.size / 2)
+        // The list is reused from frame to frame.
+        frame.tail.withoutStraightRepeats(kept)
+        assertEquals(frame.tail.first(), kept.first())
+    }
+
     @Test fun boundsRetainEveryCrossingIncludingGrazingCorners() {
         val sections = listOf(section(-1.0, -.35), section(0.0, -.35),
             section(.1, .1, RoutePoint(-1.0, 0.0)), section(1.0, 2.0), section(3.0, 2.0))
@@ -119,6 +162,57 @@ class ClassicMeshBufferTest {
         buffer.prepare(sections.take(8))
         buffer.prepare(sections)
         buffer.chunks.forEachIndexed { index, chunk -> assertSame(arrays[index], chunk.vertices) }
+    }
+
+    @Test fun softEdgeReachesHalfAPixelToEachSide() {
+        val buffer = ClassicMeshBuffer(soft = true)
+        buffer.prepare(listOf(section(0.0, 0.0), section(1.0, 0.0)), edge = .01f)
+        val chunk = buffer.chunks.single()
+        assertEquals(4, chunk.verticesPerSection)
+        assertArrayEquals(floatArrayOf(0f, -.36f, 0f, -.34f, 0f, .34f, 0f, .36f), chunk.vertices.copyOf(8), 1e-6f)
+        val inside = 28 * .01f / .7f
+        assertArrayEquals(floatArrayOf(0f, .5f, 32.084f + inside, .5f, 32.084f + 28 - inside, .5f, 92f, .5f),
+            chunk.texture.copyOf(8), 1e-3f)
+    }
+
+    @Test fun softEdgeClosesAtTheTailTip() {
+        val buffer = ClassicMeshBuffer(soft = true)
+        buffer.prepare(listOf(section(0.0, 0.0, radius = 0.0), section(1.0, 0.0, radius = .005)), edge = .01f)
+        val chunk = buffer.chunks.single()
+        for (point in 0..3) assertArrayEquals(floatArrayOf(0f, 0f), chunk.vertices.copyOfRange(point * 2, point * 2 + 2), 0f)
+        assertArrayEquals(floatArrayOf(1f, -.01f, 1f, 0f, 1f, 0f, 1f, .01f), chunk.vertices.copyOfRange(8, 16), 1e-6f)
+        assertTrue(chunk.vertices.all(Float::isFinite))
+        assertTrue(chunk.texture.all(Float::isFinite))
+    }
+
+    @Test fun softQuadsUseTheirOwnFourPoints() {
+        val buffer = ClassicMeshBuffer(soft = true)
+        buffer.prepare(List(2600) { section(it * .04, 0.0) }, edge = .01f)
+        assertArrayEquals(shortArrayOf(0, 1, 4, 4, 1, 5, 1, 2, 5, 5, 2, 6, 2, 3, 6, 6, 3, 7),
+            buffer.chunks.first().indices.copyOf(18))
+        for (chunk in buffer.chunks) {
+            val used = chunk.indices.copyOf(chunk.intervalCount * 18)
+            assertTrue(used.all { it >= 0 && it < (chunk.intervalCount + 1) * 4 })
+            assertEquals((chunk.intervalCount + 1) * 4 - 1, used.maxOf { it.toInt() })
+        }
+    }
+
+    @Test fun aRunSplitsAtChunkBordersWithoutLoss() {
+        val sections = List(2600) { section(it * .04, 0.0) }
+        for (soft in listOf(false, true)) {
+            val buffer = ClassicMeshBuffer(soft).apply { prepare(sections, edge = .01f) }
+            val offsets = buffer.chunks.runningFold(0) { offset, chunk -> offset + chunk.intervalCount }
+            val intervals = mutableListOf<Int>()
+            val used = mutableListOf<Int>()
+            buffer.forEachPart(1000, 2100) { chunk, first, count ->
+                val index = buffer.chunks.indexOfFirst { it === chunk }
+                assertTrue(first >= 0 && count > 0 && first + count <= chunk.intervalCount)
+                used.add(index)
+                repeat(count) { intervals.add(offsets[index] + first + it) }
+            }
+            assertEquals("soft=$soft", (1000 until 2100).toList(), intervals)
+            assertEquals("soft=$soft", listOf(0, 1, 2), used)
+        }
     }
 
     private fun section(x: Double, y: Double, normal: RoutePoint = RoutePoint(0.0, 1.0), radius: Double = .35) =

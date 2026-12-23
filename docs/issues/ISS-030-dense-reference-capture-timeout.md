@@ -18,6 +18,8 @@ The stack ends in `WindowCapture_androidKt.forceRedraw` with no pixel mismatch m
 
 Run the test alone with nothing else heavy open. If it keeps happening, capture with `PixelCopy` after the frame commits, as `ClassicMeshBoardTest` does. Do not raise a pixel limit for this.
 
+**2026-12-24:** `ClassicCricketScreenTest` hit the same timeout during T-031, and now uses `captureWindow` in `testutil/WindowCapture.kt`, which waits for the drawn frame. `ClassicRendererExperimentTest` still uses `captureToImage`.
+
 ## Related
 
 - [ISS-013](ISS-013-renderer-dense-frame-cost.md) · [T-024 worklog](../worklog/T-024-2026-12-23.md)

@@ -1,0 +1,61 @@
+diff --git a/app/src/main/java/com/acp/snakemath/core/ui/drawing/ClassicMeshLayer.kt b/app/src/main/java/com/acp/snakemath/core/ui/drawing/ClassicMeshLayer.kt
+index b91365c..a6bcb32 100644
+--- a/app/src/main/java/com/acp/snakemath/core/ui/drawing/ClassicMeshLayer.kt
++++ b/app/src/main/java/com/acp/snakemath/core/ui/drawing/ClassicMeshLayer.kt
+@@ -11,4 +11,19 @@ internal interface ClassicMeshLayer {
+     fun shadow(canvas: Canvas, translation: RoutePoint, board: BoardSize, cellPx: Double)
+     fun body(canvas: Canvas, translation: RoutePoint, board: BoardSize, cellPx: Double)
+     fun head(canvas: Canvas, translation: RoutePoint, board: BoardSize, cellPx: Double)
++
++    /** Every copy's shadow, with the canvas at the board's origin. */
++    fun shadows(canvas: Canvas, copies: List<RoutePoint>, board: BoardSize, cellPx: Double) =
++        copies.forEach { copy -> canvas.at(copy) { shadow(canvas, copy, board, cellPx) } }
++
++    /** Every copy's body, with the canvas at the board's origin. */
++    fun bodies(canvas: Canvas, copies: List<RoutePoint>, board: BoardSize, cellPx: Double) =
++        copies.forEach { copy -> canvas.at(copy) { body(canvas, copy, board, cellPx) } }
++}
++
++internal inline fun Canvas.at(copy: RoutePoint, draw: () -> Unit) {
++    save()
++    translate(copy.x.toFloat(), copy.y.toFloat())
++    draw()
++    restore()
+ }
+diff --git a/app/src/main/java/com/acp/snakemath/core/ui/drawing/GameBoard.kt b/app/src/main/java/com/acp/snakemath/core/ui/drawing/GameBoard.kt
+index aa4fc95..bd511a0 100644
+--- a/app/src/main/java/com/acp/snakemath/core/ui/drawing/GameBoard.kt
++++ b/app/src/main/java/com/acp/snakemath/core/ui/drawing/GameBoard.kt
+@@ -118,24 +118,19 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
+                         }
+                     }
+                     val shadowStart = if (work == null) 0L else System.nanoTime()
+-                    copies { translation ->
+-                        if (mesh != null) mesh.shadow(canvas, translation, board, cell.toDouble())
+-                        else snake.shadow(canvas, work)
+-                    }
++                    if (mesh != null) mesh.shadows(canvas, translations, board, cell.toDouble())
++                    else copies { snake.shadow(canvas, work) }
+                     work?.layersRecorded(shadowStart)
+                     var fixed = 0
+                     var moving = 0
+                     val countShading = (tracing && !session.measureMeshWork) || shadingObserver != null
+                     val bodyStart = if (work == null) 0L else System.nanoTime()
+-                    copies { translation ->
+-                        if (mesh != null) {
+-                            mesh.body(canvas, translation, board, cell.toDouble())
+-                        } else {
+-                            val groups = snake.body(canvas, geometry, options, translation, board, cell.toDouble(), work, meshWork)
+-                            if (countShading) {
+-                                if (groups and 1 != 0) fixed += GameDrawingTokens.RIBBONS
+-                                if (groups and 2 != 0) moving += GameDrawingTokens.RIBBONS
+-                            }
++                    if (mesh != null) mesh.bodies(canvas, translations, board, cell.toDouble())
++                    else copies { translation ->
++                        val groups = snake.body(canvas, geometry, options, translation, board, cell.toDouble(), work, meshWork)
++                        if (countShading) {
++                            if (groups and 1 != 0) fixed += GameDrawingTokens.RIBBONS
++                            if (groups and 2 != 0) moving += GameDrawingTokens.RIBBONS
+                         }
+                     }
+                     work?.layersRecorded(bodyStart)

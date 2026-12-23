@@ -1,0 +1,17 @@
+ClassicCricketScreenTest.pairSupportsPauseCatchGrowthResultsAndRetry, 2026-12-24, emulator-5554.
+Every failure: ComposeTimeoutException "Condition still not satisfied after 2000 ms" in captureToImage
+(WindowCapture forceRedraw). No pixel assertion failed. "Base" is the debug pair built from 501b048.
+
+Run                                                        Build   Result
+Three classes together (device-screens.txt)                T-031   1 of 17 failed (this test)
+The cricket class alone (device-cricket-rerun.txt)         T-031   1 of 5 failed (this test)
+The cricket class alone                                    base    OK, 5 of 5
+The cricket class alone, after restoring the changes       T-031   1 of 5 failed (this test)
+This test alone, three times                               T-031   OK, 3 of 3
+The cricket class alone, twice                             base    OK, 5 of 5, both times
+ordinaryLaunchWithTheMesh..., then this test, three times  T-031   this test failed, 3 of 3
+
+Longest frames inside this test, from logcat "Davey" lines: T-031 2963 to 3568 ms in the failing pairs;
+base 1781 and 2223 ms in the two later class runs. The class runs the two tests in that order, so base
+passed the same sequence three times. The cause is not known. The failing test uses the slower reference
+renderer, which T-031 does not change.

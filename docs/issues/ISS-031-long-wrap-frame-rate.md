@@ -1,6 +1,10 @@
 # ISS-031 A long snake crossing several edges at once draws below 30 fps
 
-**Found by:** Claude during T-027 · **Date:** 2026-12-24 · **Status:** open
+**Found by:** Claude during T-027 · **Date:** 2026-12-24 · **Status:** open, much improved by T-031
+
+## Now
+
+Since [T-031](../worklog/T-031-2026-12-24.md) (2026-12-24) Classic holds 30 fps at every tested length. MDAS across edges draws 28.2 fps at 96 cells and 29.3 and 31.8 at 64. The rest of this record describes the state before that.
 
 ## Symptom
 
@@ -18,7 +22,7 @@ PC load also matters. Classic, in a trial build that was faster at 96 cells, dre
 
 ## Fix or workaround
 
-None in the code yet. Three trials on 2026-12-24, all removed again. Rows are in [wrap-trials](../verification/T-027/receipts/wrap-trials/):
+T-031 draws triangles instead of outline shapes and sends fewer slices. Before it, three trials on 2026-12-24 were made and removed again. Rows are in [wrap-trials](../verification/T-027/receipts/wrap-trials/):
 
 | Trial | MDAS wrap 96 (two runs) | Pixel check against whole copies |
 |---|---|---|
@@ -28,7 +32,7 @@ None in the code yet. Three trials on 2026-12-24, all removed again. Rows are in
 
 The second trial also gave 23.9 fps at 64 cells and 28.0 at 32 (one run each), so it helps long snakes but does not meet the limit. Its idea is kept in [joined-outline.patch](../verification/T-027/receipts/wrap-trials/joined-outline.patch), which holds the third trial's test and the second trial's drawing code.
 
-Next idea, untested: keep the part of the body that does not change during a move in a cached layer, so each frame draws only the head and tail.
+Caching the unchanging middle of the body was rejected in [DD-054](../decisions/DD-054-draw-the-snake-without-outlines.md). If more speed is needed, measure on a physical phone first.
 
 ## Related
 

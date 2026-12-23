@@ -11,4 +11,19 @@ internal interface ClassicMeshLayer {
     fun shadow(canvas: Canvas, translation: RoutePoint, board: BoardSize, cellPx: Double)
     fun body(canvas: Canvas, translation: RoutePoint, board: BoardSize, cellPx: Double)
     fun head(canvas: Canvas, translation: RoutePoint, board: BoardSize, cellPx: Double)
+
+    /** Every copy's shadow, with the canvas at the board's origin. */
+    fun shadows(canvas: Canvas, copies: List<RoutePoint>, board: BoardSize, cellPx: Double) =
+        copies.forEach { copy -> canvas.at(copy) { shadow(canvas, copy, board, cellPx) } }
+
+    /** Every copy's body, with the canvas at the board's origin. */
+    fun bodies(canvas: Canvas, copies: List<RoutePoint>, board: BoardSize, cellPx: Double) =
+        copies.forEach { copy -> canvas.at(copy) { body(canvas, copy, board, cellPx) } }
+}
+
+internal inline fun Canvas.at(copy: RoutePoint, draw: () -> Unit) {
+    save()
+    translate(copy.x.toFloat(), copy.y.toFloat())
+    draw()
+    restore()
 }

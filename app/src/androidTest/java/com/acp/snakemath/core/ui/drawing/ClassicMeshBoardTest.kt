@@ -6,11 +6,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PathMeasure
-import android.graphics.Rect
 import android.os.Build
-import android.os.Handler
-import android.os.Looper
-import android.view.PixelCopy
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
@@ -34,11 +30,11 @@ import com.acp.snakemath.core.model.PlannedMove
 import com.acp.snakemath.core.ui.theme.GameDrawingTokens
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import com.acp.snakemath.feature.classic.ClassicRendererReplayCourse
+import com.acp.snakemath.testutil.captureWindow
 import java.io.File
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.TimeUnit
 import kotlin.math.roundToInt
 import kotlin.math.abs
+import kotlin.math.hypot
 import org.junit.Assert.*
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
@@ -151,8 +147,8 @@ class ClassicMeshBoardTest {
                                     canvas.restore()
                                 }
                             }
-                            each { mesh.shadow(canvas, it, board, cell.toDouble()) }
-                            each { mesh.body(canvas, it, board, cell.toDouble()) }
+                            mesh.shadows(canvas, copies, board, cell.toDouble())
+                            mesh.bodies(canvas, copies, board, cell.toDouble())
                             each { mesh.head(canvas, it, board, cell.toDouble()) }
                             canvas.restore()
                             work.finish(phase.value, copies.size, false) { drawn = it }
@@ -178,6 +174,8 @@ class ClassicMeshBoardTest {
             case("wrap96-down", wrapPose(96, firstRow = 8, turn = Direction.DOWN)),
             case("tall96", tallPose(96, firstColumn = 9)),
             Case("tail-edge", tailEdgePose(), listOf(tailEdge), tailEdge),
+            case("cross-interior96", crossingPose("interior", 96)),
+            case("cross-wrap96", crossingPose("wrap", 96)),
         )
         val failures = mutableListOf<String>()
         for ((name, pose, shownPhases, still) in cases) {
@@ -209,19 +207,29 @@ class ClassicMeshBoardTest {
                 }
                 val pixels = expected.width * expected.height
                 val blocks = solidBlocks(solid, expected.width)
-                // What drawPath receives: whole for every copy, bounds-checked whole, and culled.
+                // What the shadows receive: whole for every copy, bounds-checked whole, and culled.
                 val (every, boundsOnly, pieces) = rule.runOnIdle {
                     listOf(false to false, true to false, true to true).map { (bounded, cull) ->
                         val mesh = ClassicMeshDrawing(pose, checkNotNull(art), "canvas_mesh", cull)
                         mesh.boundedCopies = bounded
                         mesh.prepare(at, null)
-                        outlineLength(mesh, pose.history.board, cellPx)
+                        val length = outlineLength(mesh, pose.history.board, cellPx)
+                        // Culled copies must submit no path at all; whole copies still do.
+                        val paths = pathCalls(mesh, pose.history.board, cellPx)
+                        if (bounded && cull) {
+                            if (paths != 0) failures.add("$name at $at: culled copies make $paths path calls")
+                        } else if (paths == 0) failures.add("$name at $at: whole copies made no path call")
+                        length
                     }
                 }
                 val one = every / all.copies
                 receipt.appendText("$name,$at,$pixels,$different,$large,$blocks,${all.copies},${all.bases}," +
                     "${culled.bases},${one.roundToInt()},${boundsOnly.roundToInt()},${pieces.roundToInt()}\n")
-                if (large >= pixels / 1000) failures.add("$name at $at: $large large differences")
+                // Where the snake crosses itself inside the board the upper part's edge is now smooth, which
+                // the whole copies' outline is not, so that count is only recorded.
+                if (large >= pixels / 1000 && name != "cross-interior96") {
+                    failures.add("$name at $at: $large large differences")
+                }
                 if (blocks > 0) failures.add("$name at $at: $blocks solid 3x3 differences")
                 if (at == still) {
                     save(expected, File(folder, "$name-whole.png"))
@@ -260,18 +268,85 @@ class ClassicMeshBoardTest {
         return blocks
     }
 
-    /** Total contour length passed to drawPath for one frame. A shadow submits the same path as its body. */
-    private fun outlineLength(mesh: ClassicMeshDrawing, board: BoardSize, cellPx: Double): Double {
-        var length = 0.0
-        val recorder = object : Canvas(Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)) {
-            override fun drawPath(path: Path, paint: Paint) {
-                val contours = PathMeasure(path, false)
-                do length += contours.length
-                while (contours.nextContour())
+    @Test fun cellSizeChangeRebuildsTheSoftEdge() {
+        assumeTrue(Build.VERSION.SDK_INT >= 29)
+        rule.runOnIdle {
+            val pose = wrapPose(32, firstRow = 15)
+            val head = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888)
+            val mesh = ClassicMeshDrawing(pose, head, "canvas_mesh", cullCopies = true)
+            mesh.boundedCopies = true
+            mesh.prepare(.5f, null)
+            val board = pose.history.board
+            for (cellPx in listOf(40.0, 80.0, 40.0)) {
+                val recorder = Recorder()
+                mesh.shadows(recorder, wrapTranslations(mesh.artBounds(), board), board, cellPx)
+                // Half a pixel beyond the body on each side.
+                assertEquals("widest section at $cellPx",
+                    (GameDrawingTokens.BODY_WIDTH + 1 / cellPx).toFloat(), recorder.widest, 1e-4f)
             }
         }
-        for (copy in wrapTranslations(mesh.artBounds(), board)) mesh.shadow(recorder, copy, board, cellPx)
-        return length
+    }
+
+    /** Total contour length the shadows submit for one frame: paths, or both outer sides of a strip. */
+    private fun outlineLength(mesh: ClassicMeshDrawing, board: BoardSize, cellPx: Double): Double {
+        val recorder = Recorder()
+        mesh.shadows(recorder, wrapTranslations(mesh.artBounds(), board), board, cellPx)
+        return recorder.length
+    }
+
+    /** The drawPath and clipPath calls of one frame's shadows and bodies. */
+    private fun pathCalls(mesh: ClassicMeshDrawing, board: BoardSize, cellPx: Double): Int {
+        val recorder = Recorder()
+        val copies = wrapTranslations(mesh.artBounds(), board)
+        mesh.shadows(recorder, copies, board, cellPx)
+        mesh.bodies(recorder, copies, board, cellPx)
+        return recorder.paths
+    }
+
+    /** A software canvas that notes what the body drawing submits. */
+    private class Recorder : Canvas(Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)) {
+        var paths = 0
+        var length = 0.0
+        var widest = 0f
+
+        override fun drawPath(path: Path, paint: Paint) {
+            paths++
+            val contours = PathMeasure(path, false)
+            do length += contours.length
+            while (contours.nextContour())
+        }
+
+        override fun clipPath(path: Path): Boolean {
+            paths++
+            return true
+        }
+
+        override fun drawVertices(mode: Canvas.VertexMode, vertexCount: Int, verts: FloatArray, vertOffset: Int,
+            texs: FloatArray?, texOffset: Int, colors: IntArray?, colorOffset: Int, indices: ShortArray?,
+            indexOffset: Int, indexCount: Int, paint: Paint) {
+            // The first triangle's last corner is the first point of the next section.
+            val points = checkNotNull(indices)[indexOffset + 2].toInt()
+            val stride = points * 2
+            val intervals = indexCount / ((points - 1) * 6)
+            check(vertexCount == (intervals + 1) * stride) { "$vertexCount values for $intervals intervals" }
+            fun distance(a: Int, b: Int) = hypot(verts[b] - verts[a], verts[b + 1] - verts[a + 1])
+            for (section in 0..intervals) {
+                val first = vertOffset + section * stride
+                widest = maxOf(widest, distance(first, first + stride - 2))
+                if (section == intervals) continue
+                length += distance(first, first + stride) + distance(first + stride - 2, first + 2 * stride - 2)
+            }
+        }
+    }
+
+    /** The courses of the pictures: the body crosses itself, and on "wrap" every edge too. */
+    private fun crossingPose(course: String, length: Int): SnakeRenderPose {
+        val board = BoardSize(12, 16)
+        val body = crossingSnake(course, board, length)
+        val next = crossingCourse(course, board)(length)
+        fun step(from: GridPoint, to: GridPoint) = Direction.entries.single { board.neighbor(from, it) == to }
+        return SnakeRenderPose(RenderHistoryReducer.reset(1, board, body), step(body[1], body[0]),
+            PlannedMove(step(body[0], next), next, false, false), false)
     }
 
     /** Five cells going up through the top edge, the tail in row 0. */
@@ -329,32 +404,7 @@ class ClassicMeshBoardTest {
     }
 
 
-    /**
-     * A long snake in the reference renderer can exceed captureToImage's two-second redraw limit, so
-     * wait for the hardware frame to commit and copy it from the window, as PacingBoardTest does.
-     */
-    private fun capture(): Bitmap {
-        val bounds = rule.onNodeWithTag("meshBoard").fetchSemanticsNode().boundsInWindow
-        val region = Rect(bounds.left.roundToInt(), bounds.top.roundToInt(),
-            bounds.right.roundToInt(), bounds.bottom.roundToInt())
-        val bitmap = Bitmap.createBitmap(region.width(), region.height(), Bitmap.Config.ARGB_8888)
-        val window = rule.activity.window
-        val committed = CountDownLatch(1)
-        rule.runOnIdle {
-            window.decorView.viewTreeObserver.registerFrameCommitCallback { committed.countDown() }
-            window.decorView.invalidate()
-        }
-        assertTrue("frame commit", committed.await(15, TimeUnit.SECONDS))
-        val copied = CountDownLatch(1)
-        var result = -1
-        PixelCopy.request(window, region, bitmap, {
-            result = it
-            copied.countDown()
-        }, Handler(Looper.getMainLooper()))
-        assertTrue("pixel copy", copied.await(15, TimeUnit.SECONDS))
-        assertEquals(PixelCopy.SUCCESS, result)
-        return bitmap
-    }
+    private fun capture() = rule.captureWindow(rule.onNodeWithTag("meshBoard"))
 
     private fun save(bitmap: Bitmap, file: File) {
         file.outputStream().use { assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }

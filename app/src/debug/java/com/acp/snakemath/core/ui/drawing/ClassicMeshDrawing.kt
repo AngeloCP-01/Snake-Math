@@ -5,17 +5,24 @@ import android.graphics.BitmapShader
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
 import android.graphics.RectF
 import android.graphics.Shader
 import android.os.Build
 import com.acp.snakemath.core.model.BoardSize
 import com.acp.snakemath.core.ui.theme.GameDrawingTokens as Tokens
 
+/**
+ * Whole copies are drawn as outline paths with the shading clipped to them. Culled copies, which ordinary
+ * play uses, draw only triangles with a soft edge and ovals, on one layer for the shadows and one for the
+ * bodies, because Android makes a new mask for every changed path (DD-054).
+ */
 internal class ClassicMeshDrawing(
     private val pose: SnakeRenderPose,
     private val bitmap: Bitmap,
     private val mode: String,
-    /** Bounded copies then submit only the parts of the outline that can reach the board. */
+    /** Bounded copies then draw only the parts that can reach the board. */
     private val cullCopies: Boolean = false,
 ) : ClassicMeshLayer {
     override var boundedCopies = false
@@ -27,32 +34,38 @@ internal class ClassicMeshDrawing(
     private val sections by lazy(LazyThreadSafetyMode.NONE) { SnakeBodySections(route::at) }
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val texturePaint by lazy(LazyThreadSafetyMode.NONE) { Paint().apply { shader = ribbonTexture } }
+    private val softBodyPaint by lazy(LazyThreadSafetyMode.NONE) { Paint().apply { shader = softBodyTexture } }
+    private val softShadowPaint by lazy(LazyThreadSafetyMode.NONE) { Paint().apply { shader = softShadowTexture } }
+    private val shadowLayer = Paint().apply { alpha = Tokens.SNAKE_SHADOW ushr 24 }
+    /** Spots only show where there is body. */
+    private val spotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP)
+    }
     private val headArt = SnakeHead(bitmap)
     private val spots = mutableListOf<SnakeSpot>()
     private var spotCount = 0
     private val outline = Path()
     private var outlineStale = false
-    private val temporary = Path()
     private val pathBuilder = SnakeRibbonPath()
     private val tailOutline = Path()
     private val headOutline = Path()
-    private val tailBounds = RectF()
-    private val neckBounds = RectF()
-    private val copyBounds = RectF()
-    private val copyOutlines = mutableListOf<CopyOutline>()
-    private var copyBoard: BoardSize? = null
-    private var copyCellPx = 0.0
-    private var outlineVersion = 0
     private val middle = ClassicMeshBuffer()
     private val tail = ClassicMeshBuffer()
     private val head = ClassicMeshBuffer()
-    private val fixedOutline by lazy(LazyThreadSafetyMode.NONE) {
+    private val softMiddle = ClassicMeshBuffer(soft = true)
+    private val softTail = ClassicMeshBuffer(soft = true)
+    private val softHead = ClassicMeshBuffer(soft = true)
+    private val shapes = ArrayList<BodySection>()
+    /** Copies repeat from frame to frame, so a warm frame makes no new clip. */
+    private val clips = HashMap<RoutePoint, BoardRect>()
+    private var softBoard: BoardSize? = null
+    private var softCellPx = 0.0
+    private var softStale = true
+    private var wholeStale = true
+    private lateinit var frame: BodySectionsFrame
+    private val fixedOutline by lazy {
         middle.prepare(sections.middle)
         Path().also { addOutline(sections.middle, it) }
-    }
-    private val middleBounds by lazy(LazyThreadSafetyMode.NONE) {
-        @Suppress("DEPRECATION") // Single-argument overload needs API 36.
-        RectF().also { fixedOutline.computeBounds(it, true) }
     }
     private lateinit var geometry: SnakeGeometry
     private var preparedHead = Double.NaN
@@ -68,36 +81,20 @@ internal class ClassicMeshDrawing(
         val start = geometry.tailDistance - Tokens.BODY_WIDTH * .5
         val end = geometry.headDistance - Tokens.BODY_WIDTH * .2
         if (preparedHead != geometry.headDistance || preparedTail != geometry.tailDistance) {
-            val frame = sections.at(geometry)
-            addOutline(frame.tail, tailOutline)
-            addOutline(frame.head, headOutline)
-            outlineStale = true
-            tail.prepare(frame.tail)
-            head.prepare(frame.head)
-            // Use the exact Float paths sent to Canvas, including the extrapolated tail.
-            if (cullCopies) {
-                @Suppress("DEPRECATION")
-                tailOutline.computeBounds(tailBounds, true)
-                @Suppress("DEPRECATION")
-                headOutline.computeBounds(neckBounds, true)
-                // The whole outline's bounds, without building it: culled copies never draw it.
-                outlineBounds.set(middleBounds)
-                outlineBounds.union(tailBounds)
-                outlineBounds.union(neckBounds)
-                outlineVersion++
-            } else if (boundedCopies) {
-                @Suppress("DEPRECATION")
-                wholeOutline().computeBounds(outlineBounds, true)
-            }
+            frame = sections.at(geometry)
+            wholeStale = true
+            softStale = true
             preparedHead = geometry.headDistance
             preparedTail = geometry.tailDistance
         }
+        if (!culling) prepareWhole()
         spotCount = 0
         var distance = end - Tokens.BODY_WIDTH * .75
         while (distance > start + Tokens.BODY_WIDTH * .85) {
             if (spotCount == spots.size) spots.add(SnakeSpot())
             spots[spotCount].prepare(geometry, distance, spotCount)
-            if (boundedCopies) {
+            // Also while culling is still off, so that it can be turned on after this frame is prepared.
+            if (boundedCopies || cullCopies) {
                 if (spotCount == spotBounds.size) spotBounds.add(RectF())
                 spots[spotCount].bounds(spotBounds[spotCount])
             }
@@ -113,6 +110,45 @@ internal class ClassicMeshDrawing(
 
     override fun artBounds() = route.bounds(geometry).expanded(headArt.artExtent)
 
+    override fun shadows(canvas: Canvas, copies: List<RoutePoint>, board: BoardSize, cellPx: Double) {
+        if (!culling) return super.shadows(canvas, copies, board, cellPx)
+        prepareSoft(board, cellPx)
+        canvas.saveLayer(0f, 0f, board.columns.toFloat(), board.rows.toFloat(), shadowLayer)
+        canvas.translate(0f, Tokens.SHADOW_OFFSET.toFloat())
+        for (index in copies.indices) {
+            val copy = copies[index]
+            canvas.at(copy) {
+                if (softParts(canvas, copy, board, cellPx, softShadowPaint, body = false)) {
+                    work?.shadowDrawn()
+                    work?.culledDrawn()
+                }
+            }
+        }
+        canvas.restore()
+    }
+
+    override fun bodies(canvas: Canvas, copies: List<RoutePoint>, board: BoardSize, cellPx: Double) {
+        if (!culling) return super.bodies(canvas, copies, board, cellPx)
+        prepareSoft(board, cellPx)
+        canvas.saveLayer(0f, 0f, board.columns.toFloat(), board.rows.toFloat(), null)
+        for (index in copies.indices) {
+            val copy = copies[index]
+            canvas.at(copy) {
+                if (softParts(canvas, copy, board, cellPx, softBodyPaint, body = true)) {
+                    work?.baseDrawn()
+                    work?.culledDrawn()
+                }
+                for (spot in 0 until spotCount) {
+                    if (spotBounds[spot].outside(copy, board, cellPx)) continue
+                    spots[spot].draw(canvas, spotPaint)
+                    work?.spotDrawn()
+                }
+            }
+        }
+        canvas.restore()
+    }
+
+    /** One whole copy's shadow. Culled copies are drawn by [shadows] instead. */
     override fun shadow(canvas: Canvas, translation: RoutePoint, board: BoardSize, cellPx: Double) {
         val path = outlineFor(translation, board, cellPx, Tokens.SHADOW_OFFSET) ?: return
         canvas.save()
@@ -120,16 +156,15 @@ internal class ClassicMeshDrawing(
         paint.color = Tokens.SNAKE_SHADOW
         canvas.drawPath(path, paint)
         work?.shadowDrawn()
-        if (culling) work?.culledDrawn()
         canvas.restore()
     }
 
+    /** One whole copy's body. Culled copies are drawn by [bodies] instead. */
     override fun body(canvas: Canvas, translation: RoutePoint, board: BoardSize, cellPx: Double) {
         val path = outlineFor(translation, board, cellPx) ?: return
         paint.color = Tokens.SNAKE_BASE
         canvas.drawPath(path, paint)
         work?.baseDrawn()
-        if (culling) work?.culledDrawn()
         canvas.save()
         canvas.clipPath(path)
         val clip = BoardRect(-translation.x, -translation.y,
@@ -163,6 +198,74 @@ internal class ClassicMeshDrawing(
             bottom + dy < -margin || top + dy > board.rows + margin
     }
 
+    /** Whole copies' paths, their bounds and their mesh. Culled copies need none of these. */
+    private fun prepareWhole() {
+        if (!wholeStale) return
+        // Use the exact Float paths sent to Canvas, including the extrapolated tail.
+        addOutline(frame.tail, tailOutline)
+        addOutline(frame.head, headOutline)
+        outlineStale = true
+        tail.prepare(frame.tail)
+        head.prepare(frame.head)
+        if (boundedCopies) {
+            @Suppress("DEPRECATION") // Single-argument overload needs API 36.
+            wholeOutline().computeBounds(outlineBounds, true)
+        }
+        wholeStale = false
+    }
+
+    /** Brings the soft buffers up to date. Only the draw calls know a pixel's size, which the edge needs. */
+    private fun prepareSoft(board: BoardSize, cellPx: Double) {
+        val edge = (.5 / cellPx).toFloat()
+        if (board != softBoard || cellPx != softCellPx) {
+            softBoard = board
+            softCellPx = cellPx
+            fill(softMiddle, sections.middle, edge)
+            softStale = true
+            clips.clear()
+        }
+        if (softStale) {
+            fill(softTail, frame.tail, edge)
+            fill(softHead, frame.head, edge)
+            softStale = false
+        }
+    }
+
+    private fun fill(buffer: ClassicMeshBuffer, values: List<BodySection>, edge: Float) {
+        values.withoutStraightRepeats(shapes)
+        buffer.prepare(shapes, edge)
+    }
+
+    /** Tail first, as [body] does, each visible run once. True if any part of this copy can show. */
+    private fun softParts(canvas: Canvas, copy: RoutePoint, board: BoardSize, cellPx: Double, paint: Paint,
+        body: Boolean): Boolean {
+        val clip = clips.getOrPut(copy) { outlineClip(copy, board, cellPx) }
+        val tailDrawn = drawRuns(canvas, softTail, clip, paint, body)
+        val middleDrawn = drawRuns(canvas, softMiddle, clip, paint, body)
+        val headDrawn = drawRuns(canvas, softHead, clip, paint, body)
+        return tailDrawn || middleDrawn || headDrawn
+    }
+
+    private fun drawRuns(canvas: Canvas, buffer: ClassicMeshBuffer, clip: BoardRect, paint: Paint,
+        body: Boolean): Boolean {
+        var drawn = false
+        buffer.forEachVisibleRun(clip) { first, last ->
+            buffer.forEachPart(first, last) { chunk, start, count ->
+                val stride = chunk.verticesPerSection * 2
+                val offset = start * stride
+                canvas.drawVertices(
+                    Canvas.VertexMode.TRIANGLES, (count + 1) * stride, chunk.vertices, offset,
+                    chunk.texture, offset, null, 0, chunk.indices, 0, count * (chunk.verticesPerSection - 1) * 6,
+                    paint,
+                )
+                // Counted once per frame, with the body.
+                if (body) work?.meshDrawn(count)
+                drawn = true
+            }
+        }
+        return drawn
+    }
+
     private fun wholeOutline(): Path {
         if (outlineStale) {
             outline.rewind()
@@ -174,65 +277,14 @@ internal class ClassicMeshDrawing(
         return outline
     }
 
-    /** The path this copy submits, or null when it has nothing to show. */
+    /** The path a whole copy submits, or null when it has nothing to show. */
     private fun outlineFor(translation: RoutePoint, board: BoardSize, cellPx: Double,
         offsetY: Double = 0.0): Path? {
-        if (culling) return copyOutline(translation, board, cellPx).takeUnless { it.isEmpty }
-        val whole = wholeOutline()
-        return whole.takeUnless {
+        prepareWhole()
+        return wholeOutline().takeUnless {
             it.isEmpty || boundedCopies && outlineBounds.outside(translation, board, cellPx, offsetY)
         }
     }
-
-    /** Only what can reach the board from this copy. The middle's part is built once per pose. */
-    private fun copyOutline(translation: RoutePoint, board: BoardSize, cellPx: Double): Path {
-        if (board != copyBoard || cellPx != copyCellPx) {
-            copyOutlines.clear()
-            copyBoard = board
-            copyCellPx = cellPx
-        }
-        val copy = copyOutlines.firstOrNull { it.translation == translation }
-            ?: CopyOutline(translation).also { created ->
-                middle.forEachVisibleRun(outlineClip(translation, board, cellPx)) { first, last ->
-                    addOutline(sections.middle.subList(first, last + 1), temporary)
-                    created.middle.addPath(temporary)
-                }
-                copyOutlines.add(created)
-            }
-        if (copy.version != outlineVersion) {
-            copy.path.rewind()
-            copy.path.addPath(copy.middle)
-            if (tailBounds.reaches(translation, board, cellPx)) copy.path.addPath(tailOutline)
-            if (neckBounds.reaches(translation, board, cellPx)) copy.path.addPath(headOutline)
-            // Android picks its anti-aliasing method partly from the longer side of a path's bounds, and
-            // the edges of a long body move by up to a pixel between methods. A culled copy keeps the whole
-            // outline's longer side. It keeps its own shorter side, because the area of the bounds is what
-            // costs time to draw.
-            @Suppress("DEPRECATION")
-            copy.path.computeBounds(copyBounds, true)
-            if (!copy.path.isEmpty && copyBounds != outlineBounds) {
-                if (outlineBounds.width() >= outlineBounds.height()) {
-                    copy.path.addPoint(outlineBounds.left, copyBounds.top)
-                    copy.path.addPoint(outlineBounds.right, copyBounds.bottom)
-                } else {
-                    copy.path.addPoint(copyBounds.left, outlineBounds.top)
-                    copy.path.addPoint(copyBounds.right, outlineBounds.bottom)
-                }
-            }
-            copy.version = outlineVersion
-        }
-        return copy.path
-    }
-
-    /** A segment of no length: it widens the bounds and fills nothing. */
-    private fun Path.addPoint(x: Float, y: Float) {
-        moveTo(x, y)
-        lineTo(x, y)
-    }
-
-    /** Whether the body or its shadow can show on the board. */
-    private fun RectF.reaches(translation: RoutePoint, board: BoardSize, cellPx: Double) =
-        !outside(translation, board, cellPx) || !outside(translation, board, cellPx, Tokens.SHADOW_OFFSET)
 
     private fun addOutline(values: List<BodySection>, path: Path) {
         pathBuilder.setSections(values)
@@ -253,16 +305,14 @@ internal class ClassicMeshDrawing(
         }
     }
 
-    private class CopyOutline(val translation: RoutePoint) {
-        val middle = Path()
-        val path = Path()
-        var version = -1 // No outline version, so a new copy is always built.
-    }
-
     private companion object {
-        val ribbonTexture: BitmapShader by lazy(LazyThreadSafetyMode.NONE) {
-            val bitmap = Bitmap.createBitmap(Tokens.ribbonColors, Tokens.RIBBONS, 1, Bitmap.Config.ARGB_8888)
-            BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+        val ribbonTexture: BitmapShader by lazy(LazyThreadSafetyMode.NONE) { row(Tokens.ribbonColors) }
+        val softBodyTexture: BitmapShader by lazy(LazyThreadSafetyMode.NONE) { row(softRibbonColors()) }
+        val softShadowTexture: BitmapShader by lazy(LazyThreadSafetyMode.NONE) { row(softShadowColors()) }
+
+        fun row(colors: IntArray): BitmapShader {
+            val bitmap = Bitmap.createBitmap(colors, colors.size, 1, Bitmap.Config.ARGB_8888)
+            return BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
         }
     }
 }

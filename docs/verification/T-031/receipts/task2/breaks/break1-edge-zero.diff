@@ -1,0 +1,4 @@
+218c218
+<         val edge = (.5 / cellPx).toFloat()
+---
+>         val edge = 0f

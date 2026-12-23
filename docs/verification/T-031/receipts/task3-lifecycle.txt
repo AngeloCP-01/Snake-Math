@@ -1,0 +1,11 @@
+
+com.acp.snakemath.feature.classic.ClassicGameLifecycleTest:...........
+com.acp.snakemath.feature.classic.ClassicGestureTest:.......
+com.acp.snakemath.feature.mdas.MdasGameLifecycleTest:.....
+
+Time: 169.037
+
+OK (23 tests)
+
+
+T031_DONE

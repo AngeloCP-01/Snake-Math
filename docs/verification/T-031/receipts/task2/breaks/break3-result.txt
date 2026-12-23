@@ -1,0 +1,16 @@
+
+com.acp.snakemath.core.ui.drawing.ClassicMeshBoardTest:
+Error in boundedCopiesKeepEveryBoardPixel(com.acp.snakemath.core.ui.drawing.ClassicMeshBoardTest):
+java.lang.AssertionError: expected:<[]> but was:<[wrap32 at 0.0: 5 solid 3x3 differences, wrap32 at 0.173: 5 solid 3x3 differences, wrap32 at 0.5: 5 solid 3x3 differences, wrap32 at 0.847: 5 solid 3x3 differences, wrap32 at 1.0: 5 solid 3x3 differences, wrap32-down at 0.0: 5 solid 3x3 differences, wrap32-down at 0.173: 5 solid 3x3 differences, wrap32-down at 0.5: 5 solid 3x3 differences, wrap32-down at 0.847: 5 solid 3x3 differences, wrap32-down at 1.0: 5 solid 3x3 differences, wrap96 at 0.0: 8 solid 3x3 differences, wrap96 at 0.173: 8 solid 3x3 differences, wrap96 at 0.5: 8 solid 3x3 differences, wrap96 at 0.847: 8 solid 3x3 differences, wrap96 at 1.0: 8 solid 3x3 differences, wrap96-down a
+
+
+Time: 165.305
+There was 1 failure:
+1) boundedCopiesKeepEveryBoardPixel(com.acp.snakemath.core.ui.drawing.ClassicMeshBoardTest)
+java.lang.AssertionError: expected:<[]> but was:<[wrap32 at 0.0: 5 solid 3x3 differences, wrap32 at 0.173: 5 solid 3x3 differences, wrap32 at 0.5: 5 solid 3x3 differences, wrap32 at 0.847: 5 solid 3x3 differences, wrap32 at 1.0: 5 solid 3x3 differences, wrap32-down at 0.0: 5 solid 3x3 differences, wrap32-down at 0.173: 5 solid 3x3 differences, wrap32-down at 0.5: 5 solid 3x3 differences, wrap32-down at 0.847: 5 solid 3x3 differences, wrap32-down at 1.0: 5 solid 3x3 differences, wrap96 at 0.0: 8 solid 3x3 differences, wrap96 at 0.173: 8 solid 3x3 differences, wrap96 at 0.5: 8 solid 3x3 differences, wrap96 at 0.847: 8 solid 3x3 differences, wrap96 at 1.0: 8 solid 3x3 differences, wrap96-down a
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+T031_DONE

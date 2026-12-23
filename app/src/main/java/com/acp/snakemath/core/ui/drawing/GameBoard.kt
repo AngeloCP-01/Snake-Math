@@ -118,24 +118,19 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
                         }
                     }
                     val shadowStart = if (work == null) 0L else System.nanoTime()
-                    copies { translation ->
-                        if (mesh != null) mesh.shadow(canvas, translation, board, cell.toDouble())
-                        else snake.shadow(canvas, work)
-                    }
+                    if (mesh != null) mesh.shadows(canvas, translations, board, cell.toDouble())
+                    else copies { snake.shadow(canvas, work) }
                     work?.layersRecorded(shadowStart)
                     var fixed = 0
                     var moving = 0
                     val countShading = (tracing && !session.measureMeshWork) || shadingObserver != null
                     val bodyStart = if (work == null) 0L else System.nanoTime()
-                    copies { translation ->
-                        if (mesh != null) {
-                            mesh.body(canvas, translation, board, cell.toDouble())
-                        } else {
-                            val groups = snake.body(canvas, geometry, options, translation, board, cell.toDouble(), work, meshWork)
-                            if (countShading) {
-                                if (groups and 1 != 0) fixed += GameDrawingTokens.RIBBONS
-                                if (groups and 2 != 0) moving += GameDrawingTokens.RIBBONS
-                            }
+                    if (mesh != null) mesh.bodies(canvas, translations, board, cell.toDouble())
+                    else copies { translation ->
+                        val groups = snake.body(canvas, geometry, options, translation, board, cell.toDouble(), work, meshWork)
+                        if (countShading) {
+                            if (groups and 1 != 0) fixed += GameDrawingTokens.RIBBONS
+                            if (groups and 2 != 0) moving += GameDrawingTokens.RIBBONS
                         }
                     }
                     work?.layersRecorded(bodyStart)

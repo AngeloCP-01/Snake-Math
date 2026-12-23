@@ -1,0 +1,5 @@
+115c115,116
+<         canvas.saveLayer(0f, 0f, board.columns.toFloat(), board.rows.toFloat(), shadowLayer)
+---
+>         canvas.save()
+>         softShadowPaint.alpha = shadowLayer.alpha

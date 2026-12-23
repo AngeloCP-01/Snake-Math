@@ -1,0 +1,23 @@
+
+com.acp.snakemath.core.ui.drawing.ClassicMeshBoardTest:
+Error in boundedCopiesKeepEveryBoardPixel(com.acp.snakemath.core.ui.drawing.ClassicMeshBoardTest):
+java.lang.AssertionError: expected:<[]> but was:<[wrap32 at 0.0: 2314 large differences, wrap32 at 0.173: 2328 large differences, wrap32 at 0.5: 2358 large differences, wrap32 at 0.847: 2386 large differences, wrap32 at 1.0: 2399 large differences, wrap96 at 0.0: 5492 large differences, wrap96 at 0.173: 5479 large differences, wrap96 at 0.5: 5440 large differences, wrap96 at 0.847: 5393 large differences, wrap96 at 1.0: 5383 large differences, wrap96-down at 0.0: 5551 large differences, wrap96-down at 0.173: 5563 large differences, wrap96-down at 0.5: 5574 large differences, wrap96-down at 0.847: 5579 large differences, wrap96-down at 1.0: 5584 large differences, tall96 at 0.0: 7027 large di
+
+Error in cellSizeChangeRebuildsTheSoftEdge(com.acp.snakemath.core.ui.drawing.ClassicMeshBoardTest):
+java.lang.AssertionError: widest section at 40.0 expected:<0.725> but was:<0.70000184>
+	Suppressed: java.util.concurrent.ExecutionException: An Exception occurred on the UI thread during runOnUiThread()
+
+
+Time: 165.304
+There were 2 failures:
+1) boundedCopiesKeepEveryBoardPixel(com.acp.snakemath.core.ui.drawing.ClassicMeshBoardTest)
+java.lang.AssertionError: expected:<[]> but was:<[wrap32 at 0.0: 2314 large differences, wrap32 at 0.173: 2328 large differences, wrap32 at 0.5: 2358 large differences, wrap32 at 0.847: 2386 large differences, wrap32 at 1.0: 2399 large differences, wrap96 at 0.0: 5492 large differences, wrap96 at 0.173: 5479 large differences, wrap96 at 0.5: 5440 large differences, wrap96 at 0.847: 5393 large differences, wrap96 at 1.0: 5383 large differences, wrap96-down at 0.0: 5551 large differences, wrap96-down at 0.173: 5563 large differences, wrap96-down at 0.5: 5574 large differences, wrap96-down at 0.847: 5579 large differences, wrap96-down at 1.0: 5584 large differences, tall96 at 0.0: 7027 large di
+2) cellSizeChangeRebuildsTheSoftEdge(com.acp.snakemath.core.ui.drawing.ClassicMeshBoardTest)
+java.lang.AssertionError: widest section at 40.0 expected:<0.725> but was:<0.70000184>
+	Suppressed: java.util.concurrent.ExecutionException: An Exception occurred on the UI thread during runOnUiThread()
+
+FAILURES!!!
+Tests run: 2,  Failures: 2
+
+
+T031_DONE

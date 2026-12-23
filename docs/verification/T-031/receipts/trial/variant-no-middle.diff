@@ -1,0 +1,4 @@
+190c190
+<         for (buffer in listOf(tail, middle, head)) if (drawBuffer(canvas, buffer, clip, paint)) drawn = true
+---
+>         for (buffer in listOf(tail, head)) if (drawBuffer(canvas, buffer, clip, paint)) drawn = true

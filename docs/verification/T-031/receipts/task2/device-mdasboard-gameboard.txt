@@ -1,0 +1,10 @@
+
+com.acp.snakemath.core.ui.drawing.MdasBoardTest:.......
+com.acp.snakemath.core.ui.drawing.GameBoardTest:......
+
+Time: 189.952
+
+OK (14 tests)
+
+
+T031_DONE

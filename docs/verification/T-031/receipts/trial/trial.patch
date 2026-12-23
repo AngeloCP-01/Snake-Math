@@ -1,0 +1,127 @@
+diff --git a/app/src/debug/java/com/acp/snakemath/core/ui/drawing/ClassicMeshDrawing.kt b/app/src/debug/java/com/acp/snakemath/core/ui/drawing/ClassicMeshDrawing.kt
+index c271e65..4d8951e 100644
+--- a/app/src/debug/java/com/acp/snakemath/core/ui/drawing/ClassicMeshDrawing.kt
++++ b/app/src/debug/java/com/acp/snakemath/core/ui/drawing/ClassicMeshDrawing.kt
+@@ -5,6 +5,8 @@ import android.graphics.BitmapShader
+ import android.graphics.Canvas
+ import android.graphics.Paint
+ import android.graphics.Path
++import android.graphics.PorterDuff
++import android.graphics.PorterDuffXfermode
+ import android.graphics.RectF
+ import android.graphics.Shader
+ import android.os.Build
+@@ -46,6 +48,10 @@ internal class ClassicMeshDrawing(
+     private val middle = ClassicMeshBuffer()
+     private val tail = ClassicMeshBuffer()
+     private val head = ClassicMeshBuffer()
++    private var middleFilled = false
++    private val solid = Paint().apply { color = Tokens.SNAKE_SHADOW or (0xFF shl 24) }
++    private val shadowLayer = Paint().apply { alpha = Tokens.SNAKE_SHADOW ushr 24 }
++    private val onBody = Paint(Paint.ANTI_ALIAS_FLAG).apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP) }
+     private val fixedOutline by lazy(LazyThreadSafetyMode.NONE) {
+         middle.prepare(sections.middle)
+         Path().also { addOutline(sections.middle, it) }
+@@ -67,15 +73,23 @@ internal class ClassicMeshDrawing(
+         geometry = route.at(fraction)
+         val start = geometry.tailDistance - Tokens.BODY_WIDTH * .5
+         val end = geometry.headDistance - Tokens.BODY_WIDTH * .2
++        if (culling && !middleFilled) {
++            middle.prepare(sections.middle)
++            middleFilled = true
++        }
+         if (preparedHead != geometry.headDistance || preparedTail != geometry.tailDistance) {
+             val frame = sections.at(geometry)
+-            addOutline(frame.tail, tailOutline)
+-            addOutline(frame.head, headOutline)
+-            outlineStale = true
++            if (!culling) {
++                addOutline(frame.tail, tailOutline)
++                addOutline(frame.head, headOutline)
++                outlineStale = true
++            }
+             tail.prepare(frame.tail)
+             head.prepare(frame.head)
+             // Use the exact Float paths sent to Canvas, including the extrapolated tail.
+-            if (cullCopies) {
++            if (culling) {
++                // Trial: culled copies draw no path.
++            } else if (cullCopies) {
+                 @Suppress("DEPRECATION")
+                 tailOutline.computeBounds(tailBounds, true)
+                 @Suppress("DEPRECATION")
+@@ -135,9 +149,9 @@ internal class ClassicMeshDrawing(
+         val clip = BoardRect(-translation.x, -translation.y,
+             board.columns - translation.x, board.rows - translation.y).expanded(1 / cellPx)
+         // Tail first: where the body crosses itself, the part nearer the head stays on top as the tail passes.
+-        drawBuffer(canvas, tail, clip)
+-        drawBuffer(canvas, middle, clip)
+-        drawBuffer(canvas, head, clip)
++        drawBuffer(canvas, tail, clip, texturePaint)
++        drawBuffer(canvas, middle, clip, texturePaint)
++        drawBuffer(canvas, head, clip, texturePaint)
+         for (index in 0 until spotCount) {
+             if (boundedCopies && spotBounds[index].outside(translation, board, cellPx)) continue
+             spots[index].draw(canvas, paint)
+@@ -146,6 +160,37 @@ internal class ClassicMeshDrawing(
+         canvas.restore()
+     }
+ 
++    override fun shadows(canvas: Canvas, copies: List<RoutePoint>, board: BoardSize, cellPx: Double) {
++        if (!culling) return super.shadows(canvas, copies, board, cellPx)
++        canvas.saveLayer(0f, 0f, board.columns.toFloat(), board.rows.toFloat(), shadowLayer)
++        canvas.translate(0f, Tokens.SHADOW_OFFSET.toFloat())
++        for (copy in copies) canvas.at(copy) {
++            if (parts(canvas, copy, board, cellPx, solid)) { work?.shadowDrawn(); work?.culledDrawn() }
++        }
++        canvas.restore()
++    }
++
++    override fun bodies(canvas: Canvas, copies: List<RoutePoint>, board: BoardSize, cellPx: Double) {
++        if (!culling) return super.bodies(canvas, copies, board, cellPx)
++        canvas.saveLayer(0f, 0f, board.columns.toFloat(), board.rows.toFloat(), null)
++        for (copy in copies) canvas.at(copy) {
++            if (parts(canvas, copy, board, cellPx, texturePaint)) { work?.baseDrawn(); work?.culledDrawn() }
++            for (index in 0 until spotCount) if (!spotBounds[index].outside(copy, board, cellPx)) {
++                spots[index].draw(canvas, onBody)
++                work?.spotDrawn()
++            }
++        }
++        canvas.restore()
++    }
++
++    /** Tail first, as today. True if any part of this copy can show. */
++    private fun parts(canvas: Canvas, copy: RoutePoint, board: BoardSize, cellPx: Double, paint: Paint): Boolean {
++        val clip = outlineClip(copy, board, cellPx)
++        var drawn = false
++        for (buffer in listOf(tail, middle, head)) if (drawBuffer(canvas, buffer, clip, paint)) drawn = true
++        return drawn
++    }
++
+     override fun head(canvas: Canvas, translation: RoutePoint, board: BoardSize, cellPx: Double) {
+         if (boundedCopies && headBounds.outside(translation, board, cellPx)) return
+         headArt.draw(canvas, paint)
+@@ -239,7 +284,8 @@ internal class ClassicMeshDrawing(
+         pathBuilder.ribbon(-1f, 1f, path)
+     }
+ 
+-    private fun drawBuffer(canvas: Canvas, buffer: ClassicMeshBuffer, clip: BoardRect) {
++    private fun drawBuffer(canvas: Canvas, buffer: ClassicMeshBuffer, clip: BoardRect, paint: Paint): Boolean {
++        var drawn = false
+         for (chunk in buffer.chunks) {
+             val visible = chunk.visibleRanges(clip)
+             if (visible.isEmpty()) continue
+@@ -247,10 +293,12 @@ internal class ClassicMeshDrawing(
+             val offset = visible.first * 4
+             canvas.drawVertices(
+                 Canvas.VertexMode.TRIANGLES, (count + 1) * 4, chunk.vertices, offset,
+-                chunk.texture, offset, null, 0, chunk.indices, 0, count * 6, texturePaint,
++                chunk.texture, offset, null, 0, chunk.indices, 0, count * 6, paint,
+             )
+             work?.meshDrawn(count)
++            drawn = true
+         }
++        return drawn
+     }
+ 
+     private class CopyOutline(val translation: RoutePoint) {
