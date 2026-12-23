@@ -4,7 +4,7 @@
 
 **Approval:** agreed on 2026-12-23 by Dev in advance, not yet read by Dev. The controlling session reviews this plan before work starts, then reviews and tests the result and writes the worklog.
 
-**Status:** Not started. Needs [T-026](T-026-saved-best-scores.md) and [T-027](T-027-mdas-gameplay.md) finished and merged.
+**Status:** Not started. Needs [T-026](T-026-saved-best-scores.md) and [T-027](T-027-mdas-gameplay.md) merged, and [T-031](T-031-long-snake-edge-crossings.md) closed, because both measure the same 96-cell runs across edges.
 
 **Complexity:** Complex. The code change is a few lines, but it is in the game loop.
 
