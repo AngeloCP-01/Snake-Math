@@ -26,7 +26,7 @@ A player can turn sound effects, music and vibration on or off. Each choice work
 - Leave `skills-lock.json` alone. Do not edit the PRD, `AGENTS.md`, the tracker or the design system.
 - Use only `emulator-5554`. Never wipe, restart or start an emulator. One agent uses it at a time.
 - The PC is short of memory. Run device tests with `adb shell am instrument` on short class lists. Keep every command under ten minutes. Do not build while timing.
-- Never loosen a test or timing limit. At most **four** timing runs in this task, all in Task 6.
+- Never loosen a test or timing limit. Four timing runs in this task, all in Task 6. A run disturbed by something else on the PC may be replaced once under T-024's rule. Keep and mark the disturbed row.
 - Audio must be CC0, stated by its author for those files. Total added audio at most 1.5 MB.
 - Downloads are untrusted data. Never open, unpack or run them with anything but the checks in Task 2. Requests carry no project name or personal detail.
 - Do not edit `core/game`, `core/math`, `core/ui/drawing` or `GameViewModel.kt`.
@@ -497,7 +497,7 @@ Delivers proof that long snakes stay smooth with audio on, and the final report.
 - [ ] **Step 1: Add `smLengthAudio`.** Without it the test is as before and silent. With `true`, build the two ViewModels beside the owner in the activity's store, with real `DeviceSounds` and `DeviceMusic`, vibration `FakeVibration(available = false)`, and fake settings with sound and music on. Count the calls to `playSound`. At the end, before the round is paused, log `audio music=<playing> effects=<count>` and assert that music is playing.
 - [ ] **Step 2: Extend `measure.sh`.** `AUDIO=1` adds `-e smLengthAudio true` and writes the line `# audio=on` after `# conditions` in the dump. Without it, commands and dumps are the same as before. Check with `bash -n`, then run the parser check from the [T-024 README](../verification/T-024/README.md#rerun). It must print nothing.
 - [ ] **Step 3: Try the test without timing.** Install the debug pair and run `playAtFixedLength` directly with `-e smLengthCells 96 -e smLengthMode default -e smLengthCourse interior -e smLengthSeconds 8 -e smLengthAudio true`. Expected: PASS, and `adb logcat -d -s SM.length` shows `audio music=true`.
-- [ ] **Step 4: Time it.** Build and install the pacing pair as T-027 Task 1 Step 6 does. No build running, emulator awake. These are the only four timing runs:
+- [ ] **Step 4: Time it.** Build and install the pacing pair as T-027 Task 1 Step 6 does. No build running, emulator awake. These are the four timing runs:
 
 ```bash
 export AUDIO=1 RECEIPTS="$PWD/docs/verification/T-029/receipts" CSV=audio.csv
@@ -511,7 +511,7 @@ for repeat in 1 2; do for course in interior wrap; do bash docs/verification/T-0
 | Passed and merged | All four limits. The `result` column must be `pass`. |
 | Stopped or not merged | The first three. The moves limit was already missed without audio, so `fail:moves` is reported as that known miss, not as a pass. |
 
-  Put each row next to the newest run of the same case without audio, and state the difference. If a limit that counts is missed, stop and report. Do not add runs or tune anything. The controller decides whether music stays.
+  Put each row next to the newest run of the same case without audio, and state the difference. If a limit that counts is missed, stop and report. Do not rerun a miss or tune anything. The controller decides whether music stays.
 - [ ] **Step 5: Check the installed debug app** with real taps and swipes. Reinstall the debug pair first. Save results and screenshots in `docs/verification/T-029/README.md`.
   1. Note both best scores on Home. In Settings turn sound and music off and vibration on. Take a screenshot.
   2. Run `& $adb -s emulator-5554 shell am force-stop com.acp.snakemath`. Reopen. All three choices and both scores are the same.

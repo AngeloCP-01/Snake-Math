@@ -16,18 +16,19 @@ data class AnsweredQuestion(val number: Int, val question: MathQuestion, val cho
 class MdasState(
     val config: MdasConfig,
     snake: List<GridPoint>,
-    val direction: Direction,
+    override val direction: Direction,
     pendingTurns: List<Direction>,
     val question: MathQuestion,
     val questionNumber: Int,
     answers: List<AnswerApple>,
     val lives: Int,
-    val score: Int,
+    override val score: Int,
     val status: MdasStatus,
-    val plannedMove: PlannedMove?,
+    override val plannedMove: PlannedMove?,
     val lastAnswer: AnsweredQuestion?,
-) {
-    val snake: List<GridPoint> = snake.toList()
+) : RoundState {
+    override val board: BoardSize get() = config.board
+    override val snake: List<GridPoint> = snake.toList()
     val pendingTurns: List<Direction> = pendingTurns.toList()
     val answers: List<AnswerApple> = answers.toList()
 

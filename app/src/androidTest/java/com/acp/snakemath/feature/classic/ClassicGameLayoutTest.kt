@@ -73,7 +73,7 @@ class ClassicGameLayoutTest {
     /** Checks that the header and board stay inside the viewport, and returns the height of the best slot. */
     private fun headerBestHeight(w: Int, h: Int, tablet: Boolean, scale: Float, score: Int, best: Int): Float {
         val fixture = classicFixture(config = if (tablet) ClassicConfig.tablet() else ClassicConfig.phone())
-        val state = fixture.copy(classic = fixture.classic.copy(score = score), best = best)
+        val state = fixture.copy(round = fixture.classic.copy(score = score), best = best)
         rule.activity.setContent {
             CompositionLocalProvider(LocalDensity provides Density(1f,scale)) {
                 Box(Modifier.requiredSize(w.dp,h.dp).testTag("viewport").consumeWindowInsets(WindowInsets.safeDrawing)) {

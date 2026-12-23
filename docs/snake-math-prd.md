@@ -270,7 +270,7 @@ The list above describes the intended playable product. Dev agreed [P-005](requi
 - Five-life indicator.
 - Mathematical question panel.
 - Game board.
-- Three answer apples containing numbers.
+- Three answer choices, A, B and C, and three apples with those letters.
 - Swipe-to-move hint.
 
 ### Pause Screen
@@ -322,7 +322,7 @@ For gameplay, maintain grid-based logic but render the snake using smooth connec
 
 The approved renderer combines a continuous shaded body and integrated tapered tail with the original gameplay head artwork, feathered at its rear attachment. Spaced spots replace tightly packed body pods. Snake width is a visual calibration choice, not a hard one-cell restriction; alignment and smooth assembly are the requirement. See [the renderer specification](assets/game/path-snake/smooth-joins-v3.md).
 
-The MDAS answer apples should contain clearly readable numerical labels.
+The MDAS answer apples carry a clearly readable letter, A, B or C. The question card shows the number for each letter ([DD-052](decisions/DD-052-letters-on-answer-apples.md)).
 
 ---
 

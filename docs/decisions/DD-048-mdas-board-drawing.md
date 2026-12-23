@@ -1,6 +1,6 @@
 # DD-048 How the MDAS board is drawn
 
-**Decided by:** Claude under Dev's advance approval, not yet read by Dev · **Date:** 2026-12-23 · **Status:** accepted
+**Decided by:** Claude under Dev's advance approval, not yet read by Dev · **Date:** 2026-12-23 · **Status:** accepted. [DD-052](DD-052-letters-on-answer-apples.md) replaces the "Numbers" part.
 **Satisfies:** [P-027](../requirements/P-027-mdas-gameplay.md) and [T-027](../requirements/T-027-mdas-gameplay.md)
 
 ## Question

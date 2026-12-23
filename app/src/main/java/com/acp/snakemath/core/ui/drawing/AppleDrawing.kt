@@ -18,6 +18,7 @@ internal class AppleDrawing(typeface: Typeface?) {
     fun draw(canvas: Canvas, apple: RenderApple) {
         canvas.save()
         canvas.translate(apple.cell.x + .5f, apple.cell.y + .5f)
+        if (apple.label != null) canvas.scale(Tokens.LABELLED_APPLE_SCALE, Tokens.LABELLED_APPLE_SCALE)
         paint.color = Tokens.APPLE_SHADOW
         canvas.drawOval(-.32f, .08f, .36f, .40f, paint)
         paint.color = Tokens.APPLE
@@ -34,9 +35,9 @@ internal class AppleDrawing(typeface: Typeface?) {
             // Lay out at the reference's 50px cell, then scale the whole label back into cell units.
             canvas.save()
             canvas.scale(.02f, .02f)
-            paint.textSize = 19f
+            paint.textSize = Tokens.APPLE_LABEL_SIZE
             val measured = paint.measureText(label)
-            if (measured > 31f) paint.textSize *= 31f / measured
+            if (measured > Tokens.APPLE_LABEL_MAX_WIDTH) paint.textSize *= Tokens.APPLE_LABEL_MAX_WIDTH / measured
             val baseline = 4f - (paint.ascent() + paint.descent()) / 2
             paint.style = Paint.Style.STROKE
             paint.strokeWidth = 2.5f

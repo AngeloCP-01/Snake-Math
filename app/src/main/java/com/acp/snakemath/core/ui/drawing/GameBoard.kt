@@ -28,13 +28,13 @@ import androidx.compose.ui.unit.Dp
 /** Stateless board. The owner supplies committed history, collectibles and visual phase. */
 @Composable
 fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> Float,
-    modifier: Modifier = Modifier, classicRunning: Boolean? = null) {
-    GameBoard(pose, apples, fraction, modifier, classicRunning, ambient = null)
+    modifier: Modifier = Modifier, classicRunning: Boolean? = null, description: String? = null) {
+    GameBoard(pose, apples, fraction, modifier, classicRunning, ambient = null, description)
 }
 
 @Composable
 internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> Float,
-    modifier: Modifier, classicRunning: Boolean?, ambient: ClassicAmbientBoard?) {
+    modifier: Modifier, classicRunning: Boolean?, ambient: ClassicAmbientBoard?, description: String? = null) {
     val head = rememberPreparedSnakeHead().asAndroidBitmap()
     val ambientDrawing = if (ambient != null) remember { ClassicAmbientDrawing() } else null
     val context = LocalContext.current
@@ -42,7 +42,7 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
     val font = remember(resources) { ResourcesCompat.getFont(context, R.font.baloo2_extra_bold) }
     val colors = SnakeMathTheme.colors
     val dims = SnakeMathTheme.dimens
-    val description = stringResource(R.string.game_board_description)
+    val spoken = description ?: stringResource(R.string.game_board_description)
     val isClassic = classicRunning != null
     val session = classicRendererSession(isClassic)
     val board = pose.history.board
@@ -161,7 +161,7 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
         }
     }
     ClassicBoardSurface(
-        modifier.semantics { contentDescription = description },
+        modifier.semantics { contentDescription = spoken },
         session, isClassic, reference = moving, static = static, moving = moving,
     )
 }

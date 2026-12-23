@@ -134,8 +134,9 @@ internal class ClassicMeshDrawing(
         canvas.clipPath(path)
         val clip = BoardRect(-translation.x, -translation.y,
             board.columns - translation.x, board.rows - translation.y).expanded(1 / cellPx)
-        drawBuffer(canvas, middle, clip)
+        // Tail first: where the body crosses itself, the part nearer the head stays on top as the tail passes.
         drawBuffer(canvas, tail, clip)
+        drawBuffer(canvas, middle, clip)
         drawBuffer(canvas, head, clip)
         for (index in 0 until spotCount) {
             if (boundedCopies && spotBounds[index].outside(translation, board, cellPx)) continue

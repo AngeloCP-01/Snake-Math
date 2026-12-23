@@ -2,11 +2,10 @@ package com.acp.snakemath.feature.game
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.acp.snakemath.core.game.ClassicEngine
 import com.acp.snakemath.core.model.ClassicConfig
-import com.acp.snakemath.core.model.ClassicStatus
 import com.acp.snakemath.core.model.Direction
 import com.acp.snakemath.core.model.GameMode
+import com.acp.snakemath.core.model.MdasConfig
 import com.acp.snakemath.data.repository.BestScoreRepository
 import com.acp.snakemath.data.repository.scoresOrNull
 import com.acp.snakemath.core.ui.drawing.ClassicTrace
@@ -19,19 +18,23 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
-class GameViewModel(
-    private val config: ClassicConfig,
+/** Owns one round's clock, pause and lifecycle for either mode. The rules decide what a move does. */
+class GameViewModel internal constructor(
+    private val rules: RoundRules,
     private val nowMillis: () -> Long,
-    private val chooseIndex: (Int) -> Int,
     private val tickMillis: Long = 240L,
-    private val enableCrickets: Boolean,
-    private val chooseCricket: (Int) -> Int,
-    private val chooseHop: (Int) -> Int,
-    private val nextGrassSeed: () -> Long,
     private val bestScores: BestScoreRepository? = null,
 ) : ViewModel() {
     constructor(config: ClassicConfig, nowMillis: () -> Long, chooseIndex: (Int) -> Int,
-        tickMillis: Long = 240L) : this(config, nowMillis, chooseIndex, tickMillis, false, { 0 }, { 0 }, { 0L })
+        tickMillis: Long = 240L, enableCrickets: Boolean, chooseCricket: (Int) -> Int, chooseHop: (Int) -> Int,
+        nextGrassSeed: () -> Long, bestScores: BestScoreRepository? = null) : this(
+        ClassicRules(config, chooseIndex, enableCrickets, chooseCricket, chooseHop, nextGrassSeed),
+        nowMillis, tickMillis, bestScores)
+    constructor(config: ClassicConfig, nowMillis: () -> Long, chooseIndex: (Int) -> Int,
+        tickMillis: Long = 240L) : this(ClassicRules(config, chooseIndex), nowMillis, tickMillis)
+    constructor(config: MdasConfig, nowMillis: () -> Long, chooseMath: (Int) -> Int, chooseCell: (Int) -> Int,
+        tickMillis: Long = 240L, bestScores: BestScoreRepository? = null) :
+        this(MdasRules(config, chooseMath, chooseCell), nowMillis, tickMillis, bestScores)
 
     private val state = MutableStateFlow(freshState(1L, false))
     val uiState: StateFlow<GameUiState> = state.asStateFlow()
@@ -44,13 +47,19 @@ class GameViewModel(
         // A best score that loads or changes mid-move touches nothing else in the round.
         if (bestScores != null) viewModelScope.launch {
             bestScores.state.collect {
-                state.value = state.value.copy(best = bestFor(state.value.classic.score))
+                state.value = state.value.copy(best = bestFor(state.value.round.score))
             }
         }
     }
 
-    private fun bestFor(score: Int): Int? =
-        bestScores?.state?.value?.scoresOrNull()?.let { maxOf(it.classic, score) }
+    private fun bestFor(score: Int): Int? = bestScores?.state?.value?.scoresOrNull()?.let {
+        maxOf(when (rules.mode) { GameMode.CLASSIC -> it.classic; GameMode.MDAS -> it.mdas }, score)
+    }
+
+    /** The trace reads Classic state, so no other mode may reach it. */
+    private inline fun trace(record: ClassicTrace.() -> Unit) {
+        if (rules.mode == GameMode.CLASSIC) ClassicTrace.record()
+    }
 
     /** Only the latest route attachment may change eligibility after recreation. */
     internal fun attachForegroundOwner(): (Boolean) -> Unit {
@@ -60,11 +69,11 @@ class GameViewModel(
     }
 
     private fun freshState(id: Long, eligible: Boolean): GameUiState {
-        val classic = ClassicEngine.create(config, enableCrickets, chooseIndex)
-        return GameUiState(id, classic, GamePhase.READY,
-            RenderHistoryReducer.reset(id, config.board, classic.snake), true,
+        val round = rules.create()
+        return GameUiState(id, round, GamePhase.READY,
+            RenderHistoryReducer.reset(id, round.board, round.snake), true,
             GameInterval(tickMillis, 0, null), eligible,
-            grassSeed = if (enableCrickets) nextGrassSeed() else null, best = bestFor(classic.score))
+            grassSeed = rules.grassSeed(), best = bestFor(round.score))
     }
     fun currentTimeMillis(): Long = nowMillis()
     private fun owns(id: Long) = !departed && state.value.sessionId == id
@@ -74,24 +83,25 @@ class GameViewModel(
         if (!owns(expectedSessionId)) return
         val before = state.value
         if (!before.foregroundEligible || before.phase !in listOf(GamePhase.READY, GamePhase.RUNNING)) {
-            ClassicTrace.swipeOutcome(before, direction, null)
+            trace { swipeOutcome(before, direction, null) }
             return
         }
-        val classic = ClassicEngine.turn(before.classic, direction)
-        if (classic === before.classic) {
-            ClassicTrace.swipeOutcome(before, direction, classic)
+        val round = rules.turn(before.round, direction)
+        if (round === before.round) {
+            trace { swipeOutcome(before, direction, before.classic) }
             return
         }
         if (before.phase == GamePhase.READY) {
-            val running = before.copy(classic = classic, phase = GamePhase.RUNNING,
+            val running = before.copy(round = round, phase = GamePhase.RUNNING,
                 interval = before.interval.resume(nowMillis()))
             state.value = running
-            ClassicTrace.swipeOutcome(before, direction, classic)
-            ClassicTrace.plan(running)
+            trace { swipeOutcome(before, direction, running.classic) }
+            trace { plan(running) }
             startLoop()
         } else {
-            state.value = before.copy(classic = classic)
-            ClassicTrace.swipeOutcome(before, direction, classic)
+            val queued = before.copy(round = round)
+            state.value = queued
+            trace { swipeOutcome(before, direction, queued.classic) }
         }
     }
     fun pause(expectedSessionId: Long) {
@@ -110,13 +120,13 @@ class GameViewModel(
         val now = nowMillis()
         state.value = before.copy(phase = GamePhase.PAUSED, interval = before.interval.pause(now),
             foregroundEligible = foregroundEligible, activeMillisAtSegmentStart = before.activeMillisAt(now))
-        ClassicTrace.paused(before)
+        trace { paused(before) }
     }
     fun resume(expectedSessionId: Long) {
         if (!owns(expectedSessionId)) return
         val before = state.value
         if (!before.foregroundEligible || before.phase != GamePhase.PAUSED) return
-        val running = before.classic.status == ClassicStatus.RUNNING
+        val running = before.round.phase() == GamePhase.RUNNING
         state.value = before.copy(phase = if (running) GamePhase.RUNNING else GamePhase.READY,
             interval = if (running) before.interval.resume(nowMillis()) else before.interval)
         if (running) startLoop()
@@ -159,29 +169,23 @@ class GameViewModel(
                     continue
                 }
                 // One trusted plan advances rules and ordered presentation in the same publication.
-                val plan = checkNotNull(before.classic.plannedMove)
+                val plan = checkNotNull(before.round.plannedMove)
                 val activeMillis = before.activeMillisAt(now)
-                val classic = if (enableCrickets) {
-                    ClassicEngine.tick(before.classic, activeMillis, chooseIndex, chooseCricket, chooseHop)
-                } else ClassicEngine.tick(before.classic, chooseIndex)
-                val phase = when (classic.status) {
-                    ClassicStatus.GAME_OVER -> GamePhase.GAME_OVER
-                    ClassicStatus.COMPLETED -> GamePhase.COMPLETED
-                    else -> GamePhase.RUNNING
-                }
+                val round = rules.tick(before.round, activeMillis)
+                val phase = round.phase()
                 val history = RenderHistoryReducer.commit(before.history, plan)
                 // Transition work must not consume the following interval or trigger a catch-up commit.
                 val committedAt = nowMillis()
-                val after = before.copy(classic = classic, phase = phase,
+                val after = before.copy(round = round, phase = phase,
                     history = history, firstInterval = false,
                     interval = if (phase == GamePhase.RUNNING) GameInterval(tickMillis, 0, committedAt)
                         else before.interval.pause(committedAt),
                     activeMillisAtSegmentStart = if (phase == GamePhase.RUNNING) before.activeMillisAt(committedAt)
-                        else activeMillis, best = bestFor(classic.score))
+                        else activeMillis, best = bestFor(round.score))
                 state.value = after
-                if (classic.score > before.classic.score) bestScores?.submit(GameMode.CLASSIC, classic.score)
-                ClassicTrace.commit(before, after)
-                if (phase == GamePhase.RUNNING) ClassicTrace.plan(after)
+                if (round.score > before.round.score) bestScores?.submit(rules.mode, round.score)
+                trace { commit(before, after) }
+                if (phase == GamePhase.RUNNING) trace { plan(after) }
                 if (phase != GamePhase.RUNNING) break
             }
         }

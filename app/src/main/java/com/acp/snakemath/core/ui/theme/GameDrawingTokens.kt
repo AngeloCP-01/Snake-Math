@@ -24,6 +24,10 @@ object GameDrawingTokens {
     const val APPLE_SHADOW = 0x66092019
     const val APPLE_LABEL = 0xFFFFF4D3.toInt()
     const val APPLE_LABEL_OUTLINE = 0xFF9A271E.toInt()
+    /** An apple with a label is drawn this much larger. Text size and width are per 50-unit cell. */
+    const val LABELLED_APPLE_SCALE = 1.15f
+    const val APPLE_LABEL_SIZE = 30f
+    const val APPLE_LABEL_MAX_WIDTH = 34f
 
     val ribbonColors: IntArray = IntArray(RIBBONS) { k ->
         val t = -1 + (k + .5) * 2 / RIBBONS

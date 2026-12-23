@@ -1,13 +1,15 @@
 package com.acp.snakemath.feature.game
 
 import com.acp.snakemath.core.model.ClassicState
+import com.acp.snakemath.core.model.MdasState
+import com.acp.snakemath.core.model.RoundState
 import com.acp.snakemath.core.ui.drawing.RenderHistory
 
 enum class GamePhase { READY, RUNNING, PAUSED, GAME_OVER, COMPLETED }
 
 data class GameUiState(
     val sessionId: Long,
-    val classic: ClassicState,
+    val round: RoundState,
     val phase: GamePhase,
     val history: RenderHistory,
     val firstInterval: Boolean,
@@ -18,6 +20,10 @@ data class GameUiState(
     val best: Int? = null,
     internal val activeMillisAtSegmentStart: Long = 0L,
 ) {
+    /** The round as its own mode. Asking a round for the other mode is a programming error. */
+    val classic: ClassicState get() = round as ClassicState
+    val mdas: MdasState get() = round as MdasState
+
     /** Accumulates running foreground time, including overdue time before a loop wake. */
     internal fun activeMillisAt(nowMillis: Long): Long {
         val segmentMillis = interval.startedAtMillis?.let { (nowMillis - it).coerceAtLeast(0L) } ?: 0L

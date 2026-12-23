@@ -14,16 +14,17 @@ enum class ClassicStatus { READY, RUNNING, GAME_OVER, COMPLETED }
 class ClassicState(
     val config: ClassicConfig,
     snake: List<GridPoint>,
-    val direction: Direction,
+    override val direction: Direction,
     pendingTurns: List<Direction>,
     val apple: GridPoint?,
-    val score: Int,
+    override val score: Int,
     val status: ClassicStatus,
-    val plannedMove: PlannedMove?,
+    override val plannedMove: PlannedMove?,
     val cricketGroup: CricketGroup? = null,
     val pendingGrowth: Int = 0,
-) {
-    val snake: List<GridPoint> = snake.toList()
+) : RoundState {
+    override val board: BoardSize get() = config.board
+    override val snake: List<GridPoint> = snake.toList()
     val pendingTurns: List<Direction> = pendingTurns.toList()
 
     internal fun copy(

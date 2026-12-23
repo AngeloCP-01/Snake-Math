@@ -20,8 +20,8 @@ class ClassicTraceFactsTest {
     @Test fun acceptedRunningTurnsTargetThePlanAfterAlreadyScheduledTurns() {
         val before = start(5)
         val running = before.copy(history = rebaseToForty(before.history))
-        val one = running.copy(classic = ClassicEngine.turn(running.classic, Direction.RIGHT))
-        val two = one.copy(classic = ClassicEngine.turn(one.classic, Direction.DOWN))
+        val one = running.copy(round = ClassicEngine.turn(running.classic, Direction.RIGHT))
+        val two = one.copy(round = ClassicEngine.turn(one.classic, Direction.DOWN))
         val first = ClassicTraceFacts.swipeOutcome(running, Direction.RIGHT, one.classic)
         val second = ClassicTraceFacts.swipeOutcome(one, Direction.DOWN, two.classic)
         assertEquals(41L, first.affectedPlan)
@@ -83,7 +83,7 @@ class ClassicTraceFactsTest {
 
     @Test fun turnAfterCrossingDoesNotReportAnotherLogicalWrap() {
         val first = start(0)
-        val queued = first.copy(classic = ClassicEngine.turn(first.classic, Direction.RIGHT))
+        val queued = first.copy(round = ClassicEngine.turn(first.classic, Direction.RIGHT))
         assertEquals(ClassicTraceFacts.plan(first), ClassicTraceFacts.plan(queued))
         val before = tick(queued)
         assertEquals(GridPoint(6, 15), before.classic.snake.first())
@@ -116,12 +116,12 @@ class ClassicTraceFactsTest {
 
     @Test fun rejectedInputHasNoPlanActivationOrCommittedMove() {
         val running = start(5)
-        val rejected = running.copy(classic = ClassicEngine.turn(running.classic, Direction.DOWN))
+        val rejected = running.copy(round = ClassicEngine.turn(running.classic, Direction.DOWN))
         assertEquals(ClassicTraceFacts.plan(running), ClassicTraceFacts.plan(rejected))
         assertNull(ClassicTraceFacts.commit(running, rejected))
 
         val ready = ready(5)
-        val rejectedStart = ready.copy(classic = ClassicEngine.turn(ready.classic, Direction.DOWN))
+        val rejectedStart = ready.copy(round = ClassicEngine.turn(ready.classic, Direction.DOWN))
         assertNull(ClassicTraceFacts.plan(rejectedStart))
         assertNull(ClassicTraceFacts.commit(ready, rejectedStart))
     }
@@ -129,7 +129,7 @@ class ClassicTraceFactsTest {
     private fun start(headY: Int, tailY: Int = (headY + 10) % 16,
         apple: GridPoint = GridPoint(0, 8), applied: Direction = Direction.UP): GameUiState {
         val ready = ready(headY, tailY, apple)
-        return ready.copy(classic = ClassicEngine.turn(ready.classic, applied), phase = GamePhase.RUNNING)
+        return ready.copy(round = ClassicEngine.turn(ready.classic, applied), phase = GamePhase.RUNNING)
     }
 
     private fun ready(headY: Int, tailY: Int = (headY + 10) % 16,
@@ -144,7 +144,7 @@ class ClassicTraceFactsTest {
     }
 
     private fun tick(state: GameUiState): GameUiState = state.copy(
-        classic = ClassicEngine.tick(state.classic) { 0 },
+        round = ClassicEngine.tick(state.classic) { 0 },
         history = RenderHistoryReducer.commit(state.history, checkNotNull(state.classic.plannedMove)),
         firstInterval = false,
     )

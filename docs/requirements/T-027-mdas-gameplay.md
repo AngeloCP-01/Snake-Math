@@ -1,6 +1,6 @@
 # T-027 Make MDAS playable
 
-**Owner:** Dev with Claude · **Created:** 2026-12-23 · **Source:** [P-027](P-027-mdas-gameplay.md) · [DD-046](../decisions/DD-046-one-owner-for-both-modes.md) · [DD-047](../decisions/DD-047-mdas-round-lifecycle.md) · [DD-048](../decisions/DD-048-mdas-board-drawing.md) · Milestone 6, M6.1–M6.6
+**Owner:** Dev with Claude · **Created:** 2026-12-23 · **Source:** [P-027](P-027-mdas-gameplay.md) · [DD-046](../decisions/DD-046-one-owner-for-both-modes.md) · [DD-047](../decisions/DD-047-mdas-round-lifecycle.md) · [DD-048](../decisions/DD-048-mdas-board-drawing.md) · [DD-052](../decisions/DD-052-letters-on-answer-apples.md) · Milestone 6, M6.1–M6.6
 
 **Approval:** agreed on 2026-12-23 by Dev in advance, not yet read by Dev. The controlling session reviews this plan before work starts, then reviews and tests the result and writes the worklog.
 
@@ -18,7 +18,7 @@
 
 ## Requirement
 
-Choosing a level and pressing PLAY starts a real MDAS round with a question, three numbered apples, five hearts, feedback, pause, results and a saved best score. It stays smooth with a long snake in the debug and pacing builds.
+Choosing a level and pressing PLAY starts a real MDAS round with a question, three choices, three lettered apples, five hearts, feedback, pause, results and a saved best score. It stays smooth with a long snake in the debug and pacing builds.
 
 ## Global Constraints
 
@@ -64,9 +64,9 @@ $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 & $adb -s emulator-5554 shell am instrument -w -e class <classes> com.acp.snakemath.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-### Task 1: Check the crossing snake and enlarge the numbers (M6.2, M6.3)
+### Task 1: Check the crossing snake and enlarge the labels (M6.2, M6.3)
 
-Delivers readable numbered apples and pictures of a self-crossing snake in both renderers. No screen uses them yet.
+Delivers readable lettered apples and pictures of a self-crossing snake in both renderers. No screen uses them yet.
 
 **Files:**
 - Modify: `<main>/core/ui/drawing/AppleDrawing.kt`, `<main>/core/ui/drawing/GameBoard.kt`
@@ -88,7 +88,7 @@ internal fun crossingCourse(course: String, board: BoardSize): (Int) -> GridPoin
 internal fun crossingSnake(course: String, board: BoardSize, cells: Int): List<GridPoint>  // head first
 ```
 
-- [ ] **Step 1: Write the courses.** Each repeats a list of runs.
+- [x] **Step 1: Write the courses.** Each repeats a list of runs.
 
 | Course | Start | Runs |
 |---|---|---|
@@ -102,22 +102,22 @@ internal fun crossingSnake(course: String, board: BoardSize, cells: Int): List<G
 | `interior` | 0–7 | 16–23 | 48 |
 | `wrap` | 1–2 | 14–15 | 26–28 |
 
-- [ ] **Step 2: Write `MdasBoardTest`.** Draw `GameBoard` at 328 × 428 dp with 12 × 16 cells, which gives 25 dp cells as on a 360 dp phone. Pass `classicRunning = true`. Pick the renderer with an intent, as `ClassicRendererExperimentTest.saveMatchedStills` does. Copy the screen with `PixelCopy` after the frame commits, because long snakes can time out `captureToImage`. Skip mesh cases below API 29.
+- [x] **Step 2: Write `MdasBoardTest`.** Draw `GameBoard` at 328 × 428 dp with 12 × 16 cells, which gives 25 dp cells as on a 360 dp phone. Pass `classicRunning = true`. Pick the renderer with an intent, as `ClassicRendererExperimentTest.saveMatchedStills` does. Copy the screen with `PixelCopy` after the frame commits, because long snakes can time out `captureToImage`. Skip mesh cases below API 29.
 
 | Test | Assertions |
 |---|---|
 | `coursesAreLegalAndCrossThemselves` | Neighboring cells are one move apart. No move reverses. Repeated cells match the table above. |
 | `ordinaryLaunchDrawsTheMeshWithCulledCopies` | A launch with no extras except `MESH_WORK_EXTRA`. At 96 cells on both courses `effectiveMode` is `canvas_mesh` and `culled == shadows + bases`. |
 | `crossingSnakeHasNoHoles` | Both renderers, both courses, 96 cells, phases 0, 0.5 and 0.9. At every body cell center on the board, green is above 0.35 and above red. Use no apples. Skip the first three and last three cells, because both ends move. |
-| `labelLooksTheSameOnAndOffTheBody` | Both renderers. Labels 8, 44 and 144. Draw the same apple in the same cell with and without a body under it. Inside the center 0.5 × 0.35 of the cell, no channel differs by more than 8 levels. |
-| `labelsAreLargeAndStayInsideTheApple` | Cream ink of `44` is at least 8.5 dp tall and `144` at least 6.5 dp. Ink width is at most 0.8 of a cell. |
+| `labelLooksTheSameOnAndOffTheBody` | Both renderers. Labels A, B and C. Draw the same apple in the same cell with and without a body under it. Inside the center 0.5 × 0.35 of the cell, no channel differs by more than 8 levels. |
+| `labelsAreLargeAndStayInsideTheApple` | Cream ink of `A`, `B` and `C` is at least 9.5 dp tall and at most 0.8 of a cell wide. |
 | `boardUsesTheGivenDescription` | `description = "Answers"` is announced. Without it, `Snake game board`. |
 | `saveCrossingStills` | Runs only with `-e t027Stills true`. Saves PNG files to `files/t027/stills`. |
 
-  Stills, each in both renderers: `interior96`, `wrap96`, `cross12` (one right-angle crossing), `tail-1` to `tail-4` (the same snake at phases 0.1 and 0.9 of two moves while its tail leaves the crossing), `labels` (8, 44 and 144 on the body) and `classic-apple` (no number).
+  Stills, each in both renderers: `interior96`, `wrap96`, `cross12` (one right-angle crossing), `tail-1` to `tail-4` (the same snake at phases 0.1 and 0.9 of two moves while its tail leaves the crossing), `labels` (A, B and C on the body) and `classic-apple` (no number).
 
-- [ ] **Step 3: Compile, run and confirm the failures.** First fail on the missing `description` parameter. Add only the parameter. Then `labelsAreLargeAndStayInsideTheApple` must fail, because `44` is about 6 dp tall today. Save the `classic-apple` stills now as the "before" pictures. Class list: `com.acp.snakemath.core.ui.drawing.MdasBoardTest`.
-- [ ] **Step 4: Enlarge numbered apples.** In `AppleDrawing.draw`, when `label != null`, scale the canvas by 1.15 after moving to the cell center. Use a text size of 26 and a width limit of 34. Name the three values. Leave the path for apples without a number as it is. Rerun. Then save the stills:
+- [x] **Step 3: Compile, run and confirm the failures.** First fail on the missing `description` parameter. Add only the parameter. Then `labelsAreLargeAndStayInsideTheApple` must fail, because labels are about 6 dp tall today. Save the `classic-apple` stills now as the "before" pictures. Class list: `com.acp.snakemath.core.ui.drawing.MdasBoardTest`.
+- [x] **Step 4: Enlarge labelled apples.** In `AppleDrawing.draw`, when `label != null`, scale the canvas by 1.15 after moving to the cell center. Use a text size of 30 and a width limit of 34. Name the three values. Leave the path for apples without a label as it is. Rerun. Then save the stills:
 
 ```powershell
 & $adb -s emulator-5554 shell am instrument -w -e t027Stills true -e class com.acp.snakemath.core.ui.drawing.MdasBoardTest#saveCrossingStills com.acp.snakemath.test/androidx.test.runner.AndroidJUnitRunner
@@ -125,15 +125,15 @@ internal fun crossingSnake(course: String, board: BoardSize, cells: Int): List<G
 
   Copy them out with `adb exec-out run-as com.acp.snakemath cat files/t027/stills/<name>.png` in Git Bash. PowerShell damages binary output. The `classic-apple` files must match the "before" files byte for byte (`cmp`).
 
-- [ ] **Step 5: Judge the pictures.** Open each one. Record a yes or no for each line in the evidence README:
+- [x] **Step 5: Judge the pictures.** Open each one. Record a yes or no for each line in the evidence README:
   1. The body has no gap, hole or missing piece.
   2. The head is above everything.
-  3. Every number is easy to read, on and off the body.
+  3. Every letter is easy to read, on and off the body.
   4. In the mesh, does the crossing flip between `tail-1` and `tail-4`?
 
   Lines 1 to 3 must be yes in both renderers. If not, stop and report. If line 4 is yes, make the one allowed fix: in `ClassicMeshDrawing.body`, draw the `tail` buffer before `middle`. Retake the stills. If the flip remains, undo the fix, record it and continue. The mixed color bands in the slower renderer and spots showing through are expected.
 
-- [ ] **Step 6: Check Classic drawing.** Run `com.acp.snakemath.core.ui.drawing.GameBoardTest`, `com.acp.snakemath.core.ui.drawing.ClassicMeshBoardTest` and `com.acp.snakemath.core.ui.drawing.PreparedSnakeHeadTest`. Expected: pass, except ISS-029 at 5,466 pixels. After a mesh fix, also build and run the pacing board tests. Expected: 4 pass.
+- [x] **Step 6: Check Classic drawing.** Run `com.acp.snakemath.core.ui.drawing.GameBoardTest`, `com.acp.snakemath.core.ui.drawing.ClassicMeshBoardTest` and `com.acp.snakemath.core.ui.drawing.PreparedSnakeHeadTest`. Expected: pass, except ISS-029 at 5,466 pixels. After a mesh fix, also build and run the pacing board tests. Expected: 4 pass.
 
 ```powershell
 .\gradlew.bat -PsmPacing=true :app:assemblePacing :app:assemblePacingAndroidTest --console=plain
@@ -142,7 +142,7 @@ internal fun crossingSnake(course: String, board: BoardSize, cells: Int): List<G
 & $adb -s emulator-5554 shell am instrument -w -e class com.acp.snakemath.core.ui.drawing.PacingBoardTest com.acp.snakemath.pacing.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-- [ ] **Step 7: Verify and report.** Run `.\gradlew.bat :app:assembleDebug :app:assembleRelease :app:testDebugUnitTest :app:lintDebug --console=plain`. Expected: success and 0 lint errors. Report the pictures to the controller first. The controller looks at them before Task 3 starts.
+- [x] **Step 7: Verify and report.** Run `.\gradlew.bat :app:assembleDebug :app:assembleRelease :app:testDebugUnitTest :app:lintDebug --console=plain`. Expected: success and 0 lint errors. Report the pictures to the controller first. The controller looks at them before Task 3 starts.
 
 ### Task 2: One owner for both modes
 
@@ -198,8 +198,8 @@ constructor(config: MdasConfig, nowMillis: () -> Long, chooseMath: (Int) -> Int,
     tickMillis: Long = 240L, bestScores: BestScoreRepository? = null)
 ```
 
-- [ ] **Step 1: Record the baseline.** Run the command in Step 5 without the new classes. Note the test counts.
-- [ ] **Step 2: Write `MdasGameViewModelTest`** with `MainDispatcherRule` and the clock pattern of `GameViewModelTest`. Prepared rounds use this helper:
+- [x] **Step 1: Record the baseline.** Run the command in Step 5 without the new classes. Note the test counts.
+- [x] **Step 2: Write `MdasGameViewModelTest`** with `MainDispatcherRule` and the clock pattern of `GameViewModelTest`. Prepared rounds use this helper:
 
 ```kotlin
 private fun rules(ahead: Int = 11, lives: Int = 5): RoundRules {
@@ -231,9 +231,9 @@ private fun rules(ahead: Int = 11, lives: Int = 5): RoundRules {
 | `leavingStopsTheRound` | After `leave`, time and turns change nothing. |
 | `mdasBestIsSavedSeparately` | `Ready(BestScores(classic = 500, mdas = 0))`: after a correct answer the submissions are `[MDAS to 10]` and `best` is 10. With `mdas = 40`, `best` is 40. |
 
-- [ ] **Step 3: Write `MdasTraceTest`.** Set `ClassicTrace.swipeOutcomeObserver`, then run an accepted turn, a rejected turn and a turn while paused inside `ClassicTrace.swipe(null, sessionId, direction) { ... }` on an MDAS owner. Assert no crash and no observed outcome. Clear the observer afterwards.
-- [ ] **Step 4: Run and confirm it fails** on the missing `RoundRules`, `MdasRules` and constructor.
-- [ ] **Step 5: Implement.**
+- [x] **Step 3: Write `MdasTraceTest`.** Set `ClassicTrace.swipeOutcomeObserver`, then run an accepted turn, a rejected turn and a turn while paused inside `ClassicTrace.swipe(null, sessionId, direction) { ... }` on an MDAS owner. Assert no crash and no observed outcome. Clear the observer afterwards.
+- [x] **Step 4: Run and confirm it fails** on the missing `RoundRules`, `MdasRules` and constructor.
+- [x] **Step 5: Implement.**
   - Keep the loop's order of work: compute the plan and active time, tick, commit history, read the clock again, publish once, trace, then submit a raised score.
   - Replace `ClassicEngine` calls with `rules`, status checks with `phase()`, and `GameMode.CLASSIC` in the best-score code with `rules.mode`. The saved best is `classic` or `mdas` by mode.
   - Put every `ClassicTrace` call behind one check that the mode is `CLASSIC`.
@@ -243,8 +243,8 @@ private fun rules(ahead: Int = 11, lives: Int = 5): RoundRules {
 .\gradlew.bat :app:testDebugUnitTest --tests "*GameViewModelTest" --tests "*MdasTraceTest" --tests "*ClassicTraceFactsTest" --tests "*Classic*Test" --console=plain
 ```
 
-- [ ] **Step 6: Check Classic on the emulator.** Build and install. Run `com.acp.snakemath.feature.classic.ClassicGameLifecycleTest`, `com.acp.snakemath.feature.classic.ClassicGameScreenTest`, `com.acp.snakemath.feature.classic.ClassicCricketScreenTest`, `com.acp.snakemath.feature.classic.ClassicGestureTest` and `com.acp.snakemath.feature.classic.ClassicBestScoreTest`. Expected: pass without edits.
-- [ ] **Step 7: Verify and report.** Run Task 1 Step 7's command. Then run `.\gradlew.bat -PsmPacing=true :app:testPacingUnitTest --console=plain`. Expected: success.
+- [x] **Step 6: Check Classic on the emulator.** Build and install. Run `com.acp.snakemath.feature.classic.ClassicGameLifecycleTest`, `com.acp.snakemath.feature.classic.ClassicGameScreenTest`, `com.acp.snakemath.feature.classic.ClassicCricketScreenTest`, `com.acp.snakemath.feature.classic.ClassicGestureTest` and `com.acp.snakemath.feature.classic.ClassicBestScoreTest`. Expected: pass without edits.
+- [x] **Step 7: Verify and report.** Run Task 1 Step 7's command. Then run `.\gradlew.bat -PsmPacing=true :app:testPacingUnitTest --console=plain`. Expected: success.
 
 ### Task 3: The MDAS screen (M6.1, M6.4, M6.5, M6.6)
 
@@ -280,7 +280,10 @@ internal class GameActions(val onTurn: (Direction) -> Unit, val onPause: () -> U
 @Composable internal fun MathExpression.text(): String     // "5 + 3 × 2"
 @Composable internal fun MathExpression.spoken(): String   // "5 plus 3 times 2"
 
-@Composable internal fun QuestionCard(expression: MathExpression, number: Int, compact: Boolean,
+/** The letter for an answer is its position in question.options. Used by the card and the apples. */
+internal fun MathQuestion.letterOf(value: Int): String     // "A", "B" or "C"; in MathText.kt
+
+@Composable internal fun QuestionCard(question: MathQuestion, number: Int, compact: Boolean,
     modifier: Modifier = Modifier, header: @Composable () -> Unit)
 @Composable internal fun LivesPill(lives: Int, total: Int, compact: Boolean, modifier: Modifier = Modifier)
 @Composable fun MdasGameScreen(state: GameUiState, fraction: () -> Float, onTurn: (Direction) -> Unit,
@@ -303,6 +306,7 @@ internal fun mdasFixture(phase: GamePhase = GamePhase.READY, tablet: Boolean = f
 | Top | `GameHeader`, logo from 360 dp wide | `GameHeader`, no logo | Left column, 264 dp: logo, header, label, hearts, card |
 | Next row | "MDAS LEARNING" label and hearts | none | |
 | Question card | "FIND THE ANSWER", expression 56 dp high | hearts, expression 48 dp high | as phone, full |
+| Choices, inside the card | one row `A 16   B 11   C 13`, 32 dp high | same, 26 dp high | as phone, full |
 | Middle | board fills the rest | same | board on the right |
 | Under the board | message line | same | same |
 
@@ -313,8 +317,9 @@ Sizes are measured inside the safe area and the 16 dp gutters, as Classic does.
 
 | Test | Assertions |
 |---|---|
-| `readyShowsEverything` | `5 + 3 × 2 = ?`, `FIND THE ANSWER`, `MDAS LEARNING`, `SWIPE TO MOVE`, Pause, `5 of 5 lives left`, `Best, unavailable`. Not shown: `CLASSIC APPLE`. |
-| `questionAndAnswersAreSpoken` | `Question 1. What is 5 plus 3 times 2?` in a polite live region. Board: `Snake game board. Answer apples: 16, 11 and 13`. The other operators read "minus" and "divided by". |
+| `lettersMatchTheChoices` | For the options 16, 11, 13 and 144, 9, 100: the card shows them in that order as A, B, C, and each apple passed to the board has the letter of its own value. After the apple with B is eaten, the other two keep A and C. |
+| `readyShowsEverything` | `5 + 3 × 2 = ?`, the three choices, `FIND THE ANSWER`, `MDAS LEARNING`, `SWIPE TO MOVE`, Pause, `5 of 5 lives left`, `Best, unavailable`. Not shown: `CLASSIC APPLE`. |
+| `questionAndAnswersAreSpoken` | `Question 1. What is 5 plus 3 times 2?` in a polite live region. The choices read `A, 16`, `B, 11` and `C, 13`. Board: `Snake game board. Answer apples A, B and C`. The other operators read "minus" and "divided by". |
 | `correctFeedbackShowsTheSolvedQuestion` | `Correct! 8 + 5 = 13`, polite live region, spoken `Correct. 8 plus 5 equals 13`. The new question is visible at the same time. |
 | `wrongFeedbackShowsTheRightAnswer` | `Not quite. 5 + 3 × 2 = 11`, while RUNNING and with no overlay. `4 of 5 lives left`. |
 | `feedbackStaysWhilePausedAndClearsOnRestart` | The same message before and after a pause. A fixture without a last answer shows the swipe hint in READY and a blank line in RUNNING. |
@@ -334,18 +339,19 @@ Sizes are measured inside the safe area and the 16 dp gutters, as Classic does.
 | 1024 × 704 | 20 × 16 | 18 dp |
 | 360 × 576 | 20 × 16 | fits only. Record the size. |
 
-  - `everythingFits`: use the widest texts, `19 + 81 ÷ 9 = ?` and `Not quite. 19 + 81 ÷ 9 = 28`. Everything is inside the viewport and nothing overlaps. Text is not cut. Cells are square. Pause is at least 48 dp. The expression's text layout is at least 35 dp tall.
+  - `everythingFits`: use the widest texts, `19 + 81 ÷ 9 = ?`, choices `144`, `132` and `120`, and `Not quite. 19 + 81 ÷ 9 = 28`. Everything is inside the viewport and nothing overlaps. Text is not cut. Cells are square. Pause is at least 48 dp. The expression's text layout is at least 35 dp tall.
   - `scoresFit`: score 550 with best 990 everywhere. Score 1890 with best 3170 everywhere except 320 × 504 at scale 2. Record that case.
-  - `boardNeverMoves`: at every size and scale, `mdas_board` has identical bounds for READY, each message, `8 + 5`, `19 + 81 ÷ 9`, 5 to 0 lives, and scores 0 and 1890.
+  - `boardNeverMoves`: at every size and scale, `mdas_board` has identical bounds for READY, each message, `8 + 5`, `19 + 81 ÷ 9`, choices from one to three digits, 5 to 0 lives, and scores 0 and 1890.
   - `overlaysScrollAtLargeText`: 320 × 440 at scale 2. Every action can be reached and is at least 48 dp tall, for pause and results.
 
 - [ ] **Step 4: Compile the device tests and confirm they fail** on the missing screen.
 - [ ] **Step 5: Implement.**
   - **Colors:** `questionCard` `#023814`, `heart` `#F9453E`, `heartLost` cream at 55%. Draw hearts with one cached path: filled for a life, a 2 dp outline for a lost one.
   - **Text:** `mathExpression` is the display font at 50 sp with a line height of `1.1.em`. A fixed `sp` line height would stop autosizing from working. Draw it with `BasicText(maxLines = 1, softWrap = false, autoSize = TextAutoSize.StepBased(16.sp, 50.sp, 1.sp))`, centered in a box of the fixed height above. The card has 12 dp side padding and 8 dp above and below. The box height must not depend on the text.
+  - **Choices:** three equal columns on one line, letter in gold and number in cream, in the display font. Up to 24 sp, shrinking to fit the fixed row height. No apple pictures and no tap action: the answer is chosen by steering.
   - **Hearts:** 26 dp in a 40 dp pill. In compact, 20 dp in a 24 dp row.
   - **Message line:** use `label` style with the same `minLines` and `maxLines`: 1 below font scale 1.4, otherwise 2. Gold for correct, cream for wrong and for the hint. Show the last answer in every phase. Without one, show the hint in READY and keep a blank line otherwise.
-  - **Board:** build the pose with `SnakeRenderPose(state.history, mdas.direction, mdas.plannedMove, state.firstInterval)` and `RenderApple(cell, value.toString())`. Remember both with the same inputs as `ClassicBoard`. Pass `classicRunning` as Classic does, the test tag `mdas_board` and the spoken answers. Pass no grass. Add one comment on `GameBoard`'s `classicRunning`: "Not null for a live round in either mode."
+  - **Board:** build the pose with `SnakeRenderPose(state.history, mdas.direction, mdas.plannedMove, state.firstInterval)` and `RenderApple(cell, question.letterOf(value))`. Remember both with the same inputs as `ClassicBoard`. Pass `classicRunning` as Classic does, the test tag `mdas_board` and the spoken answers. Pass no grass. Add one comment on `GameBoard`'s `classicRunning`: "Not null for a live round in either mode."
   - **Recomposition:** give each part only the values it shows, so a plain move redraws the board and not the question.
   - **Results:** order is title, mode and level, final score, best, solved question, picked number, TRY AGAIN, HOME.
 - [ ] **Step 6: Run the device tests.** Expected: PASS. If `assertTextFits` cannot read autosized text, check `hasVisualOverflow` on its layout result and say so. Classes: `com.acp.snakemath.feature.mdas.MdasGameScreenTest,com.acp.snakemath.feature.mdas.MdasGameLayoutTest`, then Step 1's Classic list.
