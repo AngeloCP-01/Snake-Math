@@ -49,10 +49,17 @@ internal fun rendererLaunchSelection(intent: Intent) = rendererLaunchSelection(
     intent.getBooleanExtra(MESH_WORK_EXTRA, false),
 )
 
+/** Ordinary play uses the mesh from API 29 (DD-039). It has no run ID, which keeps crickets and grass on. */
+internal fun ordinaryRendererSession(sdk: Int) =
+    if (sdk >= 29) ClassicRendererSession(ClassicRendererOptions.resolve("canvas_mesh")) else ClassicRendererSession()
+
 internal fun rendererLaunchSelection(mode: String?, requestedRunId: String?, wrapWork: Boolean = false,
-    meshWork: Boolean = false): ClassicRendererSession {
+    meshWork: Boolean = false, sdk: Int = Build.VERSION.SDK_INT): ClassicRendererSession {
     val runId = requestedRunId?.takeIf(runIdPattern::matches)
-        ?: return ClassicRendererSession()
+        ?: return ordinaryRendererSession(sdk).let {
+            // Counting what the mesh draws changes nothing on screen, so ordinary play can be checked.
+            it.copy(measureMeshWork = meshWork && it.options.mode == "canvas_mesh")
+        }
     return ClassicRendererSession(
         ClassicRendererOptions.resolve(mode), runId,
         wrapWorkRequested(wrapWork, mode, runId),
@@ -60,10 +67,13 @@ internal fun rendererLaunchSelection(mode: String?, requestedRunId: String?, wra
     )
 }
 
-internal fun createClassicMesh(pose: SnakeRenderPose, head: Bitmap, session: ClassicRendererSession): ClassicMeshLayer? =
-    if (session.runId != null && useClassicMesh(session.options.mode, true, Build.VERSION.SDK_INT, true)) {
-        ClassicMeshDrawing(pose, head, session.options.mode)
-    } else null
+internal fun createClassicMesh(pose: SnakeRenderPose, head: Bitmap, session: ClassicRendererSession): ClassicMeshLayer? {
+    if (!useClassicMesh(session.options.mode, true, Build.VERSION.SDK_INT, true)) return null
+    // Only ordinary play draws culled copies. Experiment launches keep their whole copies.
+    val ordinary = session.runId == null
+    return ClassicMeshDrawing(pose, head, session.options.mode, cullCopies = ordinary)
+        .also { it.boundedCopies = ordinary }
+}
 
 internal fun effectiveClassicRenderer(session: ClassicRendererSession, mesh: ClassicMeshLayer?, canvas: Canvas) =
     if (session.options.mode == "canvas_mesh" && mesh?.supports(canvas) != true) {

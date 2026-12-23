@@ -2,6 +2,7 @@ package com.acp.snakemath.core.ui.drawing
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -16,8 +17,31 @@ class ClassicRendererOptionsTest {
         assertEquals("canvas_mesh", rendererLaunchSelection("canvas_mesh", "T020-run").options.mode)
         assertEquals("reference", rendererLaunchSelection("unknown", "T020-run").options.mode)
         for (id in listOf(null, "", "bad id", "a".repeat(33))) {
-            assertEquals(ClassicRendererSession(), rendererLaunchSelection("canvas_mesh", id))
+            // The requested mode is ignored: a launch without a valid run ID is ordinary play.
+            assertEquals(ordinaryRendererSession(29), rendererLaunchSelection("flat_clipped", id, sdk = 29))
+            assertEquals(ClassicRendererSession(), rendererLaunchSelection("canvas_mesh", id, sdk = 28))
         }
+    }
+
+    @Test fun ordinaryPlayUsesTheMeshFromApi29() {
+        assertEquals(ClassicRendererSession(), ordinaryRendererSession(28))
+        val mesh = ordinaryRendererSession(29)
+        assertEquals("canvas_mesh", mesh.options.mode)
+        assertNull(mesh.runId)
+        assertNull(ordinaryRendererSession(28).runId)
+        assertEquals(mesh, rendererLaunchSelection(null, null, sdk = 29))
+    }
+
+    @Test fun explicitReferenceLaunchStaysReference() {
+        val explicit = rendererLaunchSelection("reference", "T024-run", sdk = 29)
+        assertEquals("reference", explicit.options.mode)
+        assertEquals("T024-run", explicit.runId)
+    }
+
+    @Test fun ordinaryPlayCanCountMeshWorkFromApi29() {
+        assertTrue(rendererLaunchSelection(null, null, meshWork = true, sdk = 29).measureMeshWork)
+        assertFalse(rendererLaunchSelection(null, null, sdk = 29).measureMeshWork)
+        assertFalse(rendererLaunchSelection(null, null, meshWork = true, sdk = 28).measureMeshWork)
     }
 
     @Test fun repeatWorkRequiresExplicitReferenceOptInAndValidRunId() {

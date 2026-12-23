@@ -1,5 +1,6 @@
 package com.acp.snakemath.core.ui.drawing
 
+import com.acp.snakemath.core.model.BoardSize
 import com.acp.snakemath.core.ui.theme.GameDrawingTokens as Tokens
 
 /** Each chunk repeats its neighbor's boundary section and indexes only its own vertices. */
@@ -18,6 +19,27 @@ internal class ClassicMeshBuffer {
             start = end
         }
         for (index in active until storage.size) storage[index].clear()
+    }
+
+    /**
+     * Maximal runs of intervals whose quads meet [clip], as first and last section index. A run is cut only
+     * at a section outside [clip], so the outlines of the runs wind like the whole outline inside it.
+     */
+    fun forEachVisibleRun(clip: BoardRect, action: (Int, Int) -> Unit) {
+        var start = -1
+        var offset = 0
+        for (chunk in chunks) {
+            for (interval in 0 until chunk.intervalCount) {
+                if (chunk.intersects(interval, clip)) {
+                    if (start < 0) start = offset + interval
+                } else if (start >= 0) {
+                    action(start, offset + interval)
+                    start = -1
+                }
+            }
+            offset += chunk.intervalCount
+        }
+        if (start >= 0) action(start, offset)
     }
 
     private companion object {
@@ -89,7 +111,7 @@ internal class ClassicMeshChunk {
         return first..last
     }
 
-    private fun intersects(interval: Int, clip: BoardRect): Boolean {
+    fun intersects(interval: Int, clip: BoardRect): Boolean {
         val i = interval * 4
         return bounds[i + 2] >= clip.left && bounds[i] <= clip.right &&
             bounds[i + 3] >= clip.top && bounds[i + 1] <= clip.bottom
@@ -121,4 +143,11 @@ internal class ClassicMeshChunk {
             indices[i + 5] = (v + 3).toShort()
         }
     }
+}
+
+/** Board space, in a copy's own coordinates, that its outline or shadow can reach, plus two device pixels. */
+internal fun outlineClip(translation: RoutePoint, board: BoardSize, cellPx: Double): BoardRect {
+    val margin = 2.0 / cellPx
+    return BoardRect(-translation.x - margin, -translation.y - margin - Tokens.SHADOW_OFFSET,
+        board.columns - translation.x + margin, board.rows - translation.y + margin)
 }

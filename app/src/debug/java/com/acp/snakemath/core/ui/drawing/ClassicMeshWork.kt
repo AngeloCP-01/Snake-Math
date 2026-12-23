@@ -31,6 +31,9 @@ internal class ClassicMeshWork private constructor(val requestedMode: String, va
         private set
     var heads = 0
         private set
+    /** Shadow and base draws that submitted a culled outline. */
+    var culled = 0
+        private set
     var requestedScene: Char? = null
     var effectiveScene: Char? = null
     var objectCount = 0
@@ -41,6 +44,7 @@ internal class ClassicMeshWork private constructor(val requestedMode: String, va
     fun baseDrawn() { bases++ }
     fun spotDrawn() { spots++ }
     fun headDrawn() { heads++ }
+    fun culledDrawn() { culled++ }
 
     fun pathDrawn() { paths++ }
     fun meshDrawn(intervals: Int) { calls++; triangles += intervals * 2 }

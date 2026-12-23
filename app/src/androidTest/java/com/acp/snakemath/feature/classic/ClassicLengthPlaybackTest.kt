@@ -1,0 +1,260 @@
+package com.acp.snakemath.feature.classic
+
+import android.content.Intent
+import android.os.SystemClock
+import android.util.Log
+import android.view.WindowManager
+import androidx.activity.compose.setContent
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.test.core.app.ActivityScenario
+import androidx.test.platform.app.InstrumentationRegistry
+import com.acp.snakemath.app.MainActivity
+import com.acp.snakemath.core.model.BoardSize
+import com.acp.snakemath.core.model.ClassicConfig
+import com.acp.snakemath.core.model.ClassicStatus
+import com.acp.snakemath.core.model.Direction
+import com.acp.snakemath.core.model.GridPoint
+import com.acp.snakemath.core.ui.drawing.ClassicMeshWork
+import com.acp.snakemath.core.ui.drawing.LocalClassicMeshObserver
+import com.acp.snakemath.core.ui.drawing.MESH_WORK_EXTRA
+import com.acp.snakemath.core.ui.drawing.RENDERER_MODE_EXTRA
+import com.acp.snakemath.core.ui.drawing.RENDERER_RUN_EXTRA
+import com.acp.snakemath.core.ui.drawing.WithClassicRendererExperiment
+import com.acp.snakemath.core.ui.theme.SnakeMathTheme
+import com.acp.snakemath.feature.game.ClassicGameRoute
+import com.acp.snakemath.feature.game.GamePhase
+import com.acp.snakemath.feature.game.GameUiState
+import com.acp.snakemath.feature.game.GameViewModel
+import java.util.TreeMap
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import kotlin.math.abs
+import kotlin.random.Random
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
+import org.junit.Test
+
+/**
+ * Opt-in: Classic with grass at a chosen starting length and safe steering, so that the host can
+ * sample display statistics while it plays (docs/verification/T-024/measure.sh).
+ *
+ * Arguments: smLengthCells; smLengthMode reference | mesh_bounded | canvas_mesh | default;
+ * smLengthCourse interior | wrap; smLengthSeconds (35); smLengthCopies=true counts translated
+ * copies on every frame, which costs time and so is not for timed runs.
+ */
+class ClassicLengthPlaybackTest {
+    @Test fun playAtFixedLength() {
+        val arguments = InstrumentationRegistry.getArguments()
+        val requestedCells = arguments.getString("smLengthCells")
+        assumeTrue("Opt-in length measurement, not a normal regression", requestedCells != null)
+        val cells = requireNotNull(requestedCells).toInt()
+        val mode = requireNotNull(arguments.getString("smLengthMode")) { "smLengthMode is required" }
+        require(mode in listOf("reference", "mesh_bounded", "canvas_mesh", "default")) { "Unknown smLengthMode $mode" }
+        val course = requireNotNull(arguments.getString("smLengthCourse")) { "smLengthCourse is required" }
+        require(course in listOf("interior", "wrap")) { "Unknown smLengthCourse $course" }
+        val seconds = arguments.getString("smLengthSeconds")?.toLong() ?: 35L
+        val countAllFrames = arguments.getString("smLengthCopies") == "true"
+        val rendererIntent = rendererIntent(mode)
+
+        // Frames are observed only when this is set: after the timed play, or with smLengthCopies.
+        val observed = FrameFacts()
+        var observer by mutableStateOf<((ClassicMeshWork) -> Unit)?>(if (countAllFrames) observed::add else null)
+
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            lateinit var owner: GameViewModel
+            val playStarted = CountDownLatch(1)
+            var startedAt = 0L
+            var startHead = 0L
+            var wrapsX = 0
+            var wrapsY = 0
+            var violation: String? = null
+            scenario.onActivity { activity ->
+                val board = if (activity.resources.configuration.smallestScreenWidthDp >= 600) {
+                    ClassicConfig.tablet().board
+                } else ClassicConfig.phone().board
+                val cellAt = courseCells(course, board, cells)
+                require(cells in 3 until board.columns * board.rows / 2 + 1) { "smLengthCells is out of range" }
+                val snake = List(cells) { cellAt(cells - 1 - it) }
+                check(snake.toSet().size == cells) { "Starting body overlaps itself" }
+                check(snake.zipWithNext().all { (cell, behind) -> isStep(board, behind, cell) }) {
+                    "Starting body has an illegal step"
+                }
+                val config = ClassicConfig(board, snake, directionBetween(board, snake[1], snake[0]))
+                val apples = Random(9)
+                // A roll of 99 never opens a cricket window; the fixed seed always draws the same grass.
+                owner = GameViewModel(config, SystemClock::elapsedRealtime, { apples.nextInt(it) },
+                    enableCrickets = true, chooseCricket = { 99 }, chooseHop = { 0 }, nextGrassSeed = { 9L })
+                activity.viewModelStore.put("classic-length", owner)
+                activity.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                activity.setContent {
+                    WithClassicRendererExperiment(rendererIntent) {
+                        CompositionLocalProvider(LocalClassicMeshObserver provides observer) {
+                            SnakeMathTheme { ClassicGameRoute(owner, {}, { true }) }
+                        }
+                    }
+                    LaunchedEffect(owner) {
+                        var lastHead = snake.first()
+                        var lastOrdinal = 0L
+                        owner.uiState.collect { state ->
+                            if (state.phase == GamePhase.READY && state.foregroundEligible) {
+                                owner.turn(directionBetween(board, snake[0], cellAt(cells)), state.sessionId)
+                            }
+                            if (state.phase != GamePhase.RUNNING) return@collect
+                            val ordinal = state.history.headOrdinal
+                            if (playStarted.count > 0) {
+                                startedAt = checkNotNull(state.interval.startedAtMillis)
+                                startHead = ordinal
+                                lastOrdinal = ordinal
+                                Log.i(TAG, "start cells=$cells mode=$mode course=$course")
+                                playStarted.countDown()
+                            }
+                            val moves = (ordinal - startHead).toInt()
+                            val head = state.classic.snake.first()
+                            if (ordinal != lastOrdinal) {
+                                val wrappedX = abs(head.x - lastHead.x) > 1
+                                val wrappedY = abs(head.y - lastHead.y) > 1
+                                if (ordinal != lastOrdinal + 1 || !isStep(board, lastHead, head) ||
+                                    head != cellAt(cells - 1 + moves)
+                                ) violation = violation ?: "Illegal step at move $moves: $lastHead to $head"
+                                if (state.classic.snake.toSet().size != state.classic.snake.size) {
+                                    violation = violation ?: "Body overlaps itself at move $moves"
+                                }
+                                // measure.sh counts these inside its sample window; uptime is the same clock.
+                                if (wrappedX) wrapsX++
+                                if (wrappedY) wrapsY++
+                                if (wrappedX) Log.i(TAG, "wrap x atMs=${SystemClock.elapsedRealtime()}")
+                                if (wrappedY) Log.i(TAG, "wrap y atMs=${SystemClock.elapsedRealtime()}")
+                                lastHead = head
+                                lastOrdinal = ordinal
+                            }
+                            val destination = cells + moves
+                            owner.turn(directionBetween(board, cellAt(destination), cellAt(destination + 1)),
+                                state.sessionId)
+                        }
+                    }
+                }
+            }
+            assertTrue("Route did not start foreground playback", playStarted.await(30, TimeUnit.SECONDS))
+            Thread.sleep(seconds * 1_000)
+            // Continuous drawing can starve onActivity's idle wait, so work directly on Main.
+            val instrumentation = InstrumentationRegistry.getInstrumentation()
+            lateinit var finalState: GameUiState
+            var endedAt = 0L
+            var finalWrapsX = 0
+            var finalWrapsY = 0
+            instrumentation.runOnMainSync {
+                finalState = owner.uiState.value
+                endedAt = SystemClock.elapsedRealtime()
+                finalWrapsX = wrapsX
+                finalWrapsY = wrapsY
+            }
+            // The timed figures are fixed above, so watching a second of frames cannot change them.
+            if (!countAllFrames) instrumentation.runOnMainSync { observer = observed::add }
+            Thread.sleep(1_000)
+            // A slow renderer can need longer than that for its first watched frame.
+            var watched = false
+            var attempts = 0
+            while (!watched && attempts++ < 100) {
+                instrumentation.runOnMainSync { watched = observed.any() }
+                if (!watched) Thread.sleep(100)
+            }
+            var renderer = "effective=unobserved"
+            instrumentation.runOnMainSync {
+                owner.pause(owner.uiState.value.sessionId)
+                renderer = observed.summary()
+            }
+            Log.i(TAG, "renderer mode=$mode $renderer")
+            Log.i(TAG, JSONObject().put("cells", cells).put("finalCells", finalState.classic.snake.size)
+                .put("mode", mode).put("course", course).put("elapsedMs", endedAt - startedAt)
+                .put("moves", finalState.history.headOrdinal - startHead)
+                .put("wrapsX", finalWrapsX).put("wrapsY", finalWrapsY).toString())
+            assertNull(violation)
+            assertEquals("Round stopped before the end", GamePhase.RUNNING, finalState.phase)
+            assertEquals(ClassicStatus.RUNNING, finalState.classic.status)
+            assertTrue(finalState.classic.snake.size >= cells)
+            val expected = when (mode) {
+                "mesh_bounded" -> "effective=canvas_mesh scene=C culled=none"
+                // What a launch without renderer extras must select on API 29 and newer (DD-039).
+                "default" -> "effective=canvas_mesh scene=null culled=all"
+                else -> "effective=$mode scene=null culled=none"
+            }
+            assertTrue("Wrong renderer: $renderer", renderer.startsWith("$expected "))
+            if (course == "wrap") {
+                assertTrue("No crossing of a side edge", finalWrapsX > 0)
+                assertTrue("No crossing of the top or bottom edge", finalWrapsY > 0)
+            } else assertEquals("The interior course crossed an edge", 0, finalWrapsX + finalWrapsY)
+        }
+    }
+
+    /**
+     * "default" is an ordinary launch: no renderer mode and no run ID. The work flag, sent for every mode,
+     * only allows frames to be counted once the fixture watches them.
+     */
+    private fun rendererIntent(mode: String): Intent {
+        val intent = Intent().putExtra(MESH_WORK_EXTRA, true)
+        if (mode == "default") return intent
+        return if (mode == "mesh_bounded") {
+            // The pacing build's scene C is the mesh that skips off-board copies. Launch switch only.
+            intent.putExtra(RENDERER_MODE_EXTRA, "canvas_mesh").putExtra(RENDERER_RUN_EXTRA, BOUNDED_RUN_ID)
+                .putExtra("smPacingScene", "C")
+        } else intent.putExtra(RENDERER_MODE_EXTRA, mode).putExtra(RENDERER_RUN_EXTRA, "T024-length")
+    }
+
+    /**
+     * Head path by index, the starting body being indices 0 until cells. "interior" repeats the safe
+     * cycle. "wrap" moves right columns-1 times and then down, over and over.
+     */
+    private fun courseCells(course: String, board: BoardSize, cells: Int): (Int) -> GridPoint {
+        if (course == "interior") {
+            val cycle = classicCycle(board)
+            return { cycle[it % cycle.size] }
+        }
+        // Start on the row that puts the first top/bottom crossing near move 45, inside the sample.
+        val firstRow = board.rows - (cells + 40 + board.columns - 1) / board.columns % board.rows
+        return { index ->
+            val block = index / board.columns
+            val startColumn = (board.columns - block % board.columns) % board.columns
+            GridPoint((startColumn + index % board.columns) % board.columns, (firstRow + block) % board.rows)
+        }
+    }
+
+    private fun isStep(board: BoardSize, from: GridPoint, to: GridPoint) =
+        Direction.entries.any { board.neighbor(from, it) == to }
+
+    /** What the observed frames actually drew: renderer, pacing scene and translated copies. */
+    private class FrameFacts {
+        private val renderers = TreeMap<String, Int>()
+        private val copies = TreeMap<Int, Int>()
+
+        fun add(work: ClassicMeshWork) {
+            val culled = when (work.culled) {
+                0 -> "none"
+                work.shadows + work.bases -> "all"
+                else -> "partial"
+            }
+            val renderer = "effective=${work.effectiveMode} scene=${work.effectiveScene} culled=$culled"
+            renderers[renderer] = (renderers[renderer] ?: 0) + 1
+            copies[work.copies] = (copies[work.copies] ?: 0) + 1
+        }
+
+        fun any() = renderers.isNotEmpty()
+
+        fun summary(): String {
+            val only = renderers.keys.singleOrNull() ?: return "effective=mixed $renderers"
+            return "$only frames=${copies.values.sum()} copiesToFrames=" +
+                copies.entries.joinToString("/") { "${it.key}:${it.value}" }
+        }
+    }
+
+    private companion object {
+        const val TAG = "SM.length"
+        const val BOUNDED_RUN_ID = "T022-0000000000000024"
+    }
+}

@@ -1,6 +1,12 @@
 package com.acp.snakemath.feature.classic
 
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Rect
+import android.os.Handler
+import android.os.Looper
+import android.view.PixelCopy
+import android.view.Window
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.CompositionLocalProvider
@@ -10,11 +16,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
@@ -26,10 +34,19 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import com.acp.snakemath.app.MainActivity
 import com.acp.snakemath.core.model.BoardSize
+import com.acp.snakemath.core.model.ClassicConfig
+import com.acp.snakemath.core.model.ClassicState
+import com.acp.snakemath.core.model.ClassicStatus
 import com.acp.snakemath.core.model.Direction
 import com.acp.snakemath.core.model.GridPoint
 import com.acp.snakemath.core.model.PlannedMove
+import com.acp.snakemath.core.ui.drawing.ClassicMeshWork
 import com.acp.snakemath.core.ui.drawing.ClassicRendererIdentityKey
+import com.acp.snakemath.core.ui.drawing.LocalClassicMeshObserver
+import com.acp.snakemath.core.ui.drawing.MESH_WORK_EXTRA
+import com.acp.snakemath.core.ui.drawing.RENDERER_MODE_EXTRA
+import com.acp.snakemath.core.ui.drawing.RENDERER_RUN_EXTRA
+import com.acp.snakemath.core.ui.drawing.fitBoard
 import com.acp.snakemath.core.ui.drawing.GameBoard
 import com.acp.snakemath.core.ui.drawing.LocalStaticBoardRecordObserver
 import com.acp.snakemath.core.ui.drawing.LocalShadingDrawObserver
@@ -41,8 +58,15 @@ import com.acp.snakemath.core.ui.drawing.RestoreGroup
 import com.acp.snakemath.core.ui.drawing.LocalShadingParityProbe
 import com.acp.snakemath.core.ui.drawing.WithClassicRendererExperiment
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
+import com.acp.snakemath.feature.game.GameInterval
+import com.acp.snakemath.feature.game.GamePhase
+import com.acp.snakemath.feature.game.GameUiState
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.io.File
+import kotlin.math.abs
+import kotlin.math.roundToInt
 import org.junit.Assume.assumeTrue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -52,6 +76,10 @@ import org.junit.Test
 class ClassicRendererExperimentTest {
     @get:Rule val rule = createEmptyComposeRule()
 
+    // What a launch without a valid run ID selects.
+    private val ordinaryIdentity =
+        if (android.os.Build.VERSION.SDK_INT >= 29) "run=- mode=canvas_mesh" else "run=- mode=reference"
+
     @Test fun launchSelectionIsScopedToTheActivityAndClassicBoard() {
         launch("flat_clipped", "test-launch").use {
             openClassic()
@@ -60,7 +88,7 @@ class ClassicRendererExperimentTest {
         try {
             launch().use {
                 openClassic()
-                board().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, "run=- mode=reference"))
+                board().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, ordinaryIdentity))
                 // The real route continues to request animation frames after the first swipe.
                 rule.mainClock.autoAdvance = false
                 board().performTouchInput { swipeDown() }
@@ -80,7 +108,7 @@ class ClassicRendererExperimentTest {
         for (runId in listOf(null, "invalid run")) {
             launch("flat_clipped", runId).use {
                 openClassic()
-                board().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, "run=- mode=reference"))
+                board().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, ordinaryIdentity))
             }
         }
     }
@@ -93,7 +121,7 @@ class ClassicRendererExperimentTest {
         for ((mode, id) in listOf("visible_shading" to null, "visible_shading" to "invalid run", null to null)) {
             launch(mode, id).use {
                 openClassic()
-                board().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, "run=- mode=reference"))
+                board().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, ordinaryIdentity))
             }
         }
     }
@@ -126,6 +154,183 @@ class ClassicRendererExperimentTest {
                 rule.mainClock.autoAdvance = true
             }
         }
+    }
+
+    @Test fun ordinaryMeshDrawsAThreeCellSnakeAndAWrappedCorner() {
+        assumeTrue(android.os.Build.VERSION.SDK_INT >= 29)
+        val profile = BoardSize(12, 16)
+        fun threeCells(cells: List<GridPoint>, next: Direction) = SnakeRenderPose(
+            RenderHistoryReducer.reset(1, profile, cells), Direction.RIGHT,
+            PlannedMove(next, profile.neighbor(cells.first(), next), false, false), false)
+        val middle = threeCells(listOf(GridPoint(6, 8), GridPoint(5, 8), GridPoint(4, 8)), Direction.RIGHT)
+        // Top-left, top-right and bottom-right, with the head turning up into the bottom-left.
+        val corner = threeCells(listOf(GridPoint(0, 0), GridPoint(11, 0), GridPoint(11, 15)), Direction.UP)
+        val shown = mutableStateOf(middle)
+        val renderer = mutableStateOf("reference") // So that the first draw below is a change.
+        var drawn: ClassicMeshWork? = null
+        var insetPx = 0.0
+        launch().use { scenario ->
+            scenario.onActivity { activity ->
+                activity.setContent {
+                    val selected = renderer.value
+                    key(selected) {
+                        val intent = remember {
+                            // The work flag only counts what is drawn; without a run ID this is ordinary play.
+                            Intent().putExtra(MESH_WORK_EXTRA, true).apply {
+                                if (selected != "ordinary") {
+                                    putExtra(RENDERER_MODE_EXTRA, selected).putExtra(RENDERER_RUN_EXTRA, "test-corner")
+                                }
+                            }
+                        }
+                        WithClassicRendererExperiment(intent) {
+                            CompositionLocalProvider(LocalClassicMeshObserver provides { drawn = it }) {
+                                SnakeMathTheme {
+                                    val dims = SnakeMathTheme.dimens
+                                    insetPx = with(LocalDensity.current) {
+                                        dims.boardFrame.toPx().toDouble() + dims.boardClearance.toPx().toDouble()
+                                    }
+                                    GameBoard(shown.value, listOf(RenderApple(GridPoint(3, 5))), { .25f },
+                                        Modifier.size(268.dp, 348.dp), classicRunning = true)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            fun draw(selected: String, pose: SnakeRenderPose, identity: String): Pair<Bitmap, ClassicMeshWork> {
+                rule.runOnIdle { drawn = null; renderer.value = selected; shown.value = pose }
+                board().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, identity))
+                val image = board().captureToImage().asAndroidBitmap()
+                return image to rule.runOnIdle { checkNotNull(drawn) { "No mesh frame was drawn" } }
+            }
+            val images = listOf(middle, corner).map { pose ->
+                val (mesh, ordinary) = draw("ordinary", pose, ordinaryIdentity)
+                assertEquals("canvas_mesh", ordinary.effectiveMode)
+                assertTrue(ordinary.bases > 0 && ordinary.heads > 0)
+                assertEquals("Ordinary play must submit culled outlines",
+                    ordinary.shadows + ordinary.bases, ordinary.culled)
+                val (reference, control) = draw("reference", pose, "run=test-corner mode=reference")
+                assertEquals("reference", control.effectiveMode)
+                var large = 0
+                for (y in 0 until mesh.height) for (x in 0 until mesh.width) {
+                    val a = mesh.getPixel(x, y)
+                    val b = reference.getPixel(x, y)
+                    if (listOf(0, 8, 16).any { abs((a shr it and 255) - (b shr it and 255)) > 20 }) large++
+                }
+                assertTrue("Large differences at $large pixels", large < mesh.width * mesh.height / 1000)
+                // An experiment launch keeps every copy whole.
+                val (_, experiment) = draw("canvas_mesh", pose, "run=test-corner mode=canvas_mesh")
+                assertEquals("canvas_mesh", experiment.effectiveMode)
+                assertEquals(0, experiment.culled)
+                assertEquals(experiment.copies, experiment.shadows)
+                assertEquals(experiment.copies, experiment.heads)
+                mesh
+            }
+            assertCornersDrawn(images[0], images[1], profile, insetPx)
+        }
+    }
+
+    /** Every corner cell of [corner] must differ from [middle], whose snake stays away from the corners. */
+    private fun assertCornersDrawn(middle: Bitmap, corner: Bitmap, board: BoardSize, insetPx: Double) {
+        val layout = checkNotNull(fitBoard(board, middle.width.toDouble(), middle.height.toDouble(), insetPx, 0.0))
+        val cell = layout.cellPx.toInt()
+        for (column in listOf(0, board.columns - 1)) for (row in listOf(0, board.rows - 1)) {
+            val left = (layout.playable.left + column * layout.cellPx).toInt()
+            val top = (layout.playable.top + row * layout.cellPx).toInt()
+            var changed = 0
+            for (y in top until top + cell) for (x in left until left + cell) {
+                if (middle.getPixel(x, y) != corner.getPixel(x, y)) changed++
+            }
+            assertTrue("No snake in corner cell $column,$row: $changed pixels", changed > cell * cell / 50)
+        }
+    }
+
+    /** Opt-in (t024Stills=true): matched stills of ordinary play and the reference renderer. */
+    @Test fun saveMatchedStills() {
+        assumeTrue(InstrumentationRegistry.getArguments().getString("t024Stills") == "true")
+        val config = ClassicConfig.phone()
+        val board = config.board
+        // The wrap course of the playback fixture, from row 12, so that it crosses every edge.
+        fun wrapCell(index: Int): GridPoint {
+            val block = index / board.columns
+            val start = (board.columns - block % board.columns) % board.columns
+            return GridPoint((start + index % board.columns) % board.columns, (12 + block) % board.rows)
+        }
+        fun still(cells: List<GridPoint>, heading: Direction, next: Direction): GameUiState {
+            val move = PlannedMove(next, board.neighbor(cells.first(), next), false, false)
+            val classic = ClassicState(config, cells, heading, emptyList(), GridPoint(6, 5), 0,
+                ClassicStatus.RUNNING, move)
+            return GameUiState(1L, classic, GamePhase.RUNNING, RenderHistoryReducer.reset(1L, board, cells), false,
+                GameInterval(240, 0, 0L), true, grassSeed = 9L)
+        }
+        fun step(from: GridPoint, to: GridPoint) = Direction.entries.single { board.neighbor(from, it) == to }
+        val wrapped = List(96) { wrapCell(95 - it) }
+        val poses = listOf(
+            "cells3" to still(config.initialSnake, config.initialDirection, config.initialDirection),
+            "wrap96" to still(wrapped, step(wrapped[1], wrapped[0]), step(wrapped[0], wrapCell(96))),
+        )
+        val shown = mutableStateOf(poses.first().second)
+        val ordinary = mutableStateOf(false)
+        var drawn: ClassicMeshWork? = null
+        launch().use { scenario ->
+            lateinit var window: Window
+            scenario.onActivity { activity ->
+                window = activity.window
+                activity.setContent {
+                    val selected = ordinary.value
+                    key(selected) {
+                        val intent = remember {
+                            Intent().putExtra(MESH_WORK_EXTRA, true).apply {
+                                if (!selected) {
+                                    putExtra(RENDERER_MODE_EXTRA, "reference").putExtra(RENDERER_RUN_EXTRA, "test-still")
+                                }
+                            }
+                        }
+                        WithClassicRendererExperiment(intent) {
+                            CompositionLocalProvider(LocalClassicMeshObserver provides { drawn = it }) {
+                                SnakeMathTheme {
+                                    ClassicGameScreen(shown.value, { .5f }, {}, {}, {}, {}, {})
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            val folder = File(InstrumentationRegistry.getInstrumentation().targetContext.filesDir, "t024/stills")
+                .apply { mkdirs() }
+            for ((name, pose) in poses) for (mesh in listOf(true, false)) {
+                rule.runOnIdle { drawn = null; ordinary.value = mesh; shown.value = pose }
+                val image = committedBoard(window)
+                val work = rule.runOnIdle { checkNotNull(drawn) { "No frame was drawn" } }
+                assertEquals(if (mesh) "canvas_mesh" else "reference", work.effectiveMode)
+                File(folder, "$name-${if (mesh) "ordinary" else "reference"}.png").outputStream().use {
+                    assertTrue(image.compress(Bitmap.CompressFormat.PNG, 100, it))
+                }
+            }
+        }
+    }
+
+    /** A long snake can exceed captureToImage's two-second limit, so copy the board after its frame commits. */
+    private fun committedBoard(window: Window): Bitmap {
+        val bounds = rule.onNodeWithTag("classic_board").fetchSemanticsNode().boundsInWindow
+        val region = Rect(bounds.left.roundToInt(), bounds.top.roundToInt(),
+            bounds.right.roundToInt(), bounds.bottom.roundToInt())
+        val bitmap = Bitmap.createBitmap(region.width(), region.height(), Bitmap.Config.ARGB_8888)
+        val committed = CountDownLatch(1)
+        rule.runOnIdle {
+            window.decorView.viewTreeObserver.registerFrameCommitCallback { committed.countDown() }
+            window.decorView.invalidate()
+        }
+        assertTrue("frame commit", committed.await(15, TimeUnit.SECONDS))
+        val copied = CountDownLatch(1)
+        var result = -1
+        PixelCopy.request(window, region, bitmap, {
+            result = it
+            copied.countDown()
+        }, Handler(Looper.getMainLooper()))
+        assertTrue("pixel copy", copied.await(15, TimeUnit.SECONDS))
+        assertEquals(PixelCopy.SUCCESS, result)
+        return bitmap
     }
 
     @Test fun retainedBoardMatchesReferenceAndRecordsAgainAfterResize() {

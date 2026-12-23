@@ -2,12 +2,16 @@ package com.acp.snakemath.feature.classic
 
 import android.content.Intent
 import android.graphics.Bitmap
+import android.os.Build
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasAnyAncestor
@@ -23,6 +27,7 @@ import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.test.swipeUp
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.compose.ComposeNavigator
 import androidx.navigation.testing.TestNavHostController
@@ -32,6 +37,10 @@ import com.acp.snakemath.app.navigation.SnakeMathNavHost
 import com.acp.snakemath.core.model.ClassicConfig
 import com.acp.snakemath.core.model.Direction
 import com.acp.snakemath.core.model.GridPoint
+import com.acp.snakemath.core.ui.drawing.ClassicMeshWork
+import com.acp.snakemath.core.ui.drawing.ClassicRendererIdentityKey
+import com.acp.snakemath.core.ui.drawing.LocalClassicMeshObserver
+import com.acp.snakemath.core.ui.drawing.MESH_WORK_EXTRA
 import com.acp.snakemath.core.ui.drawing.RENDERER_RUN_EXTRA
 import com.acp.snakemath.core.ui.drawing.WithClassicRendererExperiment
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
@@ -40,9 +49,11 @@ import com.acp.snakemath.feature.game.GamePhase
 import com.acp.snakemath.feature.game.GameViewModel
 import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -50,7 +61,7 @@ class ClassicCricketScreenTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
     private lateinit var owner: GameViewModel
     private var now = 0L
-    private val saveStills = InstrumentationRegistry.getArguments().getString("t023Stills") == "true"
+    private var saveStills = InstrumentationRegistry.getArguments().getString("t023Stills") == "true"
 
     @Test fun normalNavigationStartsWithAnEnabledEmptyGroup() {
         val state = navigateToClassic().uiState.value
@@ -63,7 +74,63 @@ class ClassicCricketScreenTest {
         assertNull(navigateToClassic(selection).uiState.value.classic.cricketGroup)
     }
 
-    @Test fun pairSupportsPauseCatchGrowthResultsAndRetry() {
+    @Test fun ordinaryLaunchKeepsTheMeshAndGrassThroughBackgroundResumeAndRestart() {
+        assumeTrue(Build.VERSION.SDK_INT >= 29)
+        var drawn: ClassicMeshWork? = null
+        // The work flag only counts what is drawn; without a run ID this is an ordinary launch.
+        val game = navigateToClassic(Intent().putExtra(MESH_WORK_EXTRA, true)) { drawn = it }
+        fun assertMeshWithGrass() {
+            rule.onNodeWithTag("classic_board").assert(SemanticsMatcher.expectValue(
+                ClassicRendererIdentityKey, "run=- mode=canvas_mesh"))
+            val work = rule.runOnIdle { checkNotNull(drawn) { "No mesh frame was drawn" } }
+            assertEquals("canvas_mesh", work.effectiveMode)
+            assertTrue(work.bases > 0)
+            assertEquals("Ordinary play must submit culled outlines", work.shadows + work.bases, work.culled)
+            assertNotNull(game.uiState.value.grassSeed)
+            assertNotNull(game.uiState.value.classic.cricketGroup)
+        }
+        // Forget earlier frames, so that each check sees one drawn after the change.
+        fun forget() = rule.runOnIdle { drawn = null }
+
+        assertMeshWithGrass()
+        rule.mainClock.autoAdvance = false
+        forget()
+        rule.onNodeWithTag("classic_board").performTouchInput { swipeDown() }
+        settle()
+        assertEquals(GamePhase.RUNNING, game.uiState.value.phase)
+        assertMeshWithGrass()
+
+        rule.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
+        rule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        settle()
+        rule.onNodeWithText("PAUSED").assertIsDisplayed()
+        forget()
+        rule.onNodeWithText("RESUME").performClick()
+        settle()
+        assertEquals(GamePhase.RUNNING, game.uiState.value.phase)
+        assertMeshWithGrass()
+
+        val session = game.uiState.value.sessionId
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        settle()
+        forget()
+        rule.onNodeWithText("RESTART").performClick()
+        settle()
+        rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
+        assertTrue(game.uiState.value.sessionId != session)
+        assertMeshWithGrass()
+    }
+
+    @Test fun pairSupportsPauseCatchGrowthResultsAndRetry() = pairFlow(ordinary = false)
+
+    @Test fun ordinaryLaunchWithTheMeshSupportsTheSameCricketFlow() {
+        assumeTrue(Build.VERSION.SDK_INT >= 29)
+        saveStills = false // The T-023 stills belong to the flow above.
+        pairFlow(ordinary = true)
+    }
+
+    private fun pairFlow(ordinary: Boolean) {
+        var drawn: ClassicMeshWork? = null
         val defaultConfig = if (rule.activity.resources.configuration.smallestScreenWidthDp >= 600) {
             ClassicConfig.tablet()
         } else ClassicConfig.phone()
@@ -83,7 +150,14 @@ class ClassicCricketScreenTest {
                 nextGrassSeed = { 23L },
             )
             rule.activity.viewModelStore.put("cricket-game", owner)
-            rule.activity.setContent { SnakeMathTheme { ClassicGameRoute(owner, {}, { true }) } }
+            rule.activity.setContent {
+                val game = @Composable { SnakeMathTheme { ClassicGameRoute(owner, {}, { true }) } }
+                if (ordinary) {
+                    WithClassicRendererExperiment(Intent().putExtra(MESH_WORK_EXTRA, true)) {
+                        CompositionLocalProvider(LocalClassicMeshObserver provides { drawn = it }, content = game)
+                    }
+                } else game()
+            }
         }
         settle()
         val zeroCricketPixels = cricketPixels("zero")
@@ -92,6 +166,7 @@ class ClassicCricketScreenTest {
         val spawned = owner.uiState.value
         val crickets = checkNotNull(spawned.classic.cricketGroup).crickets
         val twoCricketPixels = cricketPixels("two")
+        if (ordinary) assertEquals("canvas_mesh", rule.runOnIdle { checkNotNull(drawn).effectiveMode })
         assertEquals(listOf(GridPoint(4, 2), GridPoint(1, 0)), crickets.map { it.source })
         assertEquals(listOf(0, 2), crickets.map { it.hopStep })
 
@@ -160,14 +235,19 @@ class ClassicCricketScreenTest {
         rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
     }
 
-    private fun navigateToClassic(selection: Intent = Intent()): GameViewModel {
+    private fun navigateToClassic(selection: Intent = Intent(),
+        observer: ((ClassicMeshWork) -> Unit)? = null): GameViewModel {
         lateinit var controller: TestNavHostController
         rule.activity.setContent {
             val context = LocalContext.current
             controller = remember {
                 TestNavHostController(context).apply { navigatorProvider.addNavigator(ComposeNavigator()) }
             }
-            WithClassicRendererExperiment(selection) { SnakeMathTheme { SnakeMathNavHost(controller) } }
+            WithClassicRendererExperiment(selection) {
+                CompositionLocalProvider(LocalClassicMeshObserver provides observer) {
+                    SnakeMathTheme { SnakeMathNavHost(controller) }
+                }
+            }
         }
         rule.onNodeWithText("PLAY").performClick()
         rule.onNodeWithText("CLASSIC").performClick()
