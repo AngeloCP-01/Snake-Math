@@ -21,11 +21,18 @@ class GameViewModelTest {
     }
     private fun owner(config: ClassicConfig = ClassicConfig.phone(),
         clock: () -> Long = { main.dispatcher.scheduler.currentTime },
-        choose: (Int) -> Int = { 0 }): GameViewModel {
-        val owner = GameViewModel(config, clock, choose)
-        stores += ViewModelStore().apply { put("game", owner) }
-        owner.setForegroundEligible(true)
-        return owner
+        choose: (Int) -> Int = { 0 },
+        enableCrickets: Boolean = false,
+        chooseCricket: (Int) -> Int = { 0 },
+        chooseHop: (Int) -> Int = { 0 },
+        nextGrassSeed: () -> Long = { 11L },
+    ): GameViewModel = GameViewModel(config, clock, choose, enableCrickets = enableCrickets,
+        chooseCricket = chooseCricket, chooseHop = chooseHop, nextGrassSeed = nextGrassSeed).startTestOwner()
+
+    private fun GameViewModel.startTestOwner(): GameViewModel {
+        stores += ViewModelStore().apply { put("game", this@startTestOwner) }
+        setForegroundEligible(true)
+        return this
     }
     private fun GameViewModel.start(direction: Direction = Direction.RIGHT) = turn(direction, uiState.value.sessionId)
 
@@ -88,6 +95,163 @@ class GameViewModelTest {
         assertEquals(GridPoint(8, 8), vm.uiState.value.classic.snake.first())
         clock = 5240; advanceTimeBy(1); runCurrent()
         assertEquals(GridPoint(9, 8), vm.uiState.value.classic.snake.first())
+    }
+    @Test fun idealTicksKeepCheckAndExpiryDeadlines() = gameTest {
+        val vm = owner(enableCrickets = true)
+        vm.start(Direction.LEFT)
+        advanceTimeBy(20_000); runCurrent()
+        assertEquals(0L, vm.uiState.value.activeMillisAt(currentTime))
+        vm.start()
+
+        advanceTimeBy(15_119); runCurrent()
+        assertTrue(vm.uiState.value.classic.cricketGroup!!.crickets.isEmpty())
+        advanceTimeBy(1); runCurrent()
+        assertEquals(15_000L, vm.uiState.value.classic.cricketGroup!!.crickets.single().id)
+
+        advanceTimeBy(10_079); runCurrent()
+        assertEquals(1, vm.uiState.value.classic.cricketGroup!!.crickets.size)
+        advanceTimeBy(1); runCurrent()
+        assertTrue(vm.uiState.value.classic.cricketGroup!!.crickets.isEmpty())
+
+        advanceTimeBy(4_799); runCurrent()
+        assertTrue(vm.uiState.value.classic.cricketGroup!!.crickets.isEmpty())
+        advanceTimeBy(1); runCurrent()
+        assertEquals(30_000L, vm.uiState.value.classic.cricketGroup!!.crickets.single().id)
+    }
+    @Test fun pauseAcrossDeadline() = gameTest {
+        val vm = owner(enableCrickets = true)
+        val id = vm.uiState.value.sessionId
+        vm.start()
+        advanceTimeBy(14_950); runCurrent()
+        vm.setForegroundEligible(false)
+        val paused = vm.uiState.value
+        advanceTimeBy(60_000); runCurrent()
+        vm.resume(id)
+        assertSame(paused, vm.uiState.value)
+        assertEquals(14_950L, paused.activeMillisAt(currentTime))
+
+        vm.setForegroundEligible(true)
+        assertEquals(GamePhase.PAUSED, vm.uiState.value.phase)
+        vm.resume(id); vm.resume(id)
+        advanceTimeBy(169); runCurrent()
+        assertTrue(vm.uiState.value.classic.cricketGroup!!.crickets.isEmpty())
+        advanceTimeBy(1); runCurrent()
+        assertEquals(15_120L, vm.uiState.value.activeMillisAt(currentTime))
+        assertEquals(15_000L, vm.uiState.value.classic.cricketGroup!!.crickets.single().id)
+        assertEquals(GridPoint(10, 8), vm.uiState.value.classic.snake.first())
+    }
+    @Test fun lateWakeDoesNotReplayChecks() = gameTest {
+        var now = 0L
+        var checkAndPlacementDraws = 0
+        val vm = owner(clock = { now }, enableCrickets = true, chooseCricket = {
+            checkAndPlacementDraws++
+            0
+        })
+        vm.start(); runCurrent()
+        now = 28_000L; advanceTimeBy(240); runCurrent()
+        val skipped = vm.uiState.value
+        assertEquals(0, checkAndPlacementDraws)
+        assertEquals(28_000L, skipped.activeMillisAt(now))
+        assertEquals(GridPoint(8, 8), skipped.classic.snake.first())
+        assertEquals(240.0, skipped.grassTimeMillis(skipped.interval.fractionAt(now)), 0.0)
+        assertTrue(skipped.classic.cricketGroup!!.crickets.isEmpty())
+
+        now = 60_500L; advanceTimeBy(240); runCurrent()
+        val appeared = vm.uiState.value
+        assertEquals(GridPoint(9, 8), appeared.classic.snake.first())
+        assertEquals(60_000L, appeared.classic.cricketGroup!!.crickets.single().id)
+        assertEquals(3, checkAndPlacementDraws)
+        now = 60_740L; advanceTimeBy(240); runCurrent()
+        assertEquals(60_000L, vm.uiState.value.classic.cricketGroup!!.crickets.single().id)
+        assertEquals(3, checkAndPlacementDraws)
+    }
+    @Test fun frozenHopSurvivesResume() = gameTest {
+        var clockReads = 0
+        val vm = owner(clock = { clockReads++; currentTime }, enableCrickets = true,
+            chooseHop = { bound -> bound - 1 })
+        val id = vm.uiState.value.sessionId
+        vm.start()
+        advanceTimeBy(15_210); runCurrent()
+        val inFlight = vm.uiState.value
+        val phaseZero = inFlight.classic.cricketGroup!!.crickets.single()
+        assertEquals(0, phaseZero.hopStep)
+        assertEquals(GridPoint(1, 0), phaseZero.source)
+        assertEquals(GridPoint(2, 1), phaseZero.target)
+        val grassBeforePause = inFlight.grassTimeMillis(inFlight.interval.fractionAt(currentTime))
+
+        clockReads = 0
+        vm.pause(id)
+        assertEquals(1, clockReads)
+        advanceTimeBy(5_000); runCurrent()
+        val paused = vm.uiState.value
+        assertSame(inFlight.classic, paused.classic)
+        assertEquals(15_210L, paused.activeMillisAt(currentTime))
+        assertEquals(15_210.0, grassBeforePause, 0.0)
+        assertEquals(grassBeforePause, paused.grassTimeMillis(paused.interval.fractionAt(currentTime)), 0.0)
+
+        clockReads = 0
+        vm.resume(id); vm.resume(id)
+        assertEquals(1, clockReads)
+        val resumed = vm.uiState.value
+        assertSame(paused.classic, resumed.classic)
+        assertEquals(.375f, resumed.interval.fractionAt(currentTime), 0f)
+        assertEquals(grassBeforePause, resumed.grassTimeMillis(resumed.interval.fractionAt(currentTime)), 0.0)
+        advanceTimeBy(150); runCurrent()
+        val phaseOne = vm.uiState.value.classic.cricketGroup!!.crickets.single()
+        assertEquals(1, phaseOne.hopStep)
+        assertEquals(phaseZero.target, phaseOne.target)
+    }
+    @Test fun retryClearsGrowthAndClock() = gameTest {
+        var nextSeed = 11L
+        val vm = owner(enableCrickets = true, nextGrassSeed = { nextSeed++ }, chooseCricket = { bound ->
+            // At 15,120 ms the head is (10, 8). The next cell (11, 8) is free-cell ordinal 103.
+            if (bound == 100) 0 else 103
+        })
+        val original = vm.uiState.value
+        vm.start()
+        advanceTimeBy(15_360); runCurrent()
+        val grown = vm.uiState.value
+        assertEquals(2, grown.classic.score)
+        assertEquals(4, grown.classic.snake.size)
+        assertEquals(1, grown.classic.pendingGrowth)
+        assertEquals(11L, grown.grassSeed)
+        assertEquals(original.classic.apple, grown.classic.apple)
+
+        vm.restart(grown.sessionId)
+        val fresh = vm.uiState.value
+        assertEquals(GamePhase.READY, fresh.phase)
+        assertEquals(0, fresh.classic.pendingGrowth)
+        assertEquals(3, fresh.classic.snake.size)
+        assertEquals(15_000L, fresh.classic.cricketGroup!!.nextCheckMillis)
+        assertEquals(12L, fresh.grassSeed)
+        assertEquals(0.0, fresh.grassTimeMillis(0f), 0.0)
+        vm.turn(Direction.UP, grown.sessionId)
+        vm.pause(grown.sessionId); vm.resume(grown.sessionId); vm.restart(grown.sessionId)
+        advanceTimeBy(30_000); runCurrent()
+        assertSame(fresh, vm.uiState.value)
+        assertEquals(0L, fresh.activeMillisAt(currentTime))
+        vm.start()
+        advanceTimeBy(240); runCurrent()
+        assertTrue(vm.uiState.value.classic.cricketGroup!!.crickets.isEmpty())
+        assertEquals(240L, vm.uiState.value.activeMillisAt(currentTime))
+    }
+    @Test fun legacyOwnerDoesNotSpawn() = gameTest {
+        val vm = GameViewModel(ClassicConfig.phone(), { currentTime }, { 0 }).startTestOwner()
+        vm.start()
+        advanceTimeBy(30_000); runCurrent()
+        assertEquals(GamePhase.RUNNING, vm.uiState.value.phase)
+        assertNull(vm.uiState.value.classic.cricketGroup)
+        assertNull(vm.uiState.value.grassSeed)
+    }
+    @Test fun clearancePreventsUpcomingCricketPublication() = gameTest {
+        val vm = owner(enableCrickets = true)
+        vm.start()
+        advanceTimeBy(15_119); runCurrent()
+        stores.last().clear()
+        val cleared = vm.uiState.value
+        advanceTimeBy(60_000); runCurrent()
+        assertSame(cleared, vm.uiState.value)
+        assertTrue(cleared.classic.cricketGroup!!.crickets.isEmpty())
     }
     @Test fun slowCollectionCommitStartsNextIntervalAfterTransitionWork() = gameTest {
         var clock = 0L

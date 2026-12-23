@@ -84,7 +84,7 @@ A small instructional hint such as "SWIPE TO MOVE" can be displayed when the pla
 
 Traditional Snake gameplay.
 
-**Initial length:** Fresh Classic rounds and Restart/Retry start with three cells: one head, one body cell and one tail, on both phone and tablet. Dev agreed to this change on 2026-11-30 in [P-011](requirements/P-011-targeted-renderer-performance.md); [DD-021](decisions/DD-021-three-cell-classic-start.md) supersedes the earlier six-cell start. Movement stays at 240ms per cell with unchanged growth rules. Dev separately approved [T-011](requirements/T-011-targeted-renderer-performance.md) for `sol-high` inline execution in a new Session B; implementation has not started here, and this requirement change is not a performance-fix claim.
+**Initial length:** Fresh Classic rounds and Restart/Retry start with three cells: one head, one body cell and one tail, on both phone and tablet. Dev agreed to this change on 2026-11-30 in [P-011](requirements/P-011-targeted-renderer-performance.md); [DD-021](decisions/DD-021-three-cell-classic-start.md) supersedes the earlier six-cell start. Movement stays at 240 ms per cell.
 
 **Gameplay:**
 
@@ -93,11 +93,17 @@ Traditional Snake gameplay.
 3. An apple appears at a random unoccupied position, regardless of whether the current body blocks a path to it. It stays there until collected or the round ends. Spawning keeps the snake in place; the player must navigate to the apple. [DD-015](decisions/DD-015-classic-spawning-without-relocation.md) rejects automatic relocation or pose resets.
 4. The player guides the snake toward the apple.
 5. When the snake eats an apple:
-   - Score increases.
-   - Snake grows longer.
-   - Another apple appears.
+   - The apple awards 10 points and one cell of growth.
+   - Unless the board is full, a replacement appears without resetting the snake or its turn queue.
 6. Crossing any board edge wraps the snake to the opposite edge; borders never end the round.
 7. The game ends only when the snake collides with its own body. Filling the board completes the round successfully.
+
+**Collectible crickets.** [DD-037](decisions/DD-037-classic-cricket-rewards.md) and [DD-038](decisions/DD-038-classic-ambient-board.md) extend regular Classic on both profiles. The apple remains available throughout the chase.
+
+- Start counting active play on the first valid swipe. Every 15 seconds, roll a 50% chance of appearance. On success choose one cricket 80% of the time or two 20% of the time. Use distinct cells outside the snake and apple. Limit the count to available space. Survivors expire after a 10-second window. Early catches never reset the schedule.
+- Process deadlines on movement boundaries, honoring the current move before expiry. Stop the clock during pause or background. Resume explicitly. Restart or retry resets the clock, crickets and pending growth. No bursts after a delay.
+- Crickets hop in eight directions within the board. Catch one when the wrapped head reaches its logical cell. Use the departure cell during the first flight tick and the target on landing. A miss has no penalty.
+- Each catch awards **2 points and two cells of growth**. Hold the tail for one cell on the catch and one on the next successful move. Accumulate rewards and spend at most one growth unit per move. Retain earned points if the round ends early. Only apple collection replaces the apple. Apple placement takes priority over crickets. Grass is decorative and cannot block movement or spawning.
 
 **Features:**
 
@@ -255,6 +261,7 @@ The list above describes the intended playable product. Dev agreed [P-005](requi
 - Game board.
 - Snake.
 - Apple collectible.
+- Occasional roaming crickets and faint swaying grass in Classic.
 - Swipe-to-move hint.
 
 ### MDAS Gameplay
@@ -511,13 +518,13 @@ The engine should handle:
 - Apple collection.
 - Answer apple collection.
 
-Use wrapped coordinates before checking Classic body occupancy or collecting an apple: `x = (x + columns) % columns`, `y = (y + rows) % rows` for a one-cell movement. The board edges are connected. Classic spawning selects from all unoccupied cells without reachability filtering or automatic snake relocation; the player navigates around the body. A full board completes the round before a replacement apple is spawned. [DD-015](decisions/DD-015-classic-spawning-without-relocation.md).
+Use wrapped coordinates before checking Classic body occupancy or collecting an apple or cricket: `x = (x + columns) % columns`, `y = (y + rows) % rows` for a one-cell movement. The board edges are connected. Classic apple spawning selects from all non-snake cells without reachability filtering or automatic snake relocation; the player navigates around the body. A full board completes the round before a replacement apple is spawned. [DD-015](decisions/DD-015-classic-spawning-without-relocation.md).
 
 Important Classic edge case:
 
 If the snake is not growing, its tail moves away during the next tick. Therefore, moving into the current tail cell can be legal.
 
-If the snake is growing, the tail remains in place, so moving into that cell is a collision.
+If the snake is growing, the tail remains in place, so moving into that cell is a collision. This includes deferred cricket growth.
 
 This should be covered by unit tests.
 
@@ -577,6 +584,7 @@ The selected difficulty configures arithmetic generation before a round. The pur
 - Wrap-around movement at all four borders, including corner cells.
 - Classic self-collision, including a wrapped destination occupied by the body.
 - Classic tail-cell collision edge case.
+- Cricket appearance and lifetime, landing catches, growth across moves, apple priority, and clock behavior across pause and retry.
 - Apple spawning.
 - Classic spawning includes all unoccupied cells, even behind a currently blocked path; it preserves the snake's committed pose, length, heading and turn queue without automatic rescue.
 - Score calculation.

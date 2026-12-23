@@ -6,4 +6,6 @@ data class PlannedMove(
     val destination: GridPoint,
     val grows: Boolean,
     val hitsBody: Boolean,
+    val collectsApple: Boolean = grows,
+    val cricketId: Long? = null,
 )

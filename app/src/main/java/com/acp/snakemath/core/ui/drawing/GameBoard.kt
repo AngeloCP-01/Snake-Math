@@ -29,7 +29,14 @@ import androidx.compose.ui.unit.Dp
 @Composable
 fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> Float,
     modifier: Modifier = Modifier, classicRunning: Boolean? = null) {
+    GameBoard(pose, apples, fraction, modifier, classicRunning, ambient = null)
+}
+
+@Composable
+internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> Float,
+    modifier: Modifier, classicRunning: Boolean?, ambient: ClassicAmbientBoard?) {
     val head = rememberPreparedSnakeHead().asAndroidBitmap()
+    val ambientDrawing = if (ambient != null) remember { ClassicAmbientDrawing() } else null
     val context = LocalContext.current
     val resources = LocalResources.current
     val font = remember(resources) { ResourcesCompat.getFont(context, R.font.baloo2_extra_bold) }
@@ -95,6 +102,7 @@ fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> 
                     if (HAS_BOARD_VARIANT) variant?.draw(canvas, mesh)
                     // Phase is read only in drawing; immutable resources remain cached.
                     val phase = fraction()
+                    if (ambient != null) ambientDrawing?.draw(canvas, ambient, phase)
                     val geometry = ClassicTrace.prepare(tracing) {
                         mesh?.prepare(phase, meshWork) ?: buildSnakeGeometry(pose, phase).also(snake::prepare)
                     }

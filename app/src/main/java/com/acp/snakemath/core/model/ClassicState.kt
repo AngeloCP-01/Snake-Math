@@ -8,6 +8,7 @@ enum class ClassicStatus { READY, RUNNING, GAME_OVER, COMPLETED }
  * GAME_OVER keeps the last valid body frozen; [plannedMove] holds the active heading while RUNNING.
  * Engine-produced RUNNING states have one plan, READY/terminal states have none.
  * Only COMPLETED has no apple; all other states retain an apple outside the body.
+ * A null [cricketGroup] disables crickets. An empty group still tracks appearance deadlines.
  * Terminal queues are empty. Collection inputs are copied, including during [copy].
  */
 class ClassicState(
@@ -19,6 +20,8 @@ class ClassicState(
     val score: Int,
     val status: ClassicStatus,
     val plannedMove: PlannedMove?,
+    val cricketGroup: CricketGroup? = null,
+    val pendingGrowth: Int = 0,
 ) {
     val snake: List<GridPoint> = snake.toList()
     val pendingTurns: List<Direction> = pendingTurns.toList()
@@ -31,5 +34,9 @@ class ClassicState(
         score: Int = this.score,
         status: ClassicStatus = this.status,
         plannedMove: PlannedMove? = this.plannedMove,
-    ): ClassicState = ClassicState(config, snake, direction, pendingTurns, apple, score, status, plannedMove)
+        cricketGroup: CricketGroup? = this.cricketGroup,
+        pendingGrowth: Int = this.pendingGrowth,
+    ): ClassicState = ClassicState(
+        config, snake, direction, pendingTurns, apple, score, status, plannedMove, cricketGroup, pendingGrowth,
+    )
 }

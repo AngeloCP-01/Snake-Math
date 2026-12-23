@@ -13,4 +13,19 @@ data class GameUiState(
     val firstInterval: Boolean,
     val interval: GameInterval,
     val foregroundEligible: Boolean,
-)
+    val grassSeed: Long? = null,
+    internal val activeMillisAtSegmentStart: Long = 0L,
+) {
+    /** Accumulates running foreground time, including overdue time before a loop wake. */
+    internal fun activeMillisAt(nowMillis: Long): Long {
+        val segmentMillis = interval.startedAtMillis?.let { (nowMillis - it).coerceAtLeast(0L) } ?: 0L
+        return activeMillisAtSegmentStart + segmentMillis
+    }
+
+    /** Shares the visible interval with the snake and crickets so a late wake cannot skip sway. */
+    internal fun grassTimeMillis(intervalFraction: Float): Double {
+        val completedMoves = history.headOrdinal - (classic.config.initialSnake.size - 1L)
+        val fraction = if (phase == GamePhase.COMPLETED) 0f else intervalFraction
+        return completedMoves * interval.tickMillis + fraction.toDouble() * interval.tickMillis
+    }
+}

@@ -153,7 +153,7 @@ Each entry gives the anatomy, the size, then the tokens.
 - **Field:** `#01411E`, with 1dp grid lines in `#0D5426`, radius 24 outside and 18 inside.
 - **Cells:** phones use **12 × 16** in portrait; tablets use **20 × 16** in landscape. Fit square cells to the available board rectangle; source-canvas pixels are not Android dp. Select the profile at session creation and retain it during the round. The mockup's 8 × 9 / 44dp layout is historical.
 - The prototype draws an unstyled checkerboard (`#1D3C2C` / `#203F2F`). The app uses the field above instead.
-- **Decorations:** grass tufts and small rocks only. They are drawn under the snake and apples and must never share a cell with either.
+- **Decorations.** Keep decorative grass and small rocks clear of occupied cells. [DD-038](../decisions/DD-038-classic-ambient-board.md) specifies Classic’s faint V4 grass and V5 cricket motion. Hide grass beneath the snake, apple and cricket paths. The [crickets](../decisions/DD-037-classic-cricket-rewards.md) are collectibles with logical cells and ground shadows.
 
 ### Answer apple
 - Drawn procedurally inside its cell, with no image (as in the prototype). Body `#D83D26`, highlight `#F17D54`, stem and leaf `#749B36`, soft shadow `#092019` at 40%.
@@ -298,4 +298,4 @@ Outlined, extruded lettering (logo) is not a plain `Text` style. Draw it twice: 
 - **Device calibration:** verify phone 12 × 16 portrait and tablet 20 × 16 landscape, including orientation behavior, cell size, answer readability, swipe feel and snake scale on devices before release.
 - **Screen review:** [P-005](../requirements/P-005-play-mode-gameplay-flow.md) agrees the written Modes adaptation of the [seven-screen gallery](screens-prototype.html), pending T-005 implementation/validation. Other gallery screens and tablet Home visual acceptance remain under review; no whole-gallery approval is implied.
 - **The prototype's chrome is unstyled.** Its HUD, buttons and fonts are placeholders. When building, use the components in §5, not the prototype's HTML styling.
-- **Art status** (`docs/assets/game/`): the final gameplay snake appearance is approved; its atlas, mascot and background are review masters. The apple is procedural in the prototype; production logo, icons and decorations remain pending. Reference-based generated art provenance is recorded in the asset notes. Visual approval is not publication rights clearance.
+- **Art status** (`docs/assets/game/`): the final gameplay snake appearance is approved; its atlas, mascot and background are review masters. The apple is procedural in the prototype; Classic grass and crickets follow DD-038. Production logo, icons and other decorations remain pending. Reference-based generated art provenance is recorded in the asset notes. Visual approval is not publication rights clearance.

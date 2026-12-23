@@ -1,0 +1,132 @@
+{
+  "base": "cb301c3f761a30cb58403463cd4f98f93e6dafe2",
+  "branch": "feature/t023-classic-crickets",
+  "files": {
+    "app/src/main/java/com/acp/snakemath/app/navigation/SnakeMathNavHost.kt": "5d91a0a9defe1eb4eaaf802954465e63614b385c",
+    "app/src/main/java/com/acp/snakemath/core/game/ClassicEngine.kt": "061aa07a17027d292ac03b30045d3479f019d031",
+    "app/src/main/java/com/acp/snakemath/core/model/ClassicState.kt": "863f6f789a9635746d87f3d2f1bb26431585afa2",
+    "app/src/main/java/com/acp/snakemath/core/model/PlannedMove.kt": "6753db2d773230a2eb56598572a95d8cd9ca0995",
+    "app/src/main/java/com/acp/snakemath/core/ui/drawing/GameBoard.kt": "2f3258eb750c488655eede233572f96fd272ff7a",
+    "app/src/main/java/com/acp/snakemath/feature/classic/ClassicGameScreen.kt": "573e72e2642e9bdc8cf7bbae32e92f89a827e362",
+    "app/src/main/java/com/acp/snakemath/feature/game/GameUiState.kt": "2c062776e59a6d824ac151360fd0d37474f37e8a",
+    "app/src/main/java/com/acp/snakemath/feature/game/GameViewModel.kt": "86f878fbe9f49598f6f8b435608611e03352f3dc",
+    "app/src/test/java/com/acp/snakemath/core/ui/drawing/RenderHistoryTest.kt": "de402243931cd19027d83381651c6e03892f1790",
+    "app/src/test/java/com/acp/snakemath/feature/game/GameViewModelTest.kt": "b9a53ae7732c90edc13893abb81d93f072c25aee",
+    "app/src/androidTest/java/com/acp/snakemath/feature/classic/ClassicCricketScreenTest.kt": "4b3a7b015e2470efb9ec2b6a02bae39e18a1c534",
+    "app/src/main/java/com/acp/snakemath/core/game/CricketRules.kt": "f557a4ef7d65fc025d4e6ae29c6658157a66c4e6",
+    "app/src/main/java/com/acp/snakemath/core/model/Cricket.kt": "e21fe00600191cb2bf80aff1fc9209113bb84251",
+    "app/src/main/java/com/acp/snakemath/core/ui/drawing/ClassicAmbientBoard.kt": "8f727e37272d39f636f44e5d3996f5a2310e006d",
+    "app/src/main/java/com/acp/snakemath/core/ui/drawing/ClassicAmbientDrawing.kt": "9c1fe83dda5fe3386a395393a8d0716b03db3e15",
+    "app/src/test/java/com/acp/snakemath/core/game/ClassicCricketTest.kt": "e896f572ee8e375966a72287aaa1863b46da3b09",
+    "app/src/test/java/com/acp/snakemath/core/game/CricketRulesTest.kt": "92ac0e92bbbbd45468cc0dff43f184b0edc7e5b3",
+    "app/src/test/java/com/acp/snakemath/core/ui/drawing/ClassicAmbientBoardTest.kt": "b0200e5b67c8c37faa8b7ef21f0353ec9d8395c5"
+  },
+  "apks": {
+    "app-debug-androidTest.apk": {
+      "sha256": "dcfd2afe2f1fac69ef5535b0154236284780f7a32bb1ea8513cfc7ab2c5e7ef5",
+      "ambient": false,
+      "pacingSprites": false
+    },
+    "app-pacing-androidTest.apk": {
+      "sha256": "c0ecb9c53a92cdfd2fb597122eacfbd8deae98c49cf48a8a17cf600864e11720",
+      "ambient": false,
+      "pacingSprites": true
+    },
+    "app-debug.apk": {
+      "sha256": "5ada5f95a65d48525b5f9f12be1eaa2570e72b641b64a8b97b12911ee7e12dd2",
+      "ambient": true,
+      "pacingSprites": false
+    },
+    "app-pacing.apk": {
+      "sha256": "d9f169101d3676c2394bb0ef45a3a0b2caa5a8eaa7d0ce51a554c79146402b47",
+      "ambient": true,
+      "pacingSprites": true
+    },
+    "app-release-unsigned.apk": {
+      "sha256": "d0cf7fbcf4a3dc43782ae586e23dfb3369434df88f19cfa8384de37451a1f475",
+      "ambient": true,
+      "pacingSprites": false
+    }
+  },
+  "jvm": {
+    "debug": {
+      "passed": 155,
+      "excluded": [],
+      "failed": []
+    },
+    "pacing": {
+      "passed": 124,
+      "excluded": [],
+      "failed": []
+    }
+  },
+  "lint": {
+    "debug": "0 errors, 33 warnings",
+    "pacing": "0 errors, 33 warnings"
+  },
+  "phone": {
+    "debug": {
+      "file": "TEST-Pixel_6_Pro_API_34(AVD) - 14.xml",
+      "sha256": "b5da7faca60758bd9977dc004ee7d92715b5c5c5e1172e17de41e04129726bb6",
+      "timestamp": "2026-12-22T15:45:41",
+      "passed": 112,
+      "excluded": [
+        "com.acp.snakemath.feature.classic.ClassicEdgeTraceTest.productionEdgeTraceFixture",
+        "com.acp.snakemath.feature.classic.ClassicGameScreenTest.captureClassicStatesForNativeReview",
+        "com.acp.snakemath.feature.classic.ClassicMeshReplayTest.twoMeasuredLaps",
+        "com.acp.snakemath.feature.classic.ClassicPlaybackMeasurementTest.productionPlaybackFixture",
+        "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest.verifyCorrectedShadingParity",
+        "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest.diagnoseVisibleShadingParity",
+        "com.acp.snakemath.feature.classic.ClassicRendererTraceTest.productionRendererTraceFixture"
+      ],
+      "failed": [],
+      "cricketTests": [
+        "pairSupportsPauseCatchGrowthResultsAndRetry",
+        "normalNavigationStartsWithAnEnabledEmptyGroup",
+        "explicitReferenceExperimentUsesTheLegacyOwner"
+      ]
+    },
+    "pacing": {
+      "file": "TEST-Pixel_6_Pro_API_34(AVD) - 14.xml",
+      "sha256": "152316e2ae9e08320bff40933e5315dd1012e60705da955a2ed38c5efafb3b30",
+      "timestamp": "2026-12-22T15:46:31",
+      "passed": 4,
+      "excluded": [],
+      "failed": []
+    }
+  },
+  "tablet": {
+    "debug": {
+      "file": "TEST-Pixel_Tablet(AVD) - 16.xml",
+      "sha256": "f88103716f71732bc1b3a7c44f555e98fb3ae29dfbb0e1d827a826d1facebd0b",
+      "timestamp": "2026-12-22T16:02:39",
+      "passed": 111,
+      "excluded": [
+        "com.acp.snakemath.feature.classic.ClassicEdgeTraceTest.productionEdgeTraceFixture",
+        "com.acp.snakemath.feature.classic.ClassicGameScreenTest.captureClassicStatesForNativeReview",
+        "com.acp.snakemath.feature.classic.ClassicMeshReplayTest.twoMeasuredLaps",
+        "com.acp.snakemath.feature.classic.ClassicPlaybackMeasurementTest.productionPlaybackFixture",
+        "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest.verifyCorrectedShadingParity",
+        "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest.diagnoseVisibleShadingParity",
+        "com.acp.snakemath.feature.classic.ClassicRendererTraceTest.productionRendererTraceFixture"
+      ],
+      "failed": [
+        "com.acp.snakemath.feature.classic.ClassicRendererExperimentTest.visibleShadingMatchesReferenceAcrossSeams"
+      ],
+      "cricketTests": [
+        "pairSupportsPauseCatchGrowthResultsAndRetry",
+        "normalNavigationStartsWithAnEnabledEmptyGroup",
+        "explicitReferenceExperimentUsesTheLegacyOwner"
+      ],
+      "ISS-024": "java.lang.AssertionError: Pixel mismatch at width=252.0.dp head=39 phase=1.0"
+    },
+    "pacing": {
+      "file": "TEST-Pixel_Tablet(AVD) - 16.xml",
+      "sha256": "d0d0f93d4db4a3228d4fbcc470c132df99a15d1574d355dbbad3e0d477b51b35",
+      "timestamp": "2026-12-22T16:04:06",
+      "passed": 4,
+      "excluded": [],
+      "failed": []
+    }
+  }
+}

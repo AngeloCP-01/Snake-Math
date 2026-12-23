@@ -16,8 +16,19 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
-class GameViewModel(private val config: ClassicConfig, private val nowMillis: () -> Long,
-    private val chooseIndex: (Int) -> Int, private val tickMillis: Long = 240L) : ViewModel() {
+class GameViewModel(
+    private val config: ClassicConfig,
+    private val nowMillis: () -> Long,
+    private val chooseIndex: (Int) -> Int,
+    private val tickMillis: Long = 240L,
+    private val enableCrickets: Boolean,
+    private val chooseCricket: (Int) -> Int,
+    private val chooseHop: (Int) -> Int,
+    private val nextGrassSeed: () -> Long,
+) : ViewModel() {
+    constructor(config: ClassicConfig, nowMillis: () -> Long, chooseIndex: (Int) -> Int,
+        tickMillis: Long = 240L) : this(config, nowMillis, chooseIndex, tickMillis, false, { 0 }, { 0 }, { 0L })
+
     private val state = MutableStateFlow(freshState(1L, false))
     val uiState: StateFlow<GameUiState> = state.asStateFlow()
     private var tickJob: Job? = null
@@ -33,10 +44,11 @@ class GameViewModel(private val config: ClassicConfig, private val nowMillis: ()
     }
 
     private fun freshState(id: Long, eligible: Boolean): GameUiState {
-        val classic = ClassicEngine.create(config, chooseIndex)
+        val classic = ClassicEngine.create(config, enableCrickets, chooseIndex)
         return GameUiState(id, classic, GamePhase.READY,
             RenderHistoryReducer.reset(id, config.board, classic.snake), true,
-            GameInterval(tickMillis, 0, null), eligible)
+            GameInterval(tickMillis, 0, null), eligible,
+            grassSeed = if (enableCrickets) nextGrassSeed() else null)
     }
     fun currentTimeMillis(): Long = nowMillis()
     private fun owns(id: Long) = !departed && state.value.sessionId == id
@@ -69,9 +81,19 @@ class GameViewModel(private val config: ClassicConfig, private val nowMillis: ()
     fun pause(expectedSessionId: Long) {
         if (!owns(expectedSessionId)) return
         val before = state.value
-        if (before.phase != GamePhase.READY && before.phase != GamePhase.RUNNING) return
+        pauseRound(before, before.foregroundEligible)
+    }
+    private fun pauseRound(before: GameUiState, foregroundEligible: Boolean) {
+        if (before.phase != GamePhase.READY && before.phase != GamePhase.RUNNING) {
+            if (foregroundEligible != before.foregroundEligible) {
+                state.value = before.copy(foregroundEligible = foregroundEligible)
+            }
+            return
+        }
         invalidateLoop()
-        state.value = before.copy(phase = GamePhase.PAUSED, interval = before.interval.pause(nowMillis()))
+        val now = nowMillis()
+        state.value = before.copy(phase = GamePhase.PAUSED, interval = before.interval.pause(now),
+            foregroundEligible = foregroundEligible, activeMillisAtSegmentStart = before.activeMillisAt(now))
         ClassicTrace.paused(before)
     }
     fun resume(expectedSessionId: Long) {
@@ -96,9 +118,10 @@ class GameViewModel(private val config: ClassicConfig, private val nowMillis: ()
         return true
     }
     fun setForegroundEligible(eligible: Boolean) {
-        if (departed) return
-        if (!eligible && state.value.foregroundEligible) pause(state.value.sessionId)
-        if (state.value.foregroundEligible != eligible) state.value = state.value.copy(foregroundEligible = eligible)
+        val before = state.value
+        if (departed || before.foregroundEligible == eligible) return
+        if (eligible) state.value = before.copy(foregroundEligible = true)
+        else pauseRound(before, foregroundEligible = false)
     }
     private fun invalidateLoop() {
         generation++
@@ -121,7 +144,10 @@ class GameViewModel(private val config: ClassicConfig, private val nowMillis: ()
                 }
                 // One trusted plan advances rules and ordered presentation in the same publication.
                 val plan = checkNotNull(before.classic.plannedMove)
-                val classic = ClassicEngine.tick(before.classic, chooseIndex)
+                val activeMillis = before.activeMillisAt(now)
+                val classic = if (enableCrickets) {
+                    ClassicEngine.tick(before.classic, activeMillis, chooseIndex, chooseCricket, chooseHop)
+                } else ClassicEngine.tick(before.classic, chooseIndex)
                 val phase = when (classic.status) {
                     ClassicStatus.GAME_OVER -> GamePhase.GAME_OVER
                     ClassicStatus.COMPLETED -> GamePhase.COMPLETED
@@ -133,7 +159,9 @@ class GameViewModel(private val config: ClassicConfig, private val nowMillis: ()
                 val after = before.copy(classic = classic, phase = phase,
                     history = history, firstInterval = false,
                     interval = if (phase == GamePhase.RUNNING) GameInterval(tickMillis, 0, committedAt)
-                        else before.interval.pause(committedAt))
+                        else before.interval.pause(committedAt),
+                    activeMillisAtSegmentStart = if (phase == GamePhase.RUNNING) before.activeMillisAt(committedAt)
+                        else activeMillis)
                 state.value = after
                 ClassicTrace.commit(before, after)
                 if (phase == GamePhase.RUNNING) ClassicTrace.plan(after)

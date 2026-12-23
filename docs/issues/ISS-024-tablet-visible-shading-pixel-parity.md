@@ -21,4 +21,5 @@ Use the reference for default Classic play. No correction to the legacy diagnost
 ## Related
 
 - [T-020](../requirements/T-020-classic-canvas-mesh.md) and [tablet evidence](../verification/T-020/findings.md#pixel-tablet-api-36)
+- [T-023 Session A tablet check](../verification/T-023/README.md#session-a-tablet-checks) reproduced the exact mismatch on December 22, 2026. It was the only product failure in the full tablet run. The three cricket tests passed.
 - [ISS-023](ISS-023-vivo-visible-shading-pixel-parity.md) records a similar failure at a different pose on the Vivo Y04.

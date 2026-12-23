@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambient board study · Snake &amp; Math</title>
+<style>
+@font-face{font-family:Baloo;src:url('../../../app/src/main/res/font/baloo2_extra_bold.ttf')}
+@font-face{font-family:Nunito;src:url('../../../app/src/main/res/font/nunito_bold.ttf')}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#103e2a,#051e16 78%);min-height:100vh;color:#fff7cc;font:16px Nunito,system-ui,sans-serif}
+main{width:min(94vw,1480px,max(860px,calc((100vh - 232px) * 2.48)));margin:auto;padding:24px 0}
+header,footer,figcaption,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2{font:normal 38px/1.08 Baloo,system-ui;margin:0}
+h2{font-size:24px}
+small{display:block;letter-spacing:.14em;font-size:11px;color:#c8ed94;margin-bottom:6px}
+p{margin:4px 0;color:#c6dfcc;font-size:15px}
+button,select{font:inherit;color:inherit;background:#143f2f;border:1px solid #6c997b;border-radius:12px;padding:9px 14px;min-height:44px;cursor:pointer}
+button{background:#ccf390;color:#0d3624;border-color:#ccf390;min-width:140px}
+button:hover,select:hover{filter:brightness(1.12)}
+:focus-visible{outline:3px solid #ffd653;outline-offset:3px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.3vw,36px);margin:20px 0 12px}
+figure{margin:0;min-width:0}
+figcaption{margin-bottom:9px;gap:2px 10px}
+figcaption span{font-size:14px;color:#c6dfcc}
+.tuning,.tuning label{display:flex;align-items:center;gap:8px}
+.tuning{margin-top:12px;gap:18px;flex-wrap:wrap}
+input{accent-color:#ccf390;cursor:pointer}
+input[type=range]{width:min(32vw,230px)}
+output{min-width:42px;color:#ccf390}
+figcaption select{padding:4px 8px;font-size:14px;min-height:34px}
+.board{position:relative;isolation:isolate}
+img,svg{display:block;width:100%}
+svg{position:absolute;inset:0;height:100%;pointer-events:none}
+img{aspect-ratio:1697/1369;border-radius:3% / 3.75%}
+footer{border-top:1px solid #38604a;padding-top:10px}
+footer p{font-size:14px}
+body:not(.grass-study) .grass-only,body.grass-study .cricket-only{display:none}
+@media(max-width:740px){section{grid-template-columns:1fr}main{padding:16px 0}h1{font-size:32px}.controls{gap:8px}}
+</style>
+<main>
+  <header>
+    <div><small>SNAKE &amp; MATH &nbsp; / &nbsp; P-023 &nbsp; / &nbsp; V5</small>
+    <div class="cricket-only"><h1>Roaming crickets</h1><p>Watch where each cricket lands. The grass moves identically on both boards.</p></div>
+    <div class="grass-only"><h1>Grass in motion</h1><p>Each moving tuft on the right gets a random speed. Reload to try a new mix.</p></div></div>
+    <div class="controls">
+      <select id="study" aria-label="Compare animation">
+        <option value="crickets">Crickets</option>
+        <option value="grass">Grass</option>
+      </select>
+      <select id="density" aria-label="Scene density">
+        <option value="28">E · 28 objects</option>
+        <option value="14">D · 14 objects</option>
+      </select>
+      <select class="grass-only" id="sway" aria-label="Quiet grass sway relative to the original">
+        <option value="90">90% sway</option>
+        <option value="40">40% sway</option>
+        <option value="100">100% sway</option>
+      </select>
+      <button id="pause">Pause motion</button>
+    </div>
+  </header>
+  <div class="tuning grass-only">
+    <label for="opacity">V4 grass opacity</label>
+    <input id="opacity" type="range" min="75" max="100" value="80" step="1">
+    <output id="level" for="opacity">80%</output>
+    <label><input type="checkbox" id="brighter" checked>Brighter greens</label>
+  </div>
+  <section>
+    <figure><figcaption class="cricket-only"><h2>In place · V4</h2><span>Fixed landing spots</span></figcaption>
+      <figcaption class="grass-only"><h2>Reference</h2>
+      <select id="reference" aria-label="Reference grass">
+        <option value="v3">V3 · 75% opacity · 90% sway</option>
+        <option value="v2">V2 · 100% opacity · 90% sway</option>
+        <option value="v1">V1 · 100% opacity · 40% sway</option>
+        <option value="original">Original app grass</option>
+      </select></figcaption>
+      <div class="board"></div></figure>
+    <figure><figcaption class="cricket-only"><h2>Roaming · V5</h2><span>One cell per hop · 8 directions</span></figcaption>
+      <figcaption class="grass-only" style="min-height:34px"><h2>Quiet grass · V4</h2><span id="description">90% sway · 60–100% speed</span></figcaption>
+      <div class="board"></div></figure>
+  </section>
+  <footer>
+    <p id="counts"></p>
+    <p>Browser study with a fixed Android tablet frame. The snake and apple stay still.</p>
+  </footer>
+</main>
+<script>
+const base = "../../verification/T-022/receipts/tablet-visual/wrap_xy-C.png";
+const pause = document.getElementById('pause'), density = document.getElementById('density');
+const sway = document.getElementById('sway');
+const opacityControl = document.getElementById('opacity'), reference = document.getElementById('reference');
+const brighter = document.getElementById('brighter');
+const study = document.getElementById('study');
+const boards = [...document.querySelectorAll('.board')];
+const cells = [];
+// Match the placement and phases of the 20 × 16 T-022 tablet fixture.
+for (let y=0; y<16; y++) for (let x=0; x<20; x++) {
+  if ((x+5)%20 < 10 && (y+7)%16 < 14) continue;
+  if (x>=13 && x<=15 && y>=7 && y<=9) continue;
+  cells.push({x,y,order:((y*20+x)*73+19)%320});
+}
+cells.sort((a,b)=>a.order-b.order);
+// Sample once per swaying tuft. D and E share the first four moving tufts.
+const speeds = Array.from({length:8},()=>60+Math.floor(Math.random()*41));
+const cricket = '<g stroke="#e3bd59" stroke-width=".04"><path d="M.66 .41L.48 .065M.75 .44L.94 .095"/></g>'+
+  '<ellipse cx=".43" cy=".59" rx=".31" ry=".20" fill="#e3bd59"/><circle cx=".73" cy=".47" r=".19" fill="#e3bd59"/>'+
+  '<g fill="#64402a"><circle cx=".79" cy=".42" r=".061"/><ellipse cx=".375" cy=".54" rx=".205" ry=".1"/></g>'+
+  '<path fill="none" stroke="#64402a" stroke-width=".058" d="M.47 .69L.24 .33L.075 .9M.61 .69L.79 .905"/>';
+const shadow = '<ellipse cx=".5" cy=".798" rx=".2852" ry=".04368" fill="#071611" opacity=".4"/>';
+function grass(quiet, brighten) {
+  const palette = brighten ? ['#1B6D35','#2B8243'] : quiet ? ['#105A2B','#196633'] : ['#59B84A','#A6D44A'];
+  return [.48,.23,.05,.23,.48].map((height,i)=>{
+    const root=.32+i*.09, tip=.035+i*.23;
+    return `<path fill="${palette[i%2]}" d="M${root-.08} .94 Q${root-.065} .58 ${tip} ${height} Q${root+.13} .54 ${root+.08} .94Z"/>`;
+  }).join('');
+}
+// The clear area belongs to this fixed tablet pose. It is not a live game board.
+const cellKey=(x,y)=>x+20*y;
+const directions=[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]];
+const hopCycle=920, flight=480;
+let clearCells, walkers=[];
+function planHop(walker) {
+  const {x,y}=walker;
+  const free=(a,b)=>a>=0 && a<20 && b>=0 && b<16 && clearCells.has(cellKey(a,b)) &&
+    walkers.every(other=>other===walker || !other.reserved.includes(cellKey(a,b)));
+  const choices=directions.filter(([dx,dy])=>free(x+dx,y+dy) &&
+    (!dx || !dy || (free(x+dx,y) && free(x,y+dy))));
+  const [dx,dy]=choices.length ? choices[Math.floor(Math.random()*choices.length)] : [0,0];
+  walker.dx=dx;
+  walker.dy=dy;
+  if (dx) walker.facing=dx;
+  // Reserve the full swept rectangle, including both corners of a diagonal.
+  walker.reserved=[cellKey(x,y),cellKey(x+dx,y+dy),cellKey(x+dx,y),cellKey(x,y+dy)];
+}
+function renderWalkers() {
+  for (const w of walkers) {
+    if (w.airborne && elapsed>=w.start+flight) {
+      w.x+=w.dx;
+      w.y+=w.dy;
+      w.reserved=[cellKey(w.x,w.y)];
+      w.airborne=false;
+      w.start+=hopCycle;
+    }
+    if (!w.airborne && elapsed>=w.start) {
+      planHop(w);
+      w.airborne=true;
+    }
+    const t=w.airborne ? Math.min(1,(elapsed-w.start)/flight) : 0;
+    const lift=4*t*(1-t);
+    const x=w.x+w.dx*t, y=w.y+w.dy*t;
+    w.node.parentNode.setAttribute('transform',`translate(${x} ${y})`);
+    w.node.setAttribute('transform',
+      `translate(${w.facing>0 ? .19 : .81} ${.355-.58*lift}) scale(${w.facing*.62} .42)`);
+  }
+}
+let animated = [], elapsed=0, previous=null, playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rebuild() {
+  const count=Number(density.value);
+  const compareCrickets=study.value==='crickets';
+  document.body.classList.toggle('grass-study',!compareCrickets);
+  animated=[];
+  walkers=[];
+  clearCells=new Set(cells.map(({x,y})=>cellKey(x,y)));
+  cells.slice(0,count).forEach(({x,y},i)=>{if(i%14<12) clearCells.delete(cellKey(x,y))});
+  document.getElementById('counts').textContent =
+    `${count*8/14} still tufts · ${count*4/14} swaying tufts · ${count*2/14} jumping crickets per board`;
+  boards.forEach((board,side)=>{
+    const v4=compareCrickets || side===1;
+    const quiet=v4 || reference.value!=='original';
+    const items=cells.slice(0,count).map(({x,y},i)=>{
+      const bug=i%14>=12;
+      return `<g transform="translate(${x} ${y})">${bug || !quiet ? shadow : ''}
+        <g class="sprite">${bug ? cricket : grass(quiet,compareCrickets || (v4 && brighter.checked))}</g></g>`;
+    });
+    board.innerHTML=`<img src="${base}" alt="Classic snake and apple on the tablet board">
+      <svg viewBox="0 0 1697 1369" aria-hidden="true">
+        <g transform="translate(28 28) scale(82.05)">${items.join('')}</g></svg>`;
+    board.querySelectorAll('.sprite').forEach((node,i)=>{
+      const slot=i%14;
+      if (!v4 && reference.value==='v3' && slot<12) node.setAttribute('opacity',.75);
+      if (slot<8) {
+        node.setAttribute('transform','translate(.19 .24) scale(.62 .56)');
+        return;
+      }
+      const bug=slot>=12;
+      if (compareCrickets && side===1 && bug) {
+        const {x,y}=cells[i];
+        walkers.push({node,x,y,dx:0,dy:0,facing:1,airborne:false,reserved:[cellKey(x,y)],
+          start:elapsed+walkers.length*hopCycle/(count/7)});
+        return;
+      }
+      let period=bug ? 920 : quiet ? 3360 : 1680;
+      if (v4 && !bug) {
+        const speed=speeds[Math.floor(i/14)*4 + slot-8];
+        period=1680*100/speed;
+      }
+      animated.push({node,side,bug,period,phase:(i*137%360)/360});
+    });
+  });
+  updateOpacity();
+  render();
+}
+function updateOpacity() {
+  document.getElementById('level').textContent=opacityControl.value+'%';
+  const compareCrickets=study.value==='crickets';
+  boards.forEach((board,side)=>{
+    if (!compareCrickets && side===0) return;
+    board.querySelectorAll('.sprite').forEach((node,i)=>{
+      if (i%14<12) node.setAttribute('opacity',compareCrickets ? .8 : Number(opacityControl.value)/100);
+    });
+  });
+}
+function render() {
+  renderWalkers();
+  for (const {node,side,bug,period,phase} of animated) {
+    const wave=Math.sin(2*Math.PI*(elapsed/period+phase));
+    const travel=study.value==='crickets' ? 90 : side===1 ? Number(sway.value) : reference.value==='original' ? 100 : reference.value==='v1' ? 40 : 90;
+    const shift=.09*travel/100*wave;
+    node.setAttribute('transform',bug ?
+      `translate(.19 ${.355-.29*(1+wave)/2}) scale(.62 .42)` :
+      `matrix(.62 0 ${-shift} .56 ${.19+shift} .24)`);
+  }
+}
+function frame(now) {
+  if (!playing) return;
+  if (previous!==null) elapsed+=Math.min(now-previous,100);
+  previous=now;
+  render();
+  requestAnimationFrame(frame);
+}
+function updateMotion(){
+  previous=null;
+  pause.textContent=playing?'Pause motion':'Play motion';
+  if (playing) requestAnimationFrame(frame);
+}
+pause.onclick=()=>{playing=!playing;updateMotion()};
+study.onchange=density.onchange=rebuild;
+reference.onchange=brighter.onchange=rebuild;
+opacityControl.oninput=updateOpacity;
+sway.onchange=()=>{
+  document.getElementById('description').textContent=sway.value+'% sway · 60–100% speed';
+  render();
+};
+document.addEventListener('visibilitychange',()=>{previous=null});
+rebuild();
+updateMotion();
+</script>
+</html>

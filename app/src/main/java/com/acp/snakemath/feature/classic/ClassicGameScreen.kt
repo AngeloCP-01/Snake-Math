@@ -106,6 +106,17 @@ private fun ClassicBoard(state: GameUiState, fraction: () -> Float, enabled: Boo
         ClassicRenderAdapter.pose(classic, state.history, state.firstInterval)
     }
     val apples = remember(classic.apple) { classic.apple?.let { listOf(RenderApple(it)) } ?: emptyList() }
+    val ambient = state.grassSeed?.let { seed ->
+        val grass = remember(classic.config.board, seed) { classicGrass(classic.config.board, seed) }
+        val crickets = classic.cricketGroup?.crickets.orEmpty()
+        val visibleGrass = remember(grass, classic.snake, classic.plannedMove, classic.apple, crickets) {
+            visibleClassicGrass(grass, classic.snake, classic.plannedMove, classic.apple, crickets)
+        }
+        val hops = remember(crickets) { crickets.map(::ClassicCricketHop) }
+        remember(visibleGrass, hops, state.history, state.phase, state.interval.tickMillis) {
+            ClassicAmbientBoard(visibleGrass, hops, state::grassTimeMillis)
+        }
+    }
     val dims = SnakeMathTheme.dimens
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
         val margin = (dims.boardFrame + dims.boardClearance) * 2
@@ -115,7 +126,8 @@ private fun ClassicBoard(state: GameUiState, fraction: () -> Float, enabled: Boo
             Modifier.size(cell * classic.config.board.columns + margin, cell * classic.config.board.rows + margin)
                 .testTag("classic_board")
                 .boardSwipeInput(state.sessionId, enabled, dims.gameSwipeThreshold, onTurn),
-            classicRunning = state.foregroundEligible && state.phase == GamePhase.RUNNING)
+            classicRunning = state.foregroundEligible && state.phase == GamePhase.RUNNING,
+            ambient = ambient)
     }
 }
 

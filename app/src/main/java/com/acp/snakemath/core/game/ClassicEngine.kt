@@ -3,6 +3,7 @@ package com.acp.snakemath.core.game
 import com.acp.snakemath.core.model.ClassicConfig
 import com.acp.snakemath.core.model.ClassicState
 import com.acp.snakemath.core.model.ClassicStatus
+import com.acp.snakemath.core.model.CricketGroup
 import com.acp.snakemath.core.model.Direction
 import com.acp.snakemath.core.model.GridPoint
 import com.acp.snakemath.core.model.PlannedMove
@@ -23,7 +24,16 @@ object ClassicEngine {
         ClassicStatus.GAME_OVER, ClassicStatus.COMPLETED -> state
     }
 
-    fun tick(state: ClassicState, chooseIndex: (Int) -> Int): ClassicState {
+    fun tick(state: ClassicState, chooseIndex: (Int) -> Int): ClassicState =
+        tick(state, 0L, chooseIndex, { 0 }, { 0 })
+
+    fun tick(
+        state: ClassicState,
+        activeMillis: Long,
+        chooseApple: (Int) -> Int,
+        chooseCricket: (Int) -> Int,
+        chooseHop: (Int) -> Int,
+    ): ClassicState {
         if (state.status != ClassicStatus.RUNNING) return state
         val move = checkNotNull(state.plannedMove)
         if (move.hitsBody) return state.copy(
@@ -31,11 +41,16 @@ object ClassicEngine {
             pendingTurns = emptyList(),
             status = ClassicStatus.GAME_OVER,
             plannedMove = null,
+            pendingGrowth = 0,
         )
 
         val snake = listOf(move.destination) + if (move.grows) state.snake else state.snake.dropLast(1)
-        val score = state.score + if (move.grows) SCORE_PER_APPLE else 0
-        // Completion precedes replacement selection, so the last apple needs no random choice.
+        val score = state.score + when {
+            move.collectsApple -> SCORE_PER_APPLE
+            move.cricketId != null -> SCORE_PER_CRICKET
+            else -> 0
+        }
+        // Completion precedes replacement selection and all other draws.
         if (snake.size == state.config.board.columns * state.config.board.rows) return state.copy(
             snake = snake,
             direction = move.direction,
@@ -44,16 +59,35 @@ object ClassicEngine {
             score = score,
             status = ClassicStatus.COMPLETED,
             plannedMove = null,
+            cricketGroup = state.cricketGroup?.copy(crickets = emptyList(), expiresAtMillis = null),
+            pendingGrowth = 0,
         )
 
+        val growth = state.pendingGrowth + when {
+            move.collectsApple -> 1
+            move.cricketId != null -> GROWTH_PER_CRICKET
+            else -> 0
+        }
+        val board = state.config.board
+        val apple = if (move.collectsApple) checkNotNull(ClassicAppleSpawner.spawn(board, snake, chooseApple))
+            else checkNotNull(state.apple)
+        val nextDirection = state.pendingTurns.firstOrNull() ?: move.direction
+        val group = state.cricketGroup?.let { group ->
+            val survivors = group.crickets.filterNot {
+                it.id == move.cricketId || (move.collectsApple && apple in it.reservedCells)
+            }
+            val advanced = CricketRules.advanceHops(group.copy(crickets = survivors))
+            val window = CricketRules.advanceWindow(advanced, activeMillis, board, snake, apple, chooseCricket)
+            CricketRules.planHops(window, board, snake, apple, board.neighbor(snake.first(), nextDirection), chooseHop)
+        }
         val moved = state.copy(
             snake = snake,
             direction = move.direction,
-            apple = if (move.grows) checkNotNull(ClassicAppleSpawner.spawn(state.config.board, snake, chooseIndex))
-                else state.apple,
+            apple = apple,
             score = score,
+            cricketGroup = group,
+            pendingGrowth = growth - if (move.grows) 1 else 0,
         )
-        val nextDirection = moved.pendingTurns.firstOrNull() ?: moved.direction
         return moved.copy(
             pendingTurns = moved.pendingTurns.drop(1),
             plannedMove = plan(moved, nextDirection),
@@ -62,11 +96,17 @@ object ClassicEngine {
 
     private fun plan(state: ClassicState, direction: Direction): PlannedMove {
         val destination = state.config.board.neighbor(state.snake.first(), direction)
-        val grows = destination == state.apple
-        return PlannedMove(direction, destination, grows, hitsClassicBody(state.snake, destination, grows))
+        val collectsApple = destination == state.apple
+        val cricketId = state.cricketGroup?.crickets?.firstOrNull { it.catchCell == destination }?.id
+        val grows = state.pendingGrowth > 0 || collectsApple || cricketId != null
+        return PlannedMove(direction, destination, grows, hitsClassicBody(state.snake, destination, grows),
+            collectsApple, cricketId)
     }
 
-    fun create(config: ClassicConfig, chooseIndex: (Int) -> Int): ClassicState = ClassicState(
+    fun create(config: ClassicConfig, chooseIndex: (Int) -> Int): ClassicState =
+        create(config, enableCrickets = false, chooseIndex)
+
+    fun create(config: ClassicConfig, enableCrickets: Boolean, chooseIndex: (Int) -> Int): ClassicState = ClassicState(
         config = config,
         snake = config.initialSnake,
         direction = config.initialDirection,
@@ -75,10 +115,13 @@ object ClassicEngine {
         score = 0,
         status = ClassicStatus.READY,
         plannedMove = null,
+        cricketGroup = if (enableCrickets) CricketGroup() else null,
     )
 
     private const val MAX_PENDING_TURNS = 2
     private const val SCORE_PER_APPLE = 10
+    private const val SCORE_PER_CRICKET = 2
+    private const val GROWTH_PER_CRICKET = 2
 }
 
 /** The current tail vacates only on a non-growing move. */

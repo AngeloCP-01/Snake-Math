@@ -12,6 +12,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.acp.snakemath.R
 import com.acp.snakemath.core.ui.components.FoundationDestinationScreen
+import com.acp.snakemath.core.ui.drawing.classicRendererSession
 import com.acp.snakemath.feature.home.HomeScreen
 import com.acp.snakemath.feature.home.HomeUiState
 import com.acp.snakemath.feature.modes.ModesScreen
@@ -91,12 +92,23 @@ fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modi
                 }
             } else if (config.mode == GameMode.CLASSIC) {
                 val configuration = LocalConfiguration.current
+                val enableCrickets = classicRendererSession(true).runId == null
                 val owner: GameViewModel = viewModel(viewModelStoreOwner = entry,
                     factory = viewModelFactory {
                         initializer {
-                            GameViewModel(
-                                if (configuration.smallestScreenWidthDp >= 600) ClassicConfig.tablet() else ClassicConfig.phone(),
-                                SystemClock::elapsedRealtime, { bound -> Random.nextInt(bound) })
+                            val roundConfig = if (configuration.smallestScreenWidthDp >= 600) ClassicConfig.tablet()
+                                else ClassicConfig.phone()
+                            if (enableCrickets) {
+                                val appleRandom = Random(Random.nextLong())
+                                val cricketRandom = Random(Random.nextLong())
+                                val hopRandom = Random(Random.nextLong())
+                                val grassRandom = Random(Random.nextLong())
+                                GameViewModel(roundConfig, SystemClock::elapsedRealtime, appleRandom::nextInt,
+                                    enableCrickets = true, chooseCricket = cricketRandom::nextInt,
+                                    chooseHop = hopRandom::nextInt, nextGrassSeed = grassRandom::nextLong)
+                            } else {
+                                GameViewModel(roundConfig, SystemClock::elapsedRealtime, { bound -> Random.nextInt(bound) })
+                            }
                         }
                     })
                 ClassicGameRoute(owner,
