@@ -240,7 +240,7 @@ Proposed visual treatment: a snake in the home mascot's design slithers after a 
 - Best scores.
 - Settings.
 
-Show separate **Classic** and **MDAS** best scores with explicit labels in the established panel. Until a real persistence source is connected, show unavailable values with accessible descriptions rather than illustrative scores or fabricated saved zeroes. THEMES/skin selection remains deferred.
+Show separate **Classic** and **MDAS** best scores with explicit labels in the established panel. Show the saved values. If they cannot be read, show a dash with an accessible description, never a made-up zero. THEMES/skin selection remains deferred.
 
 Home must fit its title, subtitle, mascot, PLAY, both labeled scores and Settings within the safe drawing area **without scrolling**. Preserve native text, 16dp gutters and at least 48dp controls; adapt spacing/type and allocate remaining height to the mascot. Keep the tighter two-line title with matched outline/fill metrics and `0.8.em` line height, trimmed font padding and one accessible app-name label. These confirmed T-004 corrections supersede older mockup spacing and scrolling fallbacks: [DD-008](decisions/DD-008-home-fits-without-scrolling.md), [title correction evidence](verification/T-004/README.md#automated-checks). Finite tested layouts do not establish universal fit at arbitrary font/window sizes.
 

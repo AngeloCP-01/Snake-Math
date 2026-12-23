@@ -125,7 +125,7 @@ Each entry gives the anatomy, the size, then the tokens.
 
 ### Home stat panel: BEST SCORES
 - Rounded `panel-800` surface, radius 16, border/shadow/inner darkening from the native component. Adapt height to content rather than forcing the historical single-score 78dp frame.
-- Preserve the 48dp trophy and separate **Classic** / **MDAS** labels with their own gold values. Production currently shows an em dash plus an accessible unavailable description for each; illustrative 1280/360 values are not saved progress.
+- Preserve the 48dp trophy and separate **Classic** / **MDAS** labels with their own gold values. The app shows the saved scores, 0 on first launch, and a dash with an accessible description if they cannot be read.
 
 ### Score panel: SCORE | BEST
 - 60dp tall, radius 16. Two equal columns split by a 2dp `panel-line` divider.

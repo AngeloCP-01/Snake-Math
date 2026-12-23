@@ -39,7 +39,7 @@ These choices expand the PRD's recommendations into implementable boundaries wit
 
 ![System map: Compose sends commands to GameViewModel, which delegates to pure Kotlin engines and a preferences repository.](diagrams/architecture-figures/01-system.png)
 
-This diagram shows proposed future gameplay runtime interactions. The interactive diagram shows call/delegation directions, with return values omitted for clarity. Future Home, Modes and Settings may consume preferences through route-level state owners; no such repository or ViewModels exist in the current shell. Current Home receives immutable values/callbacks and displays unavailable bests. Introduce observable owners when concrete data/behavior requires them, rather than creating every future owner now.
+This diagram shows proposed future gameplay runtime interactions. The interactive diagram shows call/delegation directions, with return values omitted for clarity. Since T-026, `HomeViewModel`, `ModesViewModel` and `GameViewModel` read best scores from one repository owned by `MainApplication` (DD-044). Settings has no owner yet. Introduce observable owners when concrete data/behavior requires them, rather than creating every future owner now.
 
 | Package/component | Owns | Must stay outside it |
 |---|---|---|
@@ -220,7 +220,7 @@ Use safe-area insets, a bounded board and scalable HUD layout. On resizing/form-
 
 Proposed fresh-install defaults follow the review: effects enabled, music disabled, both bests zero. Keep defaults centralized and reviewable. A snapshot result uses `max(observedPersistedBest, roundScore)` immediately while storage completes. Update the stored best inside DataStore's transaction using its current value, not a stale UI value.
 
-One application-owned DataStore backs a `Flow<UserPreferences>`. The repository provides reads and suspend write operations; ViewModels never access keys. Best-score writes use an application-owned structured scope so leaving a game does not cancel an already scheduled update. The repository owns this scope, exposes errors, and does not retain a ViewModel/Activity. Process termination may still interrupt a pending write; this is local persistence, not a guaranteed transaction across app termination.
+One application-owned DataStore holds all preferences. Best scores are implemented (T-026): the repository exposes Loading, Unavailable or Ready, and `submit` returns at once while the write runs in the background. ViewModels never access keys. Best-score writes use an application-owned structured scope so leaving a game does not cancel an already scheduled update. The repository owns this scope, exposes errors, and does not retain a ViewModel/Activity. Process termination may still interrupt a pending write; this is local persistence, not a guaranteed transaction across app termination.
 
 Distinguish first-load state from loaded defaults and I/O failure. Preserve the current round and in-memory best when storage fails; expose a recoverable preference error and retry rather than overwriting stored scores with zeros. Settings shows write failures rather than implying a successful save. No active snake, answer positions, turn queue or round timer is written to DataStore or saved-instance state.
 

@@ -134,10 +134,10 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 | [1 — Android Project Foundation](#milestone-1--android-project-foundation) | In progress; M1.1–M1.3 done; M1.4–M1.6 implemented; validation partial | [P-001 agreed](requirements/P-001-kotlin-android-foundation.md); [T-001 done](requirements/T-001-project-setup.md); [worklog](worklog/T-001-2026-11-21.md); [P-002 agreed](requirements/P-002-jetpack-compose-configuration.md); [T-002 done](requirements/T-002-compose-configuration.md); [P-003 agreed](requirements/P-003-package-structure.md); [T-003 done](requirements/T-003-package-structure.md); [P-004 planning record](requirements/P-004-theme-navigation-home.md); [T-004 partial](requirements/T-004-theme-navigation-home.md); [DD-006 planning waiver](decisions/DD-006-combined-foundation-planning.md) |
 | [2 — Classic Game Engine](#milestone-2--classic-game-engine) | Done and merged; engine/JVM verification complete | [P-007 agreed](requirements/P-007-classic-game-engine.md), [T-007 done](requirements/T-007-classic-game-engine.md), [worklog](worklog/T-007-2026-11-28.md), [DD-015](decisions/DD-015-classic-spawning-without-relocation.md), [PR #6 merged](https://github.com/AngeloCP-01/Snake-Math/pull/6) |
 | [3 — Custom Snake Rendering](#milestone-3--custom-snake-rendering) | Implemented — acceptance partial | [T-008 worklog](worklog/T-008-2026-11-29.md), [verification](verification/T-008/README.md), [ISS-011](issues/ISS-011-renderer-native-acceptance-coverage.md), [ISS-013](issues/ISS-013-renderer-dense-frame-cost.md) |
-| [4 — Classic Gameplay UI](#milestone-4--classic-gameplay-ui) | M4.1–M4.5 acceptance partial. T-023 done. T-024 partial. M4.6 planned in T-026. | [T-024 worklog](worklog/T-024-2026-12-23.md), [T-023 worklog](worklog/T-023-2026-12-23.md), [T-009 worklog](worklog/T-009-2026-11-29.md), [verification](verification/T-009/README.md), [DD-018](decisions/DD-018-playable-classic-delivery-boundary.md), [DD-019](decisions/DD-019-classic-session-lifecycle-and-back.md), [P-010 agreed](requirements/P-010-classic-performance-and-anr-diagnosis.md), [T-010 bounded diagnosis done](worklog/T-010-2026-11-30.md) |
+| [4 — Classic Gameplay UI](#milestone-4--classic-gameplay-ui) | M4.1–M4.5 acceptance partial. T-023 done. T-024 partial. M4.6 done. | [T-024 worklog](worklog/T-024-2026-12-23.md), [T-023 worklog](worklog/T-023-2026-12-23.md), [T-009 worklog](worklog/T-009-2026-11-29.md), [verification](verification/T-009/README.md), [DD-018](decisions/DD-018-playable-classic-delivery-boundary.md), [DD-019](decisions/DD-019-classic-session-lifecycle-and-back.md), [P-010 agreed](requirements/P-010-classic-performance-and-anr-diagnosis.md), [T-010 bounded diagnosis done](worklog/T-010-2026-11-30.md) |
 | [5 — MDAS Engine](#milestone-5--mdas-engine) | Done | [P-025](requirements/P-025-mdas-engine.md), [T-025](requirements/T-025-mdas-engine.md) |
-| [6 — MDAS Gameplay UI](#milestone-6--mdas-gameplay-ui) | Ready for implementation after T-026 | [P-027](requirements/P-027-mdas-gameplay.md), [T-027](requirements/T-027-mdas-gameplay.md) |
-| [7 — Polish and Quality Assurance](#milestone-7--polish-and-quality-assurance) | Not started | No proposal/task records yet |
+| [6 — MDAS Gameplay UI](#milestone-6--mdas-gameplay-ui) | In progress (T-027) | [P-027](requirements/P-027-mdas-gameplay.md), [T-027](requirements/T-027-mdas-gameplay.md) |
+| [7 — Polish and Quality Assurance](#milestone-7--polish-and-quality-assurance) | Planned | [T-028](requirements/T-028-move-timing.md), [T-029](requirements/T-029-settings.md), button design next |
 
 ## How to maintain this tracker
 
@@ -214,7 +214,7 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 - [x] **M4.4** Implement pause/resume. [T-009 implementation/evidence](worklog/T-009-2026-11-29.md).
 - [x] **M4.5** Implement game-over screen. [T-009 implementation/evidence](worklog/T-009-2026-11-29.md).
 - [x] **Classic extension.** Collectible crickets and ambient grass. [P-023 agreed](requirements/P-023-ambient-board-decorations.md) · [T-023 Session B report](requirements/T-023-classic-crickets.md#session-b-report) · [Session A verification](verification/T-023/README.md#session-a-independent-verification) · [Worklog](worklog/T-023-2026-12-23.md).
-- [ ] **M4.6** Save best score using DataStore. Planned, starts after T-025. [P-026](requirements/P-026-saved-best-scores.md) · [T-026](requirements/T-026-saved-best-scores.md) · [DD-043](decisions/DD-043-save-best-during-play.md) · [DD-044](decisions/DD-044-best-score-repository.md) · [DD-045](decisions/DD-045-datastore-version.md)
+- [x] **M4.6** Save best score using DataStore. [T-026](worklog/T-026-2026-12-23.md). [P-026](requirements/P-026-saved-best-scores.md) · [T-026](requirements/T-026-saved-best-scores.md) · [DD-043](decisions/DD-043-save-best-during-play.md) · [DD-044](decisions/DD-044-best-score-repository.md) · [DD-045](decisions/DD-045-datastore-version.md)
 
 ## Milestone 5 — MDAS Engine
 
@@ -244,8 +244,9 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 - [ ] **M7.5** Improve accessibility.
 - [ ] **M7.6** Optimize rendering if necessary.
 - [ ] **M7.7** Finalize portfolio documentation.
-- [ ] **Settings screen.** Version 1 includes it in the PRD, but no milestone covered it. Needs its own proposal and task.
-- [ ] **Move timing.** Even a 3-cell snake can miss 95% of the 240 ms schedule. Needs its own task. [T-024 worklog](worklog/T-024-2026-12-23.md#unresolved)
+- [ ] **Settings screen.** Switches for sound effects, music and vibration. Dev left these choices to Claude on 2026-12-23. Planned, starts after T-028. [P-029](requirements/P-029-settings.md) · [T-029](requirements/T-029-settings.md) · [DD-050](decisions/DD-050-settings-first-version.md) · [DD-051](decisions/DD-051-sound-music-vibration-beside-the-game.md)
+- [ ] **Move timing.** Even a 3-cell snake can miss 95% of the 240 ms schedule. Planned, starts after T-027. [P-028](requirements/P-028-move-timing.md) · [T-028](requirements/T-028-move-timing.md) · [DD-049](decisions/DD-049-absorb-short-move-delays.md) [T-024 worklog](worklog/T-024-2026-12-23.md#unresolved)
+- [ ] **Button design.** Dev asked on 2026-12-23 for buttons that look like buttons instead of plain text, following the design system. Planned as T-030, after Settings. It covers RESTART, HOME, SETTINGS, back and the remaining secondary actions on every screen.
 
 ## Detailed records
 
