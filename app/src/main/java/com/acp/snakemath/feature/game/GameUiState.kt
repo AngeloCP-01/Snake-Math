@@ -14,6 +14,8 @@ data class GameUiState(
     val interval: GameInterval,
     val foregroundEligible: Boolean,
     val grassSeed: Long? = null,
+    /** The higher of the saved best and this round's score. Null means "show a dash". */
+    val best: Int? = null,
     internal val activeMillisAtSegmentStart: Long = 0L,
 ) {
     /** Accumulates running foreground time, including overdue time before a loop wake. */

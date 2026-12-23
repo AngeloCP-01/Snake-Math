@@ -16,6 +16,7 @@ import com.acp.snakemath.core.model.ClassicConfig
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import com.acp.snakemath.feature.game.GamePhase
 import com.acp.snakemath.feature.home.assertFullyContained
+import com.acp.snakemath.feature.home.assertOneLine
 import com.acp.snakemath.feature.home.assertTextFits
 import org.junit.Assert.*
 import org.junit.Rule
@@ -59,6 +60,34 @@ class ClassicGameLayoutTest {
             for (label in listOf("CLASSIC APPLE","0","SWIPE TO MOVE","Wrap around the edges. Avoid your own body."))
                 assertTextFits(rule.onNodeWithText(label))
         }
+    }
+    @Test fun scoresFitTheHeader() {
+        for ((w,h,tablet) in listOf(Triple(320,504,false),Triple(390,780,false),
+            Triple(1024,704,true),Triple(360,576,true))) for (scale in listOf(1f,2f)) {
+            fun bestHeight(score: Int, best: Int) = headerBestHeight(w,h,tablet,scale,score,best)
+            val zero = bestHeight(0,0)
+            for ((score,best) in listOf(550 to 990, 1890 to 3170))
+                assertEquals("Best wrapped: ${w}x$h text=$scale score=$score best=$best",zero,bestHeight(score,best),.5f)
+        }
+    }
+    /** Checks that the header and board stay inside the viewport, and returns the height of the best slot. */
+    private fun headerBestHeight(w: Int, h: Int, tablet: Boolean, scale: Float, score: Int, best: Int): Float {
+        val fixture = classicFixture(config = if (tablet) ClassicConfig.tablet() else ClassicConfig.phone())
+        val state = fixture.copy(classic = fixture.classic.copy(score = score), best = best)
+        rule.activity.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(1f,scale)) {
+                Box(Modifier.requiredSize(w.dp,h.dp).testTag("viewport").consumeWindowInsets(WindowInsets.safeDrawing)) {
+                    SnakeMathTheme { ClassicGameScreen(state,{ 0f },{},{},{},{},{}) }
+                }
+            }
+        }
+        val viewport = rule.onNodeWithTag("viewport").getUnclippedBoundsInRoot()
+        assertFullyContained(rule.onNodeWithContentDescription("Pause"),viewport)
+        assertFullyContained(rule.onNodeWithTag("classic_board"),viewport)
+        assertTextFits(rule.onNodeWithText("$score"))
+        assertOneLine(rule.onNodeWithText("$score"))
+        val bounds = assertFullyContained(rule.onNodeWithContentDescription("Best, $best"),viewport)
+        return (bounds.bottom - bounds.top).value
     }
     @Test fun largeTextOverlaysAllowAllActionsWithinViewport() {
         for (phase in listOf(GamePhase.PAUSED,GamePhase.GAME_OVER,GamePhase.COMPLETED)) {

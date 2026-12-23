@@ -1,8 +1,8 @@
 <resources>
     <string name="current_score">SCORE</string>
     <string name="game_best">BEST</string>
-    <string name="game_best_description">Best, unavailable</string>
-    <string name="result_best_description">Best score, unavailable</string>
+    <string name="game_best_label">Best</string>
+    <string name="result_best_label">Best score</string>
     <string name="game_collect_hint">Collect apples.\nKeep growing.</string>
     <string name="game_ready_hint">SWIPE TO MOVE</string>
     <string name="game_pause">Pause</string>
@@ -52,6 +52,7 @@
     <string name="classic_best">Classic best</string>
     <string name="mdas_best">MDAS best</string>
     <string name="score_unavailable">%1$s, unavailable</string>
+    <string name="score_loading">%1$s, loading</string>
     <string name="score_description">%1$s, %2$d</string>
     <string name="unavailable_value">—</string>
     <string name="game_board_description">Snake game board</string>

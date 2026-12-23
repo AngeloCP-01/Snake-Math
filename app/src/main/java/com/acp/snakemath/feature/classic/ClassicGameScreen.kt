@@ -56,7 +56,7 @@ fun ClassicGameScreen(state: GameUiState, fraction: () -> Float, onTurn: (Direct
                             BasicText(stringResource(R.string.logo_snake) + "\n" + stringResource(R.string.logo_math),
                                 style = SnakeMathTheme.typography.gameLogo.copy(color = SnakeMathTheme.colors.lime,
                                     textAlign = TextAlign.Center))
-                            GameHeader(state.classic.score, false, onPause)
+                            GameHeader(state.classic.score, state.best, false, onPause)
                             Spacer(Modifier.weight(1f))
                             GameInstructions(true)
                             Spacer(Modifier.weight(1f))
@@ -69,7 +69,7 @@ fun ClassicGameScreen(state: GameUiState, fraction: () -> Float, onTurn: (Direct
                 } else {
                     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(dims.smallGap)) {
-                        GameHeader(state.classic.score, showLogo, onPause)
+                        GameHeader(state.classic.score, state.best, showLogo, onPause)
                         GameInstructions(details)
                         ClassicBoard(state, fraction, !blocked, onTurn, Modifier.weight(1f).fillMaxWidth())
                         ReadyHint(state.phase)
@@ -89,7 +89,8 @@ fun ClassicGameScreen(state: GameUiState, fraction: () -> Float, onTurn: (Direct
                     })
                     Box(Modifier.fillMaxSize().safeDrawingPadding().padding(dims.gutter),contentAlignment = Alignment.Center) {
                     if (state.phase == GamePhase.PAUSED) PauseOverlay(onResume, onRestart, onHome)
-                    else ClassicResultsOverlay(state.classic.score, state.phase == GamePhase.COMPLETED, onRestart, onHome)
+                    else ClassicResultsOverlay(state.classic.score, state.best, state.phase == GamePhase.COMPLETED,
+                        onRestart, onHome)
                     }
                 }
             }
@@ -132,7 +133,7 @@ private fun ClassicBoard(state: GameUiState, fraction: () -> Float, enabled: Boo
 }
 
 @Composable
-private fun GameHeader(score: Int, logo: Boolean, onPause: () -> Unit) {
+private fun GameHeader(score: Int, best: Int?, logo: Boolean, onPause: () -> Unit) {
     val colors = SnakeMathTheme.colors
     val dims = SnakeMathTheme.dimens
     val type = SnakeMathTheme.typography
@@ -148,10 +149,13 @@ private fun GameHeader(score: Int, logo: Boolean, onPause: () -> Unit) {
                 BasicText(stringResource(R.string.current_score),style = type.gameLabel.copy(color = colors.cream))
                 BasicText(score.toString(),style = type.gameScore.copy(color = colors.gold))
             }
-            val unavailable = stringResource(R.string.game_best_description)
-            Column(Modifier.clearAndSetSemantics { contentDescription = unavailable },horizontalAlignment = Alignment.CenterHorizontally) {
+            val label = stringResource(R.string.game_best_label)
+            val bestDescription = if (best == null) stringResource(R.string.score_unavailable, label)
+                else stringResource(R.string.score_description, label, best)
+            Column(Modifier.clearAndSetSemantics { contentDescription = bestDescription },horizontalAlignment = Alignment.CenterHorizontally) {
                 BasicText(stringResource(R.string.game_best),style = type.gameLabel.copy(color = colors.cream))
-                BasicText(stringResource(R.string.unavailable_value),style = type.gameScore.copy(color = colors.gold))
+                BasicText(best?.toString() ?: stringResource(R.string.unavailable_value),
+                    style = type.gameScore.copy(color = colors.gold))
             }
         }
         val description = stringResource(R.string.game_pause)

@@ -14,9 +14,12 @@ import com.acp.snakemath.R
 import com.acp.snakemath.core.ui.components.FoundationDestinationScreen
 import com.acp.snakemath.core.ui.drawing.classicRendererSession
 import com.acp.snakemath.feature.home.HomeScreen
-import com.acp.snakemath.feature.home.HomeUiState
+import com.acp.snakemath.feature.home.HomeViewModel
 import com.acp.snakemath.feature.modes.ModesScreen
-import com.acp.snakemath.feature.modes.ModesUiState
+import com.acp.snakemath.feature.modes.ModesViewModel
+import com.acp.snakemath.MainApplication
+import com.acp.snakemath.data.repository.BestScoreRepository
+import androidx.compose.ui.platform.LocalContext
 import com.acp.snakemath.feature.game.GameEntryScreen
 import com.acp.snakemath.feature.difficulty.DifficultyScreen
 import com.acp.snakemath.feature.difficulty.DifficultyUiState
@@ -34,11 +37,15 @@ import android.os.SystemClock
 import kotlin.random.Random
 
 @Composable
-fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modifier) {
+fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modifier,
+    bestScores: BestScoreRepository = applicationBestScores()) {
     NavHost(navController, startDestination = Home, modifier = modifier) {
         composable<Home> { entry ->
             val isCurrent = currentEntryGuard(navController, entry)
-            HomeScreen(HomeUiState(),
+            val owner: HomeViewModel = viewModel(viewModelStoreOwner = entry,
+                factory = viewModelFactory { initializer { HomeViewModel(bestScores) } })
+            val state by owner.uiState.collectAsStateWithLifecycle()
+            HomeScreen(state,
                 onPlay = {
                     if (isCurrent()) {
                         navController.navigate(Modes) { launchSingleTop = true }
@@ -53,7 +60,10 @@ fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modi
         composable<Modes> { entry ->
             val isCurrent = currentEntryGuard(navController, entry)
             remember(entry) { entry.entryDifficulty() }
-            ModesScreen(ModesUiState(),
+            val owner: ModesViewModel = viewModel(viewModelStoreOwner = entry,
+                factory = viewModelFactory { initializer { ModesViewModel(bestScores) } })
+            val state by owner.uiState.collectAsStateWithLifecycle()
+            ModesScreen(state,
                 onClassic = { if (isCurrent()) navController.navigate(Game("CLASSIC")) },
                 onMdas = { if (isCurrent()) navController.navigate(Difficulty) },
                 onBackHome = {
@@ -105,7 +115,8 @@ fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modi
                                 val grassRandom = Random(Random.nextLong())
                                 GameViewModel(roundConfig, SystemClock::elapsedRealtime, appleRandom::nextInt,
                                     enableCrickets = true, chooseCricket = cricketRandom::nextInt,
-                                    chooseHop = hopRandom::nextInt, nextGrassSeed = grassRandom::nextLong)
+                                    chooseHop = hopRandom::nextInt, nextGrassSeed = grassRandom::nextLong,
+                                    bestScores = bestScores)
                             } else {
                                 GameViewModel(roundConfig, SystemClock::elapsedRealtime, { bound -> Random.nextInt(bound) })
                             }
@@ -130,6 +141,10 @@ fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modi
         }
     }
 }
+
+@Composable
+private fun applicationBestScores(): BestScoreRepository =
+    (LocalContext.current.applicationContext as MainApplication).bestScores
 
 private const val MDAS_ENTRY_DIFFICULTY = "mdas_entry_difficulty"
 

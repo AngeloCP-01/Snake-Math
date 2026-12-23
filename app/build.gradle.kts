@@ -50,6 +50,7 @@ dependencies {
     testImplementation(libs.coroutines.test)
     implementation(libs.lifecycle.runtime.compose)
     testImplementation(libs.junit)
+    implementation(libs.datastore.preferences)
     implementation(libs.navigation.compose)
     implementation(libs.serialization.json)
     androidTestImplementation(libs.navigation.testing)

@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -16,6 +17,7 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.acp.snakemath.R
 import com.acp.snakemath.core.model.MdasDifficulty
 import com.acp.snakemath.core.ui.components.*
@@ -81,7 +83,9 @@ private fun ModeCard(mdas: Boolean, score: Int?, start: () -> Unit, information:
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             BasicText("$scoreLabel: ${score?.toString() ?: stringResource(R.string.unavailable_value)}",
                 Modifier.weight(1f, fill = false).semantics { contentDescription = scoreDescription },
-                style = SnakeMathTheme.typography.label.copy(color = colors.gold))
+                style = SnakeMathTheme.typography.label.copy(color = colors.gold), maxLines = 1,
+                // A second line would squeeze the button below its touch size on the smallest phone.
+                autoSize = TextAutoSize.StepBased(12.sp, SnakeMathTheme.typography.label.fontSize))
             EntryInfoButton(stringResource(if (mdas) R.string.about_mdas else R.string.about_classic),
                 information, Modifier.focusRequester(focus))
         }

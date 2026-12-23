@@ -33,22 +33,32 @@ class HomeScreenTest {
     @Test fun homeFitsReferencePhoneWithLargeTextWithoutScrolling() = assertFits(390, 780, 1.5f)
 
     private fun assertFits(width: Int, height: Int, fontScale: Float) {
+        assertFits(width, height, fontScale, 120, 340)
+        assertFits(width, height, fontScale, 3170, 3170)
+    }
+
+    private fun assertFits(width: Int, height: Int, fontScale: Float, classic: Int, mdas: Int) {
         // Test the available content area after system insets at native layout density 1.
         // This lets a phone emulator measure tablet content without display overrides.
         rule.activity.setContent {
             CompositionLocalProvider(LocalDensity provides Density(1f, fontScale)) {
                 Box(Modifier.requiredSize(width.dp, height.dp).testTag("viewport")
                     .consumeWindowInsets(WindowInsets.safeDrawing)) {
-                    SnakeMathTheme { HomeScreen(HomeUiState(120, 340), {}, {}) }
+                    SnakeMathTheme { HomeScreen(HomeUiState(classic, mdas), {}, {}) }
                 }
             }
         }
         val viewport = rule.onNodeWithTag("viewport").getUnclippedBoundsInRoot()
-        listOf("PLAY", "Settings", "Classic best", "MDAS best", "120", "340").forEach { text ->
-            val node = rule.onNodeWithText(text, useUnmergedTree = true)
-            node.assertIsDisplayed()
-            assertFullyContained(node, viewport)
-            assertTextFits(node)
+        listOf("PLAY", "Settings", "Classic best", "MDAS best", "$classic", "$mdas").distinct().forEach { text ->
+            val nodes = rule.onAllNodesWithText(text, useUnmergedTree = true)
+            val count = if (classic == mdas && text == "$classic") 2 else 1
+            nodes.assertCountEquals(count)
+            repeat(count) {
+                nodes[it].assertIsDisplayed()
+                assertFullyContained(nodes[it], viewport)
+                assertTextFits(nodes[it])
+                if (text == "$classic" || text == "$mdas") assertOneLine(nodes[it])
+            }
         }
         rule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy)).assertCountEquals(0)
         val title = assertFullyContained(rule.onNodeWithContentDescription("Snake & Math"), viewport)
@@ -75,6 +85,16 @@ class HomeScreenTest {
         for (text in listOf("PLAY", "Settings")) {
             rule.onNodeWithText(text).assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
         }
+    }
+
+    @Test fun loadingScoresAreBlankAndKeepThePanelSize() {
+        show(HomeUiState(120, 340))
+        val filled = rule.onNodeWithTag("best_scores_panel").getUnclippedBoundsInRoot()
+        show(HomeUiState(loading = true))
+        rule.onNodeWithContentDescription("Classic best, loading").assertExists()
+        rule.onNodeWithContentDescription("MDAS best, loading").assertExists()
+        rule.onAllNodesWithText("—", useUnmergedTree = true).assertCountEquals(0)
+        assertEquals(filled, rule.onNodeWithTag("best_scores_panel").getUnclippedBoundsInRoot())
     }
 
     private fun show(state: HomeUiState, play: () -> Unit = {}, settings: () -> Unit = {}) {

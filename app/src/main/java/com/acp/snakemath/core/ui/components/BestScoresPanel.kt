@@ -24,7 +24,7 @@ import com.acp.snakemath.R
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 
 @Composable
-fun BestScoresPanel(classicBest: Int?, mdasBest: Int?) {
+fun BestScoresPanel(classicBest: Int?, mdasBest: Int?, loading: Boolean = false) {
     val colors = SnakeMathTheme.colors
     val dims = SnakeMathTheme.dimens
     val shape = RoundedCornerShape(dims.panelRadius)
@@ -45,21 +45,25 @@ fun BestScoresPanel(classicBest: Int?, mdasBest: Int?) {
         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(dims.smallGap)) {
             BasicText(stringResource(R.string.best_scores), style = SnakeMathTheme.typography.title.copy(color = colors.cream))
-            ScoreRow(stringResource(R.string.classic_best), classicBest)
-            ScoreRow(stringResource(R.string.mdas_best), mdasBest)
+            ScoreRow(stringResource(R.string.classic_best), classicBest, loading)
+            ScoreRow(stringResource(R.string.mdas_best), mdasBest, loading)
         }
     }
 }
 
 @Composable
-private fun ScoreRow(label: String, score: Int?) {
-    val description = if (score == null) stringResource(R.string.score_unavailable, label)
-        else stringResource(R.string.score_description, label, score)
+private fun ScoreRow(label: String, score: Int?, loading: Boolean) {
+    val description = when {
+        score != null -> stringResource(R.string.score_description, label, score)
+        loading -> stringResource(R.string.score_loading, label)
+        else -> stringResource(R.string.score_unavailable, label)
+    }
     Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = description },
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
         BasicText(label, Modifier.weight(1f), style = SnakeMathTheme.typography.label.copy(color = SnakeMathTheme.colors.cream))
         Spacer(Modifier.width(SnakeMathTheme.dimens.smallGap))
-        BasicText(score?.toString() ?: stringResource(R.string.unavailable_value),
+        // Blank while loading: the empty text keeps the number's line height.
+        BasicText(score?.toString() ?: if (loading) "" else stringResource(R.string.unavailable_value),
             style = SnakeMathTheme.typography.number.copy(color = SnakeMathTheme.colors.gold))
     }
 }

@@ -6,6 +6,9 @@ import com.acp.snakemath.core.game.ClassicEngine
 import com.acp.snakemath.core.model.ClassicConfig
 import com.acp.snakemath.core.model.ClassicStatus
 import com.acp.snakemath.core.model.Direction
+import com.acp.snakemath.core.model.GameMode
+import com.acp.snakemath.data.repository.BestScoreRepository
+import com.acp.snakemath.data.repository.scoresOrNull
 import com.acp.snakemath.core.ui.drawing.ClassicTrace
 import com.acp.snakemath.core.ui.drawing.RenderHistoryReducer
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,6 +28,7 @@ class GameViewModel(
     private val chooseCricket: (Int) -> Int,
     private val chooseHop: (Int) -> Int,
     private val nextGrassSeed: () -> Long,
+    private val bestScores: BestScoreRepository? = null,
 ) : ViewModel() {
     constructor(config: ClassicConfig, nowMillis: () -> Long, chooseIndex: (Int) -> Int,
         tickMillis: Long = 240L) : this(config, nowMillis, chooseIndex, tickMillis, false, { 0 }, { 0 }, { 0L })
@@ -35,6 +39,18 @@ class GameViewModel(
     private var generation = 0L
     private var departed = false
     private var attachmentGeneration = 0L
+
+    init {
+        // A best score that loads or changes mid-move touches nothing else in the round.
+        if (bestScores != null) viewModelScope.launch {
+            bestScores.state.collect {
+                state.value = state.value.copy(best = bestFor(state.value.classic.score))
+            }
+        }
+    }
+
+    private fun bestFor(score: Int): Int? =
+        bestScores?.state?.value?.scoresOrNull()?.let { maxOf(it.classic, score) }
 
     /** Only the latest route attachment may change eligibility after recreation. */
     internal fun attachForegroundOwner(): (Boolean) -> Unit {
@@ -48,7 +64,7 @@ class GameViewModel(
         return GameUiState(id, classic, GamePhase.READY,
             RenderHistoryReducer.reset(id, config.board, classic.snake), true,
             GameInterval(tickMillis, 0, null), eligible,
-            grassSeed = if (enableCrickets) nextGrassSeed() else null)
+            grassSeed = if (enableCrickets) nextGrassSeed() else null, best = bestFor(classic.score))
     }
     fun currentTimeMillis(): Long = nowMillis()
     private fun owns(id: Long) = !departed && state.value.sessionId == id
@@ -161,8 +177,9 @@ class GameViewModel(
                     interval = if (phase == GamePhase.RUNNING) GameInterval(tickMillis, 0, committedAt)
                         else before.interval.pause(committedAt),
                     activeMillisAtSegmentStart = if (phase == GamePhase.RUNNING) before.activeMillisAt(committedAt)
-                        else activeMillis)
+                        else activeMillis, best = bestFor(classic.score))
                 state.value = after
+                if (classic.score > before.classic.score) bestScores?.submit(GameMode.CLASSIC, classic.score)
                 ClassicTrace.commit(before, after)
                 if (phase == GamePhase.RUNNING) ClassicTrace.plan(after)
                 if (phase != GamePhase.RUNNING) break

@@ -3,6 +3,9 @@ package com.acp.snakemath.feature.game
 import androidx.lifecycle.ViewModelStore
 import com.acp.snakemath.core.model.*
 import com.acp.snakemath.core.ui.drawing.RoutePoint
+import com.acp.snakemath.data.repository.BestScoreRepository
+import com.acp.snakemath.data.repository.BestScoresState
+import com.acp.snakemath.testutil.FakeBestScoreRepository
 import com.acp.snakemath.testutil.MainDispatcherRule
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.*
@@ -26,8 +29,10 @@ class GameViewModelTest {
         chooseCricket: (Int) -> Int = { 0 },
         chooseHop: (Int) -> Int = { 0 },
         nextGrassSeed: () -> Long = { 11L },
+        bestScores: BestScoreRepository? = null,
     ): GameViewModel = GameViewModel(config, clock, choose, enableCrickets = enableCrickets,
-        chooseCricket = chooseCricket, chooseHop = chooseHop, nextGrassSeed = nextGrassSeed).startTestOwner()
+        chooseCricket = chooseCricket, chooseHop = chooseHop, nextGrassSeed = nextGrassSeed,
+        bestScores = bestScores).startTestOwner()
 
     private fun GameViewModel.startTestOwner(): GameViewModel {
         stores += ViewModelStore().apply { put("game", this@startTestOwner) }
@@ -423,6 +428,80 @@ class GameViewModelTest {
         assertEquals(GamePhase.COMPLETED, after.phase)
         assertEquals(10, after.classic.score); assertNull(after.classic.apple)
         assertEquals(RoutePoint(2.5, .5), after.history.visits.last().point)
+    }
+    /** Free-cell choice 101 puts the apple directly ahead of the default phone snake. */
+    private fun oneAppleAhead(): (Int) -> Int {
+        var selection = 0
+        return { if (selection++ == 0) 101 else 0 }
+    }
+
+    @Test fun scoreIncreaseIsSubmittedOnce() = gameTest {
+        val scores = FakeBestScoreRepository()
+        val vm = owner(choose = oneAppleAhead(), bestScores = scores)
+        vm.start(); advanceTimeBy(240); runCurrent()
+        assertEquals(listOf(GameMode.CLASSIC to 10), scores.submissions)
+        assertEquals(10, vm.uiState.value.best)
+        advanceTimeBy(240); runCurrent()
+        assertEquals(listOf(GameMode.CLASSIC to 10), scores.submissions)
+    }
+    @Test fun lowerScoreKeepsTheSavedBest() = gameTest {
+        val scores = FakeBestScoreRepository(BestScoresState.Ready(BestScores(classic = 500)))
+        val vm = owner(choose = oneAppleAhead(), bestScores = scores)
+        assertEquals(500, vm.uiState.value.best)
+        vm.start(); advanceTimeBy(240); runCurrent()
+        assertEquals(10, vm.uiState.value.classic.score)
+        assertEquals(500, vm.uiState.value.best)
+    }
+    @Test fun gameOverKeepsEverySubmittedScore() = gameTest {
+        val scores = FakeBestScoreRepository()
+        val choices = listOf(101, 92, 91, 0)
+        var selection = 0
+        val vm = owner(choose = { choices.getOrElse(selection++) { 0 } }, bestScores = scores)
+        vm.start(); vm.start(Direction.UP)
+        advanceTimeBy(240); runCurrent(); vm.start(Direction.LEFT)
+        advanceTimeBy(240); runCurrent(); vm.start(Direction.DOWN)
+        advanceTimeBy(480); runCurrent()
+        assertEquals(GamePhase.GAME_OVER, vm.uiState.value.phase)
+        assertEquals(listOf(10, 20, 30).map { GameMode.CLASSIC to it }, scores.submissions)
+        assertEquals(30, vm.uiState.value.best)
+        vm.restart(vm.uiState.value.sessionId)
+        assertEquals(0, vm.uiState.value.classic.score)
+        assertEquals(30, vm.uiState.value.best)
+    }
+    @Test fun completedBoardSubmitsItsFinalScore() = gameTest {
+        val scores = FakeBestScoreRepository()
+        val config = ClassicConfig(BoardSize(3,3), listOf(GridPoint(1,0), GridPoint(0,0),
+            GridPoint(0,1), GridPoint(0,2), GridPoint(1,2), GridPoint(2,2), GridPoint(2,1), GridPoint(1,1)), Direction.RIGHT)
+        val vm = owner(config, bestScores = scores); vm.start(); advanceTimeBy(240); runCurrent()
+        assertEquals(GamePhase.COMPLETED, vm.uiState.value.phase)
+        assertEquals(listOf(GameMode.CLASSIC to 10), scores.submissions)
+        assertEquals(10, vm.uiState.value.best)
+    }
+    @Test fun leavingKeepsTheScoreAlreadySubmitted() = gameTest {
+        val scores = FakeBestScoreRepository()
+        val vm = owner(choose = oneAppleAhead(), bestScores = scores)
+        vm.start(); advanceTimeBy(240); runCurrent()
+        assertTrue(vm.leave(vm.uiState.value.sessionId))
+        advanceTimeBy(1000); runCurrent()
+        assertEquals(listOf(GameMode.CLASSIC to 10), scores.submissions)
+    }
+    @Test fun bestLoadedDuringAMoveDoesNotDisturbIt() = gameTest {
+        val scores = FakeBestScoreRepository(BestScoresState.Loading)
+        val vm = owner(bestScores = scores); vm.start()
+        advanceTimeBy(90); runCurrent()
+        val before = vm.uiState.value
+        assertNull(before.best)
+        scores.state.value = BestScoresState.Ready(BestScores(classic = 40))
+        runCurrent()
+        val loaded = vm.uiState.value
+        assertEquals(40, loaded.best)
+        assertSame(before.classic, loaded.classic)
+        assertSame(before.history, loaded.history)
+        assertEquals(before.interval, loaded.interval)
+        advanceTimeBy(149); runCurrent()
+        assertSame(before.classic, vm.uiState.value.classic)
+        advanceTimeBy(1); runCurrent()
+        assertEquals(GridPoint(8, 8), vm.uiState.value.classic.snake.first())
     }
     @Test fun wrapHistoryAdvancesWithoutReset() = gameTest {
         val vm = owner(); vm.start(); advanceTimeBy(1200); runCurrent()

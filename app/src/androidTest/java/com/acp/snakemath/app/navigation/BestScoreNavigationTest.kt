@@ -1,0 +1,66 @@
+package com.acp.snakemath.app.navigation
+
+import androidx.activity.compose.setContent
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.navigation.compose.ComposeNavigator
+import androidx.navigation.testing.TestNavHostController
+import com.acp.snakemath.MainApplication
+import com.acp.snakemath.app.MainActivity
+import com.acp.snakemath.core.model.BestScores
+import com.acp.snakemath.core.ui.theme.SnakeMathTheme
+import com.acp.snakemath.data.repository.BestScoreRepository
+import com.acp.snakemath.data.repository.BestScoresState
+import com.acp.snakemath.data.repository.scoresOrNull
+import com.acp.snakemath.testutil.FakeBestScoreRepository
+import org.junit.Assert.assertSame
+import org.junit.Rule
+import org.junit.Test
+
+class BestScoreNavigationTest {
+    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+
+    private fun host(bestScores: BestScoreRepository) {
+        rule.activity.setContent {
+            val context = LocalContext.current
+            val controller = remember { TestNavHostController(context).apply {
+                navigatorProvider.addNavigator(ComposeNavigator())
+            } }
+            SnakeMathTheme { SnakeMathNavHost(controller, bestScores = bestScores) }
+        }
+        rule.waitForIdle()
+    }
+
+    private fun assertScores(classic: Int, mdas: Int) {
+        rule.onNodeWithContentDescription("Classic best, $classic").assertIsDisplayed()
+        rule.onNodeWithContentDescription("MDAS best, $mdas").assertIsDisplayed()
+    }
+
+    @Test fun homeAndModesShowSavedScores() {
+        host(FakeBestScoreRepository(BestScoresState.Ready(BestScores(120, 340))))
+        assertScores(120, 340)
+        rule.onNodeWithText("PLAY").performClick()
+        rule.onNodeWithText("CLASSIC").assertExists()
+        assertScores(120, 340)
+    }
+
+    @Test fun homeUpdatesWhenScoresLoad() {
+        val scores = FakeBestScoreRepository(BestScoresState.Loading)
+        host(scores)
+        rule.onNodeWithContentDescription("Classic best, loading").assertExists()
+        rule.runOnIdle { scores.state.value = BestScoresState.Ready(BestScores(120, 0)) }
+        assertScores(120, 0)
+    }
+
+    /** Reads the application's real scores and writes nothing. */
+    @Test fun recreationKeepsTheSameRepository() {
+        val repository = (rule.activity.application as MainApplication).bestScores
+        rule.waitUntil(10_000) { repository.state.value is BestScoresState.Ready }
+        val classic = checkNotNull(repository.state.value.scoresOrNull()).classic
+        rule.activityRule.scenario.recreate()
+        assertSame(repository, (rule.activity.application as MainApplication).bestScores)
+        rule.onNodeWithContentDescription("Classic best, $classic").assertExists()
+    }
+}

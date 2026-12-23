@@ -91,7 +91,7 @@ private fun HomeMascot(modifier: Modifier) {
 @Composable
 private fun HomeActions(state: HomeUiState, onPlay: () -> Unit, onSettings: () -> Unit) {
     PrimaryButton(stringResource(R.string.play), onPlay)
-    BestScoresPanel(state.classicBest, state.mdasBest)
+    BestScoresPanel(state.classicBest, state.mdasBest, state.loading)
     PillButton(stringResource(R.string.settings), onSettings, icon = { SettingsGear(Modifier.size(26.dp)) })
 }
 

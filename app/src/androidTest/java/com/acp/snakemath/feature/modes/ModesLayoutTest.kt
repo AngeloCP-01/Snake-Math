@@ -6,8 +6,11 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.acp.snakemath.app.MainActivity
@@ -19,6 +22,8 @@ import com.acp.snakemath.feature.game.GameEntryScreen
 import com.acp.snakemath.feature.home.assertFullyContained
 import com.acp.snakemath.feature.home.assertTextFits
 import com.acp.snakemath.feature.home.assertSeparatedAbove
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
 
@@ -27,7 +32,7 @@ class ModesLayoutTest {
     @Test fun boundedModesFitAllNineProfiles() {
         val failures = mutableListOf<String>()
         for ((width, height) in listOf(320 to 568, 390 to 844, 1024 to 768)) {
-            for (scale in listOf(1f, 1.5f, 2f)) for (scores in listOf(ModesUiState(), ModesUiState(120, 340))) {
+            for (scale in listOf(1f, 1.5f, 2f)) for (scores in listOf(ModesUiState(), ModesUiState(120, 340), ModesUiState(3170, 3170))) {
                 rule.activity.setContent {
                     CompositionLocalProvider(LocalDensity provides Density(1f, scale)) {
                         Box(Modifier.requiredSize(width.dp, (height - 64).dp).testTag("bounded_viewport")
@@ -57,6 +62,11 @@ class ModesLayoutTest {
                     CardFixture("CLASSIC APPLE", "Classic best", "CLASSIC", "About Classic Apple", scores.classicBest),
                     CardFixture("MDAS LEARNING", "MDAS best", "MDAS", "About MDAS Learning", scores.mdasBest))) {
                     val scoreNode = rule.onNodeWithContentDescription("$label, ${score ?: "unavailable"}")
+                    // assertTextFits measures at the unshrunk size, so check the shrunk paragraph itself.
+                    val layouts = mutableListOf<TextLayoutResult>()
+                    scoreNode.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+                    assertEquals("$label lines", 1, layouts.single().lineCount)
+                    assertFalse("$label is cut", layouts.single().hasVisualOverflow)
                     val scoreBounds = scoreNode.getUnclippedBoundsInRoot()
                     val infoBounds = rule.onNodeWithContentDescription(info).getUnclippedBoundsInRoot()
                     val titleBounds = rule.onNodeWithText(title).getUnclippedBoundsInRoot()
@@ -69,7 +79,8 @@ class ModesLayoutTest {
                 }
                 val texts = rule.onAllNodes(SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
                 repeat(texts.fetchSemanticsNodes().size) {
-                    try { assertFullyContained(texts[it], viewport); assertTextFits(texts[it]) }
+                    val isScore = texts[it].fetchSemanticsNode().config[SemanticsProperties.Text].single().text.contains(" best: ")
+                    try { assertFullyContained(texts[it], viewport); if (!isScore) assertTextFits(texts[it]) }
                     catch (failure: AssertionError) {
                         val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
                         texts[it].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult) { it(layouts) }

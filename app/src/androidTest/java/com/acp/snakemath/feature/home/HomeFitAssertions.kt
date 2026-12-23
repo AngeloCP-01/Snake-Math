@@ -9,6 +9,7 @@ import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 
@@ -42,6 +43,17 @@ internal fun assertTextFits(node: SemanticsNodeInteraction) {
             (0 until layout.lineCount).any(layout::isLineEllipsized) ||
                 (0 until measured.lineCount).any(measured::isLineEllipsized))
     }
+}
+
+/** A number that wraps still fits its allocation, so compare its real height with the unwrapped one. */
+internal fun assertOneLine(node: SemanticsNodeInteraction) {
+    val layouts = mutableListOf<TextLayoutResult>()
+    node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+    val layout = layouts.single()
+    val input = layout.layoutInput
+    val unwrapped = TextMeasurer(input.fontFamilyResolver, input.density, input.layoutDirection, cacheSize = 0)
+        .measure(input.text, input.style)
+    assertEquals("Text wrapped: ${input.text}", unwrapped.size.height, layout.size.height)
 }
 
 internal fun assertSeparatedAbove(first: DpRect, second: DpRect) {

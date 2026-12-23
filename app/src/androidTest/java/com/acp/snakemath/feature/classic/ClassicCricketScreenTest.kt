@@ -47,6 +47,7 @@ import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import com.acp.snakemath.feature.game.ClassicGameRoute
 import com.acp.snakemath.feature.game.GamePhase
 import com.acp.snakemath.feature.game.GameViewModel
+import com.acp.snakemath.testutil.FakeBestScoreRepository
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -245,7 +246,7 @@ class ClassicCricketScreenTest {
             }
             WithClassicRendererExperiment(selection) {
                 CompositionLocalProvider(LocalClassicMeshObserver provides observer) {
-                    SnakeMathTheme { SnakeMathNavHost(controller) }
+                    SnakeMathTheme { SnakeMathNavHost(controller, bestScores = FakeBestScoreRepository()) }
                 }
             }
         }

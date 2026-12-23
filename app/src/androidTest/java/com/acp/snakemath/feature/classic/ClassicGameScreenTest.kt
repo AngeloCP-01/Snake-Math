@@ -85,6 +85,19 @@ class ClassicGameScreenTest {
         rule.onNodeWithText("HOME").performClick()
         rule.runOnIdle { assertEquals(listOf("restart", "home"), actions) }
     }
+    private fun show(phase: GamePhase, best: Int) {
+        rule.activity.setContent { SnakeMathTheme {
+            ClassicGameScreen(classicFixture(phase).copy(best = best), { 0f }, {}, {}, {}, {}, {})
+        } }
+    }
+    @Test fun headerShowsTheSavedBest() {
+        show(GamePhase.READY, 120)
+        rule.onNodeWithContentDescription("Best, 120").assertIsDisplayed()
+    }
+    @Test fun resultsShowTheSavedBest() {
+        show(GamePhase.GAME_OVER, 120)
+        rule.onNodeWithContentDescription("Best score, 120").assertIsDisplayed()
+    }
     @Test fun completionShowsActualFinalScore() {
         show(GamePhase.COMPLETED)
         rule.onNodeWithText("BOARD COMPLETE").assertIsDisplayed()
