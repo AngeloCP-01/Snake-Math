@@ -35,9 +35,7 @@
     <string name="easy_guidance">Ages 6–7 · Addition and subtraction</string>
     <string name="medium_guidance">Ages 8–9 · Addition, subtraction, multiplication and exact division</string>
     <string name="hard_guidance">Ages 10–12 · Mixed operations and order of operations</string>
-    <string name="gameplay_unavailable">Gameplay is not available yet.</string>
     <string name="back_modes">Back to modes</string>
-    <string name="home">Home</string>
     <string name="app_name">Snake &amp; Math</string>
     <string name="logo_snake">SNAKE</string>
     <string name="logo_math">&amp; MATH</string>
@@ -56,4 +54,25 @@
     <string name="score_description">%1$s, %2$d</string>
     <string name="unavailable_value">—</string>
     <string name="game_board_description">Snake game board</string>
+    <string name="mdas_find_answer">FIND THE ANSWER</string>
+    <string name="mdas_board_description">Snake game board. Answer apples A, B and C</string>
+    <string name="mdas_question_spoken">Question %1$d. What is %2$s?</string>
+    <string name="mdas_choice_spoken">%1$s, %2$d</string>
+    <string name="mdas_correct">Correct! %1$s</string>
+    <string name="mdas_correct_spoken">Correct. %1$s</string>
+    <string name="mdas_wrong">Not quite. %1$s</string>
+    <string name="mdas_lives">%1$d of %2$d lives left</string>
+    <string name="mdas_mode_level">%1$s · %2$s</string>
+    <string name="mdas_picked">You picked %1$d</string>
+    <string name="math_prompt">%1$s = ?</string>
+    <string name="math_solved">%1$s = %2$d</string>
+    <string name="math_solved_spoken">%1$s equals %2$d</string>
+    <string name="math_add">+</string>
+    <string name="math_subtract">−</string>
+    <string name="math_multiply">×</string>
+    <string name="math_divide">÷</string>
+    <string name="math_add_spoken">plus</string>
+    <string name="math_subtract_spoken">minus</string>
+    <string name="math_multiply_spoken">times</string>
+    <string name="math_divide_spoken">divided by</string>
 </resources>

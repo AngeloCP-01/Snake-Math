@@ -61,11 +61,11 @@ class ModeEntryNavigationTest {
         for ((label, value) in listOf("Easy" to "EASY", "Medium" to "MEDIUM", "Hard" to "HARD")) {
             click("MDAS")
             rule.runOnIdle { assertTrue(controller.currentDestination!!.hasRoute<Difficulty>()) }
-            click(label); click("PLAY")
-            rule.runOnIdle { assertEquals(Game("MDAS", value), controller.currentBackStackEntry!!.toRoute<Game>()) }
-            back()
+            click(label); click("Back to modes"); click("MDAS")
             rule.onNodeWithText(label).assertIsSelected()
-            click("Back to modes")
+            click("PLAY")
+            rule.runOnIdle { assertEquals(Game("MDAS", value), controller.currentBackStackEntry!!.toRoute<Game>()) }
+            back(); click("HOME"); click("PLAY")
         }
     }
 
@@ -89,7 +89,7 @@ class ModeEntryNavigationTest {
         click("MDAS"); rule.onNodeWithText("Easy").assertIsSelected()
         click("Hard"); click("Back to modes"); click("CLASSIC"); back(); click("HOME"); click("PLAY")
         click("MDAS"); rule.onNodeWithText("Easy").assertIsSelected()
-        click("PLAY"); click("Home")
+        click("PLAY"); back(); click("HOME")
         click("PLAY"); click("MDAS"); rule.onNodeWithText("Easy").assertIsSelected()
         click("Hard"); click("Back to modes"); click("Back to Home")
         click("PLAY"); click("MDAS"); rule.onNodeWithText("Easy").assertIsSelected()
@@ -104,11 +104,12 @@ class ModeEntryNavigationTest {
         val oldHard = action("Hard")
         val oldPlay = action("PLAY")
         val oldDiffBack = action("Back to modes")
-        click("PLAY")
-        val oldReturn = action("Back to modes")
-        val oldHome = action("Home")
-        click("Home"); click("Settings")
-        rule.runOnIdle { oldHard(); oldPlay(); oldDiffBack(); oldClassic(); oldMdas(); oldBack(); oldReturn(); oldHome() }
+        click("PLAY"); back()
+        val oldResume = action("RESUME")
+        val oldRestart = action("RESTART")
+        val oldHome = action("HOME")
+        click("HOME"); click("Settings")
+        rule.runOnIdle { oldHard(); oldPlay(); oldDiffBack(); oldClassic(); oldMdas(); oldBack(); oldResume(); oldRestart(); oldHome() }
         rule.runOnIdle { assertTrue(controller.currentDestination!!.hasRoute<Settings>()) }
     }
 
@@ -153,8 +154,13 @@ class ModeEntryNavigationTest {
         val controller = host()
         rule.runOnIdle { controller.navigate(Game("MDAS", "HARD")) }
         back()
-        rule.runOnIdle { assertTrue(controller.currentDestination!!.hasRoute<Modes>()) }
-        rule.runOnIdle { controller.popBackStack<Home>(false); controller.navigate(Game("CLASSIC")) }
+        rule.onNodeWithText("PAUSED").assertIsDisplayed()
+        click("HOME")
+        rule.runOnIdle {
+            assertTrue(controller.currentDestination!!.hasRoute<Home>())
+            assertEquals(0, controller.currentBackStack.value.count { it.destination.hasRoute<Game>() })
+        }
+        rule.runOnIdle { controller.navigate(Game("CLASSIC")) }
         back(); click("HOME")
         rule.runOnIdle {
             assertTrue(controller.currentDestination!!.hasRoute<Home>())
@@ -169,6 +175,10 @@ class ModeEntryNavigationTest {
         click("RESTART"); rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
         back(); click("HOME"); click("PLAY")
         click("MDAS"); click("Hard"); click("PLAY"); back()
+        rule.onNodeWithText("PAUSED").assertIsDisplayed()
+        back(); rule.onNodeWithText("PAUSED").assertIsDisplayed()
+        click("HOME"); click("PLAY")
+        click("MDAS"); click("Hard"); back(); click("MDAS")
         rule.onNodeWithText("Hard").assertIsSelected()
         back(); rule.onNodeWithText("Modes").assertIsDisplayed()
         back(); rule.onNodeWithText("PLAY").assertIsDisplayed()
@@ -191,9 +201,10 @@ class ModeEntryNavigationTest {
         rule.onNodeWithText("PLAY").assertIsDisplayed()
         click("PLAY")
         click("MDAS"); rule.onNodeWithText("Easy").assertIsSelected(); click("PLAY")
-        val backAgain = action("Back to modes")
-        val homeAgain = action("Home")
-        rule.runOnIdle { homeAgain(); backAgain(); homeAgain() }
+        back()
+        val restartAgain = action("RESTART")
+        val homeAgain = action("HOME")
+        rule.runOnIdle { homeAgain(); restartAgain(); homeAgain() }
         rule.runOnIdle {
             assertTrue(controller.currentDestination!!.hasRoute<Home>())
             assertEquals(1, controller.currentBackStack.value.count { it.destination.hasRoute<Home>() })

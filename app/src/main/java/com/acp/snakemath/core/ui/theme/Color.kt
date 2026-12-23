@@ -32,4 +32,7 @@ data class SnakeMathColors(
     val boardGrid: Color = Color(0xFF0D5426),
     val boardFrame: Color = Color(0xFF58B437),
     val boardHighlight: Color = Color(0xFF6CBE3B),
+    val questionCard: Color = Color(0xFF023814),
+    val heart: Color = Color(0xFFF9453E),
+    val heartLost: Color = Color(0xFFF7F2BB).copy(alpha = .55f),
 )

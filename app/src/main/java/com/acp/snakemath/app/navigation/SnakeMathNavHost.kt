@@ -20,13 +20,14 @@ import com.acp.snakemath.feature.modes.ModesViewModel
 import com.acp.snakemath.MainApplication
 import com.acp.snakemath.data.repository.BestScoreRepository
 import androidx.compose.ui.platform.LocalContext
-import com.acp.snakemath.feature.game.GameEntryScreen
+import com.acp.snakemath.feature.mdas.MdasGameRoute
 import com.acp.snakemath.feature.difficulty.DifficultyScreen
 import com.acp.snakemath.feature.difficulty.DifficultyUiState
 import com.acp.snakemath.core.model.MdasDifficulty
 import com.acp.snakemath.core.model.parseGameEntry
 import com.acp.snakemath.core.model.ClassicConfig
 import com.acp.snakemath.core.model.GameMode
+import com.acp.snakemath.core.model.MdasConfig
 import com.acp.snakemath.feature.game.ClassicGameRoute
 import com.acp.snakemath.feature.game.GameViewModel
 import androidx.compose.ui.platform.LocalConfiguration
@@ -125,9 +126,23 @@ fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modi
                 ClassicGameRoute(owner,
                     onHome = { navController.popBackStack<Home>(inclusive = false) }, isCurrent = isCurrent)
             } else {
-                GameEntryScreen(config,
-                    onBackToModes = { if (isCurrent()) navController.returnToModes() },
-                    onHome = { if (isCurrent()) navController.popBackStack<Home>(inclusive = false) })
+                val configuration = LocalConfiguration.current
+                val difficulty = checkNotNull(config.difficulty)
+                // Renderer experiment launches keep their rounds out of the saved scores, as in Classic.
+                val saveScores = classicRendererSession(true).runId == null
+                val owner: GameViewModel = viewModel(viewModelStoreOwner = entry,
+                    factory = viewModelFactory {
+                        initializer {
+                            val roundConfig = if (configuration.smallestScreenWidthDp >= 600) MdasConfig.tablet(difficulty)
+                                else MdasConfig.phone(difficulty)
+                            val mathRandom = Random(Random.nextLong())
+                            val cellRandom = Random(Random.nextLong())
+                            GameViewModel(roundConfig, SystemClock::elapsedRealtime, mathRandom::nextInt,
+                                cellRandom::nextInt, bestScores = bestScores.takeIf { saveScores })
+                        }
+                    })
+                MdasGameRoute(owner,
+                    onHome = { navController.popBackStack<Home>(inclusive = false) }, isCurrent = isCurrent)
             }
         }
         composable<Settings> { entry ->

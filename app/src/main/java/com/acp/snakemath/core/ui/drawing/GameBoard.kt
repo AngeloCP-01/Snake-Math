@@ -25,7 +25,10 @@ import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import com.acp.snakemath.core.ui.theme.GameDrawingTokens
 import androidx.compose.ui.unit.Dp
 
-/** Stateless board. The owner supplies committed history, collectibles and visual phase. */
+/**
+ * Stateless board. The owner supplies committed history, collectibles and visual phase.
+ * [classicRunning]: Not null for a live round in either mode.
+ */
 @Composable
 fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> Float,
     modifier: Modifier = Modifier, classicRunning: Boolean? = null, description: String? = null) {

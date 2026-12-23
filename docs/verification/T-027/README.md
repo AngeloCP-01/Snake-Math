@@ -1,6 +1,6 @@
 # T-027 evidence
 
-[T-027](../../requirements/T-027-mdas-gameplay.md) makes MDAS playable. This file covers Task 1. Later tasks add to it.
+[T-027](../../requirements/T-027-mdas-gameplay.md) makes MDAS playable. This file covers Tasks 1, 3 and 4. Later tasks add to it.
 
 ## Task 1: crossing snake and lettered apples (2026-12-23 to 2026-12-24)
 
@@ -78,3 +78,95 @@ The limits are at least 9.5 dp and at most 0.8 of a cell. Text size 30, apple sc
 ## Session A: look at the Task 1 pictures
 
 2026-12-24. I opened the mesh stills `labels`, `cross12`, `tail-2`, `interior96` and `wrap96`. The body has no gaps, the head is on top and the letters are easy to read. Task 3 may start. Two cosmetic limits are accepted: an apple in the top row loses most of its leaf at the grid edge, and a very long snake folded over itself looks like a woven mat.
+
+## Task 3: the MDAS screen (2026-12-24)
+
+**Conditions:** `emulator-5554`, debug build, font scale 1.0, base revision `86446d7` plus the uncommitted working tree. Not checked on a phone or tablet.
+
+### Red, then green
+
+| Test | Red for | Green |
+|---|---|---|
+| `MdasGameScreenTest`, `MdasGameLayoutTest` | No `MdasGameScreen` (compile error) | Yes |
+| `everythingFits` (first build of the screen) | A choice cut off at text scale 2; 17.67 dp cells at 360 × 568 | Yes |
+| `boardNeverMoves` (first build of the screen) | The board moved when the message line went from blank to text | Yes |
+
+Cause of the last two: Compose keeps a single line at the font's own height (1.6 em for Baloo 2), whatever `lineHeight` says, and an empty line has a different height again. `Modifier.lineBox` now gives each line a fixed height, and autosize only shrinks text that is too wide.
+
+### Cell sizes, in dp
+
+| Viewport | Board | Scale 1.0 | Scale 1.3 | Scale 2.0 |
+|---|---|---:|---:|---:|
+| 320 × 504 | 12 × 16 | 14.08 | 13.25 | 8.83 |
+| 360 × 568 | 12 × 16 | 18.08 | 17.25 | 12.83 |
+| 360 × 728 | 12 × 16 | 23.08 | 25.00 | 22.83 |
+| 390 × 780 | 12 × 16 | 26.33 | 27.50 | 26.08 |
+| 1024 × 704 | 20 × 16 | 34.20 | 34.20 | 34.20 |
+| 360 × 576 | 20 × 16 | 15.00 | 15.00 | 13.30 |
+
+At 360 × 568 the margin over 18 dp is 0.08 dp.
+
+### Stills
+
+| File in [stills](stills/) | Judgment |
+|---|---|
+| `screen-ready`, `screen-wrong` | Close to the mockup. The question is large, the choices are centered, the letters read well. |
+| `screen-results` | Clear. The gaps between FINAL SCORE, the score and BEST SCORE are loose, as on Classic's card. |
+| `screen-360x568` | Tight: 3 dp between the card and the board, and the message sits close under the board. Nothing overlaps. |
+| `screen-360x728-text2` | The shared header takes much of the height, the message is very large and space is left under it. Nothing overlaps. |
+| `screen-tablet` | Weakest. The rail is top-aligned with its lower half empty, and the message sits far below the board. Classic does the same. |
+
+Differences from the mockup: the card lists A, B and C with their numbers and the apples carry letters (DD-052); no leaves, grass or rocks (planned); the header is Classic's (both logo lines lime, no divider in the score panel, outlined pause); no dashes around SWIPE TO MOVE; 12 × 16 cells. The empty heart outline is dim.
+
+### Results
+
+| Check | Result |
+|---|---|
+| Classic layout, screen and lifecycle tests before the shared parts moved | 24 pass |
+| The same tests, unedited, after the move and again after all Task 3 changes | 24 pass, 24 pass |
+| `MdasGameScreenTest` (11) and `MdasGameLayoutTest` (4) | 15 pass; the stills test only saves with `-e t027Stills true` |
+| `assembleDebug assembleRelease testDebugUnitTest lintDebug` | Success, 238 unit tests with no failure, lint 0 errors |
+
+### Changes to the plan
+
+- `lineBox` and a largest text size capped by the box, described above. FIND THE ANSWER and the message line use it too.
+- The two gaps in the compact layout are 3 dp, off the 4 dp grid, to keep 18 dp cells at 360 × 568.
+- The layout test's check that the expression is at least 35 dp tall measures the text layout, which includes the font's empty space. The size at scale 1 is 50 sp in the full layout and about 43 sp in the compact one.
+- `MdasFixtures` also has `questionFor` and `asking`.
+
+## Task 4: MDAS in the app (2026-12-24)
+
+### Red, then green
+
+Against the placeholder: 24 run, 11 failures, all at the placeholder (4 in `MdasNavigationTest`, 6 in `ModeEntryNavigationTest`, 1 in `NavigationRecreationTest`). `MdasGameLifecycleTest` passed already, as it hosts the Task 3 route.
+
+### Results
+
+| Device command | Result |
+|---|---|
+| `MdasGameLifecycleTest`, `MdasNavigationTest`, `MdasGameScreenTest` | 20 pass |
+| `ModeEntryNavigationTest`, `NavigationRecreationTest`, `BestScoreNavigationTest`, `SnakeMathNavigationTest` | 26 pass |
+| `ModesLayoutTest`, `ModesScreenTest`, `ClassicGameLifecycleTest`, `ClassicBestScoreTest` | 19 pass |
+| `assembleDebug assembleRelease testDebugUnitTest lintDebug` | Success, 238 unit tests with no failure, lint 0 errors and 35 warnings |
+
+One new warning comes from this task: "%d of %d lives left" could be a plural.
+
+### Play with real swipes
+
+Installed debug app, swipes injected with `adb shell cmd input swipe`, board read from screenshots.
+
+| Step | Result |
+|---|---|
+| Easy: a right and a wrong answer | Done. "Correct! 18 − 9 = 9" with score 20 ([picture](stills/play-correct.png)); "Not quite. 13 − 6 = 7" with one heart gone ([picture](stills/play-wrong.png)). |
+| Back, Home key, return, RESUME | Done. Still paused on return; RESUME continued. |
+| Force-stop during the round, reopen | Done. The round was paused when stopped. Home showed MDAS best 20 (was 0); Classic best stayed 80. |
+| Hard to game over, TRY AGAIN | Done. The card showed Hard, score 10, best 20, "75 − 8 × 8 = 11" and "You picked 9" ([picture](stills/play-results.png)). TRY AGAIN gave a Hard question, 5 hearts, score 0. |
+| One Classic round | Done. It looks as before; best stayed 80. |
+
+This play wrote the emulator's real score file: MDAS best is now 20.
+
+### Changes to the plan
+
+- The prepared round in `MdasGameLifecycleTest` is returned once. The planned helper returned it every time, so TRY AGAIN would have given one life.
+- `NavigationRecreationTest` reads the game view model by reflection from navigation's private map, because `MainActivity` does not expose its controller.
+- The unused `home` string was removed with the placeholder.

@@ -4,6 +4,12 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import com.acp.snakemath.app.MainActivity
+import com.acp.snakemath.core.model.MdasDifficulty
+import com.acp.snakemath.feature.game.GamePhase
+import com.acp.snakemath.feature.game.GameViewModel
+import androidx.lifecycle.ViewModelStore
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertSame
 import org.junit.Rule
 import org.junit.Test
 
@@ -12,10 +18,17 @@ class NavigationRecreationTest {
     private fun node(label: String) = rule.onNode(hasText(label) or hasContentDescription(label))
     private fun click(label: String) { val n = node(label); if (!n.isDisplayed()) n.performScrollTo(); n.performClick() }
     private fun action(label: String) = node(label).fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
-    private fun back() {
-        rule.waitForIdle()
-        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
-        rule.waitForIdle()
+    /**
+     * The game entry's view model. MainActivity does not expose its navigation controller, and navigation
+     * keeps each entry's view models in a private map, so this reads that map.
+     */
+    private fun gameOwner(): GameViewModel = rule.runOnIdle {
+        val store = rule.activity.viewModelStore
+        val navigation = store.keys().mapNotNull { store[it] }
+            .single { it.javaClass.simpleName == "NavControllerViewModel" }
+        val field = navigation.javaClass.getDeclaredField("viewModelStores").apply { isAccessible = true }
+        (field.get(navigation) as Map<*, *>).values.filterIsInstance<ViewModelStore>()
+            .flatMap { entry -> entry.keys().mapNotNull { entry[it] as? GameViewModel } }.single()
     }
 
     private fun recreateFrom(destination: String) {
@@ -32,7 +45,8 @@ class NavigationRecreationTest {
         }
         // Establish the rendered destination/owner before recreating its Activity.
         rule.waitForIdle()
-        if (destination == "Classic") rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
+        if (destination == "Classic" || destination == "MDAS") rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
+        val round = if (destination == "MDAS") gameOwner() else null
         rule.activityRule.scenario.recreate()
         rule.waitForIdle()
         rule.runOnIdle { staleModesBack(); staleHard(); stalePlay(); staleDiffBack() }
@@ -46,9 +60,14 @@ class NavigationRecreationTest {
                 return
             }
             "MDAS" -> {
-                rule.onNodeWithText("Gameplay is not available yet.").assertIsDisplayed()
-                rule.onNodeWithText("Hard").assertExists()
-                back()
+                rule.onNodeWithText("PAUSED").assertIsDisplayed()
+                assertSame(round, gameOwner())
+                val state = gameOwner().uiState.value
+                assertEquals(GamePhase.PAUSED, state.phase)
+                assertEquals(MdasDifficulty.HARD, state.mdas.config.difficulty)
+                click("HOME"); click("PLAY"); click("MDAS")
+                rule.onNodeWithText("Easy").assertIsSelected()
+                return
             }
             "Modes" -> { rule.onNodeWithText("Modes").assertIsDisplayed(); click("MDAS") }
         }

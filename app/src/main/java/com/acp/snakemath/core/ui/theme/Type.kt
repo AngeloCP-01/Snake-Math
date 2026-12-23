@@ -7,6 +7,7 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.acp.snakemath.R
 
@@ -32,5 +33,8 @@ data class SnakeMathTypography(
     val number: TextStyle = displayStyle(34, 36),
     val label: TextStyle = displayStyle(17, 20),
     val title: TextStyle = displayStyle(20, 24),
+    // Line heights in em follow the text size, so autosizing can shrink these two.
+    val mathExpression: TextStyle = displayStyle(50, 54).copy(lineHeight = 1.1.em),
+    val mathChoice: TextStyle = displayStyle(24, 28).copy(lineHeight = 1.1.em),
     val body: TextStyle = TextStyle(fontFamily = bodyFamily, fontWeight = FontWeight.Bold, fontSize = 17.sp, lineHeight = 22.sp),
 )

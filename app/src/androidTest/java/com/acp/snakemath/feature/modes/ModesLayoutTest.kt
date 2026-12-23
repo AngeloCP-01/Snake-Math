@@ -15,10 +15,6 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.acp.snakemath.app.MainActivity
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
-import com.acp.snakemath.core.model.GameEntryConfig
-import com.acp.snakemath.core.model.GameMode
-import com.acp.snakemath.core.model.MdasDifficulty
-import com.acp.snakemath.feature.game.GameEntryScreen
 import com.acp.snakemath.feature.home.assertFullyContained
 import com.acp.snakemath.feature.home.assertTextFits
 import com.acp.snakemath.feature.home.assertSeparatedAbove
@@ -122,31 +118,4 @@ class ModesLayoutTest {
             }
         }
     }
-
-    @Test fun placeholdersFitAllSizeAndFontProfiles() {
-        for ((width, height) in listOf(320 to 568, 390 to 844, 1024 to 768)) {
-            for (scale in listOf(1f, 1.5f)) {
-                for (config in listOf(GameEntryConfig(GameMode.CLASSIC, null), GameEntryConfig(GameMode.MDAS, MdasDifficulty.HARD))) {
-                    rule.activity.setContent {
-                        CompositionLocalProvider(LocalDensity provides Density(1f, scale)) {
-                            Box(Modifier.requiredSize(width.dp, (height - 64).dp).testTag("game_viewport")
-                                .consumeWindowInsets(WindowInsets.safeDrawing)) {
-                                SnakeMathTheme { GameEntryScreen(config, {}, {}) }
-                            }
-                        }
-                    }
-                    val viewport = rule.onNodeWithTag("game_viewport").getUnclippedBoundsInRoot()
-                    for (label in listOf("Gameplay is not available yet.", "Back to modes", "Home")) {
-                        val node = rule.onNodeWithText(label).performScrollTo()
-                        assertFullyContained(node, viewport)
-                        if (label != "Gameplay is not available yet.") {
-                            node.assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
-                        }
-                        assertTextFits(rule.onNodeWithText(label, useUnmergedTree = true))
-                    }
-                }
-            }
-        }
-    }
-
 }

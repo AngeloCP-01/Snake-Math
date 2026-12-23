@@ -312,8 +312,8 @@ internal fun mdasFixture(phase: GamePhase = GamePhase.READY, tablet: Boolean = f
 
 Sizes are measured inside the safe area and the 16 dp gutters, as Classic does.
 
-- [ ] **Step 1: Move the shared parts.** Record the Classic layout, screen and lifecycle results first. Extract `GameHeader`, `GameOverlayHost` and `GameRoute`. Rerun the same tests unedited. Expected: the same results. Classes: `com.acp.snakemath.feature.classic.ClassicGameLayoutTest,com.acp.snakemath.feature.classic.ClassicGameScreenTest,com.acp.snakemath.feature.classic.ClassicGameLifecycleTest`.
-- [ ] **Step 2: Write `MdasFixtures` and `MdasGameScreenTest`.** `MIXED` is `5 + 3 × 2` with options 16, 11 and 13. Build states with `MdasEngine.create(...).copy(...)`. For GAME_OVER, tick a one-life round onto apple 16.
+- [x] **Step 1: Move the shared parts.** Record the Classic layout, screen and lifecycle results first. Extract `GameHeader`, `GameOverlayHost` and `GameRoute`. Rerun the same tests unedited. Expected: the same results. Classes: `com.acp.snakemath.feature.classic.ClassicGameLayoutTest,com.acp.snakemath.feature.classic.ClassicGameScreenTest,com.acp.snakemath.feature.classic.ClassicGameLifecycleTest`.
+- [x] **Step 2: Write `MdasFixtures` and `MdasGameScreenTest`.** `MIXED` is `5 + 3 × 2` with options 16, 11 and 13. Build states with `MdasEngine.create(...).copy(...)`. For GAME_OVER, tick a one-life round onto apple 16.
 
 | Test | Assertions |
 |---|---|
@@ -328,7 +328,7 @@ Sizes are measured inside the safe area and the 16 dp gutters, as Classic does.
 | `boardUsesTheFastRenderer` | With an intent carrying only `MESH_WORK_EXTRA`: `canvas_mesh` with culled copies. With `reference` and a run ID: `reference`. API 29 and newer. |
 | `swipesTurnAndNothingElseDoes` | A swipe on `mdas_board` calls `onTurn` once. No node is an arrow button. A swipe while paused calls nothing. |
 
-- [ ] **Step 3: Write `MdasGameLayoutTest`** in the style of `ClassicGameLayoutTest`. Use text scales 1, 1.3 and 2.
+- [x] **Step 3: Write `MdasGameLayoutTest`** in the style of `ClassicGameLayoutTest`. Use text scales 1, 1.3 and 2.
 
 | Viewport (dp) | Board | Smallest allowed cell |
 |---|---|---:|
@@ -344,8 +344,8 @@ Sizes are measured inside the safe area and the 16 dp gutters, as Classic does.
   - `boardNeverMoves`: at every size and scale, `mdas_board` has identical bounds for READY, each message, `8 + 5`, `19 + 81 ÷ 9`, choices from one to three digits, 5 to 0 lives, and scores 0 and 1890.
   - `overlaysScrollAtLargeText`: 320 × 440 at scale 2. Every action can be reached and is at least 48 dp tall, for pause and results.
 
-- [ ] **Step 4: Compile the device tests and confirm they fail** on the missing screen.
-- [ ] **Step 5: Implement.**
+- [x] **Step 4: Compile the device tests and confirm they fail** on the missing screen.
+- [x] **Step 5: Implement.**
   - **Colors:** `questionCard` `#023814`, `heart` `#F9453E`, `heartLost` cream at 55%. Draw hearts with one cached path: filled for a life, a 2 dp outline for a lost one.
   - **Text:** `mathExpression` is the display font at 50 sp with a line height of `1.1.em`. A fixed `sp` line height would stop autosizing from working. Draw it with `BasicText(maxLines = 1, softWrap = false, autoSize = TextAutoSize.StepBased(16.sp, 50.sp, 1.sp))`, centered in a box of the fixed height above. The card has 12 dp side padding and 8 dp above and below. The box height must not depend on the text.
   - **Choices:** three equal columns on one line, letter in gold and number in cream, in the display font. Up to 24 sp, shrinking to fit the fixed row height. No apple pictures and no tap action: the answer is chosen by steering.
@@ -354,9 +354,9 @@ Sizes are measured inside the safe area and the 16 dp gutters, as Classic does.
   - **Board:** build the pose with `SnakeRenderPose(state.history, mdas.direction, mdas.plannedMove, state.firstInterval)` and `RenderApple(cell, question.letterOf(value))`. Remember both with the same inputs as `ClassicBoard`. Pass `classicRunning` as Classic does, the test tag `mdas_board` and the spoken answers. Pass no grass. Add one comment on `GameBoard`'s `classicRunning`: "Not null for a live round in either mode."
   - **Recomposition:** give each part only the values it shows, so a plain move redraws the board and not the question.
   - **Results:** order is title, mode and level, final score, best, solved question, picked number, TRY AGAIN, HOME.
-- [ ] **Step 6: Run the device tests.** Expected: PASS. If `assertTextFits` cannot read autosized text, check `hasVisualOverflow` on its layout result and say so. Classes: `com.acp.snakemath.feature.mdas.MdasGameScreenTest,com.acp.snakemath.feature.mdas.MdasGameLayoutTest`, then Step 1's Classic list.
-- [ ] **Step 7: Save pictures.** Add an opt-in test to `MdasGameScreenTest`, enabled by `t027Stills`. Save READY, wrong feedback, results, 360 × 568 at scale 1, 360 × 728 at scale 2 and the tablet rail. Copy them to `docs/verification/T-027/stills/`. Compare with the mockup and list the differences.
-- [ ] **Step 8: Verify and report.** Run Task 1 Step 7's command. Expected: success and 0 lint errors.
+- [x] **Step 6: Run the device tests.** Expected: PASS. If `assertTextFits` cannot read autosized text, check `hasVisualOverflow` on its layout result and say so. Classes: `com.acp.snakemath.feature.mdas.MdasGameScreenTest,com.acp.snakemath.feature.mdas.MdasGameLayoutTest`, then Step 1's Classic list.
+- [x] **Step 7: Save pictures.** Add an opt-in test to `MdasGameScreenTest`, enabled by `t027Stills`. Save READY, wrong feedback, results, 360 × 568 at scale 1, 360 × 728 at scale 2 and the tablet rail. Copy them to `docs/verification/T-027/stills/`. Compare with the mockup and list the differences.
+- [x] **Step 8: Verify and report.** Run Task 1 Step 7's command. Expected: success and 0 lint errors.
 
 ### Task 4: Connect MDAS to the app
 
@@ -372,7 +372,7 @@ Delivers playable MDAS from Home, with a saved best score.
 - Consumes: `MdasGameRoute`, the MDAS constructor of `GameViewModel`, the `bestScores` parameter of `SnakeMathNavHost`, `FakeBestScoreRepository`.
 - Produces: no new API.
 
-- [ ] **Step 1: Write `MdasNavigationTest`,** hosting `SnakeMathNavHost` with a fake at `Ready(BestScores(classic = 20, mdas = 30))`.
+- [x] **Step 1: Write `MdasNavigationTest`,** hosting `SnakeMathNavHost` with a fake at `Ready(BestScores(classic = 20, mdas = 30))`.
 
 | Test | Assertions |
 |---|---|
@@ -381,18 +381,18 @@ Delivers playable MDAS from Home, with a saved best score.
 | `mdasBestReachesHeaderAndHome` | The header shows `Best, 30`. Submit `MDAS, 40` to the fake. The header shows 40. After leaving, Home shows `MDAS best, 40` and `Classic best, 20`. |
 | `experimentLaunchDoesNotSaveMdas` | Inside `WithClassicRendererExperiment` with a run ID, the header shows `Best, unavailable`. |
 
-- [ ] **Step 2: Write `MdasGameLifecycleTest`** with a controlled clock, as `ClassicGameLifecycleTest.host` does, and rounds prepared as in Task 2.
+- [x] **Step 2: Write `MdasGameLifecycleTest`** with a controlled clock, as `ClassicGameLifecycleTest.host` does, and rounds prepared as in Task 2.
   - `backgroundFreezesUntilResume` and `recreationKeepsTheRound`: same `mdas` and `history` instances, PAUSED, fraction 0.375.
   - `realSwipeAnswersAQuestion`: swipe right on the board, advance 240 ms. The score is 10, `Correct! 5 + 3 × 2 = 11` shows and the snake is still RUNNING.
   - `lastMistakeShowsResultsAndRetryKeepsTheLevel`: one life, apple 16 ahead. At 240 ms results show. The head is on the apple's cell. TRY AGAIN gives READY, Hard, 5 lives and score 0.
   - `backFromResultsGoesHomeOnce`.
-- [ ] **Step 3: Update the old tests to [DD-047](../decisions/DD-047-mdas-round-lifecycle.md).** Change only the steps that used the MDAS placeholder.
+- [x] **Step 3: Update the old tests to [DD-047](../decisions/DD-047-mdas-round-lifecycle.md).** Change only the steps that used the MDAS placeholder.
   - `ModeEntryNavigationTest`: six tests leave the placeholder with Back, `Back to modes` or `Home`. They now use Back, PAUSED and HOME. Keep the stale-callback checks, using the pause card's actions. Move the "level is kept" check to Difficulty → Modes → Difficulty.
   - `NavigationRecreationTest`: the MDAS case expects PAUSED and Hard on the owner after recreation.
   - `ModesLayoutTest`: remove `placeholdersFitAllSizeAndFontProfiles`.
-- [ ] **Step 4: Build, install, run and confirm the failures** on the placeholder.
-- [ ] **Step 5: Implement the MDAS branch.** Choose `MdasConfig.tablet` or `phone` with the same 600 dp check as Classic. Create the owner with two separate `Random(Random.nextLong())` sources. Pass `bestScores` only when `classicRendererSession(true).runId` is null. Delete the placeholder.
-- [ ] **Step 6: Run the device tests** in three commands. Expected: PASS, except tests that skip themselves by design.
+- [x] **Step 4: Build, install, run and confirm the failures** on the placeholder.
+- [x] **Step 5: Implement the MDAS branch.** Choose `MdasConfig.tablet` or `phone` with the same 600 dp check as Classic. Create the owner with two separate `Random(Random.nextLong())` sources. Pass `bestScores` only when `classicRendererSession(true).runId` is null. Delete the placeholder.
+- [x] **Step 6: Run the device tests** in three commands. Expected: PASS, except tests that skip themselves by design.
 
 ```text
 1  com.acp.snakemath.feature.mdas.MdasGameLifecycleTest,com.acp.snakemath.app.navigation.MdasNavigationTest,com.acp.snakemath.feature.mdas.MdasGameScreenTest
@@ -400,8 +400,8 @@ Delivers playable MDAS from Home, with a saved best score.
 3  com.acp.snakemath.feature.modes.ModesLayoutTest,com.acp.snakemath.feature.modes.ModesScreenTest,com.acp.snakemath.feature.classic.ClassicGameLifecycleTest,com.acp.snakemath.feature.classic.ClassicBestScoreTest
 ```
 
-- [ ] **Step 7: Verify.** Run Task 1 Step 7's command. Expected: success and 0 lint errors.
-- [ ] **Step 8: Play the installed debug app** with real swipes. Use `adb shell input swipe`, reading the board from screenshots.
+- [x] **Step 7: Verify.** Run Task 1 Step 7's command. Expected: success and 0 lint errors.
+- [x] **Step 8: Play the installed debug app** with real swipes. Use `adb shell input swipe`, reading the board from screenshots.
   1. Home → PLAY → MDAS → Easy → PLAY. Give one correct and one wrong answer. Save a screenshot of each message.
   2. Pause with Back. Press the Home key, return, and check it is still paused. Resume.
   3. During the round run `adb -s emulator-5554 shell am force-stop com.acp.snakemath`. Reopen. Home shows the MDAS score.
