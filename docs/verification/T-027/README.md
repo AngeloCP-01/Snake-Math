@@ -1,6 +1,6 @@
 # T-027 evidence
 
-[T-027](../../requirements/T-027-mdas-gameplay.md) makes MDAS playable. This file covers Tasks 1, 3 and 4. Later tasks add to it.
+[T-027](../../requirements/T-027-mdas-gameplay.md) makes MDAS playable. This file covers Tasks 1, 3, 4 and 5. Task 5 found that the pacing limits are **not met** on the edge-crossing course.
 
 ## Task 1: crossing snake and lettered apples (2026-12-23 to 2026-12-24)
 
@@ -131,7 +131,8 @@ Differences from the mockup: the card lists A, B and C with their numbers and th
 
 - `lineBox` and a largest text size capped by the box, described above. FIND THE ANSWER and the message line use it too.
 - The two gaps in the compact layout are 3 dp, off the 4 dp grid, to keep 18 dp cells at 360 × 568.
-- The layout test's check that the expression is at least 35 dp tall measures the text layout, which includes the font's empty space. The size at scale 1 is 50 sp in the full layout and about 43 sp in the compact one.
+- The layout test first checked the expression's fixed box, so its 35 dp check could not fail. Since the review it measures the shrunk text: 41.9 to 50 dp across all 18 combinations of size and text scale.
+- At 320 dp wide and 2× text, a best score in the thousands (1890/3170) wrapped to two lines, and the test only logged it. Since the review the scores stay on one line and shrink if they must. The test now fails if they wrap.
 - `MdasFixtures` also has `questionFor` and `asking`.
 
 ## Task 4: MDAS in the app (2026-12-24)
@@ -170,3 +171,63 @@ This play wrote the emulator's real score file: MDAS best is now 20.
 - The prepared round in `MdasGameLifecycleTest` is returned once. The planned helper returned it every time, so TRY AGAIN would have given one life.
 - `NavigationRecreationTest` reads the game view model by reflection from navigation's private map, because `MainActivity` does not expose its controller.
 - The unused `home` string was removed with the placeholder.
+
+## Task 5: long-snake timing and checks (2026-12-24)
+
+**Result: missed.** The crossing `wrap` course is below 30 fps at 32, 64 and 96 cells. At 96 cells it missed fps and gaps in both repeats, so timing stopped there, as the plan says. Nothing was tuned and no limit was changed.
+
+`MdasLengthPlaybackTest` starts a Hard round with a self-crossing snake, steers along `crossingCourse` and eats whatever apple lies on the course (seeds: `Random(9)` for questions, `Random(10)` for cells). It takes the same arguments as the Classic fixture, and `measure.sh` runs it with `FIXTURE` and `RECEIPTS` set.
+
+**Conditions:** pacing build from `499117b` plus the uncommitted Task 5 test files, `emulator-5554`, launch with no renderer mode. All ten rows drew `canvas_mesh` with every copy culled. A Roblox window was open and not minimized with an autoclicker running in it, at 8.5% to 10.0% of all cores; at least 1.0 GB of memory free; Android Studio open; no build running. No run met the disturbance rule, so none was replaced. The rule and the APK checksums are in [receipts/mdas-run-notes.txt](receipts/mdas-run-notes.txt), written before the first run. It drops T-024's "Roblox is not minimized" clause, which every run would have failed. Four documentation files (the tracker, DD-053, P-030 and T-030) were written by another session at 01:22:03, during the repeat 1 runs at interior 32 or 64. Both of those met the limits.
+
+### Runs
+
+Rows are in [receipts/mdas.csv](receipts/mdas.csv), dumps in [receipts/raw](receipts/raw/). Limits: at least 30 fps, at most 1% of gaps over 100 ms, none over 250 ms. Moves are reported only.
+
+| Course | Cells | Repeat | fps | Gaps over 100 ms | Longest bucket (ms) | Moves vs expected | Copies per frame | Questions answered | Limits |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---|
+| interior | 32 | 0 (trial) | 37.5 | 0% | 86 | 87.0% | 1 | 0 | met |
+| interior | 32 | 1 | 38.3 | 0.4% | 118 | 87.0% | 1 | 0 | met |
+| interior | 64 | 1 | 38.4 | 0.1% | 106 | 86.3% | 1 | 0 | met |
+| wrap | 32 | 1 | 29.4 | 0.4% | 134 | 82.8% | 4 to 6 | 1 | **missed: fps** |
+| wrap | 64 | 1 | 18.5 | 1.9% | 142 | 75.3% | 12 to 16 | 0 | **missed: fps, gaps** |
+| interior | 96 | 1 | 38.9 | 0% | 98 | 86.9% | 1 | 0 | met |
+| wrap | 96 | 1 | 15.4 | 2.8% | 250 | 72.5% | 20 to 25 | 4 | **missed: fps, gaps** |
+| interior | 3 | 1 | 45.1 | 0% | 86 | 89.7% | 1 | 1 | met |
+| interior | 3 | 2 | 48.3 | 0% | 62 | 91.2% | 1 | 1 | met |
+| wrap | 96 | 2 | 14.6 | 2.7% | 200 | 70.4% | 20 to 25 | 4 | **missed: fps, gaps** |
+
+No gap was over 250 ms in any row. Copies are from the frames watched after the timed play.
+
+**Not run, because of the stop:** repeat 2 at interior 32, 64 and 96 and at wrap 32 and 64 (5 of the 14 required runs); both 192-cell runs; both `reference` runs; both debug-build runs.
+
+### Where the time goes
+
+One extra run at wrap 96, not a timed row, saved [receipts/gfxinfo/gfx-wrap96.txt](receipts/gfxinfo/gfx-wrap96.txt). Medians over its last 120 frames, from T-024's `profile-stats.sh`:
+
+| Phase | p50 (ms) | p90 (ms) |
+|---|---:|---:|
+| UI-thread recording | 8.8 | 25.9 |
+| Render-thread draw-command issue | 58.5 | 70.3 |
+| Swap to complete | 16.7 | 22.1 |
+
+The render thread is the bottleneck. On the `wrap` course fps falls as the copies per frame rise, and the interior course, with one copy, stays near 38 fps at every length from 32 to 96. The crossing wrap course runs diagonally, so the unrolled route covers many boards in both directions.
+
+**Not established:** how much of this comes from MDAS rather than the course. No Classic control ran in this session. T-024's Classic figures (36.9 fps at wrap 96 with 16 to 18 copies, 57.0 at interior 3) come from another course and from a session with Roblox minimized.
+
+**Later trials (2026-12-24, reviewer):** three drawing changes were timed and removed again. The best one reached 21.0 and 23.0 fps at wrap 96. With that build, Classic drew 25.7 fps at wrap 96 and 37.5 at wrap 32 on its own course (one run each, Roblox visible), so part of the gap to T-024 comes from the load on the PC. Rows and the patch are in [receipts/wrap-trials](receipts/wrap-trials/); the open problem is [ISS-031](../../issues/ISS-031-long-wrap-frame-rate.md).
+
+**Also not covered:** on the interior course at 32 cells and longer, and at wrap 64, no apple lay on the course, so those runs never changed the question or moved an apple.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| `bash -n measure.sh`, then the T-024 parser check | Syntax good, parser check prints nothing |
+| `assembleDebug assembleDebugAndroidTest assembleRelease testDebugUnitTest lintDebug` | Success, 238 unit tests with no failure, lint 0 errors and 35 warnings |
+| `-PsmPacing=true assemblePacing assemblePacingAndroidTest testPacingUnitTest` | Success, 202 unit tests with no failure; the APKs are the ones timed |
+| Phone suite, 8 parts | Not run here: left to the controller |
+
+The debug app and test APK are installed. Their SHA-256 on the device equals the build output: `5cd792948e851ee4d4f15a7264d333fc7dd5a3ec465b5f32a7ba3298693ed020` and `21f9bd67058f1bd74f85c2610991aca0879ac146e5c4f8a60c3aa7b5ba944a7a`.
+
+The new fixture is a measurement, so no test was made to fail first. It ran and reported in every row.

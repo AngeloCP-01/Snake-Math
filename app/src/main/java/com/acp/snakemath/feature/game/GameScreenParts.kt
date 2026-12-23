@@ -10,7 +10,10 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -21,8 +24,29 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.sp
 import com.acp.snakemath.R
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
+
+/** Stays on one line and shrinks if it must, so that a growing score never moves the board. */
+@Composable
+private fun ScoreText(text: String) {
+    val style = SnakeMathTheme.typography.gameScore
+    BasicText(text, style = style.copy(color = SnakeMathTheme.colors.gold), maxLines = 1, softWrap = false,
+        autoSize = remember(style) { FullSizeFirst(style.fontSize) })
+}
+
+/** StepBased alone can stop one step short of the full size, and it always searches. */
+private data class FullSizeFirst(val full: TextUnit) : TextAutoSize {
+    private val smaller = TextAutoSize.StepBased(12.sp, full, 1.sp)
+
+    override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString): TextUnit =
+        if (!performLayout(constraints, text, full).hasVisualOverflow) full
+        else with(smaller) { getFontSize(constraints, text) }
+}
 
 /** Logo, score, best and Pause, as both game screens show them. */
 @Composable
@@ -40,15 +64,14 @@ internal fun GameHeader(score: Int, best: Int?, logo: Boolean, onPause: () -> Un
             horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 BasicText(stringResource(R.string.current_score),style = type.gameLabel.copy(color = colors.cream))
-                BasicText(score.toString(),style = type.gameScore.copy(color = colors.gold))
+                ScoreText(score.toString())
             }
             val label = stringResource(R.string.game_best_label)
             val bestDescription = if (best == null) stringResource(R.string.score_unavailable, label)
                 else stringResource(R.string.score_description, label, best)
             Column(Modifier.clearAndSetSemantics { contentDescription = bestDescription },horizontalAlignment = Alignment.CenterHorizontally) {
                 BasicText(stringResource(R.string.game_best),style = type.gameLabel.copy(color = colors.cream))
-                BasicText(best?.toString() ?: stringResource(R.string.unavailable_value),
-                    style = type.gameScore.copy(color = colors.gold))
+                ScoreText(best?.toString() ?: stringResource(R.string.unavailable_value))
             }
         }
         val description = stringResource(R.string.game_pause)

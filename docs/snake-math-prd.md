@@ -133,7 +133,7 @@ MDAS stands for:
 2. The game generates a mathematical question.
 3. The question is displayed on the screen.
 4. Three apples appear on the game board.
-5. Each apple contains a numerical answer.
+5. Each apple stands for one numerical answer, shown by its letter A, B or C.
 6. One apple contains the correct answer.
 7. The other two apples contain incorrect answers.
 8. The player controls the snake through swipe gestures to collect an answer apple.
@@ -251,7 +251,7 @@ Home must fit its title, subtitle, mascot, PLAY, both labeled scores and Setting
 - Selecting a mode opens its gameplay screen, ready for the first swipe.
 - Return to home.
 
-The list above describes the intended playable product. Dev agreed [P-005](requirements/P-005-play-mode-gameplay-flow.md) on 2026-11-24: [DD-009](decisions/DD-009-m17-navigation-foundation.md) defines M1.7 as a navigation foundation ending at clearly labeled non-playable destinations while engines/rendering remain later milestones. A destination shows its mode/MDAS level, “Gameplay is not available yet.”, “Back to modes” and “Home”. Explicit/system Back returns to the same Modes entry; Modes Back returns Home; Home removes intermediate entries. Invalid configuration returns to Modes without an invented level. Preserve first-action ownership and stale/repeated callback protection. This placeholder Back contract is distinct from future active-game Back/pause behavior. [T-005](requirements/T-005-play-mode-gameplay-flow.md) was separately approved on 2026-11-24; implementation has not started.
+The list above describes the playable product. Classic has been playable since T-009 and MDAS since T-027, so the rest of this paragraph is history. Dev agreed [P-005](requirements/P-005-play-mode-gameplay-flow.md) on 2026-11-24: [DD-009](decisions/DD-009-m17-navigation-foundation.md) defines M1.7 as a navigation foundation ending at clearly labeled non-playable destinations while engines/rendering remain later milestones. A destination shows its mode/MDAS level, “Gameplay is not available yet.”, “Back to modes” and “Home”. Explicit/system Back returns to the same Modes entry; Modes Back returns Home; Home removes intermediate entries. Invalid configuration returns to Modes without an invented level. Preserve first-action ownership and stale/repeated callback protection. This placeholder Back contract is distinct from future active-game Back/pause behavior. [T-005](requirements/T-005-play-mode-gameplay-flow.md) was separately approved on 2026-11-24; implementation has not started.
 
 ### Classic Gameplay
 
@@ -640,7 +640,7 @@ This is the historical discovery baseline. Current native progress and remaining
 - Create basic home screen.
 - Add the PLAY → mode selection → gameplay flow.
 
-The agreed M1.7 delivery boundary is the non-playable navigation foundation in DD-009; actual gameplay engines/rendering/integration remain in M2–M6. Implementation progress/checklists belong in the tracker, not this roadmap.
+The agreed M1.7 delivery boundary was the non-playable navigation foundation in DD-009; gameplay followed in M2–M6. Implementation progress/checklists belong in the tracker, not this roadmap.
 
 ## Milestone 2 — Classic Game Engine
 

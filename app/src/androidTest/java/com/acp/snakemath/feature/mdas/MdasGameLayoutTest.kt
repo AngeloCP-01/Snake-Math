@@ -132,9 +132,11 @@ class MdasGameLayoutTest {
         val expression = rule.onNodeWithText("19 + 81 ÷ 9 = ?")
         piece("expression", expression)
         assertShrunkTextFits(expression, "expression")
-        val expressionBounds = bounds(expression)
-        val expressionHeight = (expressionBounds.bottom - expressionBounds.top).value
-        assertTrue("Expression is $expressionHeight dp tall", expressionHeight >= 35f)
+        // The box is fixed, so measure the shrunk paragraph. One line of this font is 1.6 text sizes high.
+        val paragraphs = mutableListOf<TextLayoutResult>()
+        expression.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(paragraphs) }
+        val expressionSize = paragraphs.single().run { multiParagraph.height / layoutInput.density.density } / 1.6f
+        assertTrue("Expression is $expressionSize dp", expressionSize >= 35f)
         for (choice in listOf("A 144", "B 132", "C 120")) {
             piece(choice, rule.onNodeWithText(choice))
             assertShrunkTextFits(rule.onNodeWithText(choice), choice)
@@ -151,7 +153,7 @@ class MdasGameLayoutTest {
         val across = ((boardBounds.right - boardBounds.left).value - 28f) / columns
         val down = ((boardBounds.bottom - boardBounds.top).value - 28f) / 16
         assertEquals("Playable cells must remain square", across, down, .1f)
-        Log.i("MdasLayout", "$where ${columns}x16 cell=$across dp expression=$expressionHeight dp")
+        Log.i("MdasLayout", "$where ${columns}x16 cell=$across dp expression=$expressionSize dp")
         assertTrue("No room for the board", across > 0f)
         val smallest = view.smallestCell
         // 360 × 568 promises 18 dp at the ordinary text size only.
@@ -178,12 +180,7 @@ class MdasGameLayoutTest {
             try {
                 val zero = bestHeight(0, 0)
                 assertEquals("Best wrapped at 550", zero, bestHeight(550, 990), .5f)
-                try { assertEquals("Best wrapped at 1890", zero, bestHeight(1890, 3170), .5f) }
-                catch (failure: AssertionError) {
-                    // The narrowest screen at double text size is the one recorded exception.
-                    if (view.width != 320 || scale != 2f) throw failure
-                    Log.i("MdasLayout", "$where score=1890 does not fit: ${failure.message}")
-                }
+                assertEquals("Best wrapped at 1890", zero, bestHeight(1890, 3170), .5f)
             } catch (failure: AssertionError) { failures += "$where: ${failure.message}" }
         }
         assertTrue(failures.joinToString("\n"), failures.isEmpty())
@@ -208,6 +205,9 @@ class MdasGameLayoutTest {
                 for (lives in 5 downTo 0) add("lives $lives" to mdasFixture(tablet = view.tablet, lives = lives))
                 for (score in listOf(0, 1890)) {
                     add("score $score" to mdasFixture(tablet = view.tablet, score = score, best = score))
+                }
+                for (score in listOf(1000, 4440, 8880)) {
+                    add("score $score, higher best" to mdasFixture(tablet = view.tablet, score = score, best = 8880))
                 }
                 add("unavailable best" to mdasFixture(tablet = view.tablet, score = 1890))
             }

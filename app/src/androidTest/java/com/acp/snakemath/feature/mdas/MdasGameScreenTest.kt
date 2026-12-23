@@ -6,6 +6,7 @@ import android.os.Build
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -91,8 +92,16 @@ class MdasGameScreenTest {
         })
         val state = asked.copy(round = MdasEngine.tick(round, { 0 }, { 0 }), phase = GamePhase.GAME_OVER,
             history = RenderHistoryReducer.commit(asked.history, round.plannedMove!!))
+        // In one composition, so that apples remembered from before the last answer would show.
         val probe = ShadingParityProbe()
-        show(state, probe)
+        val before = asked.copy(round = round)
+        val shown = mutableStateOf(before)
+        rule.activity.setContent {
+            CompositionLocalProvider(LocalShadingParityProbe provides probe) { SnakeMathTheme { Screen(shown.value) } }
+        }
+        rule.waitForIdle()
+        assertEquals(listOf("A", "B", "C"), drawnApples(probe, before).map { it.label })
+        rule.runOnIdle { shown.value = state }
         assertEquals(listOf("A", "C"), drawnApples(probe, state).map { it.label })
     }
 

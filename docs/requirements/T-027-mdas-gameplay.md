@@ -424,16 +424,16 @@ Delivers evidence that MDAS stays smooth in the pacing build, and the final repo
 - Consumes: `crossingCourse` and `crossingSnake` from Task 1, `RoundRules` and `MdasRules` from Task 2, `MdasGameRoute` from Task 3.
 - Produces: `MdasLengthPlaybackTest#playAtFixedLength`, with the same arguments, log tag and log lines as the Classic fixture.
 
-- [ ] **Step 1: Write the fixture.** Follow `ClassicLengthPlaybackTest`. Move `FrameFacts` and `rendererIntent` to `PlaybackFrames.kt` as internal, and use them from both. Differences:
+- [x] **Step 1: Write the fixture.** Follow `ClassicLengthPlaybackTest`. Move `FrameFacts` and `rendererIntent` to `PlaybackFrames.kt` as internal, and use them from both. Differences:
   - `ClassicConfig` rejects a start that crosses itself. Create a normal Hard round, then `copy` in `crossingSnake(...)`, its heading and apples from `AnswerPlacer.place`. Return it from `create()` as in Task 2's helper. Play it through the internal `GameViewModel` constructor.
   - Steer one move ahead along `crossingCourse`. Use fixed seeds, `Random(9)` for questions and `Random(10)` for cells.
   - The snake may eat apples. Log the final length, score and lives. If a seed loses all lives before the end, choose another seed for every run and record it.
   - Assert: every move is on the course, RUNNING at the end, the expected renderer, and, where Task 1's table lists that length, its number of repeated cells in the starting body. Interior crosses no edge. Wrap crosses both kinds. Keep the messages `No crossing of a side edge` and `No crossing of the top or bottom edge`, because the script looks for them.
-- [ ] **Step 2: Extend `measure.sh`.** With no settings it must behave as before.
+- [x] **Step 2: Extend `measure.sh`.** With no settings it must behave as before.
   - `fixture=${FIXTURE:-com.acp.snakemath.feature.classic.ClassicLengthPlaybackTest#playAtFixedLength}`, used in the `am instrument` line.
   - `receipts=${RECEIPTS:-$here/receipts}`, used for the CSV file and the `raw` folder.
   - Mention both in the usage comment. Check with `bash -n`, then run the parser check from the T-024 README. It must print nothing.
-- [ ] **Step 3: Build and install the pacing pair** with the four commands in Task 1 Step 6, leaving out the test run. Record both APK checksums. Try one run and check that the renderer line says `effective=canvas_mesh scene=null culled=all`.
+- [x] **Step 3: Build and install the pacing pair** with the four commands in Task 1 Step 6, leaving out the test run. Record both APK checksums. Try one run and check that the renderer line says `effective=canvas_mesh scene=null culled=all`.
 - [ ] **Step 4: Time it.** No build running, emulator awake. Note free memory and open programs. In Git Bash, at most five runs per command:
 
 ```bash
@@ -463,22 +463,53 @@ for course in interior wrap; do for cells in 32 64; do bash docs/verification/T-
 
   Reinstall the debug pair. Run the phone suite in eight commands, replacing `-e class <classes>` with `-e numShards 8 -e shardIndex 0` through `7`. Expected: only the known failures. Rerun an ISS-030 timeout alone once.
 
-- [ ] **Step 7: Report.** Fill in `docs/verification/T-027/README.md`: timing table, conditions, stills, layout sizes, skips and failures. Add an **Implementation report** under Steps here: base revision, changed files, red and green results, models used and open points. Leave the final debug app installed for Dev. The controller then reviews the whole diff, reruns checks and writes the worklog.
+- [x] **Step 7: Report.** Fill in `docs/verification/T-027/README.md`: timing table, conditions, stills, layout sizes, skips and failures. Add an **Implementation report** under Steps here: base revision, changed files, red and green results, models used and open points. Leave the final debug app installed for Dev. The controller then reviews the whole diff, reruns checks and writes the worklog.
+
+### Implementation report
+
+**Status (2026-12-24):** Tasks 1 to 4 done. Task 5 is **stopped at a missed pacing limit**: at 96 cells on the crossing wrap course MDAS drew 15.4 and 14.6 fps, with 2.8% and 2.7% of gaps over 100 ms. The limits are 30 fps and 1%. Evidence for all tasks: [docs/verification/T-027](../verification/T-027/README.md).
+
+**Base and state:** branch `feature/m6-mdas-gameplay`. T-027 started from `0607422`; Tasks 1 and 2 are in `86446d7`, Tasks 3 and 4 in `499117b`. Task 5 is uncommitted on `499117b`.
+
+**Changed files**
+
+- Task 1: `AppleDrawing.kt`, `GameBoard.kt`, `GameDrawingTokens.kt`, debug `ClassicMeshDrawing.kt` (tail buffer drawn first); tests `CrossingCourses.kt`, `MdasBoardTest.kt`.
+- Task 2: `RoundState.kt`, `RoundRules.kt`, `ClassicState.kt`, `MdasState.kt`, `GameUiState.kt`, `GameViewModel.kt`; tests `MdasGameViewModelTest.kt`, `MdasTraceTest.kt`, `ClassicTraceFactsTest.kt` and `ClassicGameLayoutTest.kt` (the field rename).
+- Task 3: `GameScreenParts.kt`, `GameRoute.kt`, `ClassicGameRoute.kt`, `ClassicGameScreen.kt`, `MathText.kt`, `QuestionCard.kt`, `LivesPill.kt`, `LineBox.kt`, `MdasGameScreen.kt`, `MdasGameRoute.kt`, `MdasResultsOverlay.kt`, theme `Color.kt`, `Dimens.kt`, `Type.kt`, `strings.xml`; tests `MdasFixtures.kt`, `MdasGameScreenTest.kt`, `MdasGameLayoutTest.kt`.
+- Task 4: `SnakeMathNavHost.kt`, `strings.xml`, `GameEntryScreen.kt` removed; tests `MdasGameLifecycleTest.kt`, `MdasNavigationTest.kt`, `ModeEntryNavigationTest.kt`, `NavigationRecreationTest.kt`, `ModesLayoutTest.kt`.
+- Task 5: tests `MdasLengthPlaybackTest.kt`, `testutil/PlaybackFrames.kt`, `ClassicLengthPlaybackTest.kt` (moved code only); `docs/verification/T-024/measure.sh` (`FIXTURE`, `RECEIPTS`); `docs/verification/T-027/`.
+
+**Red, then green:** Tasks 1, 3 and 4 are tabled in the evidence README. It has no record for Task 2. Task 5 adds measurement code only.
+
+**Models:** Tasks 1 to 4: Sonnet 5.6, two earlier sessions. Task 5: Sonnet 5.6 (`claude-sonnet-5-6`), one session. A code reviewer ran beside Task 5; its model is not recorded here.
+
+**Release still uses the slower renderer.** Only the debug and pacing builds draw with the mesh. No MDAS timing of the slower renderer was taken.
+
+**Open points**
+
+1. The pacing limits are missed on the wrap course (32 cells: 29.4 fps, one run; 64: 18.5 fps, one run; 96: both runs). The render thread is the bottleneck (58.5 ms median draw-command issue). The definition-of-done line on the 14 pacing runs is not met.
+2. Five required runs, the four runs without a limit and Step 5 (debug build) were not run.
+3. No Classic control was run, so the share caused by MDAS itself is unknown.
+4. Moves reached 70.4% to 91.2% of the 240 ms schedule (known issue, not a limit).
+5. The phone suite in Step 6 is left to the controller.
+6. No issue record was written. The long-wrap miss needs one.
 
 ## Definition of done
 
-- [ ] From Home, a player can start MDAS at each level, answer questions with swipes, reach results and retry at the same level.
-- [ ] The question, three numbered apples, five hearts, score and best are visible together. The three apples look identical.
-- [ ] After each answer the solved question is shown while the snake keeps moving. Results show the last missed question and the picked number.
-- [ ] Back and leaving the app pause the round. Only RESUME continues it. HOME leaves it.
-- [ ] The MDAS best is saved during play, survives a force-stop and never changes the Classic best.
-- [ ] The board does not move or resize during a round at any tested size.
-- [ ] Every listed size fits at text scales 1, 1.3 and 2. Cells are at least 18 dp where the table says so.
-- [ ] Numbers look the same on and off the body. Two digits are at least 8.5 dp tall on a 25 dp cell.
-- [ ] Stills of a self-crossing snake in both renderers are saved and show no holes.
+- [x] From Home, a player can start MDAS at each level, answer questions with swipes, reach results and retry at the same level.
+- [x] The question, three apples, five hearts, score and best are visible together. The three apples look identical.
+- [x] After each answer the solved question is shown while the snake keeps moving. Results show the last missed question and the picked number.
+- [x] Back and leaving the app pause the round. Only RESUME continues it. HOME leaves it.
+- [x] The MDAS best is saved during play, survives a force-stop and never changes the Classic best.
+- [x] The board does not move or resize during a round at any tested size.
+- [x] Every listed size fits at text scales 1, 1.3 and 2. Cells are at least 18 dp where the table says so.
+- [x] Labels look the same on and off the body. ([DD-052](../decisions/DD-052-letters-on-answer-apples.md) replaced the numbers with letters: about 11 dp tall on a 25 dp cell.)
+- [x] Stills of a self-crossing snake in both renderers are saved and show no holes.
 - [ ] All 14 required pacing runs meet the three limits and used the mesh with culled copies.
-- [ ] Classic tests pass, with only the `classic =` to `round =` rename. Builds, unit tests and lint pass. Known failures are listed.
-- [ ] The report states that release still uses the slower renderer.
+- [x] Classic tests pass, with only the `classic =` to `round =` rename. Builds, unit tests and lint pass. Known failures are listed.
+- [x] The report states that release still uses the slower renderer.
+
+**Closed as partial on 2026-12-24.** See the [worklog](../worklog/T-027-2026-12-24.md) and [ISS-031](../issues/ISS-031-long-wrap-frame-rate.md).
 
 ## Existing behaviour that must not change
 

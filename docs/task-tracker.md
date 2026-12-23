@@ -5,6 +5,8 @@
 
 ## Current position
 
+- **T-027 Partial (2026-12-24).** MDAS Learning is playable at all three levels, with letters on the apples. A long snake that crosses several edges at once still draws below 30 fps. [T-031](requirements/T-031-long-snake-edge-crossings.md) works on that next. [Worklog](worklog/T-027-2026-12-24.md) · [P-027](requirements/P-027-mdas-gameplay.md) · [T-027](requirements/T-027-mdas-gameplay.md) · [ISS-031](issues/ISS-031-long-wrap-frame-rate.md)
+
 - **T-025 Done (2026-12-23).** The MDAS engine for Milestone 5 is built, reviewed and tested. It has no screen yet. [Worklog](worklog/T-025-2026-12-23.md) [P-025](requirements/P-025-mdas-engine.md) · [T-025](requirements/T-025-mdas-engine.md) · [DD-040](decisions/DD-040-mdas-number-ranges.md) · [DD-041](decisions/DD-041-mdas-answer-placement.md) · [DD-042](decisions/DD-042-mdas-separate-engine.md)
 
 - **T-024 Partial (2026-12-23).** Ordinary Classic in debug and pacing now stays smooth with a long snake on the phone emulator: 96 cells rose from 8 to 39 fps inside the board and from under 1 to 37 fps while wrapping. The 95% move target is missed. Dev still needs to approve the look ([ISS-029](issues/ISS-029-long-snake-mesh-edge-blending.md)). Release keeps the slower renderer. [P-024](requirements/P-024-long-snake-rendering.md) · [T-024](requirements/T-024-long-snake-rendering.md) · [DD-039](decisions/DD-039-mesh-default-in-test-builds.md) · [Worklog](worklog/T-024-2026-12-23.md)
@@ -136,8 +138,8 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 | [3 — Custom Snake Rendering](#milestone-3--custom-snake-rendering) | Implemented — acceptance partial | [T-008 worklog](worklog/T-008-2026-11-29.md), [verification](verification/T-008/README.md), [ISS-011](issues/ISS-011-renderer-native-acceptance-coverage.md), [ISS-013](issues/ISS-013-renderer-dense-frame-cost.md) |
 | [4 — Classic Gameplay UI](#milestone-4--classic-gameplay-ui) | M4.1–M4.5 acceptance partial. T-023 done. T-024 partial. M4.6 done. | [T-024 worklog](worklog/T-024-2026-12-23.md), [T-023 worklog](worklog/T-023-2026-12-23.md), [T-009 worklog](worklog/T-009-2026-11-29.md), [verification](verification/T-009/README.md), [DD-018](decisions/DD-018-playable-classic-delivery-boundary.md), [DD-019](decisions/DD-019-classic-session-lifecycle-and-back.md), [P-010 agreed](requirements/P-010-classic-performance-and-anr-diagnosis.md), [T-010 bounded diagnosis done](worklog/T-010-2026-11-30.md) |
 | [5 — MDAS Engine](#milestone-5--mdas-engine) | Done | [P-025](requirements/P-025-mdas-engine.md), [T-025](requirements/T-025-mdas-engine.md) |
-| [6 — MDAS Gameplay UI](#milestone-6--mdas-gameplay-ui) | In progress (T-027) | [P-027](requirements/P-027-mdas-gameplay.md), [T-027](requirements/T-027-mdas-gameplay.md) |
-| [7 — Polish and Quality Assurance](#milestone-7--polish-and-quality-assurance) | Planned | [T-028](requirements/T-028-move-timing.md), [T-029](requirements/T-029-settings.md), button design next |
+| [6 — MDAS Gameplay UI](#milestone-6--mdas-gameplay-ui) | Playable; edge-crossing speed open (ISS-031) | [P-027](requirements/P-027-mdas-gameplay.md), [T-027](requirements/T-027-mdas-gameplay.md) |
+| [7 — Polish and Quality Assurance](#milestone-7--polish-and-quality-assurance) | Planned | [T-031](requirements/T-031-long-snake-edge-crossings.md), [T-028](requirements/T-028-move-timing.md), [T-029](requirements/T-029-settings.md), [T-030](requirements/T-030-button-design.md) |
 
 ## How to maintain this tracker
 
@@ -228,12 +230,12 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 
 ## Milestone 6 — MDAS Gameplay UI
 
-- [ ] **M6.1** Display mathematical question.
-- [ ] **M6.2** Display three answer apples.
-- [ ] **M6.3** Add numerical labels.
-- [ ] **M6.4** Implement correct/wrong answer handling.
-- [ ] **M6.5** Display remaining lives.
-- [ ] **M6.6** Implement results screen.
+- [x] **M6.1** Display mathematical question. [T-027](worklog/T-027-2026-12-24.md)
+- [x] **M6.2** Display three answer apples. [T-027](worklog/T-027-2026-12-24.md)
+- [x] **M6.3** Add numerical labels. (Letters A, B and C, [DD-052](decisions/DD-052-letters-on-answer-apples.md).) [T-027](worklog/T-027-2026-12-24.md)
+- [x] **M6.4** Implement correct/wrong answer handling. [T-027](worklog/T-027-2026-12-24.md)
+- [x] **M6.5** Display remaining lives. [T-027](worklog/T-027-2026-12-24.md)
+- [x] **M6.6** Implement results screen. [T-027](worklog/T-027-2026-12-24.md)
 
 ## Milestone 7 — Polish and Quality Assurance
 
@@ -245,8 +247,9 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 - [ ] **M7.6** Optimize rendering if necessary.
 - [ ] **M7.7** Finalize portfolio documentation.
 - [ ] **Settings screen.** Switches for sound effects, music and vibration. Dev left these choices to Claude on 2026-12-23. Planned, starts after T-028. [P-029](requirements/P-029-settings.md) · [T-029](requirements/T-029-settings.md) · [DD-050](decisions/DD-050-settings-first-version.md) · [DD-051](decisions/DD-051-sound-music-vibration-beside-the-game.md)
-- [ ] **Move timing.** Even a 3-cell snake can miss 95% of the 240 ms schedule. Planned, starts after T-027. [P-028](requirements/P-028-move-timing.md) · [T-028](requirements/T-028-move-timing.md) · [DD-049](decisions/DD-049-absorb-short-move-delays.md) [T-024 worklog](worklog/T-024-2026-12-23.md#unresolved)
-- [ ] **Button design.** Dev asked on 2026-12-23 for buttons that look like buttons instead of plain text, following the design system. Planned as T-030, after Settings. It covers RESTART, HOME, SETTINGS, back and the remaining secondary actions on every screen.
+- [ ] **Edge crossings of a long snake.** A long snake that crosses several edges at once draws below 30 fps. Planned, starts after T-027. [ISS-031](issues/ISS-031-long-wrap-frame-rate.md) · [P-031](requirements/P-031-long-snake-edge-crossings.md) · [T-031](requirements/T-031-long-snake-edge-crossings.md) · [DD-054](decisions/DD-054-draw-the-snake-without-outlines.md)
+- [ ] **Move timing.** Even a 3-cell snake can miss 95% of the 240 ms schedule. Planned, starts after T-031. [P-028](requirements/P-028-move-timing.md) · [T-028](requirements/T-028-move-timing.md) · [DD-049](decisions/DD-049-absorb-short-move-delays.md) [T-024 worklog](worklog/T-024-2026-12-23.md#unresolved)
+- [ ] **Button design.** Dev asked on 2026-12-23 for buttons that look like buttons instead of plain text, following the design system. It covers RESTART, HOME, SETTINGS, Back and Pause. Planned, starts after T-029. [P-030](requirements/P-030-button-design.md) · [T-030](requirements/T-030-button-design.md) · [DD-053](decisions/DD-053-raised-secondary-buttons.md)
 
 ## Detailed records
 

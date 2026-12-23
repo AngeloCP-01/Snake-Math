@@ -1,6 +1,5 @@
 package com.acp.snakemath.feature.classic
 
-import android.content.Intent
 import android.os.SystemClock
 import android.util.Log
 import android.view.WindowManager
@@ -20,16 +19,14 @@ import com.acp.snakemath.core.model.Direction
 import com.acp.snakemath.core.model.GridPoint
 import com.acp.snakemath.core.ui.drawing.ClassicMeshWork
 import com.acp.snakemath.core.ui.drawing.LocalClassicMeshObserver
-import com.acp.snakemath.core.ui.drawing.MESH_WORK_EXTRA
-import com.acp.snakemath.core.ui.drawing.RENDERER_MODE_EXTRA
-import com.acp.snakemath.core.ui.drawing.RENDERER_RUN_EXTRA
 import com.acp.snakemath.core.ui.drawing.WithClassicRendererExperiment
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import com.acp.snakemath.feature.game.ClassicGameRoute
 import com.acp.snakemath.feature.game.GamePhase
 import com.acp.snakemath.feature.game.GameUiState
 import com.acp.snakemath.feature.game.GameViewModel
-import java.util.TreeMap
+import com.acp.snakemath.testutil.FrameFacts
+import com.acp.snakemath.testutil.rendererIntent
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import kotlin.math.abs
@@ -194,20 +191,6 @@ class ClassicLengthPlaybackTest {
     }
 
     /**
-     * "default" is an ordinary launch: no renderer mode and no run ID. The work flag, sent for every mode,
-     * only allows frames to be counted once the fixture watches them.
-     */
-    private fun rendererIntent(mode: String): Intent {
-        val intent = Intent().putExtra(MESH_WORK_EXTRA, true)
-        if (mode == "default") return intent
-        return if (mode == "mesh_bounded") {
-            // The pacing build's scene C is the mesh that skips off-board copies. Launch switch only.
-            intent.putExtra(RENDERER_MODE_EXTRA, "canvas_mesh").putExtra(RENDERER_RUN_EXTRA, BOUNDED_RUN_ID)
-                .putExtra("smPacingScene", "C")
-        } else intent.putExtra(RENDERER_MODE_EXTRA, mode).putExtra(RENDERER_RUN_EXTRA, "T024-length")
-    }
-
-    /**
      * Head path by index, the starting body being indices 0 until cells. "interior" repeats the safe
      * cycle. "wrap" moves right columns-1 times and then down, over and over.
      */
@@ -228,33 +211,7 @@ class ClassicLengthPlaybackTest {
     private fun isStep(board: BoardSize, from: GridPoint, to: GridPoint) =
         Direction.entries.any { board.neighbor(from, it) == to }
 
-    /** What the observed frames actually drew: renderer, pacing scene and translated copies. */
-    private class FrameFacts {
-        private val renderers = TreeMap<String, Int>()
-        private val copies = TreeMap<Int, Int>()
-
-        fun add(work: ClassicMeshWork) {
-            val culled = when (work.culled) {
-                0 -> "none"
-                work.shadows + work.bases -> "all"
-                else -> "partial"
-            }
-            val renderer = "effective=${work.effectiveMode} scene=${work.effectiveScene} culled=$culled"
-            renderers[renderer] = (renderers[renderer] ?: 0) + 1
-            copies[work.copies] = (copies[work.copies] ?: 0) + 1
-        }
-
-        fun any() = renderers.isNotEmpty()
-
-        fun summary(): String {
-            val only = renderers.keys.singleOrNull() ?: return "effective=mixed $renderers"
-            return "$only frames=${copies.values.sum()} copiesToFrames=" +
-                copies.entries.joinToString("/") { "${it.key}:${it.value}" }
-        }
-    }
-
     private companion object {
         const val TAG = "SM.length"
-        const val BOUNDED_RUN_ID = "T022-0000000000000024"
     }
 }

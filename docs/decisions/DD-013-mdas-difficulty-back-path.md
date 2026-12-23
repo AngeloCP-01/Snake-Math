@@ -1,6 +1,6 @@
 # DD-013 MDAS entry returns through difficulty
 
-**Decided by:** Dev approving T-006 · **Date:** 2026-11-28 · **Status:** accepted
+**Decided by:** Dev approving T-006 · **Date:** 2026-11-28 · **Status:** accepted. [DD-047](DD-047-mdas-round-lifecycle.md) replaces the Back step out of an MDAS round since T-027.
 **Satisfies:** [P-006](../requirements/P-006-modes-layout-redesign.md), [T-006](../requirements/T-006-bounded-mode-difficulty-flow.md); supersedes DD-009's MDAS system-Back-to-Modes clause for the normal separate-difficulty flow only.
 
 ## Question

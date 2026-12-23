@@ -4,6 +4,8 @@
 # Plays Classic at <cells> cells on a course with ClassicLengthPlaybackTest, samples SurfaceFlinger
 # --timestats for 25 s and appends one row to receipts/$CSV (default baseline.csv). The raw dump is kept in
 # receipts/raw/ so summarize.sh can be rerun offline. Install the matching APK pair first.
+# FIXTURE=<class#method> times another playback fixture with the same arguments and log lines (default:
+# ClassicLengthPlaybackTest). RECEIPTS=<folder> writes the CSV and raw/ there instead of receipts/.
 # Uses emulator-5554 only. Run one measurement at a time, with no build running.
 set -u
 export MSYS_NO_PATHCONV=1
@@ -22,8 +24,10 @@ case $course in interior|wrap) ;; *) echo "unknown course: $course" >&2; exit 2 
 
 adb=${ADB:-$HOME/AppData/Local/Android/Sdk/platform-tools/adb}
 here=$(cd "$(dirname "$0")" && pwd)
-csv="$here/receipts/${CSV:-baseline.csv}"
-raw="$here/receipts/raw"
+fixture=${FIXTURE:-com.acp.snakemath.feature.classic.ClassicLengthPlaybackTest#playAtFixedLength}
+receipts=${RECEIPTS:-$here/receipts}
+csv="$receipts/${CSV:-baseline.csv}"
+raw="$receipts/raw"
 mkdir -p "$raw"
 [ -f "$csv" ] || echo "build,mode,course,cells,repeat,fps,gaps,over100,over250,longest_ms,moves,expected_moves,result" > "$csv"
 stamp="$build-$mode-$course-$cells-r$repeat-$(date +%Y%m%d-%H%M%S)"
@@ -87,7 +91,7 @@ pc=$(pc_load)
 
 since=$(a shell date +%s | tr -d '\r').000
 timeout 150 "$adb" -s emulator-5554 shell am instrument -w -e smLengthCells "$cells" -e smLengthMode "$mode" -e smLengthCourse "$course" \
-    -e class com.acp.snakemath.feature.classic.ClassicLengthPlaybackTest#playAtFixedLength "$runner" > "$instr" 2>&1 &
+    -e class "$fixture" "$runner" > "$instr" 2>&1 &
 instrumentation=$!
 
 fixture_log() { a logcat -t "$since" -v raw -s SM.length | tr -d '\r'; }

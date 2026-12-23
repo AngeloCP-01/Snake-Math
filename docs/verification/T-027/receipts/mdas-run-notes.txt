@@ -1,0 +1,22 @@
+T-027 Task 5 timing runs (receipts/mdas.csv). Written before the first run, 2026-12-24.
+
+Pacing APKs, built from 499117b plus the uncommitted Task 5 test files; the device sha256 equals the local
+build output:
+  eed2bb2bfe0b418228354bab3580d1f2b2e025217ef81b3dd1a0e671441a9b22  app-pacing.apk
+  5560740934a03d80c471570f696261c9d789d57f5e575eff3a3080445efc94a0  app-pacing-androidTest.apk
+
+Standing conditions: Ryzen 5 5500U (12 logical processors), Balanced power plan. A Roblox game window is
+open and not minimized, with OP Auto Clicker 4.1 clicking in it (Roblox about 6% of all cores, the idle
+emulator about 6%, measured over 10 s before the first run). Android Studio is minimized. Idle Gradle and
+Kotlin daemons are running. About 1.1 GB of memory is free before the first run.
+
+A run counts as disturbed if, at either probe around the sample, free memory is under 0.5 GB; or Roblox
+used more than 10% of all cores over the sample; or a build ran; or the run's dump names another program
+that took clearly more CPU than at rest. This is T-024's rule without its "Roblox is not minimized"
+clause: here the visible window is how the PC is being used all night, so it would mark every run. A
+disturbed row is kept and marked, and one replacement run is made. No row is removed.
+
+The first row, repeat 0, is the trial run that checks the renderer. It is not one of the required runs.
+
+Order of the required runs: repeat 1 is interior 32 and 64, wrap 32 and 64, interior 96, wrap 96, interior
+3; repeat 2 is that list reversed. Then the runs without a limit.

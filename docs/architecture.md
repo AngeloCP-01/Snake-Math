@@ -100,22 +100,24 @@ Detailed construction remains proposed: an application container, if needed, cou
 
 ## 5. Navigation and screen ownership
 
-**Current entry implementation (T-006 API 34 automation verified; broader acceptance partial):** One Activity and Navigation Compose 2.9.7 with serializable Home, Modes, Difficulty, Game and Settings routes. Home PLAY opens bounded Modes. CLASSIC opens its non-playable Game destination; MDAS opens bounded Difficulty, whose PLAY passes the exact selected level to Game. The Modes entry's `SavedStateHandle` owns one `mdas_entry_difficulty` enum flow, initially Easy; Difficulty collects it with lifecycle awareness and PLAY reads its current value directly. Returning Home discards the visit. There is no game session/engine or persisted difficulty preference. [T-006 evidence](verification/T-006/README.md).
+**Playable since T-027 (2026-12-24):** both modes run in one shared `GameViewModel`. `GameRoute` shows the Classic or MDAS screen, and pause and results are overlays on it ([DD-046](decisions/DD-046-one-owner-for-both-modes.md), [DD-047](decisions/DD-047-mdas-round-lifecycle.md)). There is no non-playable destination any more. The next two paragraphs describe the entry flow; where they say Game is non-playable, they are history.
 
-**Accepted entry contracts:** [DD-009](decisions/DD-009-m17-navigation-foundation.md) preserves the non-playable boundary. [DD-010](decisions/DD-010-mdas-entry-difficulty.md) retains Easy/default/visit retention; [DD-012](decisions/DD-012-bounded-entry-screen-direction.md) supersedes its inline placement/scrolling permission. [DD-013](decisions/DD-013-mdas-difficulty-back-path.md) makes normal MDAS system Back return to Difficulty, then Modes, then Home. Explicit Game Back to modes skips Difficulty; Home pops to the original Home. Current-entry/disposal guards reject departed callbacks. Orphan Difficulty and invalid Game recover one Modes entry; valid injected Game follows its actual history. [DD-014](decisions/DD-014-mode-information-dialogs.md) moves unchanged mode explanations into information dialogs after compact native text overflow. [DD-011](decisions/DD-011-shell-process-restoration.md)'s fresh-process Home gate is unchanged. Test results and remaining acceptance gaps belong to the tracker/worklogs.
+**Entry implementation (T-006 API 34 automation verified; broader acceptance partial):** One Activity and Navigation Compose 2.9.7 with serializable Home, Modes, Difficulty, Game and Settings routes. Home PLAY opens bounded Modes. CLASSIC opens its non-playable Game destination; MDAS opens bounded Difficulty, whose PLAY passes the exact selected level to Game. The Modes entry's `SavedStateHandle` owns one `mdas_entry_difficulty` enum flow, initially Easy; Difficulty collects it with lifecycle awareness and PLAY reads its current value directly. Returning Home discards the visit. There is no game session/engine or persisted difficulty preference. [T-006 evidence](verification/T-006/README.md).
 
-**Future playable target:** Extend the existing Game(mode, difficulty) placeholder through separately approved tasks. Difficulty applies only to MDAS; Classic has no arithmetic level. Mode/difficulty remain route data; mutable game state is never a navigation argument. Numeric generation bounds still need agreement before generator work.
+**Accepted entry contracts:** [DD-009](decisions/DD-009-m17-navigation-foundation.md) preserves the non-playable boundary. [DD-010](decisions/DD-010-mdas-entry-difficulty.md) retains Easy/default/visit retention; [DD-012](decisions/DD-012-bounded-entry-screen-direction.md) supersedes its inline placement/scrolling permission. [DD-013](decisions/DD-013-mdas-difficulty-back-path.md) made MDAS system Back return to Difficulty. In a round, [DD-047](decisions/DD-047-mdas-round-lifecycle.md) replaces that: Back pauses, as in Classic. Back from Difficulty still goes to Modes, then Home. Explicit Game Back to modes skips Difficulty; Home pops to the original Home. Current-entry/disposal guards reject departed callbacks. Orphan Difficulty and invalid Game recover one Modes entry; valid injected Game follows its actual history. [DD-014](decisions/DD-014-mode-information-dialogs.md) moves unchanged mode explanations into information dialogs after compact native text overflow. [DD-011](decisions/DD-011-shell-process-restoration.md)'s fresh-process Home gate is unchanged. Test results and remaining acceptance gaps belong to the tracker/worklogs.
+
+**Route data:** Game(mode, difficulty). Difficulty applies only to MDAS; Classic has no arithmetic level. Mutable game state is never a navigation argument.
 
 ![Navigation: Home opens Modes or Settings; Game owns pause and results overlays with retry and Home paths.](diagrams/architecture-figures/02-navigation.png)
 
-The table and figure describe future integrated gameplay ownership, not an approval to scaffold those owners now. The figure predates T-006's separate Difficulty step; the current entry sequence is specified above. Its historical drawing has not been revised in this UI task.
+The gameplay, pause and results rows are implemented. Settings is planned in [T-029](requirements/T-029-settings.md). The figure predates T-006's separate Difficulty step; the current entry sequence is specified above. Its historical drawing has not been revised in this UI task.
 
-| Visual screen | Proposed future state owner | Data and behavior |
+| Visual screen | State owner | Data and behavior |
 |---|---|---|
 | Home | `HomeViewModel` | Both repository best scores in the existing best-score panel, clearly labeled Classic and MDAS; PLAY and Settings navigation. Both values also appear in Modes |
 | Mode selection | `ModesViewModel` | Both persisted bests; selected MDAS difficulty; starting a mode creates a fresh round |
 | Classic gameplay | Shared `GameViewModel` | Classic engine state, score/best, one apple, pause and swipe commands |
-| MDAS gameplay | Same shared owner, selected MDAS mode | Five-life state, persistent expression, three answer apples and feedback |
+| MDAS gameplay | Same shared owner, selected MDAS mode | Five-life state, persistent expression, choices A, B and C beside it, three apples with those letters ([DD-052](decisions/DD-052-letters-on-answer-apples.md)) and feedback |
 | Pause | Existing game owner | Frozen board; Resume, Restart and Home. No second loop or navigation entry |
 | Results | Existing game owner | Final score, effective best and result reason. Retry replaces the round in place |
 | Settings | `SettingsViewModel` | Sound/music settings as observable repository data; writes persist across restarts |
@@ -128,7 +130,7 @@ The user confirmed on 2026-11-20 that Home displays both mode best scores, clear
 
 ## 6. Domain state and transition contract
 
-**Update (2026-12-23):** [DD-042](decisions/DD-042-mdas-separate-engine.md) replaces the single `GameState` sketched below with separate Classic and MDAS states and engines. The answer value identifies an option, so there is no option ID.
+**Update (2026-12-23):** [DD-042](decisions/DD-042-mdas-separate-engine.md) replaces the single `GameState` sketched below with separate Classic and MDAS states and engines. The answer value identifies an option, so there is no option ID. In code, `RoundState` is a sealed interface with `ClassicState` and `MdasState`, and `RoundRules` gives the shared `GameViewModel` the engine for the selected mode ([DD-046](decisions/DD-046-one-owner-for-both-modes.md)).
 
 The ViewModel holds one immutable `GameState`. Screens and Canvas receive snapshots, never a mutable engine handle. `GameEngine.create(config, random)` produces a ready state; `GameEngine.reduce(state, command, random)` produces a `StepResult(state, events)`. These names describe contracts rather than code already present.
 

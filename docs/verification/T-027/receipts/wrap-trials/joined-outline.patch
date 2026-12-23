@@ -1,0 +1,302 @@
+diff --git a/app/src/androidTest/java/com/acp/snakemath/core/ui/drawing/ClassicMeshBoardTest.kt b/app/src/androidTest/java/com/acp/snakemath/core/ui/drawing/ClassicMeshBoardTest.kt
+index 09f3bf5..7924087 100644
+--- a/app/src/androidTest/java/com/acp/snakemath/core/ui/drawing/ClassicMeshBoardTest.kt
++++ b/app/src/androidTest/java/com/acp/snakemath/core/ui/drawing/ClassicMeshBoardTest.kt
+@@ -58,13 +58,21 @@ class ClassicMeshBoardTest {
+         compareWithReference(wrapPose(96, firstRow = 12), GridPoint(6, 8), 18, "wrap96")
+     }
+ 
+-    private fun compareWithReference(pose: SnakeRenderPose, apple: GridPoint, copies: Int, name: String) {
++    /** What a player sees: an ordinary launch, which joins the copies into one outline. */
++    @Test fun ordinaryLongWrappingSnakeMatchesReference() {
++        compareWithReference(wrapPose(96, firstRow = 12), GridPoint(6, 8), 18, "ordinary-wrap96", ordinary = true)
++    }
++
++    private fun compareWithReference(pose: SnakeRenderPose, apple: GridPoint, copies: Int, name: String,
++        ordinary: Boolean = false) {
+         assumeTrue(Build.VERSION.SDK_INT >= 29)
+         val selected = mutableStateOf("reference")
+         val work = mutableListOf<ClassicMeshWork>()
+         rule.activity.setContent {
+-            WithClassicRendererExperiment(Intent().putExtra(RENDERER_MODE_EXTRA, selected.value)
+-                .putExtra(RENDERER_RUN_EXTRA, "T020-board").putExtra(MESH_WORK_EXTRA, true)) {
++            val launch = Intent().putExtra(MESH_WORK_EXTRA, true)
++            if (!ordinary || selected.value == "reference") launch.putExtra(RENDERER_MODE_EXTRA, selected.value)
++                .putExtra(RENDERER_RUN_EXTRA, "T020-board")
++            WithClassicRendererExperiment(launch) {
+                 CompositionLocalProvider(LocalClassicMeshObserver provides { work.add(it); Unit }) {
+                     SnakeMathTheme {
+                         GameBoard(pose, listOf(RenderApple(apple)), { 0f },
+@@ -151,8 +159,8 @@ class ClassicMeshBoardTest {
+                                     canvas.restore()
+                                 }
+                             }
+-                            each { mesh.shadow(canvas, it, board, cell.toDouble()) }
+-                            each { mesh.body(canvas, it, board, cell.toDouble()) }
++                            mesh.shadows(canvas, copies, board, cell.toDouble())
++                            mesh.bodies(canvas, copies, board, cell.toDouble())
+                             each { mesh.head(canvas, it, board, cell.toDouble()) }
+                             canvas.restore()
+                             work.finish(phase.value, copies.size, false) { drawn = it }
+@@ -270,7 +278,7 @@ class ClassicMeshBoardTest {
+                 while (contours.nextContour())
+             }
+         }
+-        for (copy in wrapTranslations(mesh.artBounds(), board)) mesh.shadow(recorder, copy, board, cellPx)
++        mesh.shadows(recorder, wrapTranslations(mesh.artBounds(), board), board, cellPx)
+         return length
+     }
+ 
+diff --git a/app/src/debug/java/com/acp/snakemath/core/ui/drawing/ClassicMeshDrawing.kt b/app/src/debug/java/com/acp/snakemath/core/ui/drawing/ClassicMeshDrawing.kt
+index c271e65..e618ddf 100644
+--- a/app/src/debug/java/com/acp/snakemath/core/ui/drawing/ClassicMeshDrawing.kt
++++ b/app/src/debug/java/com/acp/snakemath/core/ui/drawing/ClassicMeshDrawing.kt
+@@ -15,7 +15,7 @@ internal class ClassicMeshDrawing(
+     private val pose: SnakeRenderPose,
+     private val bitmap: Bitmap,
+     private val mode: String,
+-    /** Bounded copies then submit only the parts of the outline that can reach the board. */
++    /** Bounded copies are then drawn as one outline, made of the parts that can reach the board. */
+     private val cullCopies: Boolean = false,
+ ) : ClassicMeshLayer {
+     override var boundedCopies = false
+@@ -38,11 +38,13 @@ internal class ClassicMeshDrawing(
+     private val headOutline = Path()
+     private val tailBounds = RectF()
+     private val neckBounds = RectF()
+-    private val copyBounds = RectF()
+-    private val copyOutlines = mutableListOf<CopyOutline>()
+-    private var copyBoard: BoardSize? = null
+-    private var copyCellPx = 0.0
+-    private var outlineVersion = 0
++    private val joined = Path()
++    private val joinedMiddle = Path()
++    private val joinedBounds = RectF()
++    private var joinedCopies: List<RoutePoint>? = null
++    private var joinedBoard: BoardSize? = null
++    private var joinedCellPx = 0.0
++    private var joinedStale = false
+     private val middle = ClassicMeshBuffer()
+     private val tail = ClassicMeshBuffer()
+     private val head = ClassicMeshBuffer()
+@@ -84,7 +86,7 @@ internal class ClassicMeshDrawing(
+                 outlineBounds.set(middleBounds)
+                 outlineBounds.union(tailBounds)
+                 outlineBounds.union(neckBounds)
+-                outlineVersion++
++                joinedStale = true
+             } else if (boundedCopies) {
+                 @Suppress("DEPRECATION")
+                 wholeOutline().computeBounds(outlineBounds, true)
+@@ -120,7 +122,6 @@ internal class ClassicMeshDrawing(
+         paint.color = Tokens.SNAKE_SHADOW
+         canvas.drawPath(path, paint)
+         work?.shadowDrawn()
+-        if (culling) work?.culledDrawn()
+         canvas.restore()
+     }
+ 
+@@ -129,9 +130,42 @@ internal class ClassicMeshDrawing(
+         paint.color = Tokens.SNAKE_BASE
+         canvas.drawPath(path, paint)
+         work?.baseDrawn()
+-        if (culling) work?.culledDrawn()
+         canvas.save()
+         canvas.clipPath(path)
++        shading(canvas, translation, board, cellPx)
++        canvas.restore()
++    }
++
++    // Each path drawn or clipped costs about one pass over its bounds. A long wrapping body can show nine
++    // copies, each as large as the board, so culled copies share one shadow, one base and one clip.
++    override fun shadows(canvas: Canvas, copies: List<RoutePoint>, board: BoardSize, cellPx: Double) {
++        if (!culling) return super.shadows(canvas, copies, board, cellPx)
++        val path = joinedOutline(copies, board, cellPx)
++        if (path.isEmpty) return
++        canvas.save()
++        canvas.translate(0f, Tokens.SHADOW_OFFSET.toFloat())
++        paint.color = Tokens.SNAKE_SHADOW
++        canvas.drawPath(path, paint)
++        work?.shadowDrawn()
++        work?.culledDrawn()
++        canvas.restore()
++    }
++
++    override fun bodies(canvas: Canvas, copies: List<RoutePoint>, board: BoardSize, cellPx: Double) {
++        if (!culling) return super.bodies(canvas, copies, board, cellPx)
++        val path = joinedOutline(copies, board, cellPx)
++        if (path.isEmpty) return
++        paint.color = Tokens.SNAKE_BASE
++        canvas.drawPath(path, paint)
++        work?.baseDrawn()
++        work?.culledDrawn()
++        canvas.save()
++        canvas.clipPath(path)
++        for (copy in copies) canvas.at(copy) { shading(canvas, copy, board, cellPx) }
++        canvas.restore()
++    }
++
++    private fun shading(canvas: Canvas, translation: RoutePoint, board: BoardSize, cellPx: Double) {
+         val clip = BoardRect(-translation.x, -translation.y,
+             board.columns - translation.x, board.rows - translation.y).expanded(1 / cellPx)
+         // Tail first: where the body crosses itself, the part nearer the head stays on top as the tail passes.
+@@ -143,7 +177,6 @@ internal class ClassicMeshDrawing(
+             spots[index].draw(canvas, paint)
+             work?.spotDrawn()
+         }
+-        canvas.restore()
+     }
+ 
+     override fun head(canvas: Canvas, translation: RoutePoint, board: BoardSize, cellPx: Double) {
+@@ -177,51 +210,47 @@ internal class ClassicMeshDrawing(
+     /** The path this copy submits, or null when it has nothing to show. */
+     private fun outlineFor(translation: RoutePoint, board: BoardSize, cellPx: Double,
+         offsetY: Double = 0.0): Path? {
+-        if (culling) return copyOutline(translation, board, cellPx).takeUnless { it.isEmpty }
+         val whole = wholeOutline()
+         return whole.takeUnless {
+             it.isEmpty || boundedCopies && outlineBounds.outside(translation, board, cellPx, offsetY)
+         }
+     }
+ 
+-    /** Only what can reach the board from this copy. The middle's part is built once per pose. */
+-    private fun copyOutline(translation: RoutePoint, board: BoardSize, cellPx: Double): Path {
+-        if (board != copyBoard || cellPx != copyCellPx) {
+-            copyOutlines.clear()
+-            copyBoard = board
+-            copyCellPx = cellPx
++    /** What can reach the board from any copy, in board cells. The middle's part is built once per pose. */
++    private fun joinedOutline(copies: List<RoutePoint>, board: BoardSize, cellPx: Double): Path {
++        if (copies != joinedCopies || board != joinedBoard || cellPx != joinedCellPx) {
++            joinedMiddle.rewind()
++            for (copy in copies) middle.forEachVisibleRun(outlineClip(copy, board, cellPx)) { first, last ->
++                addOutline(sections.middle.subList(first, last + 1), temporary)
++                joinedMiddle.addPath(temporary, copy.x.toFloat(), copy.y.toFloat())
++            }
++            joinedCopies = copies
++            joinedBoard = board
++            joinedCellPx = cellPx
++            joinedStale = true
+         }
+-        val copy = copyOutlines.firstOrNull { it.translation == translation }
+-            ?: CopyOutline(translation).also { created ->
+-                middle.forEachVisibleRun(outlineClip(translation, board, cellPx)) { first, last ->
+-                    addOutline(sections.middle.subList(first, last + 1), temporary)
+-                    created.middle.addPath(temporary)
+-                }
+-                copyOutlines.add(created)
++        if (joinedStale) {
++            joined.rewind()
++            joined.addPath(joinedMiddle)
++            for (copy in copies) {
++                if (tailBounds.reaches(copy, board, cellPx)) joined.addPath(tailOutline, copy.x.toFloat(), copy.y.toFloat())
++                if (neckBounds.reaches(copy, board, cellPx)) joined.addPath(headOutline, copy.x.toFloat(), copy.y.toFloat())
+             }
+-        if (copy.version != outlineVersion) {
+-            copy.path.rewind()
+-            copy.path.addPath(copy.middle)
+-            if (tailBounds.reaches(translation, board, cellPx)) copy.path.addPath(tailOutline)
+-            if (neckBounds.reaches(translation, board, cellPx)) copy.path.addPath(headOutline)
+             // Android picks its anti-aliasing method partly from the longer side of a path's bounds, and
+-            // the edges of a long body move by up to a pixel between methods. A culled copy keeps the whole
+-            // outline's longer side. It keeps its own shorter side, because the area of the bounds is what
+-            // costs time to draw.
++            // the edges of a long body move by up to a pixel between methods. Keep the whole outline's
++            // longer side.
+             @Suppress("DEPRECATION")
+-            copy.path.computeBounds(copyBounds, true)
+-            if (!copy.path.isEmpty && copyBounds != outlineBounds) {
++            joined.computeBounds(joinedBounds, true)
++            if (!joined.isEmpty) {
+                 if (outlineBounds.width() >= outlineBounds.height()) {
+-                    copy.path.addPoint(outlineBounds.left, copyBounds.top)
+-                    copy.path.addPoint(outlineBounds.right, copyBounds.bottom)
++                    joined.addPoint(joinedBounds.left + outlineBounds.width(), joinedBounds.top)
+                 } else {
+-                    copy.path.addPoint(copyBounds.left, outlineBounds.top)
+-                    copy.path.addPoint(copyBounds.right, outlineBounds.bottom)
++                    joined.addPoint(joinedBounds.left, joinedBounds.top + outlineBounds.height())
+                 }
+             }
+-            copy.version = outlineVersion
++            joinedStale = false
+         }
+-        return copy.path
++        return joined
+     }
+ 
+     /** A segment of no length: it widens the bounds and fills nothing. */
+@@ -253,12 +282,6 @@ internal class ClassicMeshDrawing(
+         }
+     }
+ 
+-    private class CopyOutline(val translation: RoutePoint) {
+-        val middle = Path()
+-        val path = Path()
+-        var version = -1 // No outline version, so a new copy is always built.
+-    }
+-
+     private companion object {
+         val ribbonTexture: BitmapShader by lazy(LazyThreadSafetyMode.NONE) {
+             val bitmap = Bitmap.createBitmap(Tokens.ribbonColors, Tokens.RIBBONS, 1, Bitmap.Config.ARGB_8888)
+diff --git a/app/src/main/java/com/acp/snakemath/core/ui/drawing/ClassicMeshLayer.kt b/app/src/main/java/com/acp/snakemath/core/ui/drawing/ClassicMeshLayer.kt
+index b91365c..a6bcb32 100644
+--- a/app/src/main/java/com/acp/snakemath/core/ui/drawing/ClassicMeshLayer.kt
++++ b/app/src/main/java/com/acp/snakemath/core/ui/drawing/ClassicMeshLayer.kt
+@@ -11,4 +11,19 @@ internal interface ClassicMeshLayer {
+     fun shadow(canvas: Canvas, translation: RoutePoint, board: BoardSize, cellPx: Double)
+     fun body(canvas: Canvas, translation: RoutePoint, board: BoardSize, cellPx: Double)
+     fun head(canvas: Canvas, translation: RoutePoint, board: BoardSize, cellPx: Double)
++
++    /** Every copy's shadow, with the canvas at the board's origin. */
++    fun shadows(canvas: Canvas, copies: List<RoutePoint>, board: BoardSize, cellPx: Double) =
++        copies.forEach { copy -> canvas.at(copy) { shadow(canvas, copy, board, cellPx) } }
++
++    /** Every copy's body, with the canvas at the board's origin. */
++    fun bodies(canvas: Canvas, copies: List<RoutePoint>, board: BoardSize, cellPx: Double) =
++        copies.forEach { copy -> canvas.at(copy) { body(canvas, copy, board, cellPx) } }
++}
++
++internal inline fun Canvas.at(copy: RoutePoint, draw: () -> Unit) {
++    save()
++    translate(copy.x.toFloat(), copy.y.toFloat())
++    draw()
++    restore()
+ }
+diff --git a/app/src/main/java/com/acp/snakemath/core/ui/drawing/GameBoard.kt b/app/src/main/java/com/acp/snakemath/core/ui/drawing/GameBoard.kt
+index aa4fc95..bd511a0 100644
+--- a/app/src/main/java/com/acp/snakemath/core/ui/drawing/GameBoard.kt
++++ b/app/src/main/java/com/acp/snakemath/core/ui/drawing/GameBoard.kt
+@@ -118,24 +118,19 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
+                         }
+                     }
+                     val shadowStart = if (work == null) 0L else System.nanoTime()
+-                    copies { translation ->
+-                        if (mesh != null) mesh.shadow(canvas, translation, board, cell.toDouble())
+-                        else snake.shadow(canvas, work)
+-                    }
++                    if (mesh != null) mesh.shadows(canvas, translations, board, cell.toDouble())
++                    else copies { snake.shadow(canvas, work) }
+                     work?.layersRecorded(shadowStart)
+                     var fixed = 0
+                     var moving = 0
+                     val countShading = (tracing && !session.measureMeshWork) || shadingObserver != null
+                     val bodyStart = if (work == null) 0L else System.nanoTime()
+-                    copies { translation ->
+-                        if (mesh != null) {
+-                            mesh.body(canvas, translation, board, cell.toDouble())
+-                        } else {
+-                            val groups = snake.body(canvas, geometry, options, translation, board, cell.toDouble(), work, meshWork)
+-                            if (countShading) {
+-                                if (groups and 1 != 0) fixed += GameDrawingTokens.RIBBONS
+-                                if (groups and 2 != 0) moving += GameDrawingTokens.RIBBONS
+-                            }
++                    if (mesh != null) mesh.bodies(canvas, translations, board, cell.toDouble())
++                    else copies { translation ->
++                        val groups = snake.body(canvas, geometry, options, translation, board, cell.toDouble(), work, meshWork)
++                        if (countShading) {
++                            if (groups and 1 != 0) fixed += GameDrawingTokens.RIBBONS
++                            if (groups and 2 != 0) moving += GameDrawingTokens.RIBBONS
+                         }
+                     }
+                     work?.layersRecorded(bodyStart)

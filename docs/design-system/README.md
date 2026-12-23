@@ -64,7 +64,7 @@ Use a vertical gradient: `lime-300 #C1EB43` → `lime-400 #B1E630` → `lime-500
 | Snake spots / dark spots / shadow | `#72A71A` / `#649A16` / `#071611` at 40% |
 | Snake face | Comes from the head region of the atlas PNG, not from tokens |
 | Apple body / highlight / stem and leaf / shadow | `#D83D26` / `#F17D54` / `#749B36` / `#092019` at 40% |
-| Apple number / outline | `#FFF4D3` / `#9A271E` |
+| Apple letter / outline | `#FFF4D3` / `#9A271E` |
 | Trophy | `#FCCD20` → `#F5B10A` |
 | Rock / shade | `#80776A` / `#615D57` |
 
@@ -142,11 +142,13 @@ Each entry gives the anatomy, the size, then the tokens.
 ### Lives pill
 - Pill, 40dp tall, `panel-900` fill. Holds 5 hearts at 26dp with a 4dp gap.
 - A lost life is a heart outline at `status.lifeLost`. The mockup shows 5 full hearts; the lost state is our addition.
+- Implemented by `LivesPill`. Screen readers hear "3 of 5 lives left".
 
 ### Question card
 - Full width minus the gutters, radius 24, `panel-900` fill, 2dp border, at least 96dp tall.
 - `title.s` "FIND THE ANSWER", with leaf sprigs overlapping the top-left and top-right corners.
-- Below it, the `math.expression` line.
+- Below it, the `math.expression` line, then the choices "A 16", "B 11" and "C 13" in one row, in the same order as the letters on the apples ([DD-052](../decisions/DD-052-letters-on-answer-apples.md)).
+- Short screens use a compact layout. The text shrinks to stay on one line, and the board keeps its size during a round. Tablets put the card in the side rail.
 
 ### Game board
 - **Frame:** 6dp, `leaf-400` with a `leaf-300` top highlight. Curls of leafy frame at all four corners.
@@ -157,7 +159,7 @@ Each entry gives the anatomy, the size, then the tokens.
 
 ### Answer apple
 - Drawn procedurally inside its cell, with no image (as in the prototype). Body `#D83D26`, highlight `#F17D54`, stem and leaf `#749B36`, soft shadow `#092019` at 40%.
-- The number is centered at 0.38 × cell, in `#FFF4D3` with a 2.5px `#9A271E` outline. Use Baloo 2 ExtraBold once the font is bundled.
+- Each apple carries only its letter, A, B or C, in Baloo 2 ExtraBold, `#FFF4D3` with a `#9A271E` outline. A lettered apple is drawn 1.15 times larger. Sizes are in `GameDrawingTokens`. The number itself is in the question card ([DD-052](../decisions/DD-052-letters-on-answer-apples.md)).
 - All three apples look identical. Never style the correct one differently.
 
 ### Snake — approved smooth-joins v3
@@ -197,7 +199,7 @@ Use [smooth-joins-v3.md](../assets/game/path-snake/smooth-joins-v3.md) as the re
 - Messages:
   - "+10 · Apple collected"
   - "+10 · Correct answer!"
-  - "Not quite · the answer was N"
+  - "Not quite · the answer was N" (the app shows the solved question instead, for example "Not quite. 19 + 81 ÷ 9 = 28")
   - "You bumped into your tail." (Classic game over; MDAS body crossings need no collision feedback)
   - The historical "A fresh patch for your next apples." pose-reset message is retired for native gameplay under [DD-015](../decisions/DD-015-classic-spawning-without-relocation.md); spawning keeps the snake in place.
 
@@ -208,7 +210,7 @@ Use [smooth-joins-v3.md](../assets/game/path-snake/smooth-joins-v3.md) as the re
 
 ---
 
-## 5b. Native gameplay rules (target; engines not yet implemented)
+## 5b. Native gameplay rules
 
 For native arithmetic generation, the updated [PRD Section 2.2](../snake-math-prd.md#22-mathematical-question-generation) defines child-focused difficulty profiles. Native movement also supersedes the browser: both modes wrap across borders; Classic ends only on self-hit; MDAS passes through its body and loses lives only on incorrect answers. It keeps moving without resetting its pose/question on overlap. When necessary, MDAS apples may overlap the body; render their labels above it and the head above them. Classic instructions should say "Wrap around the edges. Avoid your own body." The single question pool and collision rules below remain a historical record of the browser prototype. Difficulty-selection UI still needs to be incorporated into the prepared flow.
 
@@ -218,7 +220,7 @@ The [historical browser behavior notes](../assets/game/grid-gameplay-prototype.m
   - Up to **2 turns are queued**. A reversal is rejected against the last queued direction.
   - Turns apply at cell boundaries. The first swipe starts the round (state `ready` → `running`).
 - **Classic:** one apple; **+10** and one-cell growth per apple. Wrap at every border; only self-collision ends the round. Filling the board completes it.
-- **MDAS:** 5 lives and 3 distinct numbered apples.
+- **MDAS:** 5 lives and 3 apples with different answers, marked A, B and C.
   - A correct answer gives **+10** and grows the snake.
   - A wrong answer costs one life, with no growth, and moves to the next question.
   - Wrap at every border and pass through the body without a penalty, pause, reset or question change from overlap alone.
