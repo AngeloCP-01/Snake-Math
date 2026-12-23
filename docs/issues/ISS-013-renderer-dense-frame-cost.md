@@ -175,3 +175,7 @@ Session A reproduced both report files byte for byte and independently checked t
 ### T-022 animated loads (2026-12-20)
 
 On the tablet, the bounded mesh preserved the ten tested poses and reduced spot submissions from 192 to 49 and head submissions from four to two in the four-copy head-50 example. Both animated test loads were visible. [Missing opening markers](ISS-027-pacing-qualification-opening-markers.md) disqualified the only qualification. No timed runs were made. The 100× excess-time target, frame pacing, steering and the cost of adding 14 or 28 objects remain unmeasured. Final phone verification is incomplete. Keep this issue open and the reference renderer as default. [Findings](../verification/T-022/findings.md) · [Worklog](../worklog/T-022-2026-12-20.md)
+
+### T-024 long-snake play (2026-12-23)
+
+On the Pixel 6 Pro API 34 emulator, ordinary Classic in the debug and pacing builds now uses the mesh with only the visible body submitted for each wrapped copy. In the pacing build at 96 cells, the mean rate rose from 8.2 to 39.2 fps inside the board and from 0.55 to 36.9 fps while wrapping. No mesh run paused for more than 250 ms. Moves still reached only 87–92% of the 240 ms schedule at 32 cells and longer, so the timing issue remains open. Release still uses the current renderer. Phones and the tablet were not measured. [Results](../verification/T-024/README.md) · [Worklog](../worklog/T-024-2026-12-23.md)

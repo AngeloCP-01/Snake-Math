@@ -29,3 +29,5 @@ The [controlled Vivo comparison](../verification/T-014/findings.md#32-cell-shadi
 Compare actual displayed motion and game timing on both local profiles once testing resumes. A 10× claim requires at least 90% fewer gaps over 100 ms per active minute against a repeatable, nonzero baseline. Fewer draw calls alone cannot establish that result. The default switch requires a later decision, visual approval and matched lower-end phone evidence.
 
 This work is independent of the conditional comparison in [DD-031](DD-031-classic-wrap-responsiveness.md) and [DD-032](DD-032-t018-vivo-diagnosis.md). Neither that allowance nor [DD-033’s Vivo visit](DD-033-vivo-trace-import-reliability.md) is used here. Local checks can resume in Session B. Physical-phone testing remains paused.
+
+**Update (2026-12-23):** [DD-039](DD-039-mesh-default-in-test-builds.md) supersedes the current-renderer default for ordinary Classic in the debug and pacing builds only. The release conditions above still apply.

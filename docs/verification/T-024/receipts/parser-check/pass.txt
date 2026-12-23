@@ -1,0 +1,23 @@
+# build=pacing mode=reference course=wrap cells=3 repeat=1
+# sample_wraps_x=3 sample_wraps_y=1
+# sampled_seconds=25.00
+# fixture={"cells":3,"finalCells":4,"mode":"reference","elapsedMs":36000,"moves":143}
+SurfaceFlinger TimeStats:
+totalFrames = 9999
+presentToPresent histogram is as below:
+0ms=0 17ms=9000 300ms=999
+uid = 1
+layerName = com.acp.snakemath/com.acp.snakemath.app.MainActivity#1
+present2present histogram is as below:
+0ms=0 17ms=8000 350ms=888
+uid = 2
+layerName = com.acp.snakemath.pacing/com.acp.snakemath.app.MainActivity#2
+averageFPS = 30.000
+present2present histogram is as below:
+0ms=0 17ms=730 33ms=10 98ms=4 102ms=5 250ms=1 300ms=0 1000ms=0
+present2presentDelta histogram is as below:
+0ms=0 17ms=7000 400ms=777
+uid = 3
+layerName = none
+present2present histogram is as below:
+0ms=0 17ms=6000 450ms=666

@@ -1,0 +1,3 @@
+build,mode,course,cells,repeat,fps,gaps,over100,over250,longest_ms,moves,expected_moves,result
+pacing,reference,interior,3,1,59.1,1480,0,0,40,139,145.9,pass
+pacing,mesh_bounded,interior,3,1,59.0,1476,0,0,50,139,145.9,pass

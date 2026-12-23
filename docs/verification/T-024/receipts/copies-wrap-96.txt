@@ -1,0 +1,8 @@
+# Untimed runs with -e smLengthCopies true at 96 cells on the wrap course (translated copies on every frame).
+# The reference run failed the fixture's crossing check: 6 moves in 37 s, so it reached no edge.
+start cells=96 mode=mesh_bounded course=wrap
+renderer mode=mesh_bounded effective=canvas_mesh scene=C frames=951 copiesToFrames=8:53/9:115/16:236/18:547
+{"cells":96,"finalCells":97,"mode":"mesh_bounded","course":"wrap","elapsedMs":35062,"moves":121,"wrapsX":9,"wrapsY":1}
+start cells=96 mode=reference course=wrap
+renderer mode=reference effective=reference scene=null frames=16 copiesToFrames=8:7/9:9
+{"cells":96,"finalCells":96,"mode":"reference","course":"wrap","elapsedMs":37003,"moves":6,"wrapsX":0,"wrapsY":0}

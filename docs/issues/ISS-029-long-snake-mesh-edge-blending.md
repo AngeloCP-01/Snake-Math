@@ -1,0 +1,30 @@
+# ISS-029 Mesh edges differ slightly from the reference on a long snake
+
+**Found by:** Claude during T-024 · **Date:** 2026-12-23 · **Status:** open, awaiting Dev's visual decision
+
+## Symptom
+
+`ClassicMeshBoardTest.longWrappingSnakeMatchesReference` fails on the Pixel 6 Pro API 34 emulator. In a 96-cell wrapping pose, 5,466 of 1,142,484 pixels differ from the current renderer by more than 20 levels in at least one color channel. The test allows 1,142.
+
+## Cause
+
+The mesh blends the antialiased edge row of the body differently from the current renderer's stacked shading paths. An example pixel is `457d1a` in the mesh and `5a8d16` in the reference. The count grows with the visible edge length, so the older 50-cell pose stays under the same limit. The mesh code from before T-024 gives the same 5,466.
+
+## How to recognise it again
+
+The amplified difference image shows thin lines along the body edges and no missing body, spots, shadow or head. Compare the [reference](../verification/T-024/stills/ref-wrap96-reference.png), the [mesh](../verification/T-024/stills/ref-wrap96-mesh.png) and the [8× difference](../verification/T-024/stills/ref-wrap96-difference-x8.png).
+
+## Where it shows
+
+Since T-024, ordinary Classic in the debug and pacing builds uses the mesh, so this edge blending is part of normal play there. Release is unaffected.
+
+At the real board size, a different 96-cell pose had only 281 large differences in 2,308,064 pixels, inside the limit of 2,308. Compare [ordinary play](../verification/T-024/stills/wrap96-ordinary.png) with the [current renderer](../verification/T-024/stills/wrap96-reference.png).
+
+## Fix or workaround
+
+None yet. The test and its limit stay unchanged. If Dev accepts the look, replace the total count with a limit suited to edge length. If not, correct the mesh edge before release.
+
+## Related
+
+- [DD-034](../decisions/DD-034-classic-canvas-mesh.md) reserves small edge and blending differences for Dev's visual review.
+- [DD-039](../decisions/DD-039-mesh-default-in-test-builds.md) · [T-024](../requirements/T-024-long-snake-rendering.md)

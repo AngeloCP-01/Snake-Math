@@ -1,0 +1,7 @@
+# build=debug mode=canvas_mesh course=interior cells=96 repeat=2
+# sampled_seconds=25.00
+# fixture={"cells":96,"finalCells":97,"mode":"canvas_mesh","elapsedMs":36000,"moves":140}
+uid = 1
+layerName = none
+present2present histogram is as below:
+0ms=0 34ms=500 102ms=10 300ms=1

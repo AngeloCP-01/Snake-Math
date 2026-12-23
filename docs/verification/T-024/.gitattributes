@@ -1,0 +1,3 @@
+# Scripts and parser fixtures are read by Git Bash, which needs LF line endings.
+*.sh text eol=lf
+receipts/parser-check/* text eol=lf

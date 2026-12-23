@@ -1,0 +1,2 @@
+build,mode,course,cells,repeat,fps,gaps,over100,over250,longest_ms,moves,expected_moves,result
+pacing,reference,wrap,64,9,1.6,39,39,39,750,28,148.6,fail:fps+over100+over250+moves+no_y_crossing

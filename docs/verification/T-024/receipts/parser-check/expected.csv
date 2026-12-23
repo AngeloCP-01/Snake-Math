@@ -1,0 +1,3 @@
+pacing,reference,wrap,3,1,30.0,750,6,0,250,143,150.0,pass
+debug,canvas_mesh,interior,96,2,20.4,511,11,1,300,140,150.0,fail:fps+over100+over250+moves
+pacing,reference,wrap,3,1,30.0,750,6,0,250,143,150.0,fail:no_y_crossing

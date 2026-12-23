@@ -1,0 +1,21 @@
+
+com.acp.snakemath.feature.classic.ClassicLengthPlaybackTest:
+Error in playAtFixedLength(com.acp.snakemath.feature.classic.ClassicLengthPlaybackTest):
+java.lang.AssertionError: No crossing of the top or bottom edge
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.feature.classic.ClassicLengthPlaybackTest.playAtFixedLength(ClassicLengthPlaybackTest.kt:191)
+
+
+Time: 53.427
+There was 1 failure:
+1) playAtFixedLength(com.acp.snakemath.feature.classic.ClassicLengthPlaybackTest)
+java.lang.AssertionError: No crossing of the top or bottom edge
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.acp.snakemath.feature.classic.ClassicLengthPlaybackTest.playAtFixedLength(ClassicLengthPlaybackTest.kt:191)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

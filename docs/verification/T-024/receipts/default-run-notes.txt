@@ -1,0 +1,12 @@
+T-024 Task 3 timing runs (receipts/default.csv). Written before the first run.
+
+Installed pacing APKs (device sha256 equals the local build output):
+  a458316a5c7cc8000cb800f6155ba85f8ef267e3170f961e3e36d876c8123651  app-pacing.apk
+  5fd6affe4209eec253ac9e78af6902e8055845007843445d875b4c30ec56e491  app-pacing-androidTest.apk
+
+Order, repeat 1: default interior32, wrap32, interior64, wrap64; default then reference at interior96,
+wrap96 and interior3. Repeat 2 is that whole list reversed.
+
+A run counts as disturbed if, at either probe around the sample, Roblox is running and not minimized or
+free memory is under 0.5 GB; or Roblox used more than 10% of all cores over the sample; or a build ran.
+A disturbed row is kept and marked, and one replacement run is made. No row is removed.
