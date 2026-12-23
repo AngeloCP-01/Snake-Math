@@ -5,6 +5,8 @@
 
 ## Current position
 
+- **T-025 Done (2026-12-23).** The MDAS engine for Milestone 5 is built, reviewed and tested. It has no screen yet. [Worklog](worklog/T-025-2026-12-23.md) [P-025](requirements/P-025-mdas-engine.md) · [T-025](requirements/T-025-mdas-engine.md) · [DD-040](decisions/DD-040-mdas-number-ranges.md) · [DD-041](decisions/DD-041-mdas-answer-placement.md) · [DD-042](decisions/DD-042-mdas-separate-engine.md)
+
 - **T-024 Partial (2026-12-23).** Ordinary Classic in debug and pacing now stays smooth with a long snake on the phone emulator: 96 cells rose from 8 to 39 fps inside the board and from under 1 to 37 fps while wrapping. The 95% move target is missed. Dev still needs to approve the look ([ISS-029](issues/ISS-029-long-snake-mesh-edge-blending.md)). Release keeps the slower renderer. [P-024](requirements/P-024-long-snake-rendering.md) · [T-024](requirements/T-024-long-snake-rendering.md) · [DD-039](decisions/DD-039-mesh-default-in-test-builds.md) · [Worklog](worklog/T-024-2026-12-23.md)
 
 - **Dev's standing instruction (2026-12-23).** Claude may continue with the next milestones without waiting: subagents write proposals and tasks, Claude reviews them, other subagents implement, and Claude tests, writes the worklog and merges each finished task to `main`. Dev will read the records and test by hand afterwards. The game must be playable without lag on phones like the Vivo Y04. Test on the emulator for now.
@@ -132,9 +134,9 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 | [1 — Android Project Foundation](#milestone-1--android-project-foundation) | In progress; M1.1–M1.3 done; M1.4–M1.6 implemented; validation partial | [P-001 agreed](requirements/P-001-kotlin-android-foundation.md); [T-001 done](requirements/T-001-project-setup.md); [worklog](worklog/T-001-2026-11-21.md); [P-002 agreed](requirements/P-002-jetpack-compose-configuration.md); [T-002 done](requirements/T-002-compose-configuration.md); [P-003 agreed](requirements/P-003-package-structure.md); [T-003 done](requirements/T-003-package-structure.md); [P-004 planning record](requirements/P-004-theme-navigation-home.md); [T-004 partial](requirements/T-004-theme-navigation-home.md); [DD-006 planning waiver](decisions/DD-006-combined-foundation-planning.md) |
 | [2 — Classic Game Engine](#milestone-2--classic-game-engine) | Done and merged; engine/JVM verification complete | [P-007 agreed](requirements/P-007-classic-game-engine.md), [T-007 done](requirements/T-007-classic-game-engine.md), [worklog](worklog/T-007-2026-11-28.md), [DD-015](decisions/DD-015-classic-spawning-without-relocation.md), [PR #6 merged](https://github.com/AngeloCP-01/Snake-Math/pull/6) |
 | [3 — Custom Snake Rendering](#milestone-3--custom-snake-rendering) | Implemented — acceptance partial | [T-008 worklog](worklog/T-008-2026-11-29.md), [verification](verification/T-008/README.md), [ISS-011](issues/ISS-011-renderer-native-acceptance-coverage.md), [ISS-013](issues/ISS-013-renderer-dense-frame-cost.md) |
-| [4 — Classic Gameplay UI](#milestone-4--classic-gameplay-ui) | M4.1–M4.5 acceptance partial. T-023 done. T-024 partial. M4.6 deferred. | [T-024 worklog](worklog/T-024-2026-12-23.md), [T-023 worklog](worklog/T-023-2026-12-23.md), [T-009 worklog](worklog/T-009-2026-11-29.md), [verification](verification/T-009/README.md), [DD-018](decisions/DD-018-playable-classic-delivery-boundary.md), [DD-019](decisions/DD-019-classic-session-lifecycle-and-back.md), [P-010 agreed](requirements/P-010-classic-performance-and-anr-diagnosis.md), [T-010 bounded diagnosis done](worklog/T-010-2026-11-30.md) |
-| [5 — MDAS Engine](#milestone-5--mdas-engine) | Not started | No proposal/task records yet |
-| [6 — MDAS Gameplay UI](#milestone-6--mdas-gameplay-ui) | Not started | No proposal/task records yet |
+| [4 — Classic Gameplay UI](#milestone-4--classic-gameplay-ui) | M4.1–M4.5 acceptance partial. T-023 done. T-024 partial. M4.6 planned in T-026. | [T-024 worklog](worklog/T-024-2026-12-23.md), [T-023 worklog](worklog/T-023-2026-12-23.md), [T-009 worklog](worklog/T-009-2026-11-29.md), [verification](verification/T-009/README.md), [DD-018](decisions/DD-018-playable-classic-delivery-boundary.md), [DD-019](decisions/DD-019-classic-session-lifecycle-and-back.md), [P-010 agreed](requirements/P-010-classic-performance-and-anr-diagnosis.md), [T-010 bounded diagnosis done](worklog/T-010-2026-11-30.md) |
+| [5 — MDAS Engine](#milestone-5--mdas-engine) | Done | [P-025](requirements/P-025-mdas-engine.md), [T-025](requirements/T-025-mdas-engine.md) |
+| [6 — MDAS Gameplay UI](#milestone-6--mdas-gameplay-ui) | Ready for implementation after T-026 | [P-027](requirements/P-027-mdas-gameplay.md), [T-027](requirements/T-027-mdas-gameplay.md) |
 | [7 — Polish and Quality Assurance](#milestone-7--polish-and-quality-assurance) | Not started | No proposal/task records yet |
 
 ## How to maintain this tracker
@@ -212,17 +214,17 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 - [x] **M4.4** Implement pause/resume. [T-009 implementation/evidence](worklog/T-009-2026-11-29.md).
 - [x] **M4.5** Implement game-over screen. [T-009 implementation/evidence](worklog/T-009-2026-11-29.md).
 - [x] **Classic extension.** Collectible crickets and ambient grass. [P-023 agreed](requirements/P-023-ambient-board-decorations.md) · [T-023 Session B report](requirements/T-023-classic-crickets.md#session-b-report) · [Session A verification](verification/T-023/README.md#session-a-independent-verification) · [Worklog](worklog/T-023-2026-12-23.md).
-- [ ] **M4.6** Save best score using DataStore.
+- [ ] **M4.6** Save best score using DataStore. Planned, starts after T-025. [P-026](requirements/P-026-saved-best-scores.md) · [T-026](requirements/T-026-saved-best-scores.md) · [DD-043](decisions/DD-043-save-best-during-play.md) · [DD-044](decisions/DD-044-best-score-repository.md) · [DD-045](decisions/DD-045-datastore-version.md)
 
 ## Milestone 5 — MDAS Engine
 
-- [ ] **M5.1** Implement mathematical expression generation.
-- [ ] **M5.2** Implement expression evaluation.
-- [ ] **M5.3** Implement answer generation.
-- [ ] **M5.4** Implement distractor generation.
-- [ ] **M5.5** Implement five-life system.
-- [ ] **M5.6** Implement scoring.
-- [ ] **M5.7** Write unit tests.
+- [x] **M5.1** Implement mathematical expression generation. [T-025](worklog/T-025-2026-12-23.md)
+- [x] **M5.2** Implement expression evaluation. [T-025](worklog/T-025-2026-12-23.md)
+- [x] **M5.3** Implement answer generation. [T-025](worklog/T-025-2026-12-23.md)
+- [x] **M5.4** Implement distractor generation. [T-025](worklog/T-025-2026-12-23.md)
+- [x] **M5.5** Implement five-life system. [T-025](worklog/T-025-2026-12-23.md)
+- [x] **M5.6** Implement scoring. [T-025](worklog/T-025-2026-12-23.md)
+- [x] **M5.7** Write unit tests. [T-025](worklog/T-025-2026-12-23.md)
 
 ## Milestone 6 — MDAS Gameplay UI
 
@@ -242,6 +244,8 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 - [ ] **M7.5** Improve accessibility.
 - [ ] **M7.6** Optimize rendering if necessary.
 - [ ] **M7.7** Finalize portfolio documentation.
+- [ ] **Settings screen.** Version 1 includes it in the PRD, but no milestone covered it. Needs its own proposal and task.
+- [ ] **Move timing.** Even a 3-cell snake can miss 95% of the 240 ms schedule. Needs its own task. [T-024 worklog](worklog/T-024-2026-12-23.md#unresolved)
 
 ## Detailed records
 

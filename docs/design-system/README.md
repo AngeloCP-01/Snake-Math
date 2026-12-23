@@ -223,7 +223,7 @@ The [historical browser behavior notes](../assets/game/grid-gameplay-prototype.m
   - A wrong answer costs one life, with no growth, and moves to the next question.
   - Wrap at every border and pass through the body without a penalty, pause, reset or question change from overlap alone.
   - Only incorrect answers reduce lives to zero and end the round. There's no question timer.
-- **Questions:** use the selected Easy/Medium/Hard skill profile, integer operands, exact division, standard precedence and equal-precedence left-to-right evaluation. Produce one correct answer and two distinct distractors, shuffled. Numeric bounds remain to be agreed; the historical ±1–9 distractor offset is not an approved native range.
+- **Questions:** use the selected Easy/Medium/Hard skill profile, integer operands, exact division, standard precedence and equal-precedence left-to-right evaluation. Produce one correct answer and two distinct distractors, shuffled. [DD-040](../decisions/DD-040-mdas-number-ranges.md) sets the numeric bounds. The historical ±1–9 distractor offset is not an approved native range.
 - **Placement:**
   - Classic selects randomly from all unoccupied cells, with no reachability filtering or automatic relocation; the player navigates to the apple. Its vacating-tail collision exception is unchanged. [DD-015](../decisions/DD-015-classic-spawning-without-relocation.md).
   - MDAS keeps three distinct apples away from the head, preferring body-free positions but allowing body overlap when needed. Labels render above the body; coverage never resets or ends MDAS.

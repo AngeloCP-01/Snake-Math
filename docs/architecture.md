@@ -128,6 +128,8 @@ The user confirmed on 2026-11-20 that Home displays both mode best scores, clear
 
 ## 6. Domain state and transition contract
 
+**Update (2026-12-23):** [DD-042](decisions/DD-042-mdas-separate-engine.md) replaces the single `GameState` sketched below with separate Classic and MDAS states and engines. The answer value identifies an option, so there is no option ID.
+
 The ViewModel holds one immutable `GameState`. Screens and Canvas receive snapshots, never a mutable engine handle. `GameEngine.create(config, random)` produces a ready state; `GameEngine.reduce(state, command, random)` produces a `StepResult(state, events)`. These names describe contracts rather than code already present.
 
 ![Conceptual model: StepResult returns GameState with fixed GameConfig and ClassicState or MdasState; all original fields are shown.](diagrams/architecture-figures/03-domain-model.png)
@@ -245,7 +247,7 @@ Use local JUnit tests for pure engines and coroutine tests for ViewModel schedul
 - Foundation decisions are accepted: [DD-001 identity](decisions/DD-001-application-identity.md), [DD-002 minimum Android](decisions/DD-002-minimum-android-version.md), [DD-003 build baseline](decisions/DD-003-foundation-build-baseline.md), [DD-004 Compose configuration](decisions/DD-004-compose-configuration.md) and [DD-005 package contract](decisions/DD-005-package-structure.md). T-002 established the native Compose foundation; consult its [worklog](worklog/T-002-2026-11-21.md) and current build files for actual versions and verification evidence.
 - T-004 added the theme/navigation/Home foundation under [DD-007](decisions/DD-007-home-foundation-integration.md). Preserve [DD-008's no-scroll Home](decisions/DD-008-home-fits-without-scrolling.md), current component styling and the user-requested tighter multiline title (`0.8.em`), documented in its [worklog](worklog/T-004-2026-11-22.md). Reference mockups do not override those corrections.
 - Home best-score meaning is confirmed: show both Classic and MDAS with labels. Fresh-install sound/music defaults and system-Back behavior remain explicit engineering proposals for architecture review.
-- The MDAS age bands/skill levels are confirmed. Final numeric bounds and the difficulty-selection UI within the prepared flow need definition before generator/selection implementation tasks.
+- The MDAS age bands and skill levels are confirmed. [DD-040](decisions/DD-040-mdas-number-ranges.md) sets the number ranges, for Dev's review. [DD-010](decisions/DD-010-mdas-entry-difficulty.md) sets the selection UI.
 - Native swipe threshold, font scaling, renderer sampling density and visual tuning are implementation calibrations against the supplied references.
 - Loading-motion approval, production audio/icon/logo assets and publication provenance remain tracked in the existing design/asset documents. Do not invent their approval or expand runtime asset allowlists.
 

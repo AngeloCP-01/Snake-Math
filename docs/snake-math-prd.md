@@ -224,7 +224,7 @@ For the first release:
 - These profiles supersede the browser prototype's single mixed-operation question pool for the native application. The prototype remains a reference for gameplay and rendering.
 - Manual difficulty selection is in scope; automatic progression or adaptive difficulty remains future work.
 
-**Agreed selection, 2026-11-24:** [P-005](requirements/P-005-play-mode-gameplay-flow.md) / [DD-010](decisions/DD-010-mdas-entry-difficulty.md) place Easy/Medium/Hard inline in the MDAS card, initially Easy on a fresh Modes visit. Changing level does not navigate; PLAY MDAS carries the selected level. Retain it while returning from either placeholder and through ordinary Activity recreation; leaving for Home discards it. No last-used preference is persisted. [DD-011](decisions/DD-011-shell-process-restoration.md) starts a new process at Home, including saved-task relaunch, with Easy on the next visit. T-005 is separately approved; implementation belongs in a new Session B. Operand, intermediate-result, final-answer and distractor limits remain to be agreed before generator implementation; no numerical bounds are approved by these entry decisions.
+**Agreed selection, 2026-11-24:** [P-005](requirements/P-005-play-mode-gameplay-flow.md) / [DD-010](decisions/DD-010-mdas-entry-difficulty.md) place Easy/Medium/Hard inline in the MDAS card, initially Easy on a fresh Modes visit. Changing level does not navigate; PLAY MDAS carries the selected level. Retain it while returning from either placeholder and through ordinary Activity recreation; leaving for Home discards it. No last-used preference is persisted. [DD-011](decisions/DD-011-shell-process-restoration.md) starts a new process at Home, including saved-task relaunch, with Easy on the next visit. T-005 is separately approved; implementation belongs in a new Session B. [DD-040](decisions/DD-040-mdas-number-ranges.md) sets the operand, result and wrong-answer limits; no numerical bounds are approved by these entry decisions.
 
 ## 2.3 Main Screens
 
@@ -593,7 +593,7 @@ The selected difficulty configures arithmetic generation before a round. The pur
 
 ## MDAS Tests
 
-- Selected difficulty controls allowed operators, operator count and agreed numeric bounds.
+- Selected difficulty controls allowed operators, operator count and the numeric bounds in [DD-040](decisions/DD-040-mdas-number-ranges.md).
 - Retry/restart retains the selected MDAS difficulty.
 - Correct mathematical precedence.
 - Left-to-right evaluation.
