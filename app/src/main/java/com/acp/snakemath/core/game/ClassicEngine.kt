@@ -16,10 +16,8 @@ object ClassicEngine {
             else state.copy(status = ClassicStatus.RUNNING, plannedMove = plan(state, direction))
         }
         ClassicStatus.RUNNING -> {
-            val previous = state.pendingTurns.lastOrNull() ?: checkNotNull(state.plannedMove).direction
-            if (state.pendingTurns.size >= MAX_PENDING_TURNS || direction == previous || direction == previous.opposite()) {
-                state
-            } else state.copy(pendingTurns = state.pendingTurns + direction)
+            val turns = queueTurn(state.pendingTurns, checkNotNull(state.plannedMove).direction, direction)
+            if (turns === state.pendingTurns) state else state.copy(pendingTurns = turns)
         }
         ClassicStatus.GAME_OVER, ClassicStatus.COMPLETED -> state
     }
@@ -118,7 +116,6 @@ object ClassicEngine {
         cricketGroup = if (enableCrickets) CricketGroup() else null,
     )
 
-    private const val MAX_PENDING_TURNS = 2
     private const val SCORE_PER_APPLE = 10
     private const val SCORE_PER_CRICKET = 2
     private const val GROWTH_PER_CRICKET = 2
