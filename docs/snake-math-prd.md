@@ -29,7 +29,7 @@
 Snake & Math is a 2D Snake mobile game with two different gameplay modes:
 
 1. **Classic Apple Mode** — Traditional Snake gameplay where the player collects apples to grow the snake and increase their score.
-2. **MDAS Learning Mode** — An educational game that combines Snake mechanics with mathematical problem-solving. Players solve arithmetic questions and collect the correct answer from three apples.
+2. **Math Fruits** (called MDAS Learning until 2026-12-24, [DD-058](decisions/DD-058-math-fruits-name.md); "MDAS" below means this mode) — An educational game that combines Snake mechanics with mathematical problem-solving. Players solve arithmetic questions and collect the correct answer from three apples.
 
 The game will have a cute, playful cartoon visual identity featuring a green snake mascot.
 
@@ -114,7 +114,7 @@ Traditional Snake gameplay.
 - Game-over screen.
 - Local high-score persistence.
 
-### Mode 2: MDAS Learning
+### Mode 2: Math Fruits
 
 An educational Snake game that teaches mathematical operations.
 
@@ -246,7 +246,7 @@ Home must fit its title, subtitle, mascot, PLAY, both labeled scores and Setting
 
 ### Mode Selection Screen
 
-- Classic Apple and MDAS Learning choices.
+- Classic Apple and Math Fruits choices.
 - Choose Easy, Medium or Hard before starting MDAS; reconcile this control with the prepared mode-selection layout during design review.
 - Selecting a mode opens its gameplay screen, ready for the first swipe.
 - Return to home.
@@ -748,7 +748,7 @@ Read this PRD and [the Android prototype handoff](android-prototype-handoff.md),
 - Use Jetpack Compose and Compose Canvas.
 - Do not switch to React Native, Expo, or Flutter.
 - Controls must use swipe gestures only.
-- There are two game modes: Classic Apple and MDAS Learning.
+- There are two game modes: Classic Apple and Math Fruits.
 - MDAS starts with five lives and uses three answer apples, with one correct answer and two incorrect answers.
 - Preserve the approved smooth body, tapered tail and blended original head from the current grid prototype.
 

@@ -23,10 +23,10 @@ class ModesScreenTest {
     @Test fun displaysIndependentScoresAndModeActions() {
         rule.activity.setContent { SnakeMathTheme { ModesScreen(ModesUiState(120, 340), {}, {}, {}) } }
         rule.onNodeWithText("CLASSIC APPLE").assertExists()
-        rule.onNodeWithText("MDAS LEARNING").assertExists()
+        rule.onNodeWithText("MATH FRUITS").assertExists()
         rule.onNodeWithContentDescription("Classic best, 120").assertExists()
-        rule.onNodeWithContentDescription("MDAS best, 340").assertExists()
-        for (name in listOf("Play Classic Apple", "Play MDAS Learning")) {
+        rule.onNodeWithContentDescription("Math best, 340").assertExists()
+        for (name in listOf("Play Classic Apple", "Play Math Fruits")) {
             rule.onNodeWithContentDescription(name).assertHasClickAction().assertTextEquals("PLAY")
         }
         for (text in listOf("CHOOSE A MODE", "Eat apples. Avoid your own body.", "Solve it. Eat the right fruit.",
@@ -41,11 +41,11 @@ class ModesScreenTest {
             ModesScreen(ModesUiState(), { classic++ }, { mdas++ }, { backs++ })
         } }
         rule.onNodeWithContentDescription("Classic best, unavailable").assertExists()
-        rule.onNodeWithContentDescription("MDAS best, unavailable").assertExists()
+        rule.onNodeWithContentDescription("Math best, unavailable").assertExists()
         rule.onAllNodesWithText("—").assertCountEquals(2)
         listOf("Easy", "Medium", "Hard").forEach { rule.onNodeWithText(it).assertDoesNotExist() }
         rule.onNodeWithContentDescription("Play Classic Apple").performClick()
-        rule.onNodeWithContentDescription("Play MDAS Learning").performClick()
+        rule.onNodeWithContentDescription("Play Math Fruits").performClick()
         rule.onNodeWithContentDescription("Back to Home").performClick()
         rule.runOnIdle { assertEquals(1, classic); assertEquals(1, mdas); assertEquals(1, backs) }
     }
@@ -57,7 +57,8 @@ class ModesScreenTest {
         } }
         for ((name, copy) in listOf(
             "About Classic Apple" to "Wrap around the edges. Avoid your own body.",
-            "About MDAS Learning" to "Solve the question. Find its fruit. Five lives to keep learning.")) {
+            "About Math Fruits" to "Solve the question. Find its fruit. Five lives to keep learning. " +
+                "Practises the order of operations.")) {
             rule.onNodeWithText(copy).assertDoesNotExist()
             rule.onNodeWithContentDescription(name).performClick()
             rule.onNodeWithText(copy).assertIsDisplayed()
@@ -106,7 +107,7 @@ class ModesScreenTest {
             SnakeMathTheme { ModesScreen(ModesUiState(), {}, {}, {}) }
         }
         rule.runOnIdle { org.junit.Assert.assertTrue(inputMode.requestInputMode(InputMode.Keyboard)) }
-        for (name in listOf("About Classic Apple", "About MDAS Learning")) {
+        for (name in listOf("About Classic Apple", "About Math Fruits")) {
             val origin = rule.onNodeWithContentDescription(name)
             origin.performSemanticsAction(SemanticsActions.RequestFocus) { it() }
             origin.assertIsFocused().performKeyInput { pressKey(Key.Enter) }

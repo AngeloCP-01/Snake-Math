@@ -17,6 +17,6 @@ class MainActivityTest {
     fun launcherDisplaysHome() {
         composeRule.onNodeWithText("PLAY").assertIsDisplayed()
         composeRule.onNodeWithText("Classic best").assertIsDisplayed()
-        composeRule.onNodeWithText("MDAS best").assertIsDisplayed()
+        composeRule.onNodeWithText("Math best").assertIsDisplayed()
     }
 }

@@ -130,7 +130,7 @@ class MdasGameScreenTest {
 
     @Test fun readyShowsEverything() {
         show(mdasFixture())
-        for (text in listOf("5 + 3 × 2 = ?", "16", "11", "13", "FIND THE ANSWER", "MDAS LEARNING",
+        for (text in listOf("5 + 3 × 2 = ?", "16", "11", "13", "FIND THE ANSWER", "MATH FRUITS",
             "SWIPE TO MOVE")) rule.onNodeWithText(text).assertIsDisplayed()
         for (description in listOf("Pause", "5 of 5 lives left", "Best, unavailable"))
             rule.onNodeWithContentDescription(description).assertIsDisplayed()
@@ -200,7 +200,7 @@ class MdasGameScreenTest {
 
     @Test fun resultsExplainTheLastMistake() {
         show(mdasFixture(GamePhase.GAME_OVER, score = 30, best = 120))
-        for (text in listOf("GAME OVER", "MDAS LEARNING · Hard", "30", "5 + 3 × 2 = 11", "You picked 16"))
+        for (text in listOf("GAME OVER", "MATH FRUITS · Hard", "30", "5 + 3 × 2 = 11", "You picked 16"))
             rule.onNodeWithText(text).assertIsDisplayed()
         rule.onNodeWithContentDescription("Best score, 120").assertIsDisplayed()
         rule.onNodeWithText("5 + 3 × 2 = 11")

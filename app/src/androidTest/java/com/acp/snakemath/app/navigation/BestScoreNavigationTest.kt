@@ -35,7 +35,7 @@ class BestScoreNavigationTest {
 
     private fun assertScores(classic: Int, mdas: Int) {
         rule.onNodeWithContentDescription("Classic best, $classic").assertIsDisplayed()
-        rule.onNodeWithContentDescription("MDAS best, $mdas").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Math best, $mdas").assertIsDisplayed()
     }
 
     @Test fun homeAndModesShowSavedScores() {

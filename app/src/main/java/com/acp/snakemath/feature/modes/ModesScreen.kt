@@ -111,13 +111,15 @@ private fun ModeCard(mdas: Boolean, score: Int?, start: () -> Unit, information:
         val density = LocalDensity.current
         fun line(style: TextStyle) = with(density) { style.lineHeight.toDp() }
         val nameHeight = line(nameStyle)
-        val textTop = if (tight) 2.dp else dims.smallGap
+        val measurer = rememberTextMeasurer()
+        // The letters' box is taller than the line. At large text it must still stay below the picture.
+        val letters = with(density) { measurer.measure(name, nameStyle).size.height.toDp() }
+        val textTop = max(if (tight) 2.dp else dims.smallGap, (letters - max(dims.touchMin, nameHeight)) / 2)
         val actionsTop = if (tight) 0.dp else dims.smallGap
         val actionsBottom = if (tight) 4.dp else 6.dp
         val bestHeight = line(type.modeBest) + line(type.modeScore)
 
         // What the picture would get, without and with the description.
-        val measurer = rememberTextMeasurer()
         val aboutWidth = maxWidth - dims.smallGap - dims.touchMin
         val aboutHeight = with(density) {
             measurer.measure(about, aboutStyle,

@@ -34,7 +34,7 @@ class NavigationRecreationTest {
     private fun recreateFrom(destination: String) {
         click("PLAY")
         val staleModesBack = action("Back to Home")
-        click("Play MDAS Learning"); click("Hard")
+        click("Play Math Fruits"); click("Hard")
         val staleHard = action("Easy")
         val stalePlay = action("PLAY")
         val staleDiffBack = action("Back to modes")
@@ -55,7 +55,7 @@ class NavigationRecreationTest {
                 // Paused content is intentionally hidden from accessibility behind the overlay.
                 rule.onNodeWithText("CLASSIC APPLE",useUnmergedTree = true).assertExists()
                 rule.onNodeWithText("PAUSED").assertIsDisplayed()
-                click("HOME"); click("PLAY"); click("Play MDAS Learning")
+                click("HOME"); click("PLAY"); click("Play Math Fruits")
                 rule.onNodeWithText("Easy").assertIsSelected()
                 return
             }
@@ -65,11 +65,11 @@ class NavigationRecreationTest {
                 val state = gameOwner().uiState.value
                 assertEquals(GamePhase.PAUSED, state.phase)
                 assertEquals(MdasDifficulty.HARD, state.mdas.config.difficulty)
-                click("HOME"); click("PLAY"); click("Play MDAS Learning")
+                click("HOME"); click("PLAY"); click("Play Math Fruits")
                 rule.onNodeWithText("Easy").assertIsSelected()
                 return
             }
-            "Modes" -> { rule.onNodeWithText("CHOOSE A MODE").assertIsDisplayed(); click("Play MDAS Learning") }
+            "Modes" -> { rule.onNodeWithText("CHOOSE A MODE").assertIsDisplayed(); click("Play Math Fruits") }
         }
         rule.onNodeWithText("Hard").assertIsSelected()
     }

@@ -155,7 +155,7 @@ private fun MdasBoard(state: GameUiState, fraction: () -> Float, enabled: Boolea
     }
 }
 
-/** "MDAS LEARNING" as a chip, with the second word in lime. It shrinks on narrow phones. */
+/** "MATH FRUITS" as a chip, with the second word in lime. It shrinks on narrow phones. */
 @Composable
 private fun ModeChip(modifier: Modifier = Modifier) {
     val colors = SnakeMathTheme.colors

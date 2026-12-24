@@ -123,7 +123,7 @@ class MdasGameLayoutTest {
                 assertTextFits(rule.onNodeWithText("SNAKE", substring = true))
             }
         }
-        for (text in listOf("MDAS LEARNING", "FIND THE ANSWER")) {
+        for (text in listOf("MATH FRUITS", "FIND THE ANSWER")) {
             if (rule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()) {
                 piece(text, rule.onNodeWithText(text))
                 assertShrunkTextFits(rule.onNodeWithText(text), text)

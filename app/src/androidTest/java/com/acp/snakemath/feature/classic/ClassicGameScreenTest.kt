@@ -63,7 +63,7 @@ class ClassicGameScreenTest {
         rule.onNodeWithContentDescription("Best, unavailable").assertIsDisplayed()
         rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
         rule.onNodeWithText("Wrap around the edges. Avoid your own body.").assertIsDisplayed()
-        rule.onNodeWithText("MDAS LEARNING").assertDoesNotExist()
+        rule.onNodeWithText("MATH FRUITS").assertDoesNotExist()
         rule.onNodeWithContentDescription("Pause").performClick()
         rule.runOnIdle { assertEquals(listOf("pause"), actions) }
     }

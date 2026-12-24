@@ -49,7 +49,7 @@ class HomeScreenTest {
             }
         }
         val viewport = rule.onNodeWithTag("viewport").getUnclippedBoundsInRoot()
-        listOf("PLAY", "Settings", "Classic best", "MDAS best", "$classic", "$mdas").distinct().forEach { text ->
+        listOf("PLAY", "Settings", "Classic best", "Math best", "$classic", "$mdas").distinct().forEach { text ->
             val nodes = rule.onAllNodesWithText(text, useUnmergedTree = true)
             val count = if (classic == mdas && text == "$classic") 2 else 1
             nodes.assertCountEquals(count)
@@ -92,7 +92,7 @@ class HomeScreenTest {
         val filled = rule.onNodeWithTag("best_scores_panel").getUnclippedBoundsInRoot()
         show(HomeUiState(loading = true))
         rule.onNodeWithContentDescription("Classic best, loading").assertExists()
-        rule.onNodeWithContentDescription("MDAS best, loading").assertExists()
+        rule.onNodeWithContentDescription("Math best, loading").assertExists()
         rule.onAllNodesWithText("—", useUnmergedTree = true).assertCountEquals(0)
         assertEquals(filled, rule.onNodeWithTag("best_scores_panel").getUnclippedBoundsInRoot())
     }
@@ -104,7 +104,7 @@ class HomeScreenTest {
     @Test fun scoresRetainModeAssociation() {
         show(HomeUiState(120, 340))
         rule.onNodeWithContentDescription("Classic best, 120").assertExists()
-        rule.onNodeWithContentDescription("MDAS best, 340").assertExists()
+        rule.onNodeWithContentDescription("Math best, 340").assertExists()
         rule.onNodeWithText("1280").assertDoesNotExist()
         rule.onNodeWithText("THEMES").assertDoesNotExist()
     }
@@ -112,7 +112,7 @@ class HomeScreenTest {
     @Test fun missingScoresAreUnavailable() {
         show(HomeUiState())
         rule.onNodeWithContentDescription("Classic best, unavailable").assertExists()
-        rule.onNodeWithContentDescription("MDAS best, unavailable").assertExists()
+        rule.onNodeWithContentDescription("Math best, unavailable").assertExists()
         rule.onAllNodesWithText("—", useUnmergedTree = true).assertCountEquals(2)
     }
 

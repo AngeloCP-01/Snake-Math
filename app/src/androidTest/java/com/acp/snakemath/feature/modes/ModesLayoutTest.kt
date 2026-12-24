@@ -42,7 +42,7 @@ class ModesLayoutTest {
                 val viewport = rule.onNodeWithTag("bounded_viewport").getUnclippedBoundsInRoot()
                 rule.onAllNodes(SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsActions.ScrollBy)).assertCountEquals(0)
                 val where = "${width}x$height font=$scale scores=$scores"
-                for (name in listOf("Play Classic Apple", "Play MDAS Learning")) {
+                for (name in listOf("Play Classic Apple", "Play Math Fruits")) {
                     val node = rule.onNodeWithContentDescription(name)
                     node.assertHeightIsEqualTo(56.dp)
                     val button = assertFullyContained(node, viewport)
@@ -57,21 +57,21 @@ class ModesLayoutTest {
                     }
                 }
                 assertCards(width, scale, viewport, where)
-                for (name in listOf("Back to Home", "About Classic Apple", "About MDAS Learning")) {
+                for (name in listOf("Back to Home", "About Classic Apple", "About Math Fruits")) {
                     val icon = rule.onNodeWithContentDescription(name)
                     icon.assertWidthIsEqualTo(48.dp).assertHeightIsEqualTo(48.dp)
                     assertFullyContained(icon, viewport)
                 }
                 if (width < 840) assertSeparatedAbove(
                     rule.onNodeWithContentDescription("Play Classic Apple").getUnclippedBoundsInRoot(),
-                    rule.onNodeWithText("MDAS LEARNING").getUnclippedBoundsInRoot())
+                    rule.onNodeWithText("MATH FRUITS").getUnclippedBoundsInRoot())
                 val classic = rule.onNodeWithContentDescription("Play Classic Apple").getUnclippedBoundsInRoot()
-                val mdas = rule.onNodeWithContentDescription("Play MDAS Learning").getUnclippedBoundsInRoot()
+                val mdas = rule.onNodeWithContentDescription("Play Math Fruits").getUnclippedBoundsInRoot()
                 assertDisjoint(classic, mdas)
                 for ((title, label, action, info, score) in listOf(
                     CardFixture("CLASSIC APPLE", "Classic best", "Play Classic Apple", "About Classic Apple",
                         scores.classicBest),
-                    CardFixture("MDAS LEARNING", "MDAS best", "Play MDAS Learning", "About MDAS Learning",
+                    CardFixture("MATH FRUITS", "Math best", "Play Math Fruits", "About Math Fruits",
                         scores.mdasBest))) {
                     val scoreNode = rule.onNodeWithContentDescription("$label, ${score ?: "unavailable"}")
                     // assertTextFits measures at the unshrunk size, so check the shrunk paragraph itself.
@@ -98,7 +98,7 @@ class ModesLayoutTest {
                 repeat(texts.fetchSemanticsNodes().size) {
                     val text = texts[it].fetchSemanticsNode().config[SemanticsProperties.Text].single().text
                     // These shrink to their space, which assertTextFits cannot measure.
-                    val shrinks = text in setOf("CHOOSE A MODE", "CLASSIC APPLE", "MDAS LEARNING", "PLAY", "BEST",
+                    val shrinks = text in setOf("CHOOSE A MODE", "CLASSIC APPLE", "MATH FRUITS", "PLAY", "BEST",
                         "—", "${scores.classicBest}", "${scores.mdasBest}")
                     try {
                         assertFullyContained(texts[it], viewport)
@@ -133,7 +133,7 @@ class ModesLayoutTest {
         for (mode in listOf("classic", "mdas")) {
             val mdas = mode == "mdas"
             val card = assertFullyContained(rule.onNodeWithTag("mode_card_$mode"), viewport)
-            val name = if (mdas) "MDAS LEARNING" else "CLASSIC APPLE"
+            val name = if (mdas) "MATH FRUITS" else "CLASSIC APPLE"
             val copy = if (mdas) "Solve it. Eat the right fruit." else "Eat apples. Avoid your own body."
             val pictureTag = if (mdas && exists("mode_picture_mdas_answers")) "mode_picture_mdas_answers"
                 else "mode_picture_$mode"
@@ -142,8 +142,8 @@ class ModesLayoutTest {
             val answers = pictureTag == "mode_picture_mdas_answers"
             if (about) assertTrue("$where: $mode keeps its description but drops the picture or answers",
                 picture && (!mdas || answers))
-            val play = rule.onNodeWithContentDescription(if (mdas) "Play MDAS Learning" else "Play Classic Apple")
-            val info = rule.onNodeWithContentDescription(if (mdas) "About MDAS Learning" else "About Classic Apple")
+            val play = rule.onNodeWithContentDescription(if (mdas) "Play Math Fruits" else "Play Classic Apple")
+            val info = rule.onNodeWithContentDescription(if (mdas) "About Math Fruits" else "About Classic Apple")
             val pieces = buildList {
                 add(rule.onNodeWithText(name)); add(play); add(info)
                 if (about) add(rule.onNodeWithText(copy))

@@ -38,7 +38,7 @@ class HomeComponentsTest {
             (0 until pixels.height).any { y -> pixels[x, y].run { red > .8f && green > .5f && blue < .5f } }
         })
         rule.onNodeWithContentDescription("Classic best, 120").assertExists()
-        rule.onNodeWithContentDescription("MDAS best, 340").assertExists()
+        rule.onNodeWithContentDescription("Math best, 340").assertExists()
     }
 
     @Test fun playHasVisibleTopGloss() {
