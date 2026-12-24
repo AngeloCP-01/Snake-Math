@@ -12,12 +12,33 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import com.acp.snakemath.core.model.BoardSize
+import com.acp.snakemath.core.model.Direction
+import com.acp.snakemath.core.model.GridPoint
+import com.acp.snakemath.core.model.PlannedMove
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import kotlin.math.min
 
 /** A moment of a game, in cells. [view] is the part that must be seen; the grid fills the rest. */
 internal class StillScene(val pose: SnakeRenderPose, val fruits: List<RenderApple>, val phase: Float,
-    val view: BoardRect)
+    val view: BoardRect, val alignStart: Boolean)
+
+// Still pictures are a few cells across. The board only has to be large enough to hold them.
+private val BOARD = BoardSize(12, 16)
+
+/**
+ * A scene with a snake that moves right. [snake] lists its cells from the head, and [phase] is how far
+ * the head has moved past its cell. With [alignStart] spare width is left after [view], not around it.
+ */
+internal fun stillScene(view: BoardRect, snake: List<Pair<Int, Int>>, phase: Float,
+    fruits: List<RenderApple> = emptyList(), alignStart: Boolean = false): StillScene {
+    val cells = snake.map { GridPoint(it.first, it.second) }
+    val ahead = BOARD.neighbor(cells.first(), Direction.RIGHT)
+    // Growing keeps the tail where it is while the head moves on.
+    val pose = SnakeRenderPose(RenderHistoryReducer.reset(0, BOARD, cells), Direction.RIGHT,
+        PlannedMove(Direction.RIGHT, ahead, grows = true, hitsBody = false), false)
+    return StillScene(pose, fruits, phase, view, alignStart)
+}
 
 /** Told of every draw of a still picture. Tests use it; the app leaves it unset. */
 internal val LocalStillBoardObserver = staticCompositionLocalOf<(() -> Unit)?> { null }
@@ -37,7 +58,8 @@ internal fun StillBoard(scene: StillScene, flat: StillScene, flatBelow: Float, h
         val shown = if (size.height < size.width * flatBelow) flat else scene
         val view = shown.view
         val cell = min(size.width / view.width.toFloat(), size.height / view.height.toFloat())
-        val left = (size.width - (view.left + view.right).toFloat() * cell) / 2
+        val left = if (shown.alignStart) -view.left.toFloat() * cell
+            else (size.width - (view.left + view.right).toFloat() * cell) / 2
         val top = (size.height - (view.top + view.bottom).toFloat() * cell) / 2
         val options = ClassicRendererOptions.Reference
         val snake = SnakeDrawing(head.asAndroidBitmap(), shown.pose, options)

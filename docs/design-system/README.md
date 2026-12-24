@@ -255,6 +255,8 @@ Preserve 16dp gutters and at least 48dp controls. Compact native spacing/type on
 
 **Modes screen (since T-033):** two cards, stacked on phones and side by side from 840dp. Each has a still board picture, the name in cream and lime, one line of description, an info button, the trophy with the best score, and PLAY. When space is short the description goes first, then the answers in the picture, then the picture. Buttons keep their touch size. The MDAS level is chosen on its own screen. See the [designs](modes-redesign/phone.png) and [DD-056](../decisions/DD-056-modes-screen-cards.md).
 
+**Level screen (since T-034):** three cards, stacked on phones and side by side from 840dp. Each has a radio mark, the name, the ages, a still board with a snake and an example question, a short text and the four signs, faded when unused. The chosen card has a lime border. When space is short the snakes go first, then the examples. See the [design](level-redesign/phone.png) and [DD-057](../decisions/DD-057-level-cards.md).
+
 **MDAS gameplay**, top to bottom:
 - header row: compact logo · score panel · pause, with a 12dp gap
 - 12dp gap

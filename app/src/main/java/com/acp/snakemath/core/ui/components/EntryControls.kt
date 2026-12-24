@@ -16,7 +16,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.*
@@ -24,10 +28,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 
-/** [playIcon] gives the larger label with the play triangle, as on the mode cards. */
+/** [playIcon] gives the larger label with the play triangle, as on the mode cards. [labelStyle] is its style. */
 @Composable
 fun EntryPrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
-    playIcon: Boolean = false) {
+    playIcon: Boolean = false, labelStyle: TextStyle = SnakeMathTheme.typography.modeAction) {
     val colors = SnakeMathTheme.colors
     val dims = SnakeMathTheme.dimens
     val interactions = remember { MutableInteractionSource() }
@@ -43,12 +47,11 @@ fun EntryPrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = M
         Box(face.background(Brush.verticalGradient(listOf(colors.primaryTop, colors.primaryMiddle, colors.primaryBottom)), CircleShape))
         // The raised face is decoration; the label uses the full stable hit bounds.
         if (playIcon) {
-            val style = SnakeMathTheme.typography.modeAction
             Row(face.padding(horizontal = dims.smallGap), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(dims.smallGap, Alignment.CenterHorizontally)) {
                 PlayIcon(Modifier.size(dims.entryPlayIcon))
-                BasicText(text, style = style.copy(color = colors.onPrimary), maxLines = 1, softWrap = false,
-                    autoSize = TextAutoSize.StepBased(12.sp, style.fontSize, 1.sp))
+                BasicText(text, style = labelStyle.copy(color = colors.onPrimary), maxLines = 1, softWrap = false,
+                    autoSize = TextAutoSize.StepBased(12.sp, labelStyle.fontSize, 1.sp))
             }
         } else BasicText(text, style = SnakeMathTheme.typography.entryAction.copy(color = colors.onPrimary))
     }
@@ -101,4 +104,24 @@ fun EntryInfoButton(contentDescription: String, onClick: () -> Unit, modifier: M
                 Offset(size.width / 2, size.height * .75f), strokeWidth = 2.dp.toPx())
         }
     }
+}
+
+/** Back and the screen's title, which shrinks rather than wraps. */
+@Composable
+internal fun ScreenHeader(title: String, backDescription: String, onBack: () -> Unit) {
+    val dims = SnakeMathTheme.dimens
+    val style = SnakeMathTheme.typography.modeName
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        EntryBackButton(backDescription, onBack)
+        BasicText(title, Modifier.weight(1f).lineBox(dims.touchMin),
+            style = style.copy(color = SnakeMathTheme.colors.cream), maxLines = 1, softWrap = false,
+            autoSize = TextAutoSize.StepBased(12.sp, style.fontSize, 1.sp))
+    }
+}
+
+/** The soft shadow under a large card. */
+internal fun Modifier.cardShadow(shape: Shape): Modifier {
+    val shade = Color.Black.copy(alpha = .3f)
+    return shadow(6.dp, shape, clip = false, ambientColor = shade, spotColor = shade)
 }

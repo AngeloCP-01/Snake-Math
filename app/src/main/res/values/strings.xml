@@ -15,7 +15,13 @@
     <string name="game_retry">TRY AGAIN</string>
     <string name="final_score">FINAL SCORE</string>
     <string name="final_best">BEST SCORE</string>
-    <string name="difficulty">Difficulty</string>
+    <string name="choose_level">CHOOSE A LEVEL</string>
+    <string name="easy_ages">AGES 6–7</string>
+    <string name="medium_ages">AGES 8–9</string>
+    <string name="hard_ages">AGES 10–12</string>
+    <string name="easy_summary">Add and subtract</string>
+    <string name="medium_summary">All four signs</string>
+    <string name="hard_summary">Mixed questions</string>
     <string name="about_classic">About Classic Apple</string>
     <string name="about_mdas">About MDAS Learning</string>
     <string name="close">CLOSE</string>

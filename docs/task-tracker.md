@@ -5,7 +5,9 @@
 
 ## Current position
 
-- **In progress: [T-034](requirements/T-034-level-screen-redesign.md), the MDAS level screen.** Dev approved the pictures on 2026-12-24. More screens follow as Dev names them. Then Dev's test on the Vivo and the final check of the whole game. The full phone suite runs again only after a large gameplay change or before a release (Dev, 2026-12-24).
+- **In progress: four more approved screen changes, in this order:** [T-035](requirements/T-035-rename-to-math-fruits.md) rename to MATH FRUITS, [T-036](requirements/T-036-results-redesign.md) results, [T-037](requirements/T-037-pause-redesign.md) pause with sound and music, [T-038](requirements/T-038-settings-redesign.md) settings. Dev approved the pictures on 2026-12-24. Then one new APK, Dev's test on the Vivo and the final check of the whole game. The full phone suite runs again only after a large gameplay change or before a release (Dev, 2026-12-24).
+
+- **T-034 Done (2026-12-24).** The level screen shows a card for each level with an example question. One Modes picture test times out when it runs after the level tests ([ISS-033](issues/ISS-033-modes-capture-after-level-tests.md)). [Worklog](worklog/T-034-2026-12-24.md) · [T-034](requirements/T-034-level-screen-redesign.md) · [DD-057](decisions/DD-057-level-cards.md)
 
 - **T-032 and T-033 Done (2026-12-24).** The MDAS answers are an orange, a guava and an apple instead of letters. The Modes screen shows a picture of each game. [Worklog](worklog/T-032-T-033-2026-12-24.md) · [T-032](requirements/T-032-mdas-answer-fruits.md) · [T-033](requirements/T-033-modes-screen-redesign.md) · [DD-055](decisions/DD-055-fruits-for-mdas-answers.md) · [DD-056](decisions/DD-056-modes-screen-cards.md)
 
@@ -264,6 +266,11 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 - [x] **Button design.** **Done (2026-12-24).** [Worklog](worklog/T-030-2026-12-24.md). Dev asked on 2026-12-23 for buttons that look like buttons instead of plain text, following the design system. It covers RESTART, HOME, SETTINGS, CREDITS, Back and Pause. [P-030](requirements/P-030-button-design.md) · [T-030](requirements/T-030-button-design.md) · [DD-053](decisions/DD-053-raised-secondary-buttons.md)
 - [x] **Fruits for the MDAS answers.** [T-032](requirements/T-032-mdas-answer-fruits.md)
 - [x] **Modes screen redesign.** [T-033](requirements/T-033-modes-screen-redesign.md)
+- [x] **Level screen redesign.** [T-034](requirements/T-034-level-screen-redesign.md)
+- [ ] **Rename to MATH FRUITS.** [T-035](requirements/T-035-rename-to-math-fruits.md)
+- [ ] **Results screen redesign.** [T-036](requirements/T-036-results-redesign.md)
+- [ ] **Pause screen redesign.** [T-037](requirements/T-037-pause-redesign.md)
+- [ ] **Settings screen redesign.** [T-038](requirements/T-038-settings-redesign.md)
 
 ## Detailed records
 

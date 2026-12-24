@@ -16,35 +16,28 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.testTag
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.acp.snakemath.R
 import com.acp.snakemath.core.model.*
 import com.acp.snakemath.core.ui.components.FruitIcon
+import com.acp.snakemath.core.ui.components.fixedSize
 import com.acp.snakemath.core.ui.components.lineBox
 import com.acp.snakemath.core.ui.components.text
 import com.acp.snakemath.core.ui.drawing.*
 import com.acp.snakemath.core.ui.theme.GameDrawingTokens
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 
-// The pictures of the designs, in cells. The board only has to be large enough to hold them.
-private val BOARD = BoardSize(12, 16)
-
+// The pictures of the designs, in cells.
 /** How far the head has moved past its cell. */
 private const val PHASE = .62f
 
-private fun cells(vararg at: Pair<Int, Int>) = at.map { GridPoint(it.first, it.second) }
+private fun cells(vararg at: Pair<Int, Int>) = at.toList()
 
-private fun scene(view: BoardRect, snake: List<GridPoint>, vararg fruits: Pair<Fruit, Pair<Int, Int>>): StillScene {
-    val ahead = BOARD.neighbor(snake.first(), Direction.RIGHT)
-    // Growing keeps the tail where it is while the head moves on.
-    val pose = SnakeRenderPose(RenderHistoryReducer.reset(0, BOARD, snake), Direction.RIGHT,
-        PlannedMove(Direction.RIGHT, ahead, grows = true, hitsBody = false), false)
-    return StillScene(pose, fruits.map { (fruit, at) ->
+private fun scene(view: BoardRect, snake: List<Pair<Int, Int>>, vararg fruits: Pair<Fruit, Pair<Int, Int>>) =
+    stillScene(view, snake, PHASE, fruits.map { (fruit, at) ->
         RenderApple(GridPoint(at.first, at.second), fruit, GameDrawingTokens.ANSWER_FRUIT_SCALE)
-    }, PHASE, view)
-}
+    })
 
 private val straight = cells(3 to 1, 2 to 1, 1 to 1)
 private val classicCurved = scene(BoardRect(0.0, 0.0, 9.0, 4.4),
@@ -83,11 +76,8 @@ private fun QuestionBand(answers: Boolean, wide: Boolean) {
     val type = SnakeMathTheme.typography
     val density = LocalDensity.current
     // Part of the picture, so its text keeps its size when the system text grows.
-    fun TextStyle.fixed() = with(density) {
-        copy(fontSize = fontSize.value.dp.toSp(), lineHeight = lineHeight.value.dp.toSp())
-    }
-    val ask = (if (wide) type.modeAskWide else if (answers) type.modeAsk else type.modeAskSmall).fixed()
-    val choice = (if (wide) type.modeChoiceWide else type.modeChoice).fixed()
+    val ask = (if (wide) type.modeAskWide else if (answers) type.modeAsk else type.modeAskSmall).fixedSize()
+    val choice = (if (wide) type.modeChoiceWide else type.modeChoice).fixedSize()
     Column(Modifier.fillMaxWidth().background(colors.questionCard).drawBehind {
         val line = dims.border.toPx()
         drawLine(colors.border, Offset(0f, size.height - line / 2), Offset(size.width, size.height - line / 2), line)

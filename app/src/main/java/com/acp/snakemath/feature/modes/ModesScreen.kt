@@ -10,8 +10,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -60,7 +58,7 @@ fun ModesScreen(state: ModesUiState, onClassic: () -> Unit, onMdas: () -> Unit, 
             val tight = maxHeight < dims.modeTightHeight
             Column(Modifier.fillMaxSize().padding(horizontal = dims.gutter, vertical = if (tight) 12.dp else dims.gutter),
                 verticalArrangement = Arrangement.spacedBy(if (tight) 8.dp else 12.dp)) {
-                Header(onBackHome)
+                ScreenHeader(stringResource(R.string.choose_mode), stringResource(R.string.back_home), onBackHome)
                 val classic: @Composable (Modifier) -> Unit = {
                     ModeCard(false, state.classicBest, onClassic, { information = false }, classicFocus, head,
                         wide, tight, it)
@@ -91,19 +89,6 @@ fun ModesScreen(state: ModesUiState, onClassic: () -> Unit, onMdas: () -> Unit, 
     }
 }
 
-@Composable
-private fun Header(onBackHome: () -> Unit) {
-    val dims = SnakeMathTheme.dimens
-    val style = SnakeMathTheme.typography.modeName
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        EntryBackButton(stringResource(R.string.back_home), onBackHome)
-        BasicText(stringResource(R.string.choose_mode), Modifier.weight(1f).lineBox(dims.touchMin),
-            style = style.copy(color = SnakeMathTheme.colors.cream), maxLines = 1, softWrap = false,
-            autoSize = TextAutoSize.StepBased(12.sp, style.fontSize, 1.sp))
-    }
-}
-
 /**
  * One mode: its picture, its name, then the best score beside PLAY. The text and the button keep their
  * size. When space is short the description goes first, then the answers in the picture, then the
@@ -116,13 +101,12 @@ private fun ModeCard(mdas: Boolean, score: Int?, start: () -> Unit, information:
     val dims = SnakeMathTheme.dimens
     val type = SnakeMathTheme.typography
     val shape = RoundedCornerShape(dims.modeCardRadius)
-    val shade = Color.Black.copy(alpha = .3f)
     val name = stringResource(if (mdas) R.string.mdas_mode else R.string.classic_mode)
     val about = stringResource(if (mdas) R.string.mdas_mode_about else R.string.classic_mode_about)
     val nameStyle = if (wide) type.modeNameWide else type.modeName
     val aboutStyle = if (wide) type.modeAboutWide else type.modeAbout
     BoxWithConstraints(modifier.testTag(if (mdas) "mode_card_mdas" else "mode_card_classic")
-        .shadow(6.dp, shape, clip = false, ambientColor = shade, spotColor = shade)
+        .cardShadow(shape)
         .background(colors.panel, shape).border(dims.border, colors.border, shape).padding(dims.modeCardPadding)) {
         val density = LocalDensity.current
         fun line(style: TextStyle) = with(density) { style.lineHeight.toDp() }
