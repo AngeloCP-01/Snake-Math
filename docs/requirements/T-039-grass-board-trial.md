@@ -27,7 +27,7 @@ The board looks like real grass that feels the snake's weight, and the game stay
 - [ ] Rules, scores, collisions and spawning are unchanged (existing tests)
 - [ ] The mouth opens the same way for right and wrong fruits (test)
 - [ ] Build, unit tests, lint and both modes' game tests pass
-- [ ] Dev has played the trial APK on the Vivo
+- Removed by Dev on 2026-12-25: playing a trial APK on the Vivo before the next steps
 
 ## Existing behaviour that must not change
 

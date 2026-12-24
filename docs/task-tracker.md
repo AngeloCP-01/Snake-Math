@@ -5,7 +5,7 @@
 
 ## Current position
 
-- **Next: [T-039](requirements/T-039-grass-board-trial.md), the grass board trial** with heavy fruits and the mouth. Dev approved the preview on 2026-12-24. Its APK goes to Dev's Vivo. After it, in this order: [T-043](requirements/T-043-mesh-in-release.md) the faster drawing in the final version, [T-040](requirements/T-040-coins.md) coins, [T-041](requirements/T-041-shop-and-snakes.md) shop and snakes, [T-042](requirements/T-042-boards.md) boards. **Dev played the APK with T-034 to T-038 on the Vivo and called it smooth (2026-12-24).** The full phone suite runs again only after a large gameplay change or before a release (Dev, 2026-12-24).
+- **Next: [T-039](requirements/T-039-grass-board-trial.md), the grass board trial** with heavy fruits and the mouth. Dev approved the preview on 2026-12-24. Dev does not need a separate APK of it (2026-12-25). After it, in this order: [T-043](requirements/T-043-mesh-in-release.md) the faster drawing in the final version, [T-040](requirements/T-040-coins.md) coins, [T-041](requirements/T-041-shop-and-snakes.md) shop and snakes, [T-042](requirements/T-042-boards.md) boards. **Dev played the APK with T-034 to T-038 on the Vivo and called it smooth (2026-12-24).** The full phone suite runs again only after a large gameplay change or before a release (Dev, 2026-12-24).
 
 - **T-037 and T-038 Done (2026-12-24).** The pause card shows the progress and has SOUND and MUSIC switches. Settings has one card for each setting. [Worklog](worklog/T-037-T-038-2026-12-24.md) · [T-037](requirements/T-037-pause-redesign.md) · [T-038](requirements/T-038-settings-redesign.md) · [DD-060](decisions/DD-060-pause-card.md) · [DD-061](decisions/DD-061-settings-cards.md)
 
@@ -279,7 +279,7 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 - [ ] **Faster snake drawing in the final version.** Dev approved the look on 2026-12-24. [T-043](requirements/T-043-mesh-in-release.md) · [DD-063](decisions/DD-063-mesh-in-release.md)
 - [ ] **Coins.** [T-040](requirements/T-040-coins.md)
 - [ ] **Shop and six snakes.** [T-041](requirements/T-041-shop-and-snakes.md)
-- [ ] **Five more boards.** Only if the grass trial is smooth. [T-042](requirements/T-042-boards.md)
+- [ ] **Five more boards.** Only if the grass trial meets its speed in the emulator. [T-042](requirements/T-042-boards.md)
 
 ## Detailed records
 

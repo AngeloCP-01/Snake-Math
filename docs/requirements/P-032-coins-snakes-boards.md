@@ -48,11 +48,11 @@ None open.
 
 - In the emulator, at 4, 32 and 96 cells and across edges: the grass board draws at least as many frames per second as the board of today, measured in turns in one session. The goal stays 30.
 - No more moves are missed than today (93% made).
-- Dev plays the trial APK on the Vivo and calls it smooth.
+- Changed by Dev on 2026-12-25: no separate Vivo test of the grass. The emulator figures decide whether the next steps start. Dev can test everything together at the end.
 
 ## 8. Risks and what I do not know yet
 
-- The Vivo may be too slow for the grass — trial APK first, then fewer blades or simpler bending.
+- The Vivo may be too slow for the grass — measured in the emulator only until Dev's next test on the Vivo. If it lags there: fewer blades or simpler bending.
 - A long MDAS snake is already at 28 fps across edges ([ISS-031](../issues/ISS-031-long-wrap-frame-rate.md)) — measured in the trial.
 - Rows are harder to judge without grid lines — Dev watches for it in the trial.
 - Red and green are hard to tell apart for some players — fruits keep their shape, shine and shadow.
