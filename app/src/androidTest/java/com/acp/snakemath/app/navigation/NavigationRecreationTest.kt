@@ -80,7 +80,7 @@ class NavigationRecreationTest {
     @Test fun settingsSurvivesRecreation() {
         rule.onNodeWithText("Settings").performClick()
         rule.activityRule.scenario.recreate()
-        rule.onNodeWithText("Settings will be available in a later update.").assertIsDisplayed()
+        rule.onNodeWithText("Sound effects").assertIsDisplayed()
         click("Back to Home")
         rule.onNodeWithText("PLAY").assertIsDisplayed()
     }

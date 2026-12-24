@@ -1,0 +1,251 @@
+# build=pacing mode=default course=interior cells=96 repeat=1
+# sampled_seconds=25.10
+# fixture={"cells":96,"finalCells":98,"mode":"default","course":"interior","elapsedMs":35035,"moves":133,"wrapsX":0,"wrapsY":0}
+# sample_wraps_x=0 sample_wraps_y=0
+# renderer mode=default effective=canvas_mesh scene=null culled=all frames=31 copiesToFrames=9:31
+# pc_top=qemu-system-x86_64 5.7%; studio64 0.6%; RobloxPlayerBeta 0.5%; powershell 0.4%; RobloxCrashHandler 0.3%; audiodg 0.3% | RobloxPlayerBeta processes=1 withWindow=0
+# conditions roblox_before=windowless roblox_after=windowless roblox_cpu_pct=0.6 free_gb_before=2.16 free_gb_after=2.31 span_s=30
+# pace due=181483693 woke=181484018 ticked=181484019 committed=181484020
+# pace due=181484260 woke=181484335 ticked=181484400 committed=181484456
+# pace due=181484696 woke=181484867 ticked=181484867 committed=181484867
+# pace due=181485107 woke=181485209 ticked=181485209 committed=181485209
+# pace due=181485449 woke=181485482 ticked=181485484 committed=181485485
+# pace due=181485689 woke=181485734 ticked=181485734 committed=181485735
+# pace due=181485929 woke=181486023 ticked=181486023 committed=181486023
+# pace due=181486263 woke=181486313 ticked=181486313 committed=181486313
+# pace due=181486503 woke=181486531 ticked=181486531 committed=181486532
+# pace due=181486743 woke=181486790 ticked=181486790 committed=181486790
+# pace due=181486983 woke=181487032 ticked=181487032 committed=181487032
+# pace due=181487223 woke=181487227 ticked=181487228 committed=181487228
+# pace due=181487463 woke=181487477 ticked=181487477 committed=181487477
+# pace due=181487703 woke=181487756 ticked=181487756 committed=181487756
+# pace due=181487943 woke=181487977 ticked=181487987 committed=181487987
+# pace due=181488183 woke=181488226 ticked=181488226 committed=181488226
+# pace due=181488423 woke=181488460 ticked=181488460 committed=181488460
+# pace due=181488663 woke=181488845 ticked=181488845 committed=181488845
+# pace due=181489085 woke=181489203 ticked=181489203 committed=181489203
+# pace due=181489443 woke=181489561 ticked=181489576 committed=181489576
+# pace due=181489816 woke=181489882 ticked=181489883 committed=181489883
+# pace due=181490123 woke=181490150 ticked=181490150 committed=181490152
+# pace due=181490363 woke=181490425 ticked=181490427 committed=181490427
+# pace due=181490667 woke=181490732 ticked=181490745 committed=181490745
+# pace due=181490985 woke=181491005 ticked=181491006 committed=181491006
+# pace due=181491225 woke=181491251 ticked=181491251 committed=181491251
+# pace due=181491465 woke=181491478 ticked=181491478 committed=181491478
+# pace due=181491705 woke=181491770 ticked=181491770 committed=181491770
+# pace due=181492010 woke=181492038 ticked=181492039 committed=181492039
+# pace due=181492250 woke=181492275 ticked=181492275 committed=181492275
+# pace due=181492490 woke=181492529 ticked=181492530 committed=181492530
+# pace due=181492730 woke=181492778 ticked=181492778 committed=181492778
+# pace due=181492970 woke=181492987 ticked=181492987 committed=181492987
+# pace due=181493210 woke=181493233 ticked=181493238 committed=181493238
+# pace due=181493450 woke=181493476 ticked=181493476 committed=181493476
+# pace due=181493690 woke=181493778 ticked=181493778 committed=181493778
+# pace due=181494018 woke=181494080 ticked=181494080 committed=181494080
+# pace due=181494320 woke=181494367 ticked=181494367 committed=181494367
+# pace due=181494560 woke=181494598 ticked=181494598 committed=181494602
+# pace due=181494800 woke=181494831 ticked=181494832 committed=181494832
+# pace due=181495040 woke=181495105 ticked=181495105 committed=181495105
+# pace due=181495345 woke=181495382 ticked=181495382 committed=181495382
+# pace due=181495585 woke=181495606 ticked=181495606 committed=181495606
+# pace due=181495825 woke=181495834 ticked=181495834 committed=181495834
+# pace due=181496065 woke=181496118 ticked=181496119 committed=181496119
+# pace due=181496305 woke=181496323 ticked=181496336 committed=181496340
+# pace due=181496545 woke=181496608 ticked=181496611 committed=181496616
+# pace due=181496856 woke=181496883 ticked=181496883 committed=181496883
+# pace due=181497096 woke=181497147 ticked=181497147 committed=181497147
+# pace due=181497336 woke=181497351 ticked=181497351 committed=181497351
+# pace due=181497576 woke=181497606 ticked=181497614 committed=181497614
+# pace due=181497816 woke=181497857 ticked=181497858 committed=181497858
+# pace due=181498056 woke=181498085 ticked=181498087 committed=181498087
+# pace due=181498296 woke=181498340 ticked=181498340 committed=181498340
+# pace due=181498536 woke=181498624 ticked=181498626 committed=181498626
+# pace due=181498866 woke=181498903 ticked=181498903 committed=181498903
+# pace due=181499106 woke=181499131 ticked=181499131 committed=181499131
+# pace due=181499346 woke=181499371 ticked=181499371 committed=181499371
+# pace due=181499586 woke=181499591 ticked=181499591 committed=181499591
+# pace due=181499826 woke=181499857 ticked=181499858 committed=181499858
+# pace due=181500066 woke=181500083 ticked=181500083 committed=181500083
+# pace due=181500306 woke=181500337 ticked=181500342 committed=181500343
+# pace due=181500546 woke=181500572 ticked=181500573 committed=181500587
+# pace due=181500786 woke=181500832 ticked=181500832 committed=181500832
+# pace due=181501026 woke=181501072 ticked=181501073 committed=181501073
+# pace due=181501266 woke=181501295 ticked=181501297 committed=181501297
+# pace due=181501506 woke=181501537 ticked=181501538 committed=181501538
+# pace due=181501746 woke=181501800 ticked=181501800 committed=181501800
+# pace due=181501986 woke=181502007 ticked=181502007 committed=181502007
+# pace due=181502226 woke=181502303 ticked=181502303 committed=181502303
+# pace due=181502543 woke=181502594 ticked=181502595 committed=181502595
+# pace due=181502783 woke=181502792 ticked=181502792 committed=181502792
+# pace due=181503023 woke=181503108 ticked=181503110 committed=181503110
+# pace due=181503350 woke=181503389 ticked=181503389 committed=181503389
+# pace due=181503590 woke=181503632 ticked=181503632 committed=181503632
+# pace due=181503830 woke=181503882 ticked=181503883 committed=181503883
+# pace due=181504070 woke=181504105 ticked=181504105 committed=181504105
+# pace due=181504310 woke=181504366 ticked=181504366 committed=181504366
+# pace due=181504550 woke=181504577 ticked=181504577 committed=181504577
+# pace due=181504790 woke=181504822 ticked=181504822 committed=181504822
+# pace due=181505030 woke=181505085 ticked=181505086 committed=181505086
+# pace due=181505270 woke=181505292 ticked=181505296 committed=181505296
+# pace due=181505510 woke=181505554 ticked=181505554 committed=181505554
+# pace due=181505750 woke=181505799 ticked=181505799 committed=181505799
+# pace due=181505990 woke=181506018 ticked=181506018 committed=181506018
+# pace due=181506230 woke=181506298 ticked=181506298 committed=181506298
+# pace due=181506538 woke=181506580 ticked=181506580 committed=181506580
+# pace due=181506778 woke=181506817 ticked=181506819 committed=181506819
+# pace due=181507018 woke=181507046 ticked=181507046 committed=181507046
+# pace due=181507258 woke=181507269 ticked=181507269 committed=181507269
+# pace due=181507498 woke=181507527 ticked=181507530 committed=181507530
+# pace due=181507738 woke=181507800 ticked=181507800 committed=181507801
+# pace due=181508041 woke=181508075 ticked=181508077 committed=181508077
+# pace due=181508281 woke=181508332 ticked=181508333 committed=181508334
+# pace due=181508521 woke=181508547 ticked=181508547 committed=181508547
+# pace due=181508761 woke=181508841 ticked=181508841 committed=181508842
+# pace due=181509082 woke=181509124 ticked=181509124 committed=181509124
+# pace due=181509322 woke=181509343 ticked=181509343 committed=181509343
+# pace due=181509562 woke=181509610 ticked=181509610 committed=181509610
+# pace due=181509802 woke=181509814 ticked=181509814 committed=181509814
+# pace due=181510042 woke=181510089 ticked=181510090 committed=181510090
+# pace due=181510282 woke=181510337 ticked=181510337 committed=181510337
+# pace due=181510522 woke=181510541 ticked=181510543 committed=181510545
+# pace due=181510762 woke=181510815 ticked=181510826 committed=181510826
+# pace due=181511066 woke=181511075 ticked=181511081 committed=181511081
+# pace due=181511306 woke=181511310 ticked=181511310 committed=181511310
+# pace due=181511546 woke=181511578 ticked=181511578 committed=181511578
+# pace due=181511786 woke=181511816 ticked=181511816 committed=181511816
+# pace due=181512026 woke=181512082 ticked=181512087 committed=181512087
+# pace due=181512327 woke=181512379 ticked=181512380 committed=181512380
+# pace due=181512567 woke=181512595 ticked=181512595 committed=181512595
+# pace due=181512807 woke=181512822 ticked=181512822 committed=181512823
+# pace due=181513047 woke=181513058 ticked=181513060 committed=181513066
+# pace due=181513287 woke=181513332 ticked=181513340 committed=181513351
+# pace due=181513591 woke=181513618 ticked=181513618 committed=181513618
+# pace due=181513831 woke=181513916 ticked=181513916 committed=181513916
+# pace due=181514156 woke=181514277 ticked=181514278 committed=181514278
+# pace due=181514518 woke=181514623 ticked=181514626 committed=181514627
+# pace due=181514867 woke=181514907 ticked=181514907 committed=181514907
+# pace due=181515107 woke=181515112 ticked=181515119 committed=181515119
+# pace due=181515347 woke=181515408 ticked=181515412 committed=181515413
+# pace due=181515653 woke=181515668 ticked=181515669 committed=181515669
+# pace due=181515893 woke=181515936 ticked=181515936 committed=181515936
+# pace due=181516133 woke=181516200 ticked=181516200 committed=181516200
+# pace due=181516440 woke=181516479 ticked=181516479 committed=181516479
+# pace due=181516680 woke=181516696 ticked=181516698 committed=181516698
+# pace due=181516920 woke=181516928 ticked=181516930 committed=181516932
+# pace due=181517160 woke=181517219 ticked=181517219 committed=181517219
+# pace due=181517400 woke=181517447 ticked=181517448 committed=181517448
+# pace due=181517640 woke=181517686 ticked=181517686 committed=181517686
+# pace due=181517880 woke=181517955 ticked=181517955 committed=181517955
+# pace due=181518195 woke=181518238 ticked=181518239 committed=181518239
+# pace due=181518435 woke=181518440 ticked=181518441 committed=181518441
+SurfaceFlinger TimeStats:
+Legacy stats are as follows:
+statsStart = 1798076588
+statsEnd = 1798076613
+totalFrames = 680
+missedFrames = 388
+clientCompositionFrames = 0
+clientCompositionReusedFrames = 0
+refreshRateSwitches = 0
+compositionStrategyChanges = 0
+compositionStrategyPredicted = 0
+compositionStrategyPredictionSucceeded = 0
+compositionStrategyPredictionFailed = 0
+displayOnTime = 25340 ms
+displayConfigStats is as below:
+totalP2PTime = 25191 ms
+presentToPresent histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=1 7ms=1 8ms=0 9ms=0 10ms=5 11ms=9 12ms=11 13ms=8 14ms=14 15ms=16 16ms=14 17ms=14 18ms=21 19ms=17 20ms=13 21ms=14 22ms=12 23ms=14 24ms=17 25ms=10 26ms=11 27ms=13 28ms=12 29ms=23 30ms=10 31ms=19 32ms=11 33ms=15 34ms=16 36ms=30 38ms=28 40ms=22 42ms=25 44ms=24 46ms=37 48ms=28 50ms=14 54ms=34 58ms=30 62ms=20 66ms=8 70ms=6 74ms=11 78ms=3 82ms=4 86ms=3 90ms=3 94ms=0 98ms=0 102ms=0 106ms=0 110ms=3 114ms=0 118ms=0 122ms=0 126ms=0 130ms=2 134ms=0 138ms=0 142ms=1 146ms=0 150ms=0 200ms=1 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+averageFrameDuration = 14.010 ms
+frameDuration histogram is as below:
+0ms=0 1ms=4 2ms=40 3ms=13 4ms=15 5ms=34 6ms=25 7ms=27 8ms=28 9ms=30 10ms=35 11ms=21 12ms=37 13ms=42 14ms=36 15ms=30 16ms=30 17ms=28 18ms=19 19ms=27 20ms=20 21ms=19 22ms=18 23ms=16 24ms=18 25ms=12 26ms=12 27ms=10 28ms=5 29ms=4 30ms=4 31ms=4 32ms=3 33ms=4 34ms=1 36ms=2 38ms=3 40ms=0 42ms=1 44ms=1 46ms=1 48ms=1 50ms=0 54ms=0 58ms=0 62ms=0 66ms=0 70ms=0 74ms=0 78ms=0 82ms=0 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+averageRenderEngineTiming = 0.000 ms
+renderEngineTiming histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 33ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 50ms=0 54ms=0 58ms=0 62ms=0 66ms=0 70ms=0 74ms=0 78ms=0 82ms=0 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+
+Global aggregated jank payload (Timeline stats):
+displayRefreshRate = 60 fps
+renderRate = 60 fps
+totalTimelineFrames = 679
+jankyFrames = 667
+sfLongCpuJankyFrames = 435
+sfLongGpuJankyFrames = 0
+sfUnattributedJankyFrames = 10
+appUnattributedJankyFrames = 586
+sfSchedulingJankyFrames = 0
+sfPredictionErrorJankyFrames = 150
+appBufferStuffingJankyFrames = 675
+sfDeadlineMisses histogram is as below:
+0ms=47 1ms=20 2ms=26 3ms=27 4ms=24 5ms=35 6ms=28 7ms=28 8ms=25 9ms=27 10ms=28 11ms=25 12ms=19 13ms=24 14ms=16 15ms=10 16ms=8 17ms=8 18ms=11 19ms=5 20ms=8 21ms=3 22ms=3 23ms=2 24ms=3 25ms=5 26ms=4 27ms=1 28ms=2 29ms=3 30ms=1 31ms=3 32ms=0 33ms=2 34ms=0 36ms=2 38ms=2 40ms=1 42ms=1 44ms=0 46ms=1 48ms=0 50ms=0 54ms=0 58ms=0 62ms=0 66ms=0 70ms=0 74ms=0 78ms=0 82ms=0 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+sfPredictionErrors histogram is as below:
+0ms=47 1ms=45 2ms=44 3ms=39 4ms=48 5ms=46 6ms=48 7ms=52 8ms=40 9ms=48 10ms=40 11ms=33 12ms=31 13ms=41 14ms=27 15ms=20 16ms=18 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 33ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 50ms=0 54ms=0 58ms=0 62ms=0 66ms=0 70ms=0 74ms=0 78ms=0 82ms=0 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+
+displayRefreshRate = 60 fps
+renderRate = 60 fps
+uid = 10283
+layerName = com.acp.snakemath.pacing/com.acp.snakemath.app.MainActivity#134204
+packageName = 
+gameMode = Unsupported
+totalFrames = 678
+droppedFrames = 0
+lateAcquireFrames = 0
+badDesiredPresentFrames = 0
+Jank payload for this layer:
+totalTimelineFrames = 677
+jankyFrames = 665
+sfLongCpuJankyFrames = 433
+sfLongGpuJankyFrames = 0
+sfUnattributedJankyFrames = 10
+appUnattributedJankyFrames = 584
+sfSchedulingJankyFrames = 0
+sfPredictionErrorJankyFrames = 150
+appBufferStuffingJankyFrames = 673
+SetFrateRate vote for this layer:
+frameRate = 0.00
+frameRateCompatibility = Undefined
+seamlessness = Undefined
+averageFPS = 26.914
+present2present histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=1 7ms=1 8ms=0 9ms=0 10ms=5 11ms=9 12ms=11 13ms=8 14ms=14 15ms=16 16ms=14 17ms=14 18ms=21 19ms=17 20ms=13 21ms=14 22ms=12 23ms=14 24ms=17 25ms=10 26ms=11 27ms=13 28ms=12 29ms=23 30ms=10 31ms=19 32ms=11 33ms=15 34ms=16 36ms=30 38ms=28 40ms=22 42ms=25 44ms=24 46ms=37 48ms=28 50ms=14 54ms=34 58ms=30 62ms=20 66ms=8 70ms=6 74ms=11 78ms=3 82ms=4 86ms=3 90ms=3 94ms=0 98ms=0 102ms=0 106ms=0 110ms=3 114ms=0 118ms=0 122ms=0 126ms=0 130ms=2 134ms=0 138ms=0 142ms=1 146ms=0 150ms=0 200ms=1 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+latch2present histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=0 4ms=0 5ms=1 6ms=11 7ms=8 8ms=8 9ms=9 10ms=24 11ms=20 12ms=42 13ms=48 14ms=45 15ms=45 16ms=37 17ms=48 18ms=38 19ms=33 20ms=43 21ms=34 22ms=32 23ms=23 24ms=22 25ms=21 26ms=16 27ms=16 28ms=10 29ms=3 30ms=6 31ms=9 32ms=3 33ms=7 34ms=2 36ms=6 38ms=2 40ms=0 42ms=1 44ms=1 46ms=0 48ms=2 50ms=0 54ms=0 58ms=1 62ms=1 66ms=0 70ms=0 74ms=0 78ms=0 82ms=0 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+desired2present histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=1 15ms=1 16ms=0 17ms=1 18ms=3 19ms=5 20ms=4 21ms=6 22ms=3 23ms=4 24ms=14 25ms=15 26ms=16 27ms=17 28ms=20 29ms=21 30ms=31 31ms=20 32ms=20 33ms=39 34ms=24 36ms=55 38ms=57 40ms=58 42ms=43 44ms=47 46ms=33 48ms=20 50ms=21 54ms=27 58ms=26 62ms=8 66ms=7 70ms=5 74ms=4 78ms=1 82ms=1 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+present2presentDelta histogram is as below:
+0ms=8 1ms=18 2ms=17 3ms=15 4ms=13 5ms=11 6ms=12 7ms=17 8ms=13 9ms=12 10ms=14 11ms=18 12ms=12 13ms=14 14ms=18 15ms=18 16ms=23 17ms=19 18ms=19 19ms=12 20ms=15 21ms=17 22ms=13 23ms=16 24ms=17 25ms=15 26ms=15 27ms=8 28ms=16 29ms=17 30ms=20 31ms=17 32ms=19 33ms=11 34ms=10 36ms=23 38ms=24 40ms=17 42ms=13 44ms=8 46ms=11 48ms=2 50ms=5 54ms=14 58ms=7 62ms=7 66ms=4 70ms=2 74ms=2 78ms=2 82ms=0 86ms=0 90ms=1 94ms=3 98ms=0 102ms=1 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=1 146ms=0 150ms=0 200ms=1 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+appDeadlineDeltas histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=1 7ms=0 8ms=0 9ms=0 10ms=0 11ms=1 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=1 19ms=0 20ms=0 21ms=1 22ms=2 23ms=0 24ms=0 25ms=0 26ms=2 27ms=1 28ms=1 29ms=2 30ms=1 31ms=2 32ms=2 33ms=3 34ms=2 36ms=6 38ms=8 40ms=10 42ms=10 44ms=5 46ms=21 48ms=15 50ms=9 54ms=54 58ms=57 62ms=39 66ms=41 70ms=68 74ms=57 78ms=44 82ms=29 86ms=34 90ms=39 94ms=27 98ms=7 102ms=10 106ms=12 110ms=6 114ms=7 118ms=4 122ms=6 126ms=4 130ms=1 134ms=1 138ms=1 142ms=1 146ms=0 150ms=1 200ms=8 250ms=1 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+acquire2present histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=6 7ms=4 8ms=4 9ms=2 10ms=9 11ms=10 12ms=24 13ms=29 14ms=25 15ms=24 16ms=22 17ms=36 18ms=28 19ms=17 20ms=33 21ms=31 22ms=28 23ms=20 24ms=23 25ms=25 26ms=24 27ms=18 28ms=24 29ms=22 30ms=18 31ms=13 32ms=17 33ms=18 34ms=20 36ms=25 38ms=18 40ms=10 42ms=18 44ms=8 46ms=8 48ms=5 50ms=2 54ms=1 58ms=4 62ms=1 66ms=4 70ms=0 74ms=0 78ms=0 82ms=0 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+post2present histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=1 15ms=3 16ms=1 17ms=2 18ms=5 19ms=3 20ms=7 21ms=7 22ms=5 23ms=11 24ms=13 25ms=16 26ms=20 27ms=20 28ms=24 29ms=29 30ms=33 31ms=22 32ms=37 33ms=44 34ms=37 36ms=45 38ms=58 40ms=46 42ms=36 44ms=40 46ms=22 48ms=17 50ms=14 54ms=24 58ms=16 62ms=6 66ms=6 70ms=3 74ms=3 78ms=2 82ms=0 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+post2acquire histogram is as below:
+0ms=181 1ms=12 2ms=11 3ms=14 4ms=7 5ms=5 6ms=10 7ms=12 8ms=17 9ms=20 10ms=20 11ms=24 12ms=30 13ms=28 14ms=25 15ms=34 16ms=24 17ms=20 18ms=23 19ms=20 20ms=12 21ms=10 22ms=21 23ms=15 24ms=13 25ms=5 26ms=11 27ms=8 28ms=5 29ms=6 30ms=0 31ms=3 32ms=5 33ms=5 34ms=5 36ms=2 38ms=1 40ms=2 42ms=3 44ms=1 46ms=1 48ms=0 50ms=0 54ms=1 58ms=0 62ms=0 66ms=0 70ms=0 74ms=0 78ms=0 82ms=0 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+
+displayRefreshRate = 60 fps
+renderRate = 60 fps
+uid = 10283
+layerName = none
+packageName = 
+gameMode = Unsupported
+totalFrames = 0
+droppedFrames = 0
+lateAcquireFrames = 0
+badDesiredPresentFrames = 0
+Jank payload for this layer:
+totalTimelineFrames = 2
+jankyFrames = 2
+sfLongCpuJankyFrames = 2
+sfLongGpuJankyFrames = 0
+sfUnattributedJankyFrames = 0
+appUnattributedJankyFrames = 2
+sfSchedulingJankyFrames = 0
+sfPredictionErrorJankyFrames = 0
+appBufferStuffingJankyFrames = 2
+SetFrateRate vote for this layer:
+frameRate = 0.00
+frameRateCompatibility = Undefined
+seamlessness = Undefined
+appDeadlineDeltas histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 33ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 50ms=0 54ms=0 58ms=0 62ms=0 66ms=0 70ms=0 74ms=0 78ms=0 82ms=0 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=1 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=1 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+

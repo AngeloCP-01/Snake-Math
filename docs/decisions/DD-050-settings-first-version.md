@@ -46,11 +46,11 @@ The exact files, checksums and second choices are in [T-029, Task 2](../requirem
 
 Dev asked for these choices to be made. Sound and music are on so that players notice them, and each can be turned off. Vibration stays off because some players dislike it.
 
-The music file has no silence at its end and keeps an even level, so it should loop well. **Nobody has listened to any of these files yet.** They were chosen from names, lengths, loudness and licences.
+The music file has no silence at its end and keeps an even level, so it should loop well. The files were chosen from names, lengths, loudness and licences. Dev listened in the emulator on 2026-12-24 and said "sounds are ok".
 
 ## Consequences
 
-- Dev should listen once. Swapping a sound means replacing one file and its record.
+- Swapping a sound means replacing one file and its record.
 - If the music and its second choice both fail, the Music row is left out. No switch may be without effect.
 - [Architecture section 10](../architecture.md#10-preferences-and-side-effects) proposed music off at first. This decision replaces that.
 - CC0 asks for no credit. We still record author, page and checksum.

@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import com.acp.snakemath.R
+import com.acp.snakemath.core.ui.components.withTapSound
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 
 /** Stays on one line and shrinks if it must, so that a growing score never moves the board. */
@@ -77,7 +78,7 @@ internal fun GameHeader(score: Int, best: Int?, logo: Boolean, onPause: () -> Un
         val description = stringResource(R.string.game_pause)
         Box(Modifier.size(dims.touchMin).background(colors.panel,CircleShape)
             .border(dims.border,colors.leaf,CircleShape).semantics { contentDescription = description }
-            .clickable(role = Role.Button,onClick = onPause),contentAlignment = Alignment.Center) {
+            .clickable(role = Role.Button,onClick = withTapSound(onPause)),contentAlignment = Alignment.Center) {
             Canvas(Modifier.size(dims.gamePauseGlyph)) {
                 drawRect(colors.cream,Offset(size.width * .22f,size.height * .2f),Size(size.width * .18f,size.height * .6f))
                 drawRect(colors.cream,Offset(size.width * .6f,size.height * .2f),Size(size.width * .18f,size.height * .6f))

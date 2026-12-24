@@ -22,7 +22,7 @@ The approved phone home image is displayed unchanged, cropped in CSS to its scre
 | MDAS gameplay | Header, five hearts, persistent question, three answer apples | Compact lives/question rail left; wider 20 × 16 board right |
 | Pause | Frozen gameplay under a scrim; Resume, Restart, Home | Same actions in a centered, bounded card |
 | Game over | Final/best scores, Try Again and Home | Same focused card over frozen tablet gameplay |
-| Settings | Two rows for sound effects/music | Introduction left; sound controls right |
+| Settings | Three rows: sound effects, music and vibration ([DD-050](../decisions/DD-050-settings-first-version.md)) | Introduction left; the three rows right |
 
 Phones retain **12 × 16** cells in portrait; tablets expand to **20 × 16** in landscape. Both profiles use square cells, preserving the snake's proportions rather than stretching the 12-column image. The tablet board grows from 414px to 704px wide at the 1024 × 768 reference size, with a compact 216px information rail. Boards use the existing final continuous shaded body, sparse spots, integrated tail and feathered head from the current atlas. The layouts reuse the design system's renderer; the approved gameplay engine/rendering code is unchanged (only an obsolete documentation navigation link was repaired). All answer apples use the same appearance. The illustrative expression is `5 + 3 × 2 = ?`; options are 11, 16 and 13.
 

@@ -1,6 +1,6 @@
 {
   "status": "Approved Android prototype sources and references",
-  "updated": "2026-11-20",
+  "updated": "2026-12-24",
   "path_base": "docs/assets",
   "runtime_import_policy": "Only runtime_source entries may be copied to Android resources; prepare head according to smooth-joins v3. Reference and preview images are not runtime assets.",
   "renderer_spec": "game/path-snake/smooth-joins-v3.md",
@@ -74,6 +74,76 @@
       "width": 600,
       "height": 800,
       "sha256": "86c9cac4e992f7545a7a0b8e4fba3c5bff21510cf397c66de2aeb1b2973368b4"
+    },
+    {
+      "path": "audio/sfx_apple.ogg",
+      "role": "runtime_source",
+      "usage": "Apple or right answer sound",
+      "bytes": 6620,
+      "sha256": "df55e931e6b78e5aecc015922e873a0e8bfa4e97cfb19abc64149d54afe89216",
+      "source_url": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-3D-Platformer/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/sounds/coin.ogg",
+      "licence": "CC0-1.0"
+    },
+    {
+      "path": "audio/sfx_cricket.ogg",
+      "role": "runtime_source",
+      "usage": "Cricket sound",
+      "bytes": 6785,
+      "sha256": "d13852fa1f425fdaaf03cb1b17aecc572a8081f8be2a1ee5f105756c9fdae5d5",
+      "source_url": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-Match-3/4ddb3d2a50cbf247c79cafe9e7884d7d8f99c012/sounds/tile-match.ogg",
+      "licence": "CC0-1.0"
+    },
+    {
+      "path": "audio/sfx_wrong.ogg",
+      "role": "runtime_source",
+      "usage": "Wrong answer sound",
+      "bytes": 10781,
+      "sha256": "c6bfc126f509926ff1a031c9e573e05595c546976221ccf06e80a1b1d5951f86",
+      "source_url": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-City-Builder/4535092b740b378b700efd9df9e27a631815b84a/sounds/removal-d.ogg",
+      "licence": "CC0-1.0"
+    },
+    {
+      "path": "audio/sfx_game_over.ogg",
+      "role": "runtime_source",
+      "usage": "Game over sound",
+      "bytes": 10784,
+      "sha256": "51157b7441fca84fea95d4e93d6a9a3b91efa870b602e5c56a76e3ab639686a7",
+      "source_url": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-3D-Platformer/3fa8a04b1c01ab23db43123d4ce814a34c3fc7f0/sounds/break.ogg",
+      "licence": "CC0-1.0"
+    },
+    {
+      "path": "audio/sfx_completed.ogg",
+      "role": "runtime_source",
+      "usage": "Board completed sound",
+      "bytes": 22977,
+      "sha256": "444215c51c5ed9ad709b9cc40455a88b08d721e997661596b6cd582ff1edc5be",
+      "source_url": "https://archive.org/download/Komiku-Poupis_incredible_adventures/Komiku_-_11_-_WIN.ogg",
+      "licence": "CC0-1.0"
+    },
+    {
+      "path": "audio/sfx_tap.ogg",
+      "role": "runtime_source",
+      "usage": "Button tap sound",
+      "bytes": 4180,
+      "sha256": "5acba303b9adfb15fc3445801ad2501dd2b7ba57917ec797184b98e4b1c6797f",
+      "source_url": "https://raw.githubusercontent.com/KenneyNL/Starter-Kit-City-Builder/4535092b740b378b700efd9df9e27a631815b84a/sounds/toggle.ogg",
+      "licence": "CC0-1.0"
+    },
+    {
+      "path": "audio/music_round.ogg",
+      "role": "audio_original",
+      "usage": "Original of the music during a round; the app ships the conversion in shipped",
+      "bytes": 466062,
+      "sha256": "62f7bea33cb99d4f14f9d6bb228040c11c419f9b5c271f4f8d6b0d2c9e8f8dff",
+      "source_url": "https://archive.org/download/Komiku-Poupis_incredible_adventures/Komiku_-_50_-_Chillin_Poupi.ogg",
+      "licence": "CC0-1.0",
+      "shipped": {
+        "resource": "app/src/main/res/raw/music_round.wav",
+        "format": "IMA ADPCM WAV, 32000 Hz, stereo, 1280000 frames",
+        "bytes": 1286204,
+        "sha256": "5cd88f350296a0e7b8142214ca4bf1f29cf8e1431a2fe4ffcbb07fdcd6fe0653",
+        "made_by": "docs/verification/T-029/make-music.js"
+      }
     }
   ]
 }

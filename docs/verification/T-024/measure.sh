@@ -6,6 +6,7 @@
 # receipts/raw/ so summarize.sh can be rerun offline. Install the matching APK pair first.
 # FIXTURE=<class#method> times another playback fixture with the same arguments and log lines (default:
 # ClassicLengthPlaybackTest). RECEIPTS=<folder> writes the CSV and raw/ there instead of receipts/.
+# AUDIO=1 plays the real effects and music with the round (T-029) and marks the dump "# audio=on".
 # Uses emulator-5554 only. Run one measurement at a time, with no build running.
 set -u
 export MSYS_NO_PATHCONV=1
@@ -90,7 +91,10 @@ a shell pm list instrumentation | tr -d '\r' | grep -q "instrumentation:$runner 
 pc=$(pc_load)
 
 since=$(a shell date +%s | tr -d '\r').000
-timeout 150 "$adb" -s emulator-5554 shell am instrument -w -e smLengthCells "$cells" -e smLengthMode "$mode" -e smLengthCourse "$course" \
+audio=
+[ "${AUDIO:-}" = 1 ] && audio="-e smLengthAudio true"
+# $audio is left unquoted so that it splits into its three words, or into none.
+timeout 150 "$adb" -s emulator-5554 shell am instrument -w -e smLengthCells "$cells" -e smLengthMode "$mode" -e smLengthCourse "$course" $audio \
     -e class "$fixture" "$runner" > "$instr" 2>&1 &
 instrumentation=$!
 
@@ -145,6 +149,7 @@ fi
     echo "# $renderer"
     echo "# pc_top=$pc"
     echo "# conditions $conditions"
+    [ -z "$audio" ] || echo "# audio=on"
     fixture_log | grep '^pace ' | sed 's/^/# /'
     a shell cat /data/local/tmp/t024-ts.txt | tr -d '\r'
 } > "$dump"

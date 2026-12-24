@@ -14,7 +14,7 @@ The existing screen galleries were inspected for both phone and tablet. They est
 
 The PRD fixes Kotlin, Compose/Canvas, MVVM, StateFlow, Coroutines and Preferences DataStore. This architecture retains those decisions. Home styling and smooth-joins v3 are approved references; screen extensions and loading motion are prepared proposals whose existing review status is unchanged by this document.
 
-Version 1 includes both modes, selectable MDAS difficulty, swipe controls, local best scores and minimal sound/music preferences. Accounts, servers, online scores, saved rounds, themes, extra skins and automatic difficulty progression remain outside this design. It must work offline, avoid multiple loops, preserve one authoritative state and avoid replacing the approved snake with disconnected segment art.
+Version 1 includes both modes, selectable MDAS difficulty, swipe controls, local best scores and minimal sound, music and vibration settings. Accounts, servers, online scores, saved rounds, themes, extra skins and automatic difficulty progression remain outside this design. It must work offline, avoid multiple loops, preserve one authoritative state and avoid replacing the approved snake with disconnected segment art.
 
 ## 2. Approach and decisions
 
@@ -39,7 +39,7 @@ These choices expand the PRD's recommendations into implementable boundaries wit
 
 ![System map: Compose sends commands to GameViewModel, which delegates to pure Kotlin engines and a preferences repository.](diagrams/architecture-figures/01-system.png)
 
-This diagram shows proposed future gameplay runtime interactions. The interactive diagram shows call/delegation directions, with return values omitted for clarity. Since T-026, `HomeViewModel`, `ModesViewModel` and `GameViewModel` read best scores from one repository owned by `MainApplication` (DD-044). Settings has no owner yet. Introduce observable owners when concrete data/behavior requires them, rather than creating every future owner now.
+This diagram shows proposed future gameplay runtime interactions. The interactive diagram shows call/delegation directions, with return values omitted for clarity. Since T-026, `HomeViewModel`, `ModesViewModel` and `GameViewModel` read best scores from one repository owned by `MainApplication` (DD-044). Since T-029, `SettingsViewModel` owns the Settings screen, `SoundsViewModel` the effects and `RoundFeedbackViewModel` the signals and music of one visit to a game. Introduce observable owners when concrete data/behavior requires them, rather than creating every future owner now.
 
 | Package/component | Owns | Must stay outside it |
 |---|---|---|
@@ -110,7 +110,7 @@ Detailed construction remains proposed: an application container, if needed, cou
 
 ![Navigation: Home opens Modes or Settings; Game owns pause and results overlays with retry and Home paths.](diagrams/architecture-figures/02-navigation.png)
 
-The gameplay, pause and results rows are implemented. Settings is planned in [T-029](requirements/T-029-settings.md). The figure predates T-006's separate Difficulty step; the current entry sequence is specified above. Its historical drawing has not been revised in this UI task.
+The gameplay, pause and results rows are implemented. Settings is implemented since [T-029](requirements/T-029-settings.md). The figure predates T-006's separate Difficulty step; the current entry sequence is specified above. Its historical drawing has not been revised in this UI task.
 
 | Visual screen | State owner | Data and behavior |
 |---|---|---|
@@ -120,7 +120,7 @@ The gameplay, pause and results rows are implemented. Settings is planned in [T-
 | MDAS gameplay | Same shared owner, selected MDAS mode | Five-life state, persistent expression, choices A, B and C beside it, three apples with those letters ([DD-052](decisions/DD-052-letters-on-answer-apples.md)) and feedback |
 | Pause | Existing game owner | Frozen board; Resume, Restart and Home. No second loop or navigation entry |
 | Results | Existing game owner | Final score, effective best and result reason. Retry replaces the round in place |
-| Settings | `SettingsViewModel` | Sound/music settings as observable repository data; writes persist across restarts |
+| Settings | `SettingsViewModel` | Sound, music and vibration as observable repository data; writes persist across restarts |
 
 Back from a ready/running round opens pause; Back while paused leaves the pause controls visible so exit is explicit. Back from results returns Home. Returning Home removes the game destination instead of leaving a live session behind it. Starting another mode creates another session ID; retry/restart retains the existing mode, MDAS difficulty and board profile, resets score/lives/turns, and waits for a swipe.
 
@@ -217,16 +217,17 @@ Use safe-area insets, a bounded board and scalable HUD layout. On resizing/form-
 |---|---|
 | Classic best | Non-negative integer; atomic maximum on each Classic score increase |
 | MDAS best | Separate non-negative integer; atomic maximum on each MDAS score increase |
-| Sound effects enabled | Boolean preference observed by Settings and any future sound adapter |
-| Music enabled | Boolean preference observed by Settings and any future music adapter |
+| Sound effects enabled | Boolean, on at first. Read by Settings and `SoundsViewModel` |
+| Music enabled | Boolean, on at first. Read by Settings and `RoundFeedbackViewModel` |
+| Vibration enabled | Boolean, off at first. Read by Settings and `RoundFeedbackViewModel` |
 
-Proposed fresh-install defaults follow the review: effects enabled, music disabled, both bests zero. Keep defaults centralized and reviewable. A snapshot result uses `max(observedPersistedBest, roundScore)` immediately while storage completes. Update the stored best inside DataStore's transaction using its current value, not a stale UI value.
+Fresh-install defaults: effects and music on, vibration off ([DD-050](decisions/DD-050-settings-first-version.md)), both bests zero. Scores and settings share one DataStore file, each under its own keys. Keep defaults centralized and reviewable. A snapshot result uses `max(observedPersistedBest, roundScore)` immediately while storage completes. Update the stored best inside DataStore's transaction using its current value, not a stale UI value.
 
 One application-owned DataStore holds all preferences. Best scores are implemented (T-026): the repository exposes Loading, Unavailable or Ready, and `submit` returns at once while the write runs in the background. ViewModels never access keys. Best-score writes use an application-owned structured scope so leaving a game does not cancel an already scheduled update. The repository owns this scope, exposes errors, and does not retain a ViewModel/Activity. Process termination may still interrupt a pending write; this is local persistence, not a guaranteed transaction across app termination.
 
 Distinguish first-load state from loaded defaults and I/O failure. Preserve the current round and in-memory best when storage fails; expose a recoverable preference error and retry rather than overwriting stored scores with zeros. Settings shows write failures rather than implying a successful save. No active snake, answer positions, turn queue or round timer is written to DataStore or saved-instance state.
 
-Audio playback is a later platform adapter consuming settings and domain events. It must stop appropriately in the background and release resources. No audio assets or playback approval are assumed here; persistent toggles must not be described as audible behavior until that adapter and assets exist.
+Audio and vibration sit beside the game and only watch its published state ([DD-051](decisions/DD-051-sound-music-vibration-beside-the-game.md)). `DeviceSounds` plays short effects with `SoundPool`, `DeviceMusic` unpacks one tune into memory and loops it with `AudioTrack` and audio focus, and `DeviceVibration` uses the vibrator. All three work off the main thread. Music plays only while a round is running, and stops in pause, results and the background. The audio files are CC0 and recorded in [audio sources](assets/audio-sources.md). Renderer experiment launches stay silent.
 
 ## 11. Verification contracts
 
@@ -248,7 +249,7 @@ Use local JUnit tests for pure engines and coroutine tests for ViewModel schedul
 
 - Foundation decisions are accepted: [DD-001 identity](decisions/DD-001-application-identity.md), [DD-002 minimum Android](decisions/DD-002-minimum-android-version.md), [DD-003 build baseline](decisions/DD-003-foundation-build-baseline.md), [DD-004 Compose configuration](decisions/DD-004-compose-configuration.md) and [DD-005 package contract](decisions/DD-005-package-structure.md). T-002 established the native Compose foundation; consult its [worklog](worklog/T-002-2026-11-21.md) and current build files for actual versions and verification evidence.
 - T-004 added the theme/navigation/Home foundation under [DD-007](decisions/DD-007-home-foundation-integration.md). Preserve [DD-008's no-scroll Home](decisions/DD-008-home-fits-without-scrolling.md), current component styling and the user-requested tighter multiline title (`0.8.em`), documented in its [worklog](worklog/T-004-2026-11-22.md). Reference mockups do not override those corrections.
-- Home best-score meaning is confirmed: show both Classic and MDAS with labels. Fresh-install sound/music defaults and system-Back behavior remain explicit engineering proposals for architecture review.
+- Home best-score meaning is confirmed: show both Classic and MDAS with labels. Fresh-install sound and music defaults are decided in DD-050. System-Back behavior remains an explicit engineering proposal for architecture review.
 - The MDAS age bands and skill levels are confirmed. [DD-040](decisions/DD-040-mdas-number-ranges.md) sets the number ranges, for Dev's review. [DD-010](decisions/DD-010-mdas-entry-difficulty.md) sets the selection UI.
 - Native swipe threshold, font scaling, renderer sampling density and visual tuning are implementation calibrations against the supplied references.
 - Loading-motion approval, production audio/icon/logo assets and publication provenance remain tracked in the existing design/asset documents. Do not invent their approval or expand runtime asset allowlists.

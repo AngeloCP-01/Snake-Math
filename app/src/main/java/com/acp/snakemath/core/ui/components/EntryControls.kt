@@ -29,7 +29,7 @@ fun EntryPrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = M
     val focused by interactions.collectIsFocusedAsState()
     Box(modifier.size(dims.entryPrimaryWidth, dims.entryPrimaryHeight)
         .background(colors.lip, CircleShape)
-        .clickable(interactions, indication = null, role = Role.Button, onClick = onClick)
+        .clickable(interactions, indication = null, role = Role.Button, onClick = withTapSound(onClick))
         .then(if (focused) Modifier.border(dims.border, colors.cream, CircleShape) else Modifier),
         contentAlignment = Alignment.Center) {
         Box(Modifier.fillMaxSize().padding(top = if (pressed) 4.dp else 0.dp,
@@ -46,7 +46,7 @@ fun EntryBackButton(contentDescription: String, onClick: () -> Unit, modifier: M
     Box(modifier.size(SnakeMathTheme.dimens.entryBackSize)
         .background(colors.panel, CircleShape).border(2.dp, colors.border, CircleShape)
         .semantics { this.contentDescription = contentDescription }
-        .clickable(role = Role.Button, onClick = onClick), contentAlignment = Alignment.Center) {
+        .clickable(role = Role.Button, onClick = withTapSound(onClick)), contentAlignment = Alignment.Center) {
         Canvas(Modifier.size(24.dp)) {
             val arrow = Path().apply {
                 moveTo(size.width * .8f, size.height * .43f)
@@ -70,7 +70,7 @@ fun EntryInfoButton(contentDescription: String, onClick: () -> Unit, modifier: M
     val colors = SnakeMathTheme.colors
     Box(modifier.size(SnakeMathTheme.dimens.entryBackSize)
         .semantics { this.contentDescription = contentDescription }
-        .clickable(role = Role.Button, onClick = onClick), contentAlignment = Alignment.Center) {
+        .clickable(role = Role.Button, onClick = withTapSound(onClick)), contentAlignment = Alignment.Center) {
         Canvas(Modifier.size(24.dp)) {
             drawCircle(colors.cream, style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx()))
             drawCircle(colors.cream, radius = 1.5.dp.toPx(), center = Offset(size.width / 2, size.height * .3f))

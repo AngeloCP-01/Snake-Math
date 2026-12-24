@@ -51,4 +51,10 @@ data class SnakeMathDimens(
     val heartSizeCompact: Dp = 20.dp,
     val heartGap: Dp = 4.dp,
     val heartStroke: Dp = 2.dp,
+    val switchWidth: Dp = 60.dp,
+    val switchHeight: Dp = 34.dp,
+    val switchThumb: Dp = 22.dp,
+    val settingsBadge: Dp = 88.dp,
+    val settingsGear: Dp = 44.dp,
+    val settingsPanelWidth: Dp = 480.dp,
 )

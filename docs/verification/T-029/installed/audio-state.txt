@@ -1,0 +1,84 @@
+== Classic ready, before first swipe (09:59:58)
+piid:1447 type:android.media.SoundPool u/pid:10281/22804 state:idle
+
+== Classic running (10:00:04)
+piid:1447 type:android.media.SoundPool u/pid:10281/22804 state:idle
+piid:1455 type:android.media.MediaPlayer u/pid:10281/22804 state:started
+pack: com.acp.snakemath gain: GAIN loss:  
+== paused (10:00:15)
+piid:1447 type:android.media.SoundPool u/pid:10281/22804 state:idle
+piid:1455 type:android.media.MediaPlayer u/pid:10281/22804 state:paused
+
+== resumed (10:00:20)
+piid:1447 type:android.media.SoundPool u/pid:10281/22804 state:idle
+piid:1455 type:android.media.MediaPlayer u/pid:10281/22804 state:started
+pack: com.acp.snakemath gain: GAIN loss:  
+== after Home key (10:00:27)
+piid:1447 type:android.media.SoundPool u/pid:10281/22804 state:idle
+piid:1455 type:android.media.MediaPlayer u/pid:10281/22804 state:paused
+
+== returned, still paused (10:00:36)
+piid:1447 type:android.media.SoundPool u/pid:10281/22804 state:idle
+piid:1455 type:android.media.MediaPlayer u/pid:10281/22804 state:paused
+piid:1463 type:android.media.SoundPool u/pid:10281/22804 state:idle
+
+== resumed after return (10:00:45)
+piid:1447 type:android.media.SoundPool u/pid:10281/22804 state:idle
+piid:1455 type:android.media.MediaPlayer u/pid:10281/22804 state:paused
+piid:1463 type:android.media.SoundPool u/pid:10281/22804 state:idle
+
+-- The 'returned' rows above are from a wrong relaunch that stacked a second activity. Redone below from a launcher start.
+== launcher start: running (10:01:46)
+piid:1471 type:android.media.SoundPool u/pid:10281/23222 state:idle
+piid:1479 type:android.media.MediaPlayer u/pid:10281/23222 state:started
+pack: com.acp.snakemath gain: GAIN loss:  
+== Home key during a running round (10:01:53)
+piid:1471 type:android.media.SoundPool u/pid:10281/23222 state:idle
+piid:1479 type:android.media.MediaPlayer u/pid:10281/23222 state:paused
+
+== returned (10:02:03)
+piid:1471 type:android.media.SoundPool u/pid:10281/23222 state:idle
+piid:1479 type:android.media.MediaPlayer u/pid:10281/23222 state:paused
+
+== resumed after return (10:02:14)
+piid:1471 type:android.media.SoundPool u/pid:10281/23222 state:idle
+piid:1479 type:android.media.MediaPlayer u/pid:10281/23222 state:started
+pack: com.acp.snakemath gain: GAIN loss:  
+== Home button on the pause card (10:02:26)
+piid:1471 type:android.media.SoundPool u/pid:10281/23222 state:idle
+
+== after leaving MDAS to Home (10:05:29)
+piid:1471 type:android.media.SoundPool u/pid:10281/23222 state:idle
+
+
+# Task 7 build (music through AudioTrack), checks 4 and 5 again
+== ready, before the first swipe (11:54:35)
+piid:2647 type:android.media.SoundPool u/pid:10281/5854 state:idle
+
+== running (11:54:42)
+piid:2647 type:android.media.SoundPool u/pid:10281/5854 state:idle
+piid:2655 type:android.media.AudioTrack u/pid:10281/5854 state:started
+pack: com.acp.snakemath gain: GAIN loss:  
+== paused (11:54:47)
+piid:2647 type:android.media.SoundPool u/pid:10281/5854 state:idle
+piid:2655 type:android.media.AudioTrack u/pid:10281/5854 state:paused
+
+== resumed (11:54:53)
+piid:2647 type:android.media.SoundPool u/pid:10281/5854 state:idle
+piid:2655 type:android.media.AudioTrack u/pid:10281/5854 state:started
+pack: com.acp.snakemath gain: GAIN loss:  
+== Home key during a running round (11:55:04)
+piid:2647 type:android.media.SoundPool u/pid:10281/5854 state:idle
+piid:2655 type:android.media.AudioTrack u/pid:10281/5854 state:paused
+
+== returned (11:55:16)
+piid:2647 type:android.media.SoundPool u/pid:10281/5854 state:idle
+piid:2655 type:android.media.AudioTrack u/pid:10281/5854 state:paused
+
+== resumed after return (11:55:24)
+piid:2647 type:android.media.SoundPool u/pid:10281/5854 state:idle
+piid:2655 type:android.media.AudioTrack u/pid:10281/5854 state:started
+pack: com.acp.snakemath gain: GAIN loss:  
+== Home button on the pause card (11:55:34)
+piid:2647 type:android.media.SoundPool u/pid:10281/5854 state:idle
+

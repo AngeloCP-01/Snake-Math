@@ -26,7 +26,9 @@ What decides when something is heard or felt, where does music play, and which A
 
 ## Decision
 
-A for all three. Effects use `SoundPool` and music uses `MediaPlayer`. Both are part of Android.
+A for all three. Effects use `SoundPool` and music uses `AudioTrack`. Both are part of Android.
+
+**Changed on 2026-12-24 by Claude:** music first used `MediaPlayer`. It unpacked the file all the time, which cost about 60% of a core in the emulator. Now the app ships the tune as IMA ADPCM (1.3 MB), unpacks it once per visit in about a second and loops it from memory (5 MB). Dev listened to it and said "music ok". Effects load after the first screen is shown, so they do not slow the start. The frame rate did not improve, see [ISS-032](../issues/ISS-032-audio-frame-cost.md).
 
 | Event | Sound | Vibration |
 |---|---|---|

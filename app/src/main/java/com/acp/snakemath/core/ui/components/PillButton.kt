@@ -23,7 +23,7 @@ fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
     val dims = SnakeMathTheme.dimens
     Box(modifier.widthIn(min = 136.dp).heightIn(min = dims.touchMin).background(colors.panel, CircleShape)
         .border(dims.border, colors.border, CircleShape)
-        .clickable(role = Role.Button, onClick = onClick)
+        .clickable(role = Role.Button, onClick = withTapSound(onClick))
         .padding(horizontal = dims.gutter, vertical = dims.smallGap), contentAlignment = Alignment.Center) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(dims.smallGap)) {
             icon?.invoke()

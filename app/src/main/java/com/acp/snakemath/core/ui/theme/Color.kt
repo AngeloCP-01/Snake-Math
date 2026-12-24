@@ -35,4 +35,7 @@ data class SnakeMathColors(
     val questionCard: Color = Color(0xFF023814),
     val heart: Color = Color(0xFFF9453E),
     val heartLost: Color = Color(0xFFF7F2BB).copy(alpha = .55f),
+    val switchOffTrack: Color = Color(0xFF153F25),
+    val switchOffBorder: Color = Color(0xFF416D36),
+    val switchOffThumb: Color = Color(0xFF9AB38C),
 )

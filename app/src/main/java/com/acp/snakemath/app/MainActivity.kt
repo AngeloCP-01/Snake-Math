@@ -2,6 +2,7 @@ package com.acp.snakemath.app
 
 import android.os.Bundle
 import android.content.pm.ActivityInfo
+import android.media.AudioManager
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -25,6 +26,8 @@ class MainActivity : ComponentActivity() {
                 android.graphics.Color.rgb(2, 62, 33),
             ),
         )
+        // The volume keys change the game's sound, also while it is quiet.
+        volumeControlStream = AudioManager.STREAM_MUSIC
         val launchIntent = intent
         setContent { WithClassicRendererExperiment(launchIntent) { SnakeMathApp() } }
     }

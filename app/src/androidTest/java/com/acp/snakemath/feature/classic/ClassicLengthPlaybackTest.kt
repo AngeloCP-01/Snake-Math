@@ -16,11 +16,18 @@ import com.acp.snakemath.core.model.BoardSize
 import com.acp.snakemath.core.model.ClassicConfig
 import com.acp.snakemath.core.model.ClassicStatus
 import com.acp.snakemath.core.model.Direction
+import com.acp.snakemath.core.model.GameSettings
 import com.acp.snakemath.core.model.GridPoint
 import com.acp.snakemath.core.ui.drawing.ClassicMeshWork
 import com.acp.snakemath.core.ui.drawing.LocalClassicMeshObserver
 import com.acp.snakemath.core.ui.drawing.WithClassicRendererExperiment
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
+import com.acp.snakemath.feature.game.DeviceMusic
+import com.acp.snakemath.feature.game.DeviceSounds
+import com.acp.snakemath.feature.game.RoundFeedbackViewModel
+import com.acp.snakemath.feature.game.SoundsViewModel
+import com.acp.snakemath.testutil.FakeSettingsRepository
+import com.acp.snakemath.testutil.FakeVibration
 import com.acp.snakemath.feature.game.ClassicGameRoute
 import com.acp.snakemath.feature.game.ClassicRules
 import com.acp.snakemath.feature.game.GamePhase
@@ -31,6 +38,7 @@ import com.acp.snakemath.testutil.PaceRecorder
 import com.acp.snakemath.testutil.rendererIntent
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.abs
 import kotlin.random.Random
 import org.json.JSONObject
@@ -46,7 +54,8 @@ import org.junit.Test
  *
  * Arguments: smLengthCells; smLengthMode reference | mesh_bounded | canvas_mesh | default;
  * smLengthCourse interior | wrap; smLengthSeconds (35); smLengthCopies=true counts translated
- * copies on every frame, which costs time and so is not for timed runs.
+ * copies on every frame, which costs time and so is not for timed runs; smLengthAudio=true plays the
+ * real effects and music with the round. Without it the round is silent.
  */
 class ClassicLengthPlaybackTest {
     @Test fun playAtFixedLength() {
@@ -60,6 +69,7 @@ class ClassicLengthPlaybackTest {
         require(course in listOf("interior", "wrap")) { "Unknown smLengthCourse $course" }
         val seconds = arguments.getString("smLengthSeconds")?.toLong() ?: 35L
         val countAllFrames = arguments.getString("smLengthCopies") == "true"
+        val audio = arguments.getString("smLengthAudio") == "true"
         val rendererIntent = rendererIntent(mode)
 
         // Frames are observed only when this is set: after the timed play, or with smLengthCopies.
@@ -75,6 +85,8 @@ class ClassicLengthPlaybackTest {
             var wrapsX = 0
             var wrapsY = 0
             var violation: String? = null
+            var music: DeviceMusic? = null
+            val effects = AtomicInteger()
             scenario.onActivity { activity ->
                 val board = if (activity.resources.configuration.smallestScreenWidthDp >= 600) {
                     ClassicConfig.tablet().board
@@ -94,6 +106,16 @@ class ClassicLengthPlaybackTest {
                 owner = GameViewModel(recorder, recorder::now)
                 recorder.owner = owner
                 activity.viewModelStore.put("classic-length", owner)
+                if (audio) {
+                    // As the navigation host builds them, with real devices. The saved file is not read.
+                    val settings = FakeSettingsRepository(GameSettings(sound = true, music = true))
+                    val sounds = SoundsViewModel(settings, DeviceSounds(activity))
+                    sounds.load()
+                    activity.viewModelStore.put("classic-length-sounds", sounds)
+                    activity.viewModelStore.put("classic-length-feedback", RoundFeedbackViewModel(owner.uiState,
+                        settings, { effects.incrementAndGet(); sounds.play(it) }, FakeVibration(available = false),
+                        { DeviceMusic(activity).also { music = it } }))
+                }
                 activity.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                 activity.setContent {
                     WithClassicRendererExperiment(rendererIntent) {
@@ -151,6 +173,7 @@ class ClassicLengthPlaybackTest {
             var endedAt = 0L
             var finalWrapsX = 0
             var finalWrapsY = 0
+            var musicPlaying = false
             instrumentation.runOnMainSync {
                 finalState = owner.uiState.value
                 endedAt = SystemClock.elapsedRealtime()
@@ -169,6 +192,11 @@ class ClassicLengthPlaybackTest {
             }
             var renderer = "effective=unobserved"
             instrumentation.runOnMainSync {
+                // Read before the pause, which stops the music.
+                if (audio) {
+                    musicPlaying = music?.playing == true
+                    Log.i(TAG, "audio music=$musicPlaying effects=${effects.get()}")
+                }
                 owner.pause(owner.uiState.value.sessionId)
                 renderer = observed.summary()
                 recorder.log(TAG, endedAt)
@@ -179,6 +207,7 @@ class ClassicLengthPlaybackTest {
                 .put("moves", finalState.history.headOrdinal - startHead)
                 .put("wrapsX", finalWrapsX).put("wrapsY", finalWrapsY).toString())
             assertNull(violation)
+            if (audio) assertTrue("The music was not playing", musicPlaying)
             assertEquals("Round stopped before the end", GamePhase.RUNNING, finalState.phase)
             assertEquals(ClassicStatus.RUNNING, finalState.classic.status)
             assertTrue(finalState.classic.snake.size >= cells)

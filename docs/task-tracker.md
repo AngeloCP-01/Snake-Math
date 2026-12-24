@@ -5,6 +5,8 @@
 
 ## Current position
 
+- **T-029 Done (2026-12-24).** Settings has sound effects, music and vibration, and a Credits screen. Dev listened: "sounds are ok", "music ok". The game draws about 4 fps slower with audio in the emulator. [Worklog](worklog/T-029-2026-12-24.md) · [T-029](requirements/T-029-settings.md) · [ISS-032](issues/ISS-032-audio-frame-cost.md)
+
 - **T-028 Partial (2026-12-24).** The snake keeps its pace better: 93% of its moves instead of 84%. The 95% target is missed. [Worklog](worklog/T-028-2026-12-24.md) · [T-028](requirements/T-028-move-timing.md) · [DD-049](decisions/DD-049-absorb-short-move-delays.md)
 
 - **T-031 Partial (2026-12-24).** Edge crossings of a long snake are 1.2 to 2.5 times faster in the emulator. Only MDAS with a very long snake is still just under 30 fps. [Worklog](worklog/T-031-2026-12-24.md) · [T-031](requirements/T-031-long-snake-edge-crossings.md) · [DD-054](decisions/DD-054-draw-the-snake-without-outlines.md) · [ISS-031](issues/ISS-031-long-wrap-frame-rate.md)
@@ -250,10 +252,10 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 - [ ] **M7.5** Improve accessibility.
 - [ ] **M7.6** Optimize rendering if necessary.
 - [ ] **M7.7** Finalize portfolio documentation.
-- [ ] **Settings screen.** Switches for sound effects, music and vibration. Dev left these choices to Claude on 2026-12-23. In progress. [P-029](requirements/P-029-settings.md) · [T-029](requirements/T-029-settings.md) · [DD-050](decisions/DD-050-settings-first-version.md) · [DD-051](decisions/DD-051-sound-music-vibration-beside-the-game.md)
+- [x] **Settings screen.** Switches for sound effects, music and vibration, and a Credits screen. **Done (2026-12-24).** [Worklog](worklog/T-029-2026-12-24.md) · [P-029](requirements/P-029-settings.md) · [T-029](requirements/T-029-settings.md) · [DD-050](decisions/DD-050-settings-first-version.md) · [DD-051](decisions/DD-051-sound-music-vibration-beside-the-game.md)
 - [ ] **Edge crossings of a long snake.** **Partial (2026-12-24):** Classic now holds 30 fps. MDAS draws 28 fps at 96 cells, up from 11. [Worklog](worklog/T-031-2026-12-24.md) [ISS-031](issues/ISS-031-long-wrap-frame-rate.md) · [P-031](requirements/P-031-long-snake-edge-crossings.md) · [T-031](requirements/T-031-long-snake-edge-crossings.md) · [DD-054](decisions/DD-054-draw-the-snake-without-outlines.md)
 - [ ] **Move timing.** **Partial (2026-12-24):** the snake makes 93% of its moves, up from 84%. The target is 95%. [Worklog](worklog/T-028-2026-12-24.md) · [P-028](requirements/P-028-move-timing.md) · [T-028](requirements/T-028-move-timing.md) · [DD-049](decisions/DD-049-absorb-short-move-delays.md) [T-024 worklog](worklog/T-024-2026-12-23.md#unresolved)
-- [ ] **Button design.** Dev asked on 2026-12-23 for buttons that look like buttons instead of plain text, following the design system. It covers RESTART, HOME, SETTINGS, Back and Pause. Planned, starts after T-029. [P-030](requirements/P-030-button-design.md) · [T-030](requirements/T-030-button-design.md) · [DD-053](decisions/DD-053-raised-secondary-buttons.md)
+- [ ] **Button design.** Dev asked on 2026-12-23 for buttons that look like buttons instead of plain text, following the design system. It covers RESTART, HOME, SETTINGS, Back and Pause. In progress. [P-030](requirements/P-030-button-design.md) · [T-030](requirements/T-030-button-design.md) · [DD-053](decisions/DD-053-raised-secondary-buttons.md)
 
 ## Detailed records
 

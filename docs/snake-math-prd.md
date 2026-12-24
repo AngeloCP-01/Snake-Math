@@ -288,11 +288,11 @@ The list above describes the playable product. Classic has been playable since T
 
 ### Settings
 
-Potential settings:
+Three switches, for both modes ([DD-050](decisions/DD-050-settings-first-version.md)). They are saved on the device.
 
-- Sound effects.
-- Music toggle.
-- Other basic preferences.
+- Sound effects, on at first.
+- Music while a round is running, on at first.
+- Vibration, off at first.
 
 Keep settings minimal for the first version.
 
@@ -538,7 +538,7 @@ Persist:
 
 - Classic best score.
 - MDAS best score.
-- Sound preferences.
+- Sound, music and vibration choices.
 - Difficulty preference, if introduced.
 
 Do not persist active gameplay sessions in the first release.

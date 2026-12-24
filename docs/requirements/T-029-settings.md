@@ -4,7 +4,7 @@
 
 **Approval:** agreed on 2026-12-23 by Dev in advance, not yet read by Dev. Dev handed over the audio and settings choices that day. The controlling session reviews this plan before work starts, then reviews and tests the result and writes the worklog.
 
-**Status:** Not started. Needs [T-026](T-026-saved-best-scores.md) and [T-027](T-027-mdas-gameplay.md) finished and merged, and [T-028](T-028-move-timing.md) closed, whether it passed or stopped at its gate.
+**Status:** Done on 2026-12-24, see the [worklog](../worklog/T-029-2026-12-24.md). It needed [T-026](T-026-saved-best-scores.md) and [T-027](T-027-mdas-gameplay.md) finished and merged, and [T-028](T-028-move-timing.md) closed, whether it passed or stopped at its gate.
 
 **Complexity:** Complex. Music has to follow pause, background, screen rebuilds and other apps.
 
@@ -529,21 +529,78 @@ for repeat in 1 2; do for course in interior wrap; do bash docs/verification/T-0
 
 - [ ] **Step 7: Report.** Add an **Implementation report** under Steps here: base revision, changed files, red and green results, timing rows, APK size, skips, failures, models used and open points. Leave the debug app installed for Dev with the default settings.
 
+### Implementation report: Tasks 1 to 5 (2026-12-24, awaiting controller review)
+
+Model: `claude-sonnet-5-6`. Base `90d5649` on `feature/m7-settings`, working tree only, nothing committed or staged. Task 6 is not started.
+
+- **Built:** settings store and repository; seven CC0 audio files (528,189 bytes, checksums as planned, [record](../assets/audio-sources.md)); effects, vibration and button ticks; music; the Settings screen. `core/game`, `core/math`, `core/ui/drawing` and `GameViewModel.kt` are unchanged.
+- **Red:** each new JVM and device test set failed to compile before its code existed.
+- **Checks:** debug, androidTest and release builds pass; 290 JVM tests in 46 classes, no failures or skips; lint 0 errors, 36 warnings.
+- **Device (`emulator-5554`, final code):** navigation 26/26; MDAS, buttons, Home, Classic screen and best score 20/20; sound, music, feedback and settings navigation 10/11, the failure below; `SettingsScreenTest` 6/6 (run before the last `DeviceMusic` lint fix, which does not touch the screen).
+- **Failure:** `DeviceFeedbackTest.everySoundLoads` failed both times it ran straight after an install (4 of 6, then 2 of 6 sounds ready in 5 s) and passed both times it ran alone (4.5 s for the whole test on the last run). The log shows the emulator's software Vorbis decoder taking over a second per file under load. The 5 s limit is unchanged.
+- **APK:** release 9,843,422 to 10,408,902 bytes (+565,480). Debug is 14,811,982 bytes from a clean packaging; the 14,810,958 taken before the work was an existing output and is not comparable.
+- **Screens:** [normal text](../verification/T-029/settings-phone-1.0.png), [200%](../verification/T-029/settings-phone-2.0.png).
+- **Deviations:** `--tests "*Settings*"` also matches `settings.gradle.kts` on Windows, so `"*Settings*Test"` was used. `TAP` loads first. Lint needed the focus request to be null below API 26. The two old "later update" checks now expect `Sound effects`. New test helper `testutil/RecreateHostedContent.kt`.
+- **Not checked:** Dev has since listened to the sounds and music on the emulator and said they are ok; feel on a real phone and TalkBack speech are untested; tablet layout was checked only by test, at 1024 × 704 dp; timing runs and the pacing build belong to Task 6.
+
+### Implementation report: Task 6 (2026-12-24, awaiting controller review)
+
+Model: `claude-sonnet-5-6`. Base `90d5649`, working tree only. Evidence: [docs/verification/T-029](../verification/T-029/README.md).
+
+- **Changed:** `ClassicLengthPlaybackTest` takes `smLengthAudio`; `measure.sh` takes `AUDIO=1` (`bash -n` passes, parser check prints nothing); `SettingsScreenTest` saves two screenshots when asked.
+- **Timing, means of four pairs, silent to audio:** 24.2 to 19.9 fps, 88.1% to 83.3% of moves. **All four audio runs miss fps, over 100 ms and, in two, over 250 ms.** All four silent runs miss fps too, three also over 100 ms and one over 250 ms. No run was disturbed. Nothing was tuned.
+- **Installed app:** all seven checks behaved as written. The three choices are as found. The media volume, lowered to 2 by volume keys during the session, was put back to the 8 found.
+- **Checks:** debug, androidTest, release and pacing builds pass; 290 debug and 247 pacing unit tests, 0 failures, no skips; lint 0 errors, 36 warnings. APK sizes are unchanged from the Tasks 1 to 5 report.
+- **Sound:** Dev listened on the emulator and said it is ok. Real-phone feel and TalkBack speech are untested.
+- **Open:** whether music stays; `everySoundLoads` keeps its 5 s limit and fails straight after installing on this emulator; debug start-up is about 2 to 3 s slower than before T-029.
+
+### Task 7, added by the controller on 2026-12-24
+
+The controller's decision: music stays and must cost less. Measured by the controller with `top` (pacing build, 96 cells, wrap, music on, no effects): `mediaserver` 43% of a core, `media.swcodec` 30% (0.2% without audio), the audio driver 11%, `audioserver` 9%.
+
+- **A. Decode once, loop from memory.** Only the inside of `DeviceMusic` changes. The tune is held as 16-bit PCM only while the visit lasts, and a streaming `AudioTrack` with about one second of buffer loops it, written from a background thread in large pieces, sample-exact at the wrap. Volume, attributes, focus, `MusicControl`, `MusicPlayer`'s meaning and every DD-051 rule stay. Everything is released on every path, also when a visit ends while decoding. No new dependency. Tests first.
+- **A, changed by the controller on 2026-12-24.** The first form decoded `music_round.ogg` with `MediaExtractor` and `MediaCodec`. That took 37 to 46 seconds on the emulator, so it was dropped. The app ships the tune as IMA ADPCM, 4 bits a sample, 32,000 Hz stereo, converted offline from the decoder's own PCM by a script kept in [T-029 verification](../verification/T-029/), with the loop point kept seamless, and decodes it itself in one pass on the music thread. The codec code is removed. Signal-to-noise ratio against the resampled PCM at least 30 dB; decoding well under a second on the emulator, and over 2 seconds means stop; all audio under 1.5 MB. The original Ogg stays in `docs/assets/audio/`. Decoding at the start of a visit is kept only if there is still a reason for it; it was not kept: music is opened when first wanted, as before, and decoded in 0.35 to 1.3 s at a real first swipe in the pacing build (six runs, median about 0.57 s), so the tune starts that much after the first move.
+- **B. Do not slow the start.** Load the effects after the first frame has been shown. Earlier taps stay silent. Debug cold start, five starts each of the T-028 build, the Task 6 build and the new one, alternating: the new median within 0.5 s of T-028's.
+- **Then measure:** `top` CPU of `mediaserver`, `media.swcodec`, `audioserver` and the audio driver before and after, with decode time; silent against audio pacing runs, wrap 96 and wrap 32, two alternating pairs each, same limits and run rule, in `audio-pcm.csv` and `silent-pcm.csv` (goal: audio costs at most 1.5 fps on average; a goal, not a new limit); all builds, unit tests, lint, the sound, music, feedback, settings and navigation device classes, and installed-app checks 4 and 5.
+
+### Task 8, requested by Dev on 2026-12-24
+
+Credit the free music and sound effects. Done after Task 7's code, so one round of builds and device tests covers both. First asked for as a block at the bottom of Settings; Dev then asked for a screen of its own, opened by a Credits button in Settings. This is that version.
+
+- Settings: a "Credits" button below the note about both game modes, the existing secondary pill button with its tap sound. Its styling is left to T-030. The three switches stay the most prominent part and keep their positions.
+- Credits screen: the same forest background, back button and title row as Settings, and the same kind of panel. Music: "Chillin' Poupi" by Komiku. Winning jingle: "WIN" by Komiku. Sound effects: Kenney (kenney.nl). "Free to use under CC0. Thank you!" Spelling as in [audio-sources.md](../assets/audio-sources.md).
+- Plain text, no links: children use this game, so nothing opens a browser.
+- A typed `Credits` route with the entry guard and `launchSingleTop`; no ViewModel. Both backs return to Settings, then Home. It survives recreation.
+- Tests first: open from Settings, both ways back, recreation, a double tap opens it once, both authors shown, nothing clipped at the sizes and text scales of the Settings layout test, and Settings still fits or scrolls to the button at each. Screenshots of both screens at normal text and 200%.
+
+### Implementation report: Tasks 7 and 8 (2026-12-24, awaiting controller review)
+
+Evidence: [T-029 verification](../verification/T-029/README.md). Uncommitted on `90d5649`.
+
+- **Task 7A:** `ImaAdpcm` decodes `res/raw/music_round.wav` (1,286,204 bytes, SNR 35.0 dB) on the music thread; `LoopingTune` and a streaming `AudioTrack` loop it. 5,120,000 bytes of PCM are held per visit. Decoding takes 0.35 to 1.3 s at a real first swipe in the pacing build, 0.8 to 2.5 s in the debug build under tests. No codec code remains.
+- **Task 7B:** effects load after the first frame. Debug cold start median 12.3 s against 12.1 s for T-028 and 14.9 s for the Task 6 build.
+- **Task 8:** a Credits button under the note in Settings opens a Credits screen. The switches kept their positions in all 27 layout cases.
+- **CPU:** media processes together 78.8% of a core before, 25.0% now.
+- **Frame rate:** silent 23.4 fps, with audio 19.0 fps: **−4.4, goal of at most −1.5 missed**. Nothing more was changed. Every run misses the T-024 30 fps limit, with and without audio.
+- **Checks:** debug, androidTest, release and pacing builds pass; 303 debug and 260 pacing unit tests, 0 failures, no skips; lint 0 errors, 36 warnings. Device: 42/42 in the sound, music, feedback, settings, credits and navigation classes (15, 14, 13); `everySoundLoads` passed this time. Installed-app checks 4 and 5 repeated. APK sizes: debug 16,285,920, release 11,247,930 bytes (10,408,902 before Task 7).
+- **Changed tests:** `SoundsViewModelTest`, the load is now asked for, not done at start; `ClassicLengthPlaybackTest` asks for that load, or its audio runs would have no effects; `DeviceMusicTest` rewritten for the new player; `SettingsScreenTest` passes `onCredits`, expects one more text, and does not require the Credits button to be visible without scrolling; `SettingsNavigationTest` gained three tests.
+- **Open:** DD-051 and `docs/architecture.md` still say music uses `MediaPlayer` (not edited); Dev has since listened to the converted tune ("music ok"); the cause of the frame-rate cost is unknown; a real phone and real TalkBack speech are untested.
+
 ## Definition of done
 
-- [ ] Settings shows three working switches with the defaults on, on and off.
-- [ ] Each event in DD-051 gives exactly one sound and one buzz, and none with its switch off. Buttons tick.
-- [ ] Music plays only while a round is running. It obeys pause, results, background, the switch and other apps. There is never a second player.
-- [ ] Pausing, resuming, restarting and rebuilding the screen never repeat a signal or restart the tune.
-- [ ] The choices survive a force-stop. Best scores are unchanged.
-- [ ] A missing vibrator, a file that cannot load and a failed save are handled without a crash.
-- [ ] Every audio file has a CC0 record with author, page, words, date, size and checksum. The total is at most 1.5 MB.
-- [ ] The four timing runs meet the limits that count, or the miss is reported and the controller has decided.
-- [ ] Each row is one switch with name, help and state for TalkBack. The title is a heading. The save message is announced.
-- [ ] Every listed size works at text scales 1, 1.5 and 2.
-- [ ] `core/game`, `core/math`, `core/ui/drawing` and `GameViewModel.kt` are unchanged.
-- [ ] Builds, unit tests, lint and the listed device tests pass. Known failures are listed.
-- [ ] The report says that nobody has judged the sound, and that the feel on a real phone and real TalkBack speech are untested.
+- [x] Settings shows three working switches with the defaults on, on and off.
+- [x] Each event in DD-051 gives exactly one sound and one buzz, and none with its switch off. Buttons tick.
+- [x] Music plays only while a round is running. It obeys pause, results, background, the switch and other apps. There is never a second player.
+- [x] Pausing, resuming, restarting and rebuilding the screen never repeat a signal or restart the tune.
+- [x] The choices survive a force-stop. Best scores are unchanged.
+- [x] A missing vibrator, a file that cannot load and a failed save are handled without a crash.
+- [x] Every audio file has a CC0 record with author, page, words, date, size and checksum. The total is at most 1.5 MB.
+- [x] The four timing runs meet the limits that count, or the miss is reported and the controller has decided.
+- [x] Each row is one switch with name, help and state for TalkBack. The title is a heading. The save message is announced.
+- [x] Every listed size works at text scales 1, 1.5 and 2.
+- [x] `core/game`, `core/math`, `core/ui/drawing` and `GameViewModel.kt` are unchanged.
+- [x] Builds, unit tests, lint and the listed device tests pass. Known failures are listed.
+- [x] The report says that Dev listened on 2026-12-24 and found the sounds ok, and that the feel on a real phone and real TalkBack speech are untested.
 
 ## Existing behaviour that must not change
 

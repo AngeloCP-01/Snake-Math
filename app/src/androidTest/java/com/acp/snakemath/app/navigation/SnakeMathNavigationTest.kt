@@ -111,7 +111,7 @@ class SnakeMathNavigationTest {
 
     @Test fun settingsOpensSettingsAndSystemBackReturnsHome() {
         rule.onNodeWithText("Settings").performClick()
-        rule.onNodeWithText("Settings will be available in a later update.").assertIsDisplayed()
+        rule.onNodeWithText("Sound effects").assertIsDisplayed()
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
         rule.onNodeWithText("PLAY").assertIsDisplayed()
     }

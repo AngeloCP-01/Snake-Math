@@ -12,6 +12,20 @@ Only these three PNGs are allowlisted for Android `res/drawable-nodpi/`. T-004 a
 | [forest_background_v1.png](game/forest_background_v1.png) | Forest backdrop |
 | [snake_path_parts_v1.png](game/path-snake/snake_path_parts_v1.png) | Gameplay **head source only**, cropped/masked according to [smooth-joins v3](game/path-snake/smooth-joins-v3.md). Its body/tail regions are unused; the renderer draws continuous geometry. |
 
+## Runtime audio
+
+T-029 bundles seven CC0 sounds in Android `res/raw/`. Six are unchanged from [audio](audio/). The music is converted from [music_round.ogg](audio/music_round.ogg) to `res/raw/music_round.wav`, so that the app can read it without the system's decoder. [Audio sources](audio-sources.md) records each author, licence statement, address and checksum, and how the conversion is made.
+
+| File | Use |
+| --- | --- |
+| [sfx_apple.ogg](audio/sfx_apple.ogg) | Apple or right answer |
+| [sfx_cricket.ogg](audio/sfx_cricket.ogg) | Cricket |
+| [sfx_wrong.ogg](audio/sfx_wrong.ogg) | Wrong answer |
+| [sfx_game_over.ogg](audio/sfx_game_over.ogg) | Game over |
+| [sfx_completed.ogg](audio/sfx_completed.ogg) | Board completed |
+| [sfx_tap.ogg](audio/sfx_tap.ogg) | Button tap |
+| [music_round.ogg](audio/music_round.ogg) | Music during a round; shipped converted, as `music_round.wav` |
+
 ## Screen references — not runtime images
 
 | File | Use |

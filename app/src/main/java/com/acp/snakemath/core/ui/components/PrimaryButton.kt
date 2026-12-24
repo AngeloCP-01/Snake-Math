@@ -33,7 +33,7 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
     Box(modifier.widthIn(max = dims.buttonWidth).fillMaxWidth()
         .padding(top = if (pressed) 4.dp else 0.dp)
         .background(colors.lip, CircleShape)
-        .clickable(interactions, indication = null, role = Role.Button, onClick = onClick)
+        .clickable(interactions, indication = null, role = Role.Button, onClick = withTapSound(onClick))
         .padding(bottom = if (pressed) 2.dp else 6.dp)) {
         Box(Modifier.fillMaxWidth().heightIn(min = dims.buttonHeight)
             .clip(CircleShape)

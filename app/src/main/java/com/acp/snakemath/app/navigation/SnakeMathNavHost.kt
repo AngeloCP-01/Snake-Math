@@ -4,14 +4,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.toRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.acp.snakemath.R
-import com.acp.snakemath.core.ui.components.FoundationDestinationScreen
+import com.acp.snakemath.feature.settings.CreditsScreen
+import com.acp.snakemath.feature.settings.SettingsScreen
+import com.acp.snakemath.feature.settings.SettingsViewModel
 import com.acp.snakemath.core.ui.drawing.classicRendererSession
 import com.acp.snakemath.feature.home.HomeScreen
 import com.acp.snakemath.feature.home.HomeViewModel
@@ -19,6 +19,12 @@ import com.acp.snakemath.feature.modes.ModesScreen
 import com.acp.snakemath.feature.modes.ModesViewModel
 import com.acp.snakemath.MainApplication
 import com.acp.snakemath.data.repository.BestScoreRepository
+import com.acp.snakemath.data.repository.SettingsRepository
+import com.acp.snakemath.core.ui.components.LocalTapSound
+import com.acp.snakemath.feature.game.GameDevices
+import com.acp.snakemath.feature.game.GameFeedback
+import com.acp.snakemath.feature.game.RoundFeedbackViewModel
+import com.acp.snakemath.feature.game.SoundsViewModel
 import androidx.compose.ui.platform.LocalContext
 import com.acp.snakemath.feature.mdas.MdasGameRoute
 import com.acp.snakemath.feature.difficulty.DifficultyScreen
@@ -39,127 +45,174 @@ import kotlin.random.Random
 
 @Composable
 fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modifier,
-    bestScores: BestScoreRepository = applicationBestScores()) {
-    NavHost(navController, startDestination = Home, modifier = modifier) {
-        composable<Home> { entry ->
-            val isCurrent = currentEntryGuard(navController, entry)
-            val owner: HomeViewModel = viewModel(viewModelStoreOwner = entry,
-                factory = viewModelFactory { initializer { HomeViewModel(bestScores) } })
-            val state by owner.uiState.collectAsStateWithLifecycle()
-            HomeScreen(state,
-                onPlay = {
-                    if (isCurrent()) {
-                        navController.navigate(Modes) { launchSingleTop = true }
-                    }
-                },
-                onSettings = {
-                    if (isCurrent()) {
-                        navController.navigate(Settings) { launchSingleTop = true }
-                    }
-                })
-        }
-        composable<Modes> { entry ->
-            val isCurrent = currentEntryGuard(navController, entry)
-            remember(entry) { entry.entryDifficulty() }
-            val owner: ModesViewModel = viewModel(viewModelStoreOwner = entry,
-                factory = viewModelFactory { initializer { ModesViewModel(bestScores) } })
-            val state by owner.uiState.collectAsStateWithLifecycle()
-            ModesScreen(state,
-                onClassic = { if (isCurrent()) navController.navigate(Game("CLASSIC")) },
-                onMdas = { if (isCurrent()) navController.navigate(Difficulty) },
-                onBackHome = {
-                    if (isCurrent()) {
-                        navController.popBackStack<Home>(inclusive = false)
-                    }
-                })
-        }
-        composable<Difficulty> { entry ->
-            val isCurrent = currentEntryGuard(navController, entry)
-            val parent = remember(entry) {
-                try { navController.getBackStackEntry<Modes>() }
-                catch (_: IllegalArgumentException) { null }
+    bestScores: BestScoreRepository = applicationBestScores(),
+    settings: SettingsRepository = applicationSettings(), devices: GameDevices = applicationDevices()) {
+    // Renderer experiment launches stay silent and never open a sound device.
+    val sounds: SoundsViewModel? = if (classicRendererSession(true).runId != null) null else
+        viewModel<SoundsViewModel>(key = "sounds-${System.identityHashCode(devices)}",
+            factory = viewModelFactory { initializer { SoundsViewModel(settings, devices.openSounds()) } })
+    LaunchedEffect(sounds) {
+        // Two frames on, the first screen has been drawn, so decoding the effects cannot hold it back.
+        withFrameNanos {}
+        withFrameNanos {}
+        sounds?.load()
+    }
+    val tap: () -> Unit = remember(sounds) { { sounds?.play(GameFeedback.TAP) } }
+    CompositionLocalProvider(LocalTapSound provides tap) {
+        NavHost(navController, startDestination = Home, modifier = modifier) {
+            composable<Home> { entry ->
+                val isCurrent = currentEntryGuard(navController, entry)
+                val owner: HomeViewModel = viewModel(viewModelStoreOwner = entry,
+                    factory = viewModelFactory { initializer { HomeViewModel(bestScores) } })
+                val state by owner.uiState.collectAsStateWithLifecycle()
+                HomeScreen(state,
+                    onPlay = {
+                        if (isCurrent()) {
+                            navController.navigate(Modes) { launchSingleTop = true }
+                        }
+                    },
+                    onSettings = {
+                        if (isCurrent()) {
+                            navController.navigate(Settings) { launchSingleTop = true }
+                        }
+                    })
             }
-            if (parent == null) {
-                LaunchedEffect(entry) { if (isCurrent()) navController.returnToModes() }
-            } else {
-                val difficulty = remember(parent) { parent.entryDifficulty() }
-                val selected by difficulty.collectAsStateWithLifecycle()
-                DifficultyScreen(DifficultyUiState(selected),
-                    onDifficultySelected = { if (isCurrent()) parent.savedStateHandle[MDAS_ENTRY_DIFFICULTY] = it },
-                    // Read the authoritative flow now, including selection in this same UI turn.
-                    onPlay = { if (isCurrent()) navController.navigate(Game("MDAS", difficulty.value.name)) },
-                    onBackToModes = { if (isCurrent()) navController.returnToModes() })
+            composable<Modes> { entry ->
+                val isCurrent = currentEntryGuard(navController, entry)
+                remember(entry) { entry.entryDifficulty() }
+                val owner: ModesViewModel = viewModel(viewModelStoreOwner = entry,
+                    factory = viewModelFactory { initializer { ModesViewModel(bestScores) } })
+                val state by owner.uiState.collectAsStateWithLifecycle()
+                ModesScreen(state,
+                    onClassic = { if (isCurrent()) navController.navigate(Game("CLASSIC")) },
+                    onMdas = { if (isCurrent()) navController.navigate(Difficulty) },
+                    onBackHome = {
+                        if (isCurrent()) {
+                            navController.popBackStack<Home>(inclusive = false)
+                        }
+                    })
             }
-        }
-        composable<Game> { entry ->
-            val isCurrent = currentEntryGuard(navController, entry)
-            val route = entry.toRoute<Game>()
-            val config = parseGameEntry(route.mode, route.difficulty)
-            if (config == null) {
-                LaunchedEffect(entry) {
-                    if (isCurrent()) {
-                        navController.returnToModes()
-                    }
+            composable<Difficulty> { entry ->
+                val isCurrent = currentEntryGuard(navController, entry)
+                val parent = remember(entry) {
+                    try { navController.getBackStackEntry<Modes>() }
+                    catch (_: IllegalArgumentException) { null }
                 }
-            } else if (config.mode == GameMode.CLASSIC) {
-                val configuration = LocalConfiguration.current
-                val enableCrickets = classicRendererSession(true).runId == null
-                val owner: GameViewModel = viewModel(viewModelStoreOwner = entry,
-                    factory = viewModelFactory {
-                        initializer {
-                            val roundConfig = if (configuration.smallestScreenWidthDp >= 600) ClassicConfig.tablet()
-                                else ClassicConfig.phone()
-                            if (enableCrickets) {
-                                val appleRandom = Random(Random.nextLong())
-                                val cricketRandom = Random(Random.nextLong())
-                                val hopRandom = Random(Random.nextLong())
-                                val grassRandom = Random(Random.nextLong())
-                                GameViewModel(roundConfig, SystemClock::elapsedRealtime, appleRandom::nextInt,
-                                    enableCrickets = true, chooseCricket = cricketRandom::nextInt,
-                                    chooseHop = hopRandom::nextInt, nextGrassSeed = grassRandom::nextLong,
-                                    bestScores = bestScores)
-                            } else {
-                                GameViewModel(roundConfig, SystemClock::elapsedRealtime, { bound -> Random.nextInt(bound) })
-                            }
-                        }
-                    })
-                ClassicGameRoute(owner,
-                    onHome = { navController.popBackStack<Home>(inclusive = false) }, isCurrent = isCurrent)
-            } else {
-                val configuration = LocalConfiguration.current
-                val difficulty = checkNotNull(config.difficulty)
-                // Renderer experiment launches keep their rounds out of the saved scores, as in Classic.
-                val saveScores = classicRendererSession(true).runId == null
-                val owner: GameViewModel = viewModel(viewModelStoreOwner = entry,
-                    factory = viewModelFactory {
-                        initializer {
-                            val roundConfig = if (configuration.smallestScreenWidthDp >= 600) MdasConfig.tablet(difficulty)
-                                else MdasConfig.phone(difficulty)
-                            val mathRandom = Random(Random.nextLong())
-                            val cellRandom = Random(Random.nextLong())
-                            GameViewModel(roundConfig, SystemClock::elapsedRealtime, mathRandom::nextInt,
-                                cellRandom::nextInt, bestScores = bestScores.takeIf { saveScores })
-                        }
-                    })
-                MdasGameRoute(owner,
-                    onHome = { navController.popBackStack<Home>(inclusive = false) }, isCurrent = isCurrent)
+                if (parent == null) {
+                    LaunchedEffect(entry) { if (isCurrent()) navController.returnToModes() }
+                } else {
+                    val difficulty = remember(parent) { parent.entryDifficulty() }
+                    val selected by difficulty.collectAsStateWithLifecycle()
+                    DifficultyScreen(DifficultyUiState(selected),
+                        onDifficultySelected = { if (isCurrent()) parent.savedStateHandle[MDAS_ENTRY_DIFFICULTY] = it },
+                        // Read the authoritative flow now, including selection in this same UI turn.
+                        onPlay = { if (isCurrent()) navController.navigate(Game("MDAS", difficulty.value.name)) },
+                        onBackToModes = { if (isCurrent()) navController.returnToModes() })
+                }
             }
-        }
-        composable<Settings> { entry ->
-            val isCurrent = currentEntryGuard(navController, entry)
-            FoundationDestinationScreen(stringResource(R.string.settings), stringResource(R.string.settings_unavailable),
-                onBack = {
-                    if (isCurrent()) {
-                        navController.popBackStack<Home>(inclusive = false)
+            composable<Game> { entry ->
+                val isCurrent = currentEntryGuard(navController, entry)
+                val route = entry.toRoute<Game>()
+                val config = parseGameEntry(route.mode, route.difficulty)
+                if (config == null) {
+                    LaunchedEffect(entry) {
+                        if (isCurrent()) {
+                            navController.returnToModes()
+                        }
                     }
-                })
+                } else if (config.mode == GameMode.CLASSIC) {
+                    val configuration = LocalConfiguration.current
+                    val enableCrickets = classicRendererSession(true).runId == null
+                    val owner: GameViewModel = viewModel(viewModelStoreOwner = entry,
+                        factory = viewModelFactory {
+                            initializer {
+                                val roundConfig = if (configuration.smallestScreenWidthDp >= 600) ClassicConfig.tablet()
+                                    else ClassicConfig.phone()
+                                if (enableCrickets) {
+                                    val appleRandom = Random(Random.nextLong())
+                                    val cricketRandom = Random(Random.nextLong())
+                                    val hopRandom = Random(Random.nextLong())
+                                    val grassRandom = Random(Random.nextLong())
+                                    GameViewModel(roundConfig, SystemClock::elapsedRealtime, appleRandom::nextInt,
+                                        enableCrickets = true, chooseCricket = cricketRandom::nextInt,
+                                        chooseHop = hopRandom::nextInt, nextGrassSeed = grassRandom::nextLong,
+                                        bestScores = bestScores)
+                                } else {
+                                    GameViewModel(roundConfig, SystemClock::elapsedRealtime, { bound -> Random.nextInt(bound) })
+                                }
+                            }
+                        })
+                    RoundFeedback(entry, owner, sounds, settings, devices)
+                    ClassicGameRoute(owner,
+                        onHome = { navController.popBackStack<Home>(inclusive = false) }, isCurrent = isCurrent)
+                } else {
+                    val configuration = LocalConfiguration.current
+                    val difficulty = checkNotNull(config.difficulty)
+                    // Renderer experiment launches keep their rounds out of the saved scores, as in Classic.
+                    val saveScores = classicRendererSession(true).runId == null
+                    val owner: GameViewModel = viewModel(viewModelStoreOwner = entry,
+                        factory = viewModelFactory {
+                            initializer {
+                                val roundConfig = if (configuration.smallestScreenWidthDp >= 600) MdasConfig.tablet(difficulty)
+                                    else MdasConfig.phone(difficulty)
+                                val mathRandom = Random(Random.nextLong())
+                                val cellRandom = Random(Random.nextLong())
+                                GameViewModel(roundConfig, SystemClock::elapsedRealtime, mathRandom::nextInt,
+                                    cellRandom::nextInt, bestScores = bestScores.takeIf { saveScores })
+                            }
+                        })
+                    RoundFeedback(entry, owner, sounds, settings, devices)
+                    MdasGameRoute(owner,
+                        onHome = { navController.popBackStack<Home>(inclusive = false) }, isCurrent = isCurrent)
+                }
+            }
+            composable<Settings> { entry ->
+                val isCurrent = currentEntryGuard(navController, entry)
+                val owner: SettingsViewModel = viewModel(viewModelStoreOwner = entry,
+                    factory = viewModelFactory { initializer { SettingsViewModel(settings, devices.vibration) } })
+                val state by owner.uiState.collectAsStateWithLifecycle()
+                SettingsScreen(state,
+                    onSound = { if (isCurrent()) owner.setSound(it) },
+                    onMusic = { if (isCurrent()) owner.setMusic(it) },
+                    onVibration = { if (isCurrent()) owner.setVibration(it) },
+                    onCredits = { if (isCurrent()) navController.navigate(Credits) { launchSingleTop = true } },
+                    onBackHome = {
+                        if (isCurrent()) {
+                            navController.popBackStack<Home>(inclusive = false)
+                        }
+                    })
+            }
+            composable<Credits> { entry ->
+                val isCurrent = currentEntryGuard(navController, entry)
+                CreditsScreen(onBack = { if (isCurrent()) navController.popBackStack<Settings>(inclusive = false) })
+            }
         }
     }
 }
 
+/** Sound and vibration for one visit to a game, kept with its entry. None without [sounds]. */
 @Composable
-private fun applicationBestScores(): BestScoreRepository =
-    (LocalContext.current.applicationContext as MainApplication).bestScores
+private fun RoundFeedback(entry: NavBackStackEntry, owner: GameViewModel, sounds: SoundsViewModel?,
+    settings: SettingsRepository, devices: GameDevices) {
+    if (sounds == null) return
+    viewModel<RoundFeedbackViewModel>(viewModelStoreOwner = entry, factory = viewModelFactory {
+        initializer {
+            RoundFeedbackViewModel(owner.uiState, settings, sounds::play, devices.vibration, devices.openMusic)
+        }
+    })
+}
+
+@Composable
+private fun application(): MainApplication = LocalContext.current.applicationContext as MainApplication
+
+@Composable
+private fun applicationBestScores(): BestScoreRepository = application().bestScores
+
+@Composable
+private fun applicationSettings(): SettingsRepository = application().settings
+
+@Composable
+private fun applicationDevices(): GameDevices = application().devices
 
 private const val MDAS_ENTRY_DIFFICULTY = "mdas_entry_difficulty"
 
