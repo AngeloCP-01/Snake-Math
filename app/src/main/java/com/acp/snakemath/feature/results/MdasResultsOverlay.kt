@@ -15,6 +15,7 @@ import com.acp.snakemath.core.model.AnsweredQuestion
 import com.acp.snakemath.core.model.MdasDifficulty
 import com.acp.snakemath.core.ui.components.EntryPrimaryButton
 import com.acp.snakemath.core.ui.components.GameOverlayCard
+import com.acp.snakemath.core.ui.components.HomeIcon
 import com.acp.snakemath.core.ui.components.PillButton
 import com.acp.snakemath.core.ui.components.spoken
 import com.acp.snakemath.core.ui.components.text
@@ -55,6 +56,8 @@ fun MdasResultsOverlay(score: Int, best: Int?, difficulty: MdasDifficulty, lastA
             }
         }
         EntryPrimaryButton(stringResource(R.string.game_retry), onRetry)
-        PillButton(stringResource(R.string.game_home), onHome, Modifier.fillMaxWidth())
+        PillButton(stringResource(R.string.game_home), onHome,
+            Modifier.width(SnakeMathTheme.dimens.entryPrimaryWidth),
+            icon = { HomeIcon(Modifier.size(SnakeMathTheme.dimens.secondaryIcon)) })
     }
 }

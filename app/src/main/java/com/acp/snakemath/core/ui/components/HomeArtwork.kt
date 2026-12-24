@@ -9,9 +9,13 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathFillType
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
@@ -22,10 +26,11 @@ import kotlin.math.sin
 @Composable
 internal fun SettingsGear(modifier: Modifier) {
     val cream = SnakeMathTheme.colors.cream
-    val panel = SnakeMathTheme.colors.panel
     Canvas(modifier.testTag("settings_gear")) {
         val radius = size.minDimension / 2
         val gear = Path().apply {
+            // The hole shows whatever the button is painted with.
+            fillType = PathFillType.EvenOdd
             repeat(32) { i ->
                 val angle = i * Math.PI * 2 / 32
                 val r = radius * if (i % 4 in 1..2) .96f else .76f
@@ -34,9 +39,53 @@ internal fun SettingsGear(modifier: Modifier) {
                 if (i == 0) moveTo(x, y) else lineTo(x, y)
             }
             close()
+            addOval(Rect(center, radius * .35f))
         }
         drawPath(gear, cream)
-        drawCircle(panel, radius * .35f)
+    }
+}
+
+@Composable
+internal fun HomeIcon(modifier: Modifier) {
+    val cream = SnakeMathTheme.colors.cream
+    Canvas(modifier.testTag("home_icon")) {
+        val w = size.width
+        val h = size.height
+        val house = Path().apply {
+            moveTo(w * .5f, h * .08f); lineTo(w * .95f, h * .48f); lineTo(w * .83f, h * .48f)
+            lineTo(w * .83f, h * .92f); lineTo(w * .61f, h * .92f); lineTo(w * .61f, h * .63f)
+            lineTo(w * .39f, h * .63f); lineTo(w * .39f, h * .92f); lineTo(w * .17f, h * .92f)
+            lineTo(w * .17f, h * .48f); lineTo(w * .05f, h * .48f)
+            close()
+        }
+        drawPath(house, cream)
+        // Rounds the corners to match the gear and the lettering.
+        drawPath(house, cream, style = Stroke(w * .08f, join = StrokeJoin.Round))
+    }
+}
+
+@Composable
+internal fun RestartIcon(modifier: Modifier) {
+    val cream = SnakeMathTheme.colors.cream
+    Canvas(modifier.testTag("restart_icon")) {
+        val radius = size.minDimension * .34f
+        val middle = Offset(size.width / 2, size.height * .53f)
+        drawArc(cream, startAngle = -20f, sweepAngle = 300f, useCenter = false,
+            topLeft = middle - Offset(radius, radius), size = Size(radius * 2, radius * 2),
+            style = Stroke(size.minDimension * .15f, cap = StrokeCap.Round))
+        // The arrowhead points on from the upper end of the arc.
+        val end = Math.toRadians(280.0)
+        val out = Offset(cos(end).toFloat(), sin(end).toFloat())
+        val ahead = Offset(-out.y, out.x)
+        val at = middle + out * radius
+        val head = Path().apply {
+            (at + ahead * (radius * .72f)).let { moveTo(it.x, it.y) }
+            (at + out * (radius * .5f)).let { lineTo(it.x, it.y) }
+            (at - out * (radius * .5f)).let { lineTo(it.x, it.y) }
+            close()
+        }
+        drawPath(head, cream)
+        drawPath(head, cream, style = Stroke(size.minDimension * .06f, join = StrokeJoin.Round))
     }
 }
 
@@ -98,6 +147,8 @@ private fun HomeArtworkPreview() {
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                 SettingsGear(Modifier.size(26.dp))
+                HomeIcon(Modifier.size(22.dp))
+                RestartIcon(Modifier.size(22.dp))
                 Trophy(Modifier.size(48.dp))
             }
             LogoLeaves(Modifier.fillMaxWidth().height(120.dp))

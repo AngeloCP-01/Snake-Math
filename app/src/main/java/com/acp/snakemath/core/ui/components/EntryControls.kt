@@ -1,6 +1,7 @@
 package com.acp.snakemath.core.ui.components
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -13,6 +14,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.geometry.Offset
@@ -40,13 +42,22 @@ fun EntryPrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = M
     }
 }
 
+/** A round button with the secondary face and no raised edge. */
+@Composable
+internal fun SecondaryCircleButton(contentDescription: String, onClick: () -> Unit, modifier: Modifier,
+    content: @Composable BoxScope.() -> Unit) {
+    val interactions = remember { MutableInteractionSource() }
+    val focused by interactions.collectIsFocusedAsState()
+    Box(modifier.clip(CircleShape).secondaryFace(focused)
+        .semantics { this.contentDescription = contentDescription }
+        .clickable(interactions, LocalIndication.current, role = Role.Button, onClick = withTapSound(onClick)),
+        contentAlignment = Alignment.Center, content = content)
+}
+
 @Composable
 fun EntryBackButton(contentDescription: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = SnakeMathTheme.colors
-    Box(modifier.size(SnakeMathTheme.dimens.entryBackSize)
-        .background(colors.panel, CircleShape).border(2.dp, colors.border, CircleShape)
-        .semantics { this.contentDescription = contentDescription }
-        .clickable(role = Role.Button, onClick = withTapSound(onClick)), contentAlignment = Alignment.Center) {
+    SecondaryCircleButton(contentDescription, onClick, modifier.size(SnakeMathTheme.dimens.entryBackSize)) {
         Canvas(Modifier.size(24.dp)) {
             val arrow = Path().apply {
                 moveTo(size.width * .8f, size.height * .43f)

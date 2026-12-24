@@ -9,6 +9,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import com.acp.snakemath.R
 import com.acp.snakemath.core.ui.components.EntryPrimaryButton
+import com.acp.snakemath.core.ui.components.HomeIcon
 import com.acp.snakemath.core.ui.components.PillButton
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import com.acp.snakemath.core.ui.components.GameOverlayCard
@@ -32,6 +33,8 @@ fun ClassicResultsOverlay(score: Int, best: Int?, completed: Boolean, onRetry: (
                 style = type.gameLabel.copy(color = colors.gold))
         }
         EntryPrimaryButton(stringResource(R.string.game_retry), onRetry)
-        PillButton(stringResource(R.string.game_home), onHome, Modifier.fillMaxWidth())
+        PillButton(stringResource(R.string.game_home), onHome,
+            Modifier.width(SnakeMathTheme.dimens.entryPrimaryWidth),
+            icon = { HomeIcon(Modifier.size(SnakeMathTheme.dimens.secondaryIcon)) })
     }
 }

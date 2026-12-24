@@ -4,7 +4,7 @@
 
 **Approval:** requested by Dev on 2026-12-23 and covered by Dev's advance approval. The details are not yet read by Dev.
 
-**Status:** Not started. Needs [T-029](T-029-settings.md) finished and merged, because it adds the tap sound to the same buttons.
+**Status:** Done on 2026-12-24, see the [worklog](../worklog/T-030-2026-12-24.md). It needed [T-029](T-029-settings.md) finished and merged, because it adds the tap sound to the same buttons.
 
 **Complexity:** Simple. One shared component, two icons and two circles.
 
@@ -36,12 +36,12 @@ RESTART, HOME, SETTINGS, Back and Pause look like buttons on every screen, in th
 9. Run `.\gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease :app:testDebugUnitTest :app:lintDebug --console=plain`. Add an **Implementation report** here.
 
 ## Definition of done
-- [ ] The five buttons match DD-053 on Home, Modes, both games, both results cards and Settings.
-- [ ] Label contrast is at least 4.5 to 1. Touch areas are at least 48 dp.
-- [ ] The lime button is still the first thing seen on each card.
-- [ ] Nothing is cut or overlaps at text scales 1, 1.5 and 2. Home still fits without scrolling.
-- [ ] Builds, unit tests, lint and the listed device tests pass. Known failures are listed.
-- [ ] Before and after pictures are saved for Dev.
+- [x] The five buttons match DD-053 on Home, Modes, both games, both results cards and Settings.
+- [x] Label contrast is at least 4.5 to 1. Touch areas are at least 48 dp.
+- [x] The lime button is still the first thing seen on each card.
+- [x] Nothing is cut or overlaps at text scales 1, 1.5 and 2. Home still fits without scrolling.
+- [x] Builds, unit tests, lint and the listed device tests pass. Known failures are listed.
+- [x] Before and after pictures are saved for Dev.
 
 ## Existing behaviour that must not change
 - Home fits without scrolling ([DD-008](../decisions/DD-008-home-fits-without-scrolling.md)).
@@ -60,3 +60,16 @@ RESTART, HOME, SETTINGS, Back and Pause look like buttons on every screen, in th
 ## Out of scope
 - Lime buttons, info icon, level choices, switches, animations.
 - Design-system, tracker and PRD edits, and commits.
+
+## Implementation report
+
+2026-12-24, Claude Sonnet 5.6, uncommitted changes on `feature/m7-buttons` over `27a700e`. Awaiting the controller's review and tests.
+
+- `PillButton` has the DD-053 face, ring, raised edge, press and focus ring. Back and the game's Pause share `SecondaryCircleButton`. `HomeIcon` and `RestartIcon` are new. RESTART and HOME are 224 dp wide. Settings and Credits use the same button and screens' Back.
+- The gear's centre is now a real hole, so it shows the button's green instead of the panel colour. It stays 26 dp, as the existing test and design system require; the new icons are 22 dp.
+- New `SecondaryButtonTest` (7 tests). Before the change, 5 of the first 6 failed; the size and one-action test already passed. All 7 pass now. No older test changed.
+- Device (`emulator-5554`, API 34): component, Home and Modes 33/33; game layouts and screens 28 run, 0 failed, 2 capture exporters skipped; Settings, Credits, Settings navigation and difficulty 16/16.
+- Debug, test and release APKs build; 303 unit tests pass; lint has 36 warnings, none in the changed files.
+- Cream on the lightest face pixel measures 4.75 to 1. [Before and after pictures](../verification/T-030/README.md).
+- Observation: the raised edge `#0C4A16` is faint against the panel `#053F1C`. The face and ring carry the button look.
+- Not checked: tablet hardware, TalkBack, a physical phone.

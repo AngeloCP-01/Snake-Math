@@ -3,7 +3,6 @@ package com.acp.snakemath.feature.game
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.*
@@ -20,16 +19,14 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import com.acp.snakemath.R
-import com.acp.snakemath.core.ui.components.withTapSound
+import com.acp.snakemath.core.ui.components.SecondaryCircleButton
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 
 /** Stays on one line and shrinks if it must, so that a growing score never moves the board. */
@@ -76,9 +73,7 @@ internal fun GameHeader(score: Int, best: Int?, logo: Boolean, onPause: () -> Un
             }
         }
         val description = stringResource(R.string.game_pause)
-        Box(Modifier.size(dims.touchMin).background(colors.panel,CircleShape)
-            .border(dims.border,colors.leaf,CircleShape).semantics { contentDescription = description }
-            .clickable(role = Role.Button,onClick = withTapSound(onPause)),contentAlignment = Alignment.Center) {
+        SecondaryCircleButton(description, onPause, Modifier.size(dims.touchMin)) {
             Canvas(Modifier.size(dims.gamePauseGlyph)) {
                 drawRect(colors.cream,Offset(size.width * .22f,size.height * .2f),Size(size.width * .18f,size.height * .6f))
                 drawRect(colors.cream,Offset(size.width * .6f,size.height * .2f),Size(size.width * .18f,size.height * .6f))

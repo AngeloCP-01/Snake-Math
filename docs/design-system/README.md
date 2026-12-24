@@ -95,7 +95,7 @@ Static Baloo 2 ExtraBold 800 and Nunito Bold 700 are bundled in `res/font/` with
 
 - **Spacing (4dp grid):** 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40. The screen gutter is **16dp**.
 - **Radius:** pill buttons, chips and lives use `999`. Stat panels use `16`. The question card and board use `24`. The icon button is a circle.
-- **Stroke:** panels and chips use 2dp `panel-line`. The icon button ring is 3dp. The board frame is 6dp. Illustration outlines are about 3dp.
+- **Stroke:** panels and chips use 2dp `panel-line`. The icon button ring is 2dp. The board frame is 6dp. Illustration outlines are about 3dp.
 - **Elevation:**
   - *Primary lip:* `0 6dp 0 lime-lip`. When pressed, the button moves down 4dp and the lip shrinks to 2dp.
   - *Panel:* soft drop shadow `0 6dp 14dp rgba(0,0,0,.30)` plus a 4dp inner darkening.
@@ -118,9 +118,11 @@ Each entry gives the anatomy, the size, then the tokens.
   - *pressed:* moves down 4dp.
   - *disabled:* 40% saturation, no lip.
 
-### Secondary pill button: SETTINGS
-- Pill, at least 136 × 48dp, `panel-800` fill, 2dp `panel-line` border.
-- 26dp cream icon followed by a `label.m` cream label.
+### Secondary pill button: SETTINGS, CREDITS, RESTART, HOME
+- Changed on 2026-12-24 by [DD-053](../decisions/DD-053-raised-secondary-buttons.md). The mockup's dark SETTINGS pill is out of date.
+- Pill, at least 136 × 48dp including the edge. Face `#1D7A2A` to `#197126`, 2dp `#50A037` ring, 4dp `#0C4A16` edge below. When pressed, the face moves down 3dp.
+- Cream icon (22dp, the Settings gear 26dp) followed by a `label.m` cream label. CREDITS has no icon.
+- 224dp wide on cards, like the lime button. Keyboard focus shows a 2dp cream ring.
 - Native Home has Settings only. THEMES in historical references remains deferred; do not add a theme action.
 
 ### Home stat panel: BEST SCORES
@@ -131,9 +133,9 @@ Each entry gives the anatomy, the size, then the tokens.
 - 60dp tall, radius 16. Two equal columns split by a 2dp `panel-line` divider.
 - Each column: `label.s` cream over `number.m` gold.
 
-### Icon button: Pause
-- 52dp circle, fill `#197126`, 3dp `#50A037` ring.
-- 26dp cream glyph: two rounded bars.
+### Icon button: Pause and Back
+- 48dp circle with the face and 2dp ring of the secondary pill button, without the edge ([DD-053](../decisions/DD-053-raised-secondary-buttons.md)). The mockup showed 52dp with a 3dp ring.
+- Cream glyph: two bars for Pause, an arrow for Back.
 
 ### Mode chip: MDAS LEARNING
 - Pill, 40dp tall, `panel-800` with a 2dp border, and a small leaf tucked at the left edge.
