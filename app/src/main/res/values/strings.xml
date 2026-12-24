@@ -13,8 +13,18 @@
     <string name="game_over">GAME OVER</string>
     <string name="game_completed">BOARD COMPLETE</string>
     <string name="game_retry">TRY AGAIN</string>
-    <string name="final_score">FINAL SCORE</string>
-    <string name="final_best">BEST SCORE</string>
+    <string name="result_new_best">NEW BEST!</string>
+    <string name="result_old_best">OLD BEST</string>
+    <string name="result_old_best_label">Old best</string>
+    <plurals name="result_beat_by">
+        <item quantity="one">You beat your best by %d point!</item>
+        <item quantity="other">You beat your best by %d points!</item>
+    </plurals>
+    <string name="result_first_best">Your first best score!</string>
+    <string name="result_bumped">You bumped into your own body.</string>
+    <string name="result_you_ate">You ate</string>
+    <string name="result_right_answer">Right answer</string>
+    <string name="result_fruit_spoken">%1$s, %2$s, %3$d</string>
     <string name="choose_level">CHOOSE A LEVEL</string>
     <string name="easy_ages">AGES 6–7</string>
     <string name="medium_ages">AGES 8–9</string>
@@ -85,7 +95,6 @@
     <string name="mdas_wrong">Not quite. %1$s</string>
     <string name="mdas_lives">%1$d of %2$d lives left</string>
     <string name="mdas_mode_level">%1$s · %2$s</string>
-    <string name="mdas_picked">You picked %1$d</string>
     <string name="math_prompt">%1$s = ?</string>
     <string name="math_solved">%1$s = %2$d</string>
     <string name="math_solved_spoken">%1$s equals %2$d</string>

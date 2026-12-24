@@ -47,14 +47,18 @@ class GameViewModel internal constructor(
         // A best score that loads or changes mid-move touches nothing else in the round.
         if (bestScores != null) viewModelScope.launch {
             bestScores.state.collect {
-                state.value = state.value.copy(best = bestFor(state.value.round.score))
+                val current = state.value
+                // Scores that arrive before the first point are still those from before the round.
+                state.value = current.copy(best = bestFor(current.round.score),
+                    previousBest = current.previousBest ?: savedBest().takeIf { current.round.score == 0 })
             }
         }
     }
 
-    private fun bestFor(score: Int): Int? = bestScores?.state?.value?.scoresOrNull()?.let {
-        maxOf(when (rules.mode) { GameMode.CLASSIC -> it.classic; GameMode.MDAS -> it.mdas }, score)
+    private fun savedBest(): Int? = bestScores?.state?.value?.scoresOrNull()?.let {
+        when (rules.mode) { GameMode.CLASSIC -> it.classic; GameMode.MDAS -> it.mdas }
     }
+    private fun bestFor(score: Int): Int? = savedBest()?.let { maxOf(it, score) }
 
     /** The trace reads Classic state, so no other mode may reach it. */
     private inline fun trace(record: ClassicTrace.() -> Unit) {
@@ -73,7 +77,7 @@ class GameViewModel internal constructor(
         return GameUiState(id, round, GamePhase.READY,
             RenderHistoryReducer.reset(id, round.board, round.snake), true,
             GameInterval(tickMillis, 0, null), eligible,
-            grassSeed = rules.grassSeed(), best = bestFor(round.score))
+            grassSeed = rules.grassSeed(), best = bestFor(round.score), previousBest = savedBest())
     }
     fun currentTimeMillis(): Long = nowMillis()
     private fun owns(id: Long) = !departed && state.value.sessionId == id

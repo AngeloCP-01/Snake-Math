@@ -5,7 +5,9 @@
 
 ## Current position
 
-- **In progress: four more approved screen changes, in this order:** [T-035](requirements/T-035-rename-to-math-fruits.md) rename to MATH FRUITS, [T-036](requirements/T-036-results-redesign.md) results, [T-037](requirements/T-037-pause-redesign.md) pause with sound and music, [T-038](requirements/T-038-settings-redesign.md) settings. Dev approved the pictures on 2026-12-24. Then one new APK, Dev's test on the Vivo and the final check of the whole game. The full phone suite runs again only after a large gameplay change or before a release (Dev, 2026-12-24).
+- **In progress: two more approved screen changes, in this order:** [T-037](requirements/T-037-pause-redesign.md) pause with sound and music, [T-038](requirements/T-038-settings-redesign.md) settings. Dev approved the pictures on 2026-12-24. Then one new APK, Dev's test on the Vivo and the final check of the whole game. The full phone suite runs again only after a large gameplay change or before a release (Dev, 2026-12-24).
+
+- **T-035 and T-036 Done (2026-12-24).** MDAS LEARNING is now called MATH FRUITS. The results card shows the mistake and celebrates a new best. [Worklog](worklog/T-035-T-036-2026-12-24.md) · [T-035](requirements/T-035-rename-to-math-fruits.md) · [T-036](requirements/T-036-results-redesign.md) · [DD-058](decisions/DD-058-math-fruits-name.md) · [DD-059](decisions/DD-059-results-cards.md)
 
 - **T-034 Done (2026-12-24).** The level screen shows a card for each level with an example question. One Modes picture test times out when it runs after the level tests ([ISS-033](issues/ISS-033-modes-capture-after-level-tests.md)). [Worklog](worklog/T-034-2026-12-24.md) · [T-034](requirements/T-034-level-screen-redesign.md) · [DD-057](decisions/DD-057-level-cards.md)
 
@@ -267,8 +269,8 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 - [x] **Fruits for the MDAS answers.** [T-032](requirements/T-032-mdas-answer-fruits.md)
 - [x] **Modes screen redesign.** [T-033](requirements/T-033-modes-screen-redesign.md)
 - [x] **Level screen redesign.** [T-034](requirements/T-034-level-screen-redesign.md)
-- [ ] **Rename to MATH FRUITS.** [T-035](requirements/T-035-rename-to-math-fruits.md)
-- [ ] **Results screen redesign.** [T-036](requirements/T-036-results-redesign.md)
+- [x] **Rename to MATH FRUITS.** [T-035](requirements/T-035-rename-to-math-fruits.md)
+- [x] **Results screen redesign.** [T-036](requirements/T-036-results-redesign.md)
 - [ ] **Pause screen redesign.** [T-037](requirements/T-037-pause-redesign.md)
 - [ ] **Settings screen redesign.** [T-038](requirements/T-038-settings-redesign.md)
 

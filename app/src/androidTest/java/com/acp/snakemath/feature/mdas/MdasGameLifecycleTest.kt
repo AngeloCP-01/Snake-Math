@@ -123,7 +123,8 @@ class MdasGameLifecycleTest {
     @Test fun lastMistakeShowsResultsAndRetryKeepsTheLevel() {
         loseTheLastLife()
         rule.onNodeWithText("GAME OVER").assertIsDisplayed()
-        rule.onNodeWithText("You picked 16").assertIsDisplayed()
+        rule.onNodeWithContentDescription("You ate, orange, 16").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Right answer, guava, 11").assertIsDisplayed()
         // The last wrong answer is a committed move: the head stands on that apple's cell.
         assertEquals(GridPoint(8, 8), vm.uiState.value.mdas.snake.first())
         assertEquals(com.acp.snakemath.core.ui.drawing.RoutePoint(8.5, 8.5),

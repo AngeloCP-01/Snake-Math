@@ -596,6 +596,64 @@ class GameViewModelTest {
         advanceTimeBy(1); runCurrent()
         assertEquals(GridPoint(8, 8), vm.uiState.value.classic.snake.first())
     }
+    @Test fun oldBestIsTheSavedScoreFromBeforeTheRound() = gameTest {
+        val scores = FakeBestScoreRepository(BestScoresState.Ready(BestScores(classic = 5, mdas = 900)))
+        val vm = owner(choose = oneAppleAhead(), bestScores = scores)
+        assertEquals(5, vm.uiState.value.previousBest)
+        vm.start(); advanceTimeBy(240); runCurrent()
+        assertEquals(10, vm.uiState.value.best)
+        assertEquals(5, vm.uiState.value.previousBest)
+        assertEquals(5, vm.uiState.value.beatenBest)
+    }
+    @Test fun scoresThatLoadBeforeTheFirstPointGiveTheOldBest() = gameTest {
+        val scores = FakeBestScoreRepository(BestScoresState.Loading)
+        val vm = owner(choose = oneAppleAhead(), bestScores = scores)
+        assertNull(vm.uiState.value.previousBest)
+        vm.start(); advanceTimeBy(90); runCurrent()
+        scores.state.value = BestScoresState.Ready(BestScores(classic = 40))
+        runCurrent()
+        assertEquals(40, vm.uiState.value.previousBest)
+        advanceTimeBy(150); runCurrent()
+        assertEquals(10, vm.uiState.value.classic.score)
+        assertEquals(40, vm.uiState.value.previousBest)
+    }
+    @Test fun scoresThatLoadAfterAPointLeaveTheOldBestUnknown() = gameTest {
+        val scores = FakeBestScoreRepository(BestScoresState.Loading)
+        val vm = owner(choose = oneAppleAhead(), bestScores = scores)
+        vm.start(); advanceTimeBy(240); runCurrent()
+        assertEquals(10, vm.uiState.value.classic.score)
+        // As the repository does it: the file's score raised to what this round submitted.
+        scores.state.value = BestScoresState.Ready(BestScores(classic = 10))
+        runCurrent()
+        assertEquals(10, vm.uiState.value.best)
+        assertNull(vm.uiState.value.previousBest)
+        assertNull(vm.uiState.value.beatenBest)
+    }
+    @Test fun unreadableScoresGiveNoOldBest() = gameTest {
+        val vm = owner(choose = oneAppleAhead(), bestScores = FakeBestScoreRepository(BestScoresState.Unavailable))
+        vm.start(); advanceTimeBy(240); runCurrent()
+        assertNull(vm.uiState.value.previousBest)
+        assertNull(vm.uiState.value.beatenBest)
+    }
+    @Test fun restartTakesTheOldBestAgain() = gameTest {
+        val scores = FakeBestScoreRepository(BestScoresState.Ready(BestScores(classic = 5)))
+        val vm = owner(choose = oneAppleAhead(), bestScores = scores)
+        vm.start(); advanceTimeBy(240); runCurrent()
+        vm.restart(vm.uiState.value.sessionId)
+        assertEquals(10, vm.uiState.value.previousBest)
+        assertNull(vm.uiState.value.beatenBest)
+    }
+    @Test fun onlyAHigherScoreThanAKnownOldBestBeatsIt() = gameTest {
+        val state = owner().uiState.value
+        fun beaten(old: Int?, score: Int) =
+            state.copy(round = state.classic.copy(score = score), previousBest = old).beatenBest
+        assertEquals(120, beaten(120, 150))
+        assertNull("A tie is not a new best", beaten(120, 120))
+        assertNull(beaten(120, 80))
+        assertNull("Unknown is not beaten", beaten(null, 150))
+        assertNull(beaten(0, 0))
+        assertEquals("The first best score", 0, beaten(0, 10))
+    }
     @Test fun wrapHistoryAdvancesWithoutReset() = gameTest {
         val vm = owner(); vm.start(); advanceTimeBy(1200); runCurrent()
         val after = vm.uiState.value

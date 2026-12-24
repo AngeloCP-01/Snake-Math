@@ -12,6 +12,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.StrokeCap
@@ -65,12 +66,11 @@ internal fun HomeIcon(modifier: Modifier) {
 }
 
 @Composable
-internal fun RestartIcon(modifier: Modifier) {
-    val cream = SnakeMathTheme.colors.cream
+internal fun RestartIcon(modifier: Modifier, color: Color = SnakeMathTheme.colors.cream) {
     Canvas(modifier.testTag("restart_icon")) {
         val radius = size.minDimension * .34f
         val middle = Offset(size.width / 2, size.height * .53f)
-        drawArc(cream, startAngle = -20f, sweepAngle = 300f, useCenter = false,
+        drawArc(color, startAngle = -20f, sweepAngle = 300f, useCenter = false,
             topLeft = middle - Offset(radius, radius), size = Size(radius * 2, radius * 2),
             style = Stroke(size.minDimension * .15f, cap = StrokeCap.Round))
         // The arrowhead points on from the upper end of the arc.
@@ -84,8 +84,8 @@ internal fun RestartIcon(modifier: Modifier) {
             (at - out * (radius * .5f)).let { lineTo(it.x, it.y) }
             close()
         }
-        drawPath(head, cream)
-        drawPath(head, cream, style = Stroke(size.minDimension * .06f, join = StrokeJoin.Round))
+        drawPath(head, color)
+        drawPath(head, color, style = Stroke(size.minDimension * .06f, join = StrokeJoin.Round))
     }
 }
 

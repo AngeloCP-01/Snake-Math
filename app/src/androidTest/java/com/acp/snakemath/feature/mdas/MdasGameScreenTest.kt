@@ -200,8 +200,11 @@ class MdasGameScreenTest {
 
     @Test fun resultsExplainTheLastMistake() {
         show(mdasFixture(GamePhase.GAME_OVER, score = 30, best = 120))
-        for (text in listOf("GAME OVER", "MATH FRUITS · Hard", "30", "5 + 3 × 2 = 11", "You picked 16"))
+        for (text in listOf("GAME OVER", "MATH FRUITS · HARD", "30", "5 + 3 × 2 = 11"))
             rule.onNodeWithText(text).assertIsDisplayed()
+        // 16 was the orange and 11, the answer, the guava.
+        for (fruit in listOf("You ate, orange, 16", "Right answer, guava, 11"))
+            rule.onNodeWithContentDescription(fruit).assertIsDisplayed()
         rule.onNodeWithContentDescription("Best score, 120").assertIsDisplayed()
         rule.onNodeWithText("5 + 3 × 2 = 11")
             .assertContentDescriptionEquals("5 plus 3 times 2 equals 11")

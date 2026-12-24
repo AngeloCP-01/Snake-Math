@@ -53,6 +53,13 @@ data class SnakeMathDimens(
     val levelQuestionBottomWide: Dp = 48.dp,
     val levelPlayHeight: Dp = 64.dp,
     val levelPlayWidthWide: Dp = 320.dp,
+    // The cards over a stopped round. Below the tight height they use their small sizes.
+    val roundCardTightHeight: Dp = 640.dp,
+    val roundCardRadius: Dp = 24.dp,
+    val roundCardWinBorder: Dp = 3.dp,
+    val cardTrophy: Dp = 28.dp,
+    val resultPictureHeight: Dp = 132.dp,
+    val resultFruit: Dp = 26.dp,
     val secondaryLip: Dp = 4.dp,
     val secondarySink: Dp = 3.dp,
     val secondaryIcon: Dp = 22.dp,

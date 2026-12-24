@@ -28,10 +28,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 
-/** [playIcon] gives the larger label with the play triangle, as on the mode cards. [labelStyle] is its style. */
+/**
+ * [playIcon] gives the larger label with the play triangle, as on the mode cards, and [icon] the same
+ * label with another mark. [labelStyle] is that label's style.
+ */
 @Composable
 fun EntryPrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
-    playIcon: Boolean = false, labelStyle: TextStyle = SnakeMathTheme.typography.modeAction) {
+    playIcon: Boolean = false, labelStyle: TextStyle = SnakeMathTheme.typography.modeAction,
+    icon: (@Composable () -> Unit)? = null) {
     val colors = SnakeMathTheme.colors
     val dims = SnakeMathTheme.dimens
     val interactions = remember { MutableInteractionSource() }
@@ -46,10 +50,10 @@ fun EntryPrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = M
             bottom = if (pressed) 2.dp else 6.dp)
         Box(face.background(Brush.verticalGradient(listOf(colors.primaryTop, colors.primaryMiddle, colors.primaryBottom)), CircleShape))
         // The raised face is decoration; the label uses the full stable hit bounds.
-        if (playIcon) {
+        if (playIcon || icon != null) {
             Row(face.padding(horizontal = dims.smallGap), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(dims.smallGap, Alignment.CenterHorizontally)) {
-                PlayIcon(Modifier.size(dims.entryPlayIcon))
+                if (icon != null) icon() else PlayIcon(Modifier.size(dims.entryPlayIcon))
                 BasicText(text, style = labelStyle.copy(color = colors.onPrimary), maxLines = 1, softWrap = false,
                     autoSize = TextAutoSize.StepBased(12.sp, labelStyle.fontSize, 1.sp))
             }

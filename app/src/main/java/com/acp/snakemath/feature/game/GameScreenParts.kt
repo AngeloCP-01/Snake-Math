@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -84,11 +85,12 @@ internal fun GameHeader(score: Int, best: Int?, logo: Boolean, onPause: () -> Un
 
 /** The scrim over a stopped round. It swallows outside touches and centers its card. */
 @Composable
-internal fun GameOverlayHost(sessionId: Long, content: @Composable () -> Unit) {
+internal fun GameOverlayHost(sessionId: Long, scrim: Color = SnakeMathTheme.colors.gameScrim,
+    content: @Composable () -> Unit) {
     val dims = SnakeMathTheme.dimens
     Box(Modifier.fillMaxSize(),contentAlignment = Alignment.Center) {
         // A sibling catches outside touches without competing with the card's scroll detector.
-        Box(Modifier.matchParentSize().background(SnakeMathTheme.colors.gameScrim)
+        Box(Modifier.matchParentSize().background(scrim)
             .pointerInput(sessionId) {
                 awaitEachGesture {
                     awaitFirstDown().consume()

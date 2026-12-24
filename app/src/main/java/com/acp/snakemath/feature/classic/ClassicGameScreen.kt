@@ -69,10 +69,12 @@ fun ClassicGameScreen(state: GameUiState, fraction: () -> Float, onTurn: (Direct
                     }
                 }
             }
-            if (blocked) GameOverlayHost(state.sessionId) {
-                if (state.phase == GamePhase.PAUSED) PauseOverlay(onResume, onRestart, onHome)
-                else ClassicResultsOverlay(state.classic.score, state.best, state.phase == GamePhase.COMPLETED,
-                    onRestart, onHome)
+            val paused = state.phase == GamePhase.PAUSED
+            if (blocked) GameOverlayHost(state.sessionId,
+                if (paused) SnakeMathTheme.colors.gameScrim else SnakeMathTheme.colors.resultScrim) {
+                if (paused) PauseOverlay(onResume, onRestart, onHome)
+                else ClassicResultsOverlay(state.classic.score, state.best, state.beatenBest,
+                    state.phase == GamePhase.COMPLETED, onRestart, onHome)
             }
         }
     }

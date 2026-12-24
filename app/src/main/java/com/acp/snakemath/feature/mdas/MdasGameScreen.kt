@@ -118,10 +118,12 @@ fun MdasGameScreen(state: GameUiState, fraction: () -> Float, onTurn: (Direction
                     }
                 }
             }
-            if (blocked) GameOverlayHost(state.sessionId) {
-                if (state.phase == GamePhase.PAUSED) PauseOverlay(onResume, onRestart, onHome)
-                else MdasResultsOverlay(mdas.score, state.best, mdas.config.difficulty, mdas.lastAnswer,
-                    onRestart, onHome)
+            val paused = state.phase == GamePhase.PAUSED
+            if (blocked) GameOverlayHost(state.sessionId,
+                if (paused) SnakeMathTheme.colors.gameScrim else SnakeMathTheme.colors.resultScrim) {
+                if (paused) PauseOverlay(onResume, onRestart, onHome)
+                else MdasResultsOverlay(mdas.score, state.best, state.beatenBest, mdas.config.difficulty,
+                    mdas.lastAnswer, onRestart, onHome)
             }
         }
     }

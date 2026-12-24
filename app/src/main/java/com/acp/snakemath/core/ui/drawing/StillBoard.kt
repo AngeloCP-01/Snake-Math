@@ -27,16 +27,17 @@ internal class StillScene(val pose: SnakeRenderPose, val fruits: List<RenderAppl
 private val BOARD = BoardSize(12, 16)
 
 /**
- * A scene with a snake that moves right. [snake] lists its cells from the head, and [phase] is how far
+ * A scene with a snake that moves [heading]. [snake] lists its cells from the head, and [phase] is how far
  * the head has moved past its cell. With [alignStart] spare width is left after [view], not around it.
  */
 internal fun stillScene(view: BoardRect, snake: List<Pair<Int, Int>>, phase: Float,
-    fruits: List<RenderApple> = emptyList(), alignStart: Boolean = false): StillScene {
+    fruits: List<RenderApple> = emptyList(), alignStart: Boolean = false,
+    heading: Direction = Direction.RIGHT): StillScene {
     val cells = snake.map { GridPoint(it.first, it.second) }
-    val ahead = BOARD.neighbor(cells.first(), Direction.RIGHT)
+    val ahead = BOARD.neighbor(cells.first(), heading)
     // Growing keeps the tail where it is while the head moves on.
-    val pose = SnakeRenderPose(RenderHistoryReducer.reset(0, BOARD, cells), Direction.RIGHT,
-        PlannedMove(Direction.RIGHT, ahead, grows = true, hitsBody = false), false)
+    val pose = SnakeRenderPose(RenderHistoryReducer.reset(0, BOARD, cells), heading,
+        PlannedMove(heading, ahead, grows = true, hitsBody = false), false)
     return StillScene(pose, fruits, phase, view, alignStart)
 }
 

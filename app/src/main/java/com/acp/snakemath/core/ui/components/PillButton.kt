@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -32,7 +33,7 @@ internal fun Modifier.secondaryFace(focused: Boolean = false): Modifier {
 
 @Composable
 fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
-    icon: (@Composable () -> Unit)? = null) {
+    icon: (@Composable () -> Unit)? = null, labelStyle: TextStyle = SnakeMathTheme.typography.label) {
     val colors = SnakeMathTheme.colors
     val dims = SnakeMathTheme.dimens
     val interactions = remember { MutableInteractionSource() }
@@ -51,7 +52,7 @@ fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(dims.smallGap)) {
             icon?.invoke()
-            BasicText(text, style = SnakeMathTheme.typography.label.copy(color = colors.cream))
+            BasicText(text, style = labelStyle.copy(color = colors.cream))
         }
     }
 }

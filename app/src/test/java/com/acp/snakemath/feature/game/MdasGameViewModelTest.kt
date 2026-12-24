@@ -208,10 +208,12 @@ class MdasGameViewModelTest {
             val scores = FakeBestScoreRepository(BestScoresState.Ready(BestScores(classic = 500, mdas = saved)))
             val vm = owner(bestScores = scores)
             assertEquals(saved, vm.uiState.value.best)
+            assertEquals(saved, vm.uiState.value.previousBest)
             vm.start()
             advanceTimeBy(240); runCurrent()
             assertEquals(listOf(GameMode.MDAS to 10), scores.submissions)
             assertEquals(expected, vm.uiState.value.best)
+            assertEquals(if (saved == 0) 0 else null, vm.uiState.value.beatenBest)
             vm.leave(vm.uiState.value.sessionId)
         }
     }
