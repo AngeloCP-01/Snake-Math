@@ -89,6 +89,44 @@ internal fun RestartIcon(modifier: Modifier, color: Color = SnakeMathTheme.color
     }
 }
 
+/** A speaker with two waves, on a 24 by 24 grid. */
+@Composable
+internal fun SoundIcon(modifier: Modifier, color: Color = SnakeMathTheme.colors.cream) {
+    Canvas(modifier.testTag("sound_icon")) {
+        val unit = size.minDimension / 24
+        val line = Stroke(unit * 2.4f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+        val speaker = Path().apply {
+            moveTo(unit * 3, unit * 9.5f); lineTo(unit * 7, unit * 9.5f); lineTo(unit * 12, unit * 5)
+            lineTo(unit * 12, unit * 19); lineTo(unit * 7, unit * 14.5f); lineTo(unit * 3, unit * 14.5f)
+            close()
+        }
+        drawPath(speaker, color)
+        drawPath(speaker, color, style = line)
+        // Each wave is an arc about a point left of it.
+        fun wave(middle: Float, radius: Float, half: Float) = drawArc(color, -half, half * 2, useCenter = false,
+            topLeft = Offset(unit * (middle - radius), unit * (12 - radius)),
+            size = Size(unit * radius * 2, unit * radius * 2), style = line)
+        wave(12.854f, 4f, 48.6f)
+        wave(12.691f, 8f, 43.4f)
+    }
+}
+
+/** Two joined notes, on a 24 by 24 grid. */
+@Composable
+internal fun MusicIcon(modifier: Modifier, color: Color = SnakeMathTheme.colors.cream) {
+    Canvas(modifier.testTag("music_icon")) {
+        val unit = size.minDimension / 24
+        val stems = Path().apply {
+            moveTo(unit * 9, unit * 17.5f); lineTo(unit * 9, unit * 5); lineTo(unit * 19, unit * 3)
+            lineTo(unit * 19, unit * 15.5f)
+        }
+        drawPath(stems, color, style = Stroke(unit * 2.4f, join = StrokeJoin.Round))
+        // The heads: 2.6 in radius and half of the line around them.
+        drawCircle(color, unit * 3.8f, Offset(unit * 6.5f, unit * 17.5f))
+        drawCircle(color, unit * 3.8f, Offset(unit * 16.5f, unit * 15.5f))
+    }
+}
+
 /** The triangle on a PLAY button. */
 @Composable
 internal fun PlayIcon(modifier: Modifier) {

@@ -24,9 +24,13 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.test.platform.app.InstrumentationRegistry
 import com.acp.snakemath.app.MainActivity
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
+import com.acp.snakemath.feature.classic.classicFixture
 import com.acp.snakemath.feature.game.GameHeader
+import com.acp.snakemath.feature.game.GamePhase
+import com.acp.snakemath.feature.game.PauseAudio
 import com.acp.snakemath.feature.game.PauseOverlay
 import com.acp.snakemath.feature.home.assertTextFits
 import kotlin.math.abs
@@ -113,9 +117,21 @@ class SecondaryButtonTest {
         }
     }
 
-    @Test fun cardButtonsAreAsWideAsTheLimeButton() {
-        show { PauseOverlay({}, {}, {}) }
-        for (label in listOf("RESUME", "RESTART", "HOME")) rule.onNodeWithText(label).assertWidthIsEqualTo(224.dp)
+    @Test fun cardButtonsFillTheCardAsOneRowAndOnePair() {
+        show { PauseOverlay(classicFixture(GamePhase.PAUSED).round, 120, PauseAudio(), {}, {}, {}) }
+        val card = rule.onNodeWithTag("round_card").getUnclippedBoundsInRoot()
+        val (resume, restart, home) = listOf("RESUME", "RESTART", "HOME")
+            .map { rule.onNodeWithText(it).getUnclippedBoundsInRoot() }
+        // The lime button is as wide as the card inside its 2 dp edge and padding, 12 or 16 dp.
+        val inner = (resume.right - resume.left).value
+        val inset = (card.right - card.left).value - inner
+        assertTrue("Inset $inset", abs(inset - 36f) < .5f || abs(inset - 28f) < .5f)
+        // The two green buttons share that width, with 10 dp between them.
+        assertEquals(resume.left.value, restart.left.value, .5f)
+        assertEquals(resume.right.value, home.right.value, .5f)
+        assertEquals((inner - 10f) / 2, (restart.right - restart.left).value, .5f)
+        assertEquals((inner - 10f) / 2, (home.right - home.left).value, .5f)
+        assertEquals(restart.top, home.top)
     }
 
     @Test fun backAndPauseShareTheFaceAndRing() {
@@ -152,14 +168,20 @@ class SecondaryButtonTest {
     }
 
     @Test fun focusShowsARing() {
+        // The same start each time. Leaving touch mode, Android itself focuses the first button.
+        InstrumentationRegistry.getInstrumentation().setInTouchMode(true)
         show { Column {
             PillButton("HOME", {}, Modifier.width(224.dp))
             EntryBackButton("Back to Home", {})
             GameHeader(0, 0, false, {})
         } }
         rule.runOnIdle { assertTrue(inputMode.requestInputMode(InputMode.Keyboard)) }
+        // Focus starts on the last button, so that each one is first seen without it.
+        rule.onNodeWithContentDescription("Pause")
+            .performSemanticsAction(SemanticsActions.RequestFocus) { assertTrue(it()) }
         for (node in listOf(rule.onNodeWithText("HOME"), rule.onNodeWithContentDescription("Back to Home"),
             rule.onNodeWithContentDescription("Pause"))) {
+            node.assertIsNotFocused()
             val before = node.pixels()
             assertFalse(differs(before[before.width / 2, 2], cream) < .1f)
             val bounds = node.getUnclippedBoundsInRoot()

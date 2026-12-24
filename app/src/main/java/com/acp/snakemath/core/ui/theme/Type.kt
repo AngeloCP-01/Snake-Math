@@ -77,6 +77,10 @@ data class SnakeMathTypography(
     val cardFruit: TextStyle = displayStyle(22, 30),
     val cardAction: TextStyle = displayStyle(26, 28),
     val cardSecondary: TextStyle = displayStyle(18, 22),
+    // The sound and music switches of the pause card.
+    val cardSwitch: TextStyle = displayStyle(16, 20),
+    val cardSwitchState: TextStyle = displayStyle(15, 18),
+    val cardSwitchTight: TextStyle = displayStyle(14, 18),
     val logo: TextStyle = displayStyle(64, 60),
     val button: TextStyle = displayStyle(38, 40),
     val number: TextStyle = displayStyle(34, 36),

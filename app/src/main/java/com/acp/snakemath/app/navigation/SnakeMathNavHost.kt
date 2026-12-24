@@ -23,6 +23,7 @@ import com.acp.snakemath.data.repository.SettingsRepository
 import com.acp.snakemath.core.ui.components.LocalTapSound
 import com.acp.snakemath.feature.game.GameDevices
 import com.acp.snakemath.feature.game.GameFeedback
+import com.acp.snakemath.feature.game.PauseAudio
 import com.acp.snakemath.feature.game.RoundFeedbackViewModel
 import com.acp.snakemath.feature.game.SoundsViewModel
 import androidx.compose.ui.platform.LocalContext
@@ -144,7 +145,8 @@ fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modi
                         })
                     RoundFeedback(entry, owner, sounds, settings, devices)
                     ClassicGameRoute(owner,
-                        onHome = { navController.popBackStack<Home>(inclusive = false) }, isCurrent = isCurrent)
+                        onHome = { navController.popBackStack<Home>(inclusive = false) }, isCurrent = isCurrent,
+                        audio = pauseAudio(entry, settings, devices, isCurrent))
                 } else {
                     val configuration = LocalConfiguration.current
                     val difficulty = checkNotNull(config.difficulty)
@@ -163,7 +165,8 @@ fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modi
                         })
                     RoundFeedback(entry, owner, sounds, settings, devices)
                     MdasGameRoute(owner,
-                        onHome = { navController.popBackStack<Home>(inclusive = false) }, isCurrent = isCurrent)
+                        onHome = { navController.popBackStack<Home>(inclusive = false) }, isCurrent = isCurrent,
+                        audio = pauseAudio(entry, settings, devices, isCurrent))
                 }
             }
             composable<Settings> { entry ->
@@ -200,6 +203,18 @@ private fun RoundFeedback(entry: NavBackStackEntry, owner: GameViewModel, sounds
             RoundFeedbackViewModel(owner.uiState, settings, sounds::play, devices.vibration, devices.openMusic)
         }
     })
+}
+
+/** The pause card's switches. They read and save the choices the same way as the Settings screen. */
+@Composable
+private fun pauseAudio(entry: NavBackStackEntry, settings: SettingsRepository, devices: GameDevices,
+    isCurrent: () -> Boolean): PauseAudio {
+    val owner: SettingsViewModel = viewModel(viewModelStoreOwner = entry,
+        factory = viewModelFactory { initializer { SettingsViewModel(settings, devices.vibration) } })
+    val state by owner.uiState.collectAsStateWithLifecycle()
+    return PauseAudio(state.settings.sound, state.settings.music,
+        onSound = { if (isCurrent()) owner.setSound(it) },
+        onMusic = { if (isCurrent()) owner.setMusic(it) })
 }
 
 @Composable

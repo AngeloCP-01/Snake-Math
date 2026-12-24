@@ -85,7 +85,7 @@ internal fun GameHeader(score: Int, best: Int?, logo: Boolean, onPause: () -> Un
 
 /** The scrim over a stopped round. It swallows outside touches and centers its card. */
 @Composable
-internal fun GameOverlayHost(sessionId: Long, scrim: Color = SnakeMathTheme.colors.gameScrim,
+internal fun GameOverlayHost(sessionId: Long, scrim: Color = SnakeMathTheme.colors.resultScrim,
     content: @Composable () -> Unit) {
     val dims = SnakeMathTheme.dimens
     Box(Modifier.fillMaxSize(),contentAlignment = Alignment.Center) {

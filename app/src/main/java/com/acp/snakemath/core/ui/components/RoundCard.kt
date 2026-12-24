@@ -26,6 +26,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
@@ -34,6 +35,9 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acp.snakemath.R
+import com.acp.snakemath.core.ui.drawing.StillBoard
+import com.acp.snakemath.core.ui.drawing.StillScene
+import com.acp.snakemath.core.ui.drawing.rememberPreparedSnakeHead
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 
 /** The sizes of a card over a stopped round, on a phone or on a short one. */
@@ -100,7 +104,7 @@ private fun FittedColumn(limit: Dp, gap: Dp, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun TextStyle.lineDp(): Dp = with(LocalDensity.current) { lineHeight.toDp() }
+internal fun TextStyle.lineDp(): Dp = with(LocalDensity.current) { lineHeight.toDp() }
 
 /** One centred line of the style's line height, which shrinks rather than wraps. */
 @Composable
@@ -205,7 +209,46 @@ internal fun CardPrimaryButton(text: String, onClick: () -> Unit, look: RoundCar
 /** One of the card's green buttons. Give one the card's width, or two of them a weight to share a row. */
 @Composable
 internal fun CardSecondaryButton(text: String, onClick: () -> Unit, look: RoundCardLook,
-    modifier: Modifier = Modifier, icon: @Composable () -> Unit) {
-    PillButton(text, onClick, modifier.heightIn(min = look.secondary), icon,
-        labelStyle = SnakeMathTheme.typography.cardSecondary)
+    modifier: Modifier = Modifier, labelStyle: TextStyle = SnakeMathTheme.typography.cardSecondary,
+    sides: Dp = SnakeMathTheme.dimens.gutter, icon: @Composable () -> Unit) {
+    PillButton(text, onClick, modifier.heightIn(min = look.secondary), icon, labelStyle, sides)
 }
+
+/** A still picture of the snake in a rounded field, as wide as the card. It has no words. */
+@Composable
+internal fun CardPicture(scene: StillScene, tag: String, modifier: Modifier = Modifier) {
+    val colors = SnakeMathTheme.colors
+    val dims = SnakeMathTheme.dimens
+    val shape = RoundedCornerShape(dims.modePictureRadius)
+    Box(modifier.fillMaxWidth().height(dims.resultPictureHeight).testTag(tag).clip(shape)
+        .background(colors.boardField).border(dims.border, colors.border, shape).padding(dims.border)) {
+        StillBoard(scene, scene, 0f, rememberPreparedSnakeHead(), Modifier.fillMaxSize())
+    }
+}
+
+/** [style], small enough for the widest of [texts] to fit [width], so that all of them match. */
+@Composable
+internal fun sharedStyle(texts: List<String>, style: TextStyle, width: Dp): TextStyle {
+    val measurer = rememberTextMeasurer()
+    val room = with(LocalDensity.current) { width.roundToPx() }
+    return style.scaled(fittingScale(room) { scale ->
+        texts.maxOf { measurer.measure(it, style.scaled(scale)).size.width }
+    })
+}
+
+/** The same style at [scale] of its size. */
+internal fun TextStyle.scaled(scale: Float): TextStyle = if (scale == 1f) this else copy(fontSize = fontSize * scale)
+
+/**
+ * The scale, at most 1, at which what [needed] measures fits in [room] pixels. Each size is measured, because
+ * text does not shrink in step with its size: letters are rounded, and large system text grows unevenly.
+ */
+internal fun fittingScale(room: Int, needed: (Float) -> Int): Float {
+    val full = needed(1f)
+    if (full <= room) return 1f
+    var scale = room.toFloat() / full * .97f
+    while (scale > SMALLEST_TEXT && needed(scale) > room) scale -= .02f
+    return scale
+}
+
+private const val SMALLEST_TEXT = .3f

@@ -10,6 +10,13 @@
     <string name="game_resume">RESUME</string>
     <string name="game_restart">RESTART</string>
     <string name="game_home">HOME</string>
+    <string name="pause_lives">LIVES</string>
+    <string name="pause_sound">SOUND</string>
+    <string name="pause_music">MUSIC</string>
+    <string name="pause_sound_spoken">Sound</string>
+    <string name="pause_music_spoken">Music</string>
+    <string name="switch_on">ON</string>
+    <string name="switch_off">OFF</string>
     <string name="game_over">GAME OVER</string>
     <string name="game_completed">BOARD COMPLETE</string>
     <string name="game_retry">TRY AGAIN</string>

@@ -32,7 +32,7 @@ import com.acp.snakemath.feature.game.GameUiState
 @Composable
 fun ClassicGameScreen(state: GameUiState, fraction: () -> Float, onTurn: (Direction) -> Unit,
     onPause: () -> Unit, onResume: () -> Unit, onRestart: () -> Unit, onHome: () -> Unit,
-    modifier: Modifier = Modifier) {
+    modifier: Modifier = Modifier, audio: PauseAudio = PauseAudio()) {
     val blocked = state.phase in listOf(GamePhase.PAUSED, GamePhase.GAME_OVER, GamePhase.COMPLETED)
     val dims = SnakeMathTheme.dimens
     ForestBackground {
@@ -69,10 +69,9 @@ fun ClassicGameScreen(state: GameUiState, fraction: () -> Float, onTurn: (Direct
                     }
                 }
             }
-            val paused = state.phase == GamePhase.PAUSED
-            if (blocked) GameOverlayHost(state.sessionId,
-                if (paused) SnakeMathTheme.colors.gameScrim else SnakeMathTheme.colors.resultScrim) {
-                if (paused) PauseOverlay(onResume, onRestart, onHome)
+            if (blocked) GameOverlayHost(state.sessionId) {
+                if (state.phase == GamePhase.PAUSED) PauseOverlay(state.round, state.best, audio, onResume,
+                    onRestart, onHome)
                 else ClassicResultsOverlay(state.classic.score, state.best, state.beatenBest,
                     state.phase == GamePhase.COMPLETED, onRestart, onHome)
             }

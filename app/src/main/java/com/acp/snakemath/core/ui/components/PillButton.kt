@@ -19,6 +19,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.acp.snakemath.R
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
@@ -33,7 +34,8 @@ internal fun Modifier.secondaryFace(focused: Boolean = false): Modifier {
 
 @Composable
 fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
-    icon: (@Composable () -> Unit)? = null, labelStyle: TextStyle = SnakeMathTheme.typography.label) {
+    icon: (@Composable () -> Unit)? = null, labelStyle: TextStyle = SnakeMathTheme.typography.label,
+    sides: Dp = SnakeMathTheme.dimens.gutter) {
     val colors = SnakeMathTheme.colors
     val dims = SnakeMathTheme.dimens
     val interactions = remember { MutableInteractionSource() }
@@ -48,7 +50,7 @@ fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
         Box(Modifier.matchParentSize().padding(top = dims.secondaryLip).background(colors.secondaryLip, CircleShape))
         Box(Modifier.matchParentSize().padding(top = sink, bottom = dims.secondaryLip - sink).secondaryFace())
         // The raised face is decoration; the label uses the full stable hit bounds.
-        Row(Modifier.padding(horizontal = dims.gutter, vertical = dims.smallGap),
+        Row(Modifier.padding(horizontal = sides, vertical = dims.smallGap),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(dims.smallGap)) {
             icon?.invoke()

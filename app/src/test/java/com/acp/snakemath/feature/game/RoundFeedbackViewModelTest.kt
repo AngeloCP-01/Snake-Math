@@ -156,6 +156,31 @@ class RoundFeedbackViewModelTest {
         game.pause(game.uiState.value.sessionId)
     }
 
+    /** The pause card changes the saved choice while the round is stopped. */
+    @Test fun switchingWhilePausedStaysSilentUntilResume() = roundTest {
+        val settings = FakeSettingsRepository()
+        val game = game()
+        feedback(game, settings, FakeVibration())
+        val id = game.uiState.value.sessionId
+        game.start()
+        assertMusic("play")
+        game.pause(id)
+        assertMusic("pause")
+        for (on in listOf(false, true, false)) {
+            settings.change { it.copy(music = on) }
+            assertMusic()
+        }
+        game.resume(id)
+        assertMusic()
+        game.pause(id)
+        assertMusic()
+        settings.change { it.copy(music = true) }
+        assertMusic()
+        game.resume(id)
+        assertMusic("play")
+        game.pause(id)
+    }
+
     @Test fun leavingReleasesOnce() = roundTest {
         val game = game()
         val store = ViewModelStore()

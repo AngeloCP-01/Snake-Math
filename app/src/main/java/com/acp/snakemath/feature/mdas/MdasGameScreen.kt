@@ -42,6 +42,7 @@ import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import com.acp.snakemath.feature.game.GameHeader
 import com.acp.snakemath.feature.game.GameOverlayHost
 import com.acp.snakemath.feature.game.GamePhase
+import com.acp.snakemath.feature.game.PauseAudio
 import com.acp.snakemath.feature.game.GameUiState
 import com.acp.snakemath.feature.game.PauseOverlay
 import com.acp.snakemath.feature.game.boardSwipeInput
@@ -50,7 +51,7 @@ import com.acp.snakemath.feature.results.MdasResultsOverlay
 @Composable
 fun MdasGameScreen(state: GameUiState, fraction: () -> Float, onTurn: (Direction) -> Unit,
     onPause: () -> Unit, onResume: () -> Unit, onRestart: () -> Unit, onHome: () -> Unit,
-    modifier: Modifier = Modifier) {
+    modifier: Modifier = Modifier, audio: PauseAudio = PauseAudio()) {
     val mdas = state.mdas
     val blocked = state.phase == GamePhase.PAUSED || state.phase == GamePhase.GAME_OVER
     val dims = SnakeMathTheme.dimens
@@ -118,10 +119,9 @@ fun MdasGameScreen(state: GameUiState, fraction: () -> Float, onTurn: (Direction
                     }
                 }
             }
-            val paused = state.phase == GamePhase.PAUSED
-            if (blocked) GameOverlayHost(state.sessionId,
-                if (paused) SnakeMathTheme.colors.gameScrim else SnakeMathTheme.colors.resultScrim) {
-                if (paused) PauseOverlay(onResume, onRestart, onHome)
+            if (blocked) GameOverlayHost(state.sessionId) {
+                if (state.phase == GamePhase.PAUSED) PauseOverlay(state.round, state.best, audio, onResume,
+                    onRestart, onHome)
                 else MdasResultsOverlay(mdas.score, state.best, state.beatenBest, mdas.config.difficulty,
                     mdas.lastAnswer, onRestart, onHome)
             }

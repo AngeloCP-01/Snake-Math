@@ -17,7 +17,6 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -74,16 +73,6 @@ private fun Mistake(answer: AnsweredQuestion, look: RoundCardLook) {
             }
         }
     }
-}
-
-/** [style], small enough for the widest of [texts] to fit [width], so that all of them match. */
-@Composable
-private fun sharedStyle(texts: List<String>, style: TextStyle, width: Dp): TextStyle {
-    val measurer = rememberTextMeasurer()
-    val widest = texts.maxOf { measurer.measure(it, style).size.width }
-    val room = with(LocalDensity.current) { width.toPx() }
-    // Text does not shrink exactly in step with its size, hence the small margin.
-    return if (widest <= room) style else style.copy(fontSize = style.fontSize * (room / widest * .97f))
 }
 
 /** TalkBack reads the box as "You ate, guava, 16", so the edge's colour is not the only sign. */

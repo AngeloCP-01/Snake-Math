@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.unit.Dp
 import com.acp.snakemath.R
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 
@@ -29,18 +30,26 @@ internal fun LivesPill(lives: Int, total: Int, compact: Boolean, modifier: Modif
             .border(dims.border, colors.border, CircleShape).padding(horizontal = dims.livesPillPadding)
     Box(modifier.then(frame).clearAndSetSemantics { contentDescription = spoken },
         contentAlignment = Alignment.Center) {
-        Spacer(Modifier.size(heart * total + dims.heartGap * (total - 1), heart).drawWithCache {
-            val path = heartPath(size.height)
-            val outline = Stroke(dims.heartStroke.toPx())
-            val step = size.height + dims.heartGap.toPx()
-            onDrawBehind {
-                for (index in 0 until total) translate(left = index * step) {
-                    if (index < lives) drawPath(path, colors.heart)
-                    else drawPath(path, colors.heartLost, style = outline)
-                }
-            }
-        })
+        Hearts(lives, total, heart, dims.heartGap)
     }
+}
+
+/** The row of hearts, each [side] high. It has no words of its own. */
+@Composable
+internal fun Hearts(lives: Int, total: Int, side: Dp, gap: Dp, modifier: Modifier = Modifier) {
+    val colors = SnakeMathTheme.colors
+    val dims = SnakeMathTheme.dimens
+    Spacer(modifier.size(side * total + gap * (total - 1), side).drawWithCache {
+        val path = heartPath(size.height)
+        val outline = Stroke(dims.heartStroke.toPx())
+        val step = size.height + gap.toPx()
+        onDrawBehind {
+            for (index in 0 until total) translate(left = index * step) {
+                if (index < lives) drawPath(path, colors.heart)
+                else drawPath(path, colors.heartLost, style = outline)
+            }
+        }
+    })
 }
 
 /** A heart in a square of [side] pixels, inset far enough for its outline to stay inside. */
