@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><title>Results redesign</title>
+<!-- Mockup only. ?small shows the small phone. The app would draw the snake, fruits and trophy with its own code. -->
+<style>
+@font-face{font-family:Baloo;src:url(../../../app/src/main/res/font/baloo2_extra_bold.ttf)}
+@font-face{font-family:Nun;src:url(../../../app/src/main/res/font/nunito_bold.ttf)}
+*{box-sizing:border-box;margin:0}body{background:#000;display:flex;gap:15px;font-family:Baloo;color:#F7F2BB}
+.phone{position:relative;flex:none;width:390px;height:844px;background:#023E21 url(../../../app/src/main/res/drawable-nodpi/forest_background_v1.png) center/cover;overflow:hidden}
+.board{position:absolute;left:20px;right:20px;top:300px;height:470px;border:6px solid #58B437;border-radius:24px;background:#01411E}
+.dim{position:absolute;inset:0;background:rgba(1,20,10,.72);display:flex;align-items:center;justify-content:center;padding:24px 20px}
+.card{width:100%;background:#053F1C;border:2px solid #195C20;border-radius:24px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.card.win{border:3px solid #F7D548}
+h1{font:normal 32px/36px Baloo}.win h1{color:#F7D548}
+.chip{font-size:16px;line-height:20px;padding:5px 16px;border-radius:99px;background:#023814;border:2px solid #195C20}.chip b{font-weight:inherit;color:#A6DA24}
+.scores{width:100%;display:flex;background:#023814;border:2px solid #195C20;border-radius:16px;padding:10px 0}
+.scores>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;line-height:18px}.scores>div+div{border-left:2px solid #195C20}
+.scores i{font:normal 48px/50px Baloo;color:#F7D548}.scores .b{font-size:32px;line-height:50px;display:flex;align-items:center;gap:8px}
+.pic{width:100%;height:132px;border:2px solid #195C20;border-radius:16px;overflow:hidden;background:#01411E}.pic svg{width:100%;height:100%}
+.note{font:16px/20px Nun;text-align:center}
+.learn{width:100%;border:2px solid #195C20;border-radius:16px;background:#023814;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.learn p{font-size:30px;line-height:34px;color:#FDF0B7}.learn p b{font-weight:inherit;color:#A6DA24}
+.two{display:flex;gap:8px;width:100%}.two div{flex:1;border-radius:12px;border:2px solid #195C20;padding:6px;text-align:center;font:14px/18px Nun}.two .ok{border-color:#A6DA24}.two .no{border-color:#F9453E}
+.two span{display:flex;align-items:center;justify-content:center;gap:6px;font:22px/30px Baloo}
+.go{width:100%;height:60px;border-radius:99px;background:#3C851B;position:relative}.go span{position:absolute;inset:0 0 6px;border-radius:99px;background:linear-gradient(#C1EB43,#B1E630 45%,#9EDE1E 80%,#95DC18);color:#03481A;font-size:26px;display:flex;align-items:center;justify-content:center;gap:10px}
+.home{width:100%;height:50px;border-radius:99px;background:linear-gradient(#1D7A2A,#197126);border:2px solid #50A037;box-shadow:0 4px 0 #0B4A1B;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:4px}
+.small{width:320px;height:568px}.small .dim{padding:24px 16px 12px}.small .card{padding:12px;gap:8px}.small h1{font-size:26px;line-height:28px}.small .chip{padding:2px 14px}.small .scores{padding:4px 0}.small .scores i{font-size:38px;line-height:40px}.small .scores .b{font-size:28px;line-height:40px}.small .learn{padding:6px 8px;gap:6px}.small .learn p{font-size:24px;line-height:26px}.small .two div{padding:3px}.small .go{height:56px}.small .home{height:48px}
+</style><body></body><script src="../modes-redesign/fruits.js"></script><script>
+function snake(d,hx,hy,rot,tail,spots){const s=(w,c,o=1,t='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="butt" opacity="${o}" ${t}/>`;
+ const W=.7,[tx,ty]=tail;const cone=(k,c)=>`<path d="M${tx+.02} ${ty-W/2*k}Q${tx-.75} ${ty-W/2*k} ${tx-1.05} ${ty}Q${tx-.75} ${ty+W/2*k} ${tx+.02} ${ty+W/2*k}Z" fill="${c}"/>`;
+ return `<g opacity=".4" transform="translate(.03 .08)">${cone(1,'#071611')}${s(W,'#071611')}</g>${cone(1,'#769F0F')}${s(W,'#769F0F')}${cone(.86,'#8ABA16')}${s(W*.86,'#8ABA16')}${cone(.62,'#97C918')}${s(W*.62,'#97C918')}${cone(.34,'#A2D41B')}${s(W*.34,'#A2D41B')}`+
+ spots.map(([x,y,r,q],i)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.66}" transform="rotate(${q} ${x} ${y})" fill="${i%2?'#649A16':'#72A71A'}"/>`).join('')+
+ `<g transform="translate(${hx} ${hy}) rotate(${rot})"><svg x="-.62" y="-.44" width="1.28" height=".88" viewBox="25 150 665 455" preserveAspectRatio="none" overflow="hidden"><image href="../../../app/src/main/res/drawable-nodpi/snake_path_parts_v1.png" width="2172" height="724" mask="url(#neck)"/></svg></g>`}
+const grid=(w,h)=>{let g='';for(let i=-4;i<=w+4;i++)g+=`M${i} -4V${h+4}`;for(let j=-4;j<=h+4;j++)g+=`M-4 ${j}H${w+4}`;return `<path d="${g}" stroke="#125425" stroke-width=".035" fill="none"/>`};
+const defs='<defs><linearGradient id="ng"><stop offset="0" stop-color="#000"/><stop offset=".42" stop-color="#fff"/></linearGradient><mask id="neck" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="724"><rect x="25" width="665" height="724" fill="url(#ng)"/></mask></defs>';
+const wrap=(vb,align,body)=>`<svg viewBox="${vb}" preserveAspectRatio="${align}">${defs}${body}</svg>`;
+const trophy='<svg width="34" height="34" viewBox="0 0 100 100"><g fill="none" stroke="#F5B10A" stroke-width="7"><ellipse cx="27" cy="35" rx="20" ry="18"/><ellipse cx="73" cy="35" rx="20" ry="18"/></g><path d="M44 50h12v30H44zM28 80h44v12H28z" fill="#F5B10A"/><path d="M25 10h50C77 65 23 65 25 10Z" fill="#FCCD20"/></svg>';
+
+const small=location.search.includes('small');
+const bump=wrap('0 -.35 9 3.5','xMidYMid meet',grid(9,3)+snake('M2.2 2.5H5.8Q6.5 2.5 6.5 1.8V1.2Q6.5 .5 5.8 .5H5.2Q4.5 .5 4.5 1.2V1.5',4.5,1.62,90,[2.22,2.5],[[2,2.4,.13,10],[2.8,2.63,.14,-8],[3.6,2.38,.14,12],[5.3,2.62,.14,-10],[6.38,2.1,.13,80],[6.62,1.3,.13,95],[5.8,.38,.13,5],[5,.6,.13,-20]]));
+const retry='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#03481A" stroke-width="3.6" stroke-linecap="round"><path d="M19.500 13a7.500 7.500 0 1 1-2.300-6.300"/><path d="M19 2.500v5h-5" stroke-linejoin="round"/></svg>';
+const house='<svg width="22" height="22" viewBox="0 0 24 24" fill="#F7F2BB"><path d="M12 2 1.500 11.500H4.500V21a1 1 0 0 0 1 1H10v-6h4v6h4.500a1 1 0 0 0 1-1v-9.500h3z"/></svg>';
+const card=(title,a,b,lvl,score,best,mid,win)=>'<section class="phone'+(small?' small':'')+'"><div class="board"></div><div class="dim"><div class="card'+(win?' win':'')+'">'+(win?trophy.replace(/34/g,'72'):'')+'<h1>'+title+'</h1><div class="chip">'+a+' <b>'+b+'</b>'+(lvl?' · '+lvl:'')+'</div><div class="scores"><div>SCORE<i>'+score+'</i></div><div>'+(win?'OLD BEST':'BEST')+'<i class="b">'+(win?'':trophy.replace(/width="34" height="34"/,'width="28" height="28"'))+best+'</i></div></div>'+mid+'<div class="go"><span>'+retry+'TRY AGAIN</span></div><div class="home">'+house+'HOME</div></div></div></section>';
+const learn='<div class="learn"><p>5 + 3 × 2 = <b>11</b></p><div class="two"><div class="no">You ate<span>'+fruitIcon('guava',26)+'16</span></div><div class="ok">Right answer<span>'+fruitIcon('orange',26)+'11</span></div></div></div>';
+const math=card('GAME OVER','MATH','FRUITS','HARD',40,340,learn);
+document.body.innerHTML=small?math:card('GAME OVER','CLASSIC','APPLE','',80,120,'<div class="pic">'+bump+'</div><div class="note">You bumped into your own body.</div>')+math+card('NEW BEST!','CLASSIC','APPLE','',150,120,'<div class="note">You beat your best by 30 points!</div>',true);
+</script>

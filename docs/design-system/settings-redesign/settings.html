@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><title>Settings redesign</title>
+<!-- Mockup only. ?small and ?tablet show the other layouts. The app would draw the snake with its own renderer. -->
+<style>
+@font-face{font-family:Baloo;src:url(../../../app/src/main/res/font/baloo2_extra_bold.ttf)}
+@font-face{font-family:Nun;src:url(../../../app/src/main/res/font/nunito_bold.ttf)}
+*{box-sizing:border-box;margin:0}html{background:#000}
+body{position:relative;width:390px;height:844px;font-family:Baloo;color:#F7F2BB;background:#023E21 url(../../../app/src/main/res/drawable-nodpi/forest_background_v1.png) center/cover;overflow:hidden}
+main{position:absolute;inset:40px 0 24px;padding:16px;display:flex;flex-direction:column;gap:12px}
+header{display:flex;align-items:center;gap:12px;font-size:22px;height:48px;flex:none}
+.back{width:48px;height:48px;border-radius:50%;background:linear-gradient(#1D7A2A,#197126);border:2px solid #50A037;display:grid;place-items:center}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.pic{flex:1;min-height:0;max-height:200px;border:3px solid #58B437;border-radius:20px;overflow:hidden;background:#01411E}.pic svg{width:100%;height:100%;display:block}
+.list{display:flex;flex-direction:column;gap:12px}
+.card{display:flex;align-items:center;gap:14px;min-height:92px;padding:12px 14px;background:#053F1C;border:2px solid #195C20;border-radius:24px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.ic{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#023814;border:2px solid #195C20;color:#9DB58A}.ic svg{width:30px;height:30px}
+.on{border-color:#50A037}.on .ic{background:linear-gradient(#1D7A2A,#197126);border-color:#50A037;color:#F7F2BB}
+.t{flex:1;font-size:22px;line-height:26px}.t p{font:16px/20px Nun;margin-top:2px}
+.sw{flex:none;width:60px;text-align:center;font-size:14px;line-height:18px;color:#9DB58A}.on .sw{color:#A6DA24}
+.sw i{display:block;height:34px;border-radius:99px;border:2px solid #3F6B3A;background:#123D22;position:relative;margin-bottom:2px}.sw i:after{content:'';position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#9DB58A}.on .sw i{border:0;background:linear-gradient(#C1EB43,#95DC18)}.on .sw i:after{left:32px;top:6px;background:#F7F2BB}
+.tip{font:16px/21px Nun;text-align:center;padding:0 8px}
+.cred{height:52px;border-radius:99px;background:linear-gradient(#1D7A2A,#197126);border:2px solid #50A037;box-shadow:0 4px 0 #0B4A1B;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:4px}
+.small{width:320px;height:568px}.small main{inset:24px 0 0;padding:12px 16px;gap:8px}.small .pic{display:none}.small .list,.small .body{gap:10px}.small .body{justify-content:flex-start}.small .card{min-height:84px;padding:10px;gap:10px}.small .ic{width:48px;height:48px}.small .t{font-size:20px;line-height:24px}.small .t p{font-size:15px;line-height:18px}
+.tablet{width:1024px;height:768px}.tablet .body{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:center;grid-template-rows:auto auto}.tablet .pic{max-height:none;grid-row:1/3}.tablet .t{font-size:26px;line-height:32px}.tablet .t p{font-size:18px;line-height:24px}.tablet .card{min-height:112px}
+</style><body><main><header><div class="back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F7F2BB" stroke-width="3.4"><path d="M20 12H6M12 5l-7 7 7 7"/></svg></div>SETTINGS</header><div class="body" id="b"></div></main>
+<script>
+const q=location.search,tablet=q.includes('tablet'),small=q.includes('small');document.body.className=tablet?'tablet':small?'small':'';
+function snake(d,hx,hy,rot,tail,spots){const s=(w,c,o=1,t='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="butt" opacity="${o}" ${t}/>`;
+ const W=.7,[tx,ty]=tail;const cone=(k,c)=>`<path d="M${tx+.02} ${ty-W/2*k}Q${tx-.75} ${ty-W/2*k} ${tx-1.05} ${ty}Q${tx-.75} ${ty+W/2*k} ${tx+.02} ${ty+W/2*k}Z" fill="${c}"/>`;
+ return `<g opacity=".4" transform="translate(.03 .08)">${cone(1,'#071611')}${s(W,'#071611')}</g>${cone(1,'#769F0F')}${s(W,'#769F0F')}${cone(.86,'#8ABA16')}${s(W*.86,'#8ABA16')}${cone(.62,'#97C918')}${s(W*.62,'#97C918')}${cone(.34,'#A2D41B')}${s(W*.34,'#A2D41B')}`+
+ spots.map(([x,y,r,q],i)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.66}" transform="rotate(${q} ${x} ${y})" fill="${i%2?'#649A16':'#72A71A'}"/>`).join('')+
+ `<g transform="translate(${hx} ${hy}) rotate(${rot})"><svg x="-.62" y="-.44" width="1.28" height=".88" viewBox="25 150 665 455" preserveAspectRatio="none" overflow="hidden"><image href="../../../app/src/main/res/drawable-nodpi/snake_path_parts_v1.png" width="2172" height="724" mask="url(#neck)"/></svg></g>`}
+const grid=(w,h)=>{let g='';for(let i=-4;i<=w+4;i++)g+=`M${i} -4V${h+4}`;for(let j=-4;j<=h+4;j++)g+=`M-4 ${j}H${w+4}`;return `<path d="${g}" stroke="#125425" stroke-width=".035" fill="none"/>`};
+const defs='<defs><linearGradient id="ng"><stop offset="0" stop-color="#000"/><stop offset=".42" stop-color="#fff"/></linearGradient><mask id="neck" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="724"><rect x="25" width="665" height="724" fill="url(#ng)"/></mask></defs>';
+const wrap=(vb,align,body)=>`<svg viewBox="${vb}" preserveAspectRatio="${align}">${defs}${body}</svg>`;
+
+const spk='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 9.500h4l5-4.500v14l-5-4.500H3z" fill="currentColor" stroke-linejoin="round"/><path d="M15.500 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg>';
+const note='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.4"><path d="M9 17.500V5l10-2v12.500" fill="none" stroke-linejoin="round"/><circle cx="6.500" cy="17.500" r="2.600"/><circle cx="16.500" cy="15.500" r="2.600"/></svg>';
+
+const buzz='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3.500" width="8" height="17" rx="2"/><path d="M4.500 8v8M1.500 10v4M19.500 8v8M22.500 10v4"/></svg>';
+const heart='<svg width="22" height="21" viewBox="0 0 26 24" fill="#F9453E"><path d="M13 22C4 15 2 11.500 2 7.500 2 4 4.500 2 7.200 2 10 2 12 3.800 13 6c1-2.200 3-4 5.800-4C21.500 2 24 4 24 7.500c0 4-2 7.500-11 14.500z"/></svg>';
+const N=(x,y,k,c)=>'<g transform="translate('+x+' '+y+') scale('+k+')" fill="'+c+'" stroke="'+c+'" stroke-width="2.400"><path d="M9 17.500V5l10-2v12.500" fill="none" stroke-linejoin="round"/><circle cx="6.500" cy="17.500" r="2.600"/><circle cx="16.500" cy="15.500" r="2.600"/></g>';
+const pic=wrap(tablet?'0 -3 9 9':'0 -.2 9 4.4','xMidYMid meet',grid(9,5)+snake('M1.9 3.500H3Q3.500 3.500 3.500 3V2Q3.500 1.500 4 1.500H4.500',4.62,1.5,0,[1.92,3.5],[[1.7,3.39,.13,10],[2.5,3.63,.14,-8],[3.62,2.6,.13,80],[3.39,2,.13,95],[4,1.4,.13,5]])+N(5.700,1,.040,'#F7D548')+N(6.600,.250,.052,'#A6DA24')+N(7.500,1.500,.036,'#F7F2BB'));
+const card=(i,t,p,on)=>'<div class="card'+(on?' on':'')+'"><div class="ic">'+i+'</div><div class="t">'+t+'<p>'+p+'</p></div><div class="sw"><i></i>'+(on?'ON':'OFF')+'</div></div>';
+b.innerHTML='<div class="pic">'+pic+'</div><div class="list">'+card(spk,'SOUND','Bites, wins and taps',1)+card(note,'MUSIC','A tune while you play',1)+card(buzz,'VIBRATION','A short buzz as you eat',0)+'</div><div style="display:flex;flex-direction:column;gap:12px"><div class="tip">No sound? Check your phone’s volume.</div><div class="cred">'+heart+'CREDITS</div></div>';
+</script>
