@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
@@ -114,16 +115,33 @@ internal fun SoundIcon(modifier: Modifier, color: Color = SnakeMathTheme.colors.
 /** Two joined notes, on a 24 by 24 grid. */
 @Composable
 internal fun MusicIcon(modifier: Modifier, color: Color = SnakeMathTheme.colors.cream) {
-    Canvas(modifier.testTag("music_icon")) {
+    Canvas(modifier.testTag("music_icon")) { drawNotes(color, size.minDimension / 24) }
+}
+
+/** The two notes of [MusicIcon], with [unit] as one step of their 24 step grid. */
+internal fun DrawScope.drawNotes(color: Color, unit: Float) {
+    val stems = Path().apply {
+        moveTo(unit * 9, unit * 17.5f); lineTo(unit * 9, unit * 5); lineTo(unit * 19, unit * 3)
+        lineTo(unit * 19, unit * 15.5f)
+    }
+    drawPath(stems, color, style = Stroke(unit * 2.4f, join = StrokeJoin.Round))
+    // The heads: 2.6 in radius and half of the line around them.
+    drawCircle(color, unit * 3.8f, Offset(unit * 6.5f, unit * 17.5f))
+    drawCircle(color, unit * 3.8f, Offset(unit * 16.5f, unit * 15.5f))
+}
+
+/** A phone that shakes, on a 24 by 24 grid. */
+@Composable
+internal fun VibrationIcon(modifier: Modifier, color: Color = SnakeMathTheme.colors.cream) {
+    Canvas(modifier.testTag("vibration_icon")) {
         val unit = size.minDimension / 24
-        val stems = Path().apply {
-            moveTo(unit * 9, unit * 17.5f); lineTo(unit * 9, unit * 5); lineTo(unit * 19, unit * 3)
-            lineTo(unit * 19, unit * 15.5f)
+        val line = Stroke(unit * 2.4f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+        drawRoundRect(color, Offset(unit * 8, unit * 3.5f), Size(unit * 8, unit * 17),
+            androidx.compose.ui.geometry.CornerRadius(unit * 2), style = line)
+        for ((x, half) in listOf(4.5f to 4f, 1.5f to 2f, 19.5f to 4f, 22.5f to 2f)) {
+            drawLine(color, Offset(unit * x, unit * (12 - half)), Offset(unit * x, unit * (12 + half)),
+                unit * 2.4f, StrokeCap.Round)
         }
-        drawPath(stems, color, style = Stroke(unit * 2.4f, join = StrokeJoin.Round))
-        // The heads: 2.6 in radius and half of the line around them.
-        drawCircle(color, unit * 3.8f, Offset(unit * 6.5f, unit * 17.5f))
-        drawCircle(color, unit * 3.8f, Offset(unit * 16.5f, unit * 15.5f))
     }
 }
 

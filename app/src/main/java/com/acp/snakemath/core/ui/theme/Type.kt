@@ -77,6 +77,17 @@ data class SnakeMathTypography(
     val cardFruit: TextStyle = displayStyle(22, 30),
     val cardAction: TextStyle = displayStyle(26, 28),
     val cardSecondary: TextStyle = displayStyle(18, 22),
+    // The cards of Settings.
+    val settingName: TextStyle = displayStyle(22, 26),
+    val settingNameTight: TextStyle = displayStyle(20, 24),
+    val settingNameWide: TextStyle = displayStyle(26, 32),
+    val settingState: TextStyle = displayStyle(14, 18),
+    val settingHelp: TextStyle = TextStyle(fontFamily = bodyFamily, fontWeight = FontWeight.Bold,
+        fontSize = 16.sp, lineHeight = 20.sp),
+    val settingHelpTight: TextStyle = TextStyle(fontFamily = bodyFamily, fontWeight = FontWeight.Bold,
+        fontSize = 15.sp, lineHeight = 18.sp),
+    val settingHelpWide: TextStyle = TextStyle(fontFamily = bodyFamily, fontWeight = FontWeight.Bold,
+        fontSize = 18.sp, lineHeight = 24.sp),
     // The sound and music switches of the pause card.
     val cardSwitch: TextStyle = displayStyle(16, 20),
     val cardSwitchState: TextStyle = displayStyle(15, 18),

@@ -110,15 +110,17 @@ fun EntryInfoButton(contentDescription: String, onClick: () -> Unit, modifier: M
     }
 }
 
-/** Back and the screen's title, which shrinks rather than wraps. */
+/** Back and the screen's title, which shrinks rather than wraps. With [heading] TalkBack calls it one. */
 @Composable
-internal fun ScreenHeader(title: String, backDescription: String, onBack: () -> Unit) {
+internal fun ScreenHeader(title: String, backDescription: String, onBack: () -> Unit,
+    heading: Boolean = false) {
     val dims = SnakeMathTheme.dimens
     val style = SnakeMathTheme.typography.modeName
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         EntryBackButton(backDescription, onBack)
-        BasicText(title, Modifier.weight(1f).lineBox(dims.touchMin),
+        BasicText(title, Modifier.weight(1f).lineBox(dims.touchMin)
+            .then(if (heading) Modifier.semantics { heading() } else Modifier),
             style = style.copy(color = SnakeMathTheme.colors.cream), maxLines = 1, softWrap = false,
             autoSize = TextAutoSize.StepBased(12.sp, style.fontSize, 1.sp))
     }

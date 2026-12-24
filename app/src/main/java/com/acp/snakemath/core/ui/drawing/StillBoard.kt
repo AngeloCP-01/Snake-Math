@@ -6,9 +6,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
@@ -46,12 +49,13 @@ internal val LocalStillBoardObserver = staticCompositionLocalOf<(() -> Unit)?> {
 
 /**
  * A still picture of the game, drawn with the game's own drawing code. It shows [scene], or [flat]
- * when its height is less than [flatBelow] of its width. It has no loop and no semantics, and it has
- * its own layer, so it is drawn again only when its size or scene changes.
+ * when its height is less than [flatBelow] of its width. [over] draws on top of it, measured in cells.
+ * It has no loop and no semantics, and it has its own layer, so it is drawn again only when its size or
+ * scene changes.
  */
 @Composable
 internal fun StillBoard(scene: StillScene, flat: StillScene, flatBelow: Float, head: ImageBitmap,
-    modifier: Modifier = Modifier) {
+    modifier: Modifier = Modifier, over: DrawScope.() -> Unit = {}) {
     val colors = SnakeMathTheme.colors
     val gridStroke = SnakeMathTheme.dimens.boardGridStroke
     val observer = LocalStillBoardObserver.current
@@ -86,6 +90,10 @@ internal fun StillBoard(scene: StillScene, flat: StillScene, flatBelow: Float, h
                 snake.head(canvas, geometry, options)
                 canvas.restore()
             }
+            if (cell > 0) withTransform({
+                translate(left, top)
+                scale(cell, cell, Offset.Zero)
+            }, over)
             observer?.invoke()
         }
     })

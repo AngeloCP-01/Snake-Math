@@ -47,7 +47,7 @@ class SettingsNavigationTest {
     private fun openCredits() {
         rule.runOnUiThread { rule.activity.content() }
         click("Settings")
-        click("Credits")
+        click("CREDITS")
         assertOnCredits()
     }
 
@@ -57,7 +57,7 @@ class SettingsNavigationTest {
     }
 
     private fun assertOnSettings() {
-        rule.onNodeWithText("Sound effects").assertExists()
+        rule.onNodeWithContentDescription("Sound, Bites, wins and taps").assertExists()
         rule.runOnIdle { assertTrue(controller.currentDestination!!.hasRoute<Settings>()) }
     }
 
@@ -67,7 +67,7 @@ class SettingsNavigationTest {
         openCredits()
         click("Back to Settings")
         assertOnSettings()
-        click("Credits")
+        click("CREDITS")
         assertOnCredits()
         systemBack()
         assertOnSettings()
@@ -87,7 +87,7 @@ class SettingsNavigationTest {
     @Test fun repeatedTapsOpenTheCreditsOnce() {
         rule.runOnUiThread { rule.activity.content() }
         click("Settings")
-        val button = rule.onNodeWithText("Credits")
+        val button = rule.onNodeWithText("CREDITS")
         button.performScrollTo()
         val tap = button.fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
         rule.runOnIdle { repeat(3) { tap() } }
@@ -120,17 +120,17 @@ class SettingsNavigationTest {
             }
         }
         click("Settings")
-        click("Sound effects")
-        click("Vibration")
+        click("Sound, Bites, wins and taps")
+        click("Vibration, A short buzz as you eat")
         rule.runOnIdle {
             assertEquals(GameSettings(sound = false, music = true, vibration = true), settings.state.value.settings)
         }
         assertBuzzes()
         click("Back to Home")
         click("Settings")
-        rule.onNodeWithText("Sound effects").assertIsOff()
-        rule.onNodeWithText("Music").assertIsOn()
-        rule.onNodeWithText("Vibration").assertIsOn()
+        rule.onNodeWithContentDescription("Sound, Bites, wins and taps").assertIsOff()
+        rule.onNodeWithContentDescription("Music, A tune while you play").assertIsOn()
+        rule.onNodeWithContentDescription("Vibration, A short buzz as you eat").assertIsOn()
         assertBuzzes()
     }
 }

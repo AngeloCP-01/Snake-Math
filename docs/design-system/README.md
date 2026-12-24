@@ -122,8 +122,8 @@ Each entry gives the anatomy, the size, then the tokens.
 ### Secondary pill button: SETTINGS, CREDITS, RESTART, HOME
 - Changed on 2026-12-24 by [DD-053](../decisions/DD-053-raised-secondary-buttons.md). The mockup's dark SETTINGS pill is out of date.
 - Pill, at least 136 × 48dp including the edge. Face `#1D7A2A` to `#197126`, 2dp `#50A037` ring, 4dp `#0C4A16` edge below. When pressed, the face moves down 3dp.
-- Cream icon (22dp, the Settings gear 26dp) followed by a `label.m` cream label. CREDITS has no icon.
-- 224dp wide on cards, like the lime button. Keyboard focus shows a 2dp cream ring.
+- Cream icon (22dp, the Settings gear 26dp) followed by a `label.m` cream label. CREDITS has a small red heart.
+- As wide as the card on cards, or two sharing a row. Keyboard focus shows a 2dp cream ring.
 - Native Home has Settings only. A SHOP button follows with the shop ([DD-062](../decisions/DD-062-coins-snakes-boards.md)); do not add a THEMES action.
 
 ### Home stat panel: BEST SCORES
@@ -258,6 +258,10 @@ Preserve 16dp gutters and at least 48dp controls. Compact native spacing/type on
 **Level screen (since T-034):** three cards, stacked on phones and side by side from 840dp. Each has a radio mark, the name, the ages, a still board with a snake and an example question, a short text and the four signs, faded when unused. The chosen card has a lime border. When space is short the snakes go first, then the examples. See the [design](level-redesign/phone.png) and [DD-057](../decisions/DD-057-level-cards.md).
 
 **Results card (since T-036):** title, mode chip, a box with score and best, an explanation, TRY AGAIN in lime and HOME in green. A new best or a full board has a gold edge and a trophy. The Classic picture goes first when space is short, then the card scrolls. See the [design](results-redesign/phone.png) and [DD-059](../decisions/DD-059-results-cards.md).
+
+**Pause card (since T-037):** title, mode chip, a still snake, SCORE with BEST or LIVES, RESUME in lime, RESTART and HOME sharing a row, then SOUND and MUSIC switches. The picture goes first when space is short, then the card scrolls. Large text shrinks the button words. See the [design](pause-redesign/phone.png) and [DD-060](../decisions/DD-060-pause-card.md).
+
+**Settings (since T-038):** a still snake with music notes, one card for each setting, a volume tip and CREDITS. A whole card is one switch. Cards that are on have a brighter edge and icon. Side by side from 840dp. The picture is left out when it has less than 120dp. With very large text the icons go when a name would become smaller than its description. See the [design](settings-redesign/phone.png) and [DD-061](../decisions/DD-061-settings-cards.md).
 
 **MDAS gameplay**, top to bottom:
 - header row: compact logo · score panel · pause, with a 12dp gap

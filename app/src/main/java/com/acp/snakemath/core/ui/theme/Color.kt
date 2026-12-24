@@ -40,9 +40,8 @@ data class SnakeMathColors(
     val heart: Color = Color(0xFFF9453E),
     val heartLost: Color = Color(0xFFF7F2BB).copy(alpha = .55f),
     val signOff: Color = Color(0xFF3B7A45),
-    val switchOffTrack: Color = Color(0xFF153F25),
-    val switchOffBorder: Color = Color(0xFF416D36),
-    val switchOffThumb: Color = Color(0xFF9AB38C),
+    val switchOffTrack: Color = Color(0xFF123D22),
+    val switchOffBorder: Color = Color(0xFF3F6B3A),
     /** The words and icon of a setting that is off. */
     val offText: Color = Color(0xFF9DB58A),
 )

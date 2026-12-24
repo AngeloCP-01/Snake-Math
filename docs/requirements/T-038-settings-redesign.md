@@ -1,7 +1,7 @@
 # T-038 Settings redesign
 
 **Owner:** Dev with Claude · **Created:** 2026-12-24 · **Source:** Dev's request, 2026-12-24
-**Status:** Design approved by Dev on 2026-12-24. Starts after T-037.
+**Status:** Done on 2026-12-24. [Worklog](../worklog/T-037-T-038-2026-12-24.md)
 **Implementation:** Sonnet, high effort. Simple: one screen from an approved picture.
 
 ## Requirement
@@ -21,12 +21,12 @@ A player sees at a glance which of sound, music and vibration is on, and can cha
 
 ## Definition of done
 
-- [ ] The phone, small phone and tablet screens match the designs
-- [ ] Tapping anywhere on a card switches it, and the change is saved (test)
-- [ ] The cannot-vibrate and failed-save messages show as before (test)
-- [ ] Nothing is cut off at the sizes tested today, up to 200% text; cards and buttons are at least 48 dp high and reachable (test)
-- [ ] Credits opens and returns as before (existing test)
-- [ ] Build, unit tests and lint pass
+- [x] The phone, small phone and tablet screens match the designs
+- [x] Tapping anywhere on a card switches it, and the change is saved (test)
+- [x] The cannot-vibrate and failed-save messages show as before (test)
+- [x] Nothing is cut off at the sizes tested today, up to 200% text; cards and buttons are at least 48 dp high and reachable (test)
+- [x] Credits opens and returns as before (existing test)
+- [x] Build, unit tests and lint pass
 
 ## Existing behaviour that must not change
 
@@ -44,3 +44,50 @@ A player sees at a glance which of sound, music and vibration is on, and can cha
 ## Out of scope
 
 - New settings, the Credits screen, animation, new image files
+
+## Implementation report
+
+Session B, 2026-12-24, model `claude-sonnet-5-6`, branch `feature/m7-pause-settings`. Not committed. Built on top of the T-037 changes.
+
+### What changed
+
+- Settings is rebuilt: header, still snake with three notes, three cards that are each one switch, the new texts, the volume tip and a wide CREDITS button with a heart.
+- TalkBack reads "Sound, Bites, wins and taps" and the switch state. Icons, picture and ON/OFF are silent. The title is a heading.
+- A device that cannot vibrate shows the third card without a switch, with "This device cannot vibrate." A failed save is announced under the tip.
+- When the room for the picture is under 120 dp it is left out, then the screen scrolls. From 840 dp wide the picture is on the left.
+- Keys, first values, saving and what each setting controls are unchanged. Credits looks as before (`ScreenTitle` kept).
+
+### Files
+
+- Main: `feature/settings/SettingsScreen.kt`; `core/ui/components/` `SettingSwitchRow.kt`, `HomeArtwork.kt` (vibration icon, notes drawing), `EntryControls.kt` (`ScreenHeader` can be a heading); `core/ui/drawing/StillBoard.kt` (can draw on top); `core/ui/theme/` `Color.kt`, `Dimens.kt`, `Type.kt`; `res/values/strings.xml`
+- Tests: `SettingsScreenTest.kt`, `SettingsNavigationTest.kt`, `SnakeMathNavigationTest.kt`, `NavigationRecreationTest.kt`, `PauseSoundNavigationTest.kt`
+- Screenshots: `docs/verification/T-038/`
+
+### Checks and results
+
+- Test first: against the old screen, 10 of the 11 new Settings tests failed. `failedSaveIsAnnounced` passed, as that behaviour stays.
+- Build successful; 311 unit tests, 0 failures, 0 skipped; lint 0 errors, 37 warnings.
+- Device (`emulator-5554`, API 34), final results:
+  - 18: `SettingsScreenTest` (11), `CreditsScreenTest` (3), `SettingsNavigationTest` (4), on the final code
+  - 29: `SnakeMathNavigationTest`, `NavigationRecreationTest`, `PauseSoundNavigationTest`, `FeedbackNavigationTest`, `ModeEntryNavigationTest`
+  - 30: `ModesScreenTest`, `DifficultyScreenTest`, `ResultsOverlayTest`, `PauseOverlayTest`, because they share the changed header, still board and icons
+  - The 29 and 30 ran before the last edit, which changed only the Settings cards' line spacing and a comment.
+- One failure on the way: after I tightened the space under each name, `everythingFits` reported the name's text box over the description. I removed that change; the check was not altered.
+
+### Changed checks
+
+- `SettingsScreenTest` is rewritten for cards. Switches are found by their spoken name, and are tapped at the icon, the middle and the switch.
+- It is stricter in places: exact text count, names and descriptions 70 dp clear of the card's end (was 60), no line breaking inside a word, more sizes, 130 % text and an all-off state.
+- The header is checked with the layout's overflow flag, because it sizes itself and `assertTextFits` cannot measure that.
+- The navigation tests use the new names and "CREDITS".
+
+### Differences from the pictures
+
+- About 5 dp more between each name and its description: Compose keeps one line of this font at its own height.
+- The snake is drawn by the game's renderer and the CREDITS heart is the game's heart.
+- With large text the three names shrink together. If a name would become smaller than its description, the icon circles are left out. The design does not cover this.
+- The tip no longer mentions vibration settings (the task's text).
+
+### Not run and open points
+
+- The full device suite (not asked for), a physical phone, TalkBack by ear, and switching on the real Settings screen by hand after the redesign (the navigation test does it with fake settings).
