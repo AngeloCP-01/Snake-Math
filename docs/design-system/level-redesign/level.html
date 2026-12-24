@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><title>Level redesign</title>
+<!-- Mockup only. ?small and ?tablet show the other layouts, ?hard selects Hard. The app would draw the snakes with its own renderer. -->
+<style>
+@font-face{font-family:Baloo;src:url(../../../app/src/main/res/font/baloo2_extra_bold.ttf)}
+@font-face{font-family:Nun;src:url(../../../app/src/main/res/font/nunito_bold.ttf)}
+*{box-sizing:border-box;margin:0}html{background:#000}
+body{position:relative;width:390px;height:844px;font-family:Baloo;color:#F7F2BB;background:#023E21 url(../../../app/src/main/res/drawable-nodpi/forest_background_v1.png) center/cover;overflow:hidden}
+main{position:absolute;inset:40px 0 24px;padding:16px;display:flex;flex-direction:column;gap:12px}
+header{display:flex;align-items:center;gap:12px;font-size:22px;height:48px;flex:none}
+.back{width:48px;height:48px;border-radius:50%;background:linear-gradient(#1D7A2A,#197126);border:2px solid #50A037;display:grid;place-items:center}
+.cards{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0}
+.card{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;background:#053F1C;border:3px solid #195C20;border-radius:24px;box-shadow:0 6px 14px rgba(0,0,0,.3);padding:10px 12px}
+.card.on{border-color:#B1E630;background:#08502B}
+.top{display:flex;align-items:center;gap:10px;font-size:24px;line-height:30px}.top b{flex:1;font-weight:inherit}.on .top b{color:#A6DA24}
+.dot{width:28px;height:28px;border-radius:50%;border:3px solid #50A037;display:grid;place-items:center}.on .dot{background:linear-gradient(#C1EB43,#95DC18);border-color:#C1EB43}.dot svg{display:none}.on .dot svg{display:block}
+.age{font-size:14px;line-height:16px;padding:6px 12px;border-radius:99px;background:#023814;border:2px solid #195C20}
+.ask{flex:1;min-height:0;position:relative;background:#01411E;border:2px solid #195C20;border-radius:16px;overflow:hidden}.on .ask{border-color:#58B437}
+.ask>svg{position:absolute;inset:0;width:100%;height:100%}.ask p{position:absolute;inset:0 16px 0 0;display:flex;align-items:center;justify-content:flex-end;font-size:28px;color:#FDF0B7}
+.ops{display:flex;align-items:center;gap:6px;font:16px/20px Nun}.ops span{flex:1}.ops i{font:normal 20px/24px Baloo;width:28px;height:28px;border-radius:50%;background:#197126;border:2px solid #50A037;display:grid;place-items:center}.ops i.no{background:none;border-color:#195C20;color:#3B7A45}
+.play{align-self:center;flex:none;width:100%;height:64px;border-radius:99px;background:#3C851B;position:relative}
+.play span{position:absolute;inset:0 0 6px;border-radius:99px;background:linear-gradient(#C1EB43,#B1E630 45%,#9EDE1E 80%,#95DC18);color:#03481A;font-size:28px;display:flex;align-items:center;justify-content:center;gap:10px}
+.small{width:320px;height:568px}.small main{inset:24px 0 0;padding:12px 16px;gap:8px}.small .cards{gap:8px}.small .card{padding:6px 10px;gap:4px}.small .ask>svg{display:none}.small .ask p{inset:0;justify-content:center;font-size:24px}.small .play{height:56px}.small .ops i{width:24px;height:24px;font-size:17px;line-height:20px}.small .top{font-size:20px;line-height:26px}.small .dot{width:24px;height:24px}.small .age{padding:3px 10px}
+.tablet{width:1024px;height:768px}.tablet .cards{flex-direction:row;gap:16px}.tablet .card{padding:16px;gap:14px}.tablet .top{font-size:30px;line-height:36px}.tablet .ask p{inset:auto 0 48px;justify-content:center;font-size:38px}.tablet .ops{flex-wrap:wrap;gap:10px;font-size:18px;line-height:24px}.tablet .ops span{flex-basis:100%}.tablet .ops i{width:40px;height:40px;font-size:28px;line-height:34px}.tablet .play{width:320px}
+</style><body><main><header><div class="back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F7F2BB" stroke-width="3.4"><path d="M20 12H6M12 5l-7 7 7 7"/></svg></div>CHOOSE A LEVEL</header><div class="cards" id="cards"></div>
+<div class="play"><span><svg width="20" height="22" viewBox="0 0 17 19"><path d="M2 2l13 7.5L2 17z" fill="#03481A" stroke="#03481A" stroke-width="2.5" stroke-linejoin="round"/></svg>PLAY</span></div></main>
+<script>
+const q=location.search,tablet=q.includes('tablet');document.body.className=tablet?'tablet':q.includes('small')?'small':'';
+function snake(d,hx,hy,rot,tail,spots){const s=(w,c,o=1,t='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="butt" opacity="${o}" ${t}/>`;
+ const W=.7,[tx,ty]=tail;const cone=(k,c)=>`<path d="M${tx+.02} ${ty-W/2*k}Q${tx-.75} ${ty-W/2*k} ${tx-1.05} ${ty}Q${tx-.75} ${ty+W/2*k} ${tx+.02} ${ty+W/2*k}Z" fill="${c}"/>`;
+ return `<g opacity=".4" transform="translate(.03 .08)">${cone(1,'#071611')}${s(W,'#071611')}</g>${cone(1,'#769F0F')}${s(W,'#769F0F')}${cone(.86,'#8ABA16')}${s(W*.86,'#8ABA16')}${cone(.62,'#97C918')}${s(W*.62,'#97C918')}${cone(.34,'#A2D41B')}${s(W*.34,'#A2D41B')}`+
+ spots.map(([x,y,r,q],i)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.66}" transform="rotate(${q} ${x} ${y})" fill="${i%2?'#649A16':'#72A71A'}"/>`).join('')+
+ `<g transform="translate(${hx} ${hy}) rotate(${rot})"><svg x="-.62" y="-.44" width="1.28" height=".88" viewBox="25 150 665 455" preserveAspectRatio="none" overflow="hidden"><image href="../../../app/src/main/res/drawable-nodpi/snake_path_parts_v1.png" width="2172" height="724" mask="url(#neck)"/></svg></g>`}
+const grid=(w,h)=>{let g='';for(let i=-4;i<=w+4;i++)g+=`M${i} -4V${h+4}`;for(let j=-4;j<=h+4;j++)g+=`M-4 ${j}H${w+4}`;return `<path d="${g}" stroke="#125425" stroke-width=".035" fill="none"/>`};
+const defs='<defs><linearGradient id="ng"><stop offset="0" stop-color="#000"/><stop offset=".42" stop-color="#fff"/></linearGradient><mask id="neck" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="724"><rect x="25" width="665" height="724" fill="url(#ng)"/></mask></defs>';
+const wrap=(vb,align,body)=>`<svg viewBox="${vb}" preserveAspectRatio="${align}">${defs}${body}</svg>`;
+
+// The snake gets longer with the level.
+const scene=n=>{const e=1.7+n,sp=[];for(let x=1.9,i=0;x<e-.5;x+=.72,i++)sp.push([x,i%2?1.63:1.39,.13,i%2?-8:12]);
+const s=grid(12,3)+snake('M1.7 1.5H'+e,e+.12,1.5,0,[1.72,1.5],sp);
+return tablet?wrap((e/2+.6-3.2)+' -1.6 6.4 9','xMidYMid meet',s):wrap('.3 .3 11 2.4','xMinYMid meet',s)};
+const L=[['EASY','6–7','7 + 5 = ?','Add and subtract','+−',1],['MEDIUM','8–9','6 × 7 = ?','All four signs','+−×÷',2],['HARD','10–12','5 + 3 × 2 = ?','Mixed questions','+−×÷',3]];
+const pick=q.includes('hard')?2:0;
+cards.innerHTML=L.map(([n,a,ask,t,o,len],i)=>'<section class="card'+(i==pick?' on':'')+'"><div class="top"><div class="dot"><svg width="16" height="14" fill="none" stroke="#03481A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l4.500 4.500L14 2.500"/></svg></div><b>'+n+'</b><div class="age">AGES '+a+'</div></div><div class="ask">'+scene(len)+'<p>'+ask+'</p></div><div class="ops"><span>'+t+'</span>'+[...'+−×÷'].map(c=>'<i class="'+(o.includes(c)?'':'no')+'">'+c+'</i>').join('')+'</div></section>').join('');
+</script>

@@ -5,7 +5,7 @@
 
 ## Current position
 
-- **Next: more screen redesigns, one at a time, as Dev names them.** Then Dev's test on the Vivo and the final check of the whole game. The full phone suite runs again only after a large gameplay change or before a release (Dev, 2026-12-24).
+- **In progress: [T-034](requirements/T-034-level-screen-redesign.md), the MDAS level screen.** Dev approved the pictures on 2026-12-24. More screens follow as Dev names them. Then Dev's test on the Vivo and the final check of the whole game. The full phone suite runs again only after a large gameplay change or before a release (Dev, 2026-12-24).
 
 - **T-032 and T-033 Done (2026-12-24).** The MDAS answers are an orange, a guava and an apple instead of letters. The Modes screen shows a picture of each game. [Worklog](worklog/T-032-T-033-2026-12-24.md) · [T-032](requirements/T-032-mdas-answer-fruits.md) · [T-033](requirements/T-033-modes-screen-redesign.md) · [DD-055](decisions/DD-055-fruits-for-mdas-answers.md) · [DD-056](decisions/DD-056-modes-screen-cards.md)
 
