@@ -104,7 +104,7 @@ class SnakeMathNavigationTest {
 
     @Test fun playOpensModesAndBackReturnsHome() {
         rule.onNodeWithText("PLAY").performClick()
-        rule.onNodeWithText("Modes").assertIsDisplayed()
+        rule.onNodeWithText("CHOOSE A MODE").assertIsDisplayed()
         rule.onNode(hasText("Back to Home") or hasContentDescription("Back to Home")).performClick()
         rule.onNodeWithText("PLAY").assertIsDisplayed()
     }

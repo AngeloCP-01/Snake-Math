@@ -10,16 +10,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
@@ -28,7 +26,7 @@ import com.acp.snakemath.core.model.MathQuestion
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 
 /**
- * The question and its lettered choices. [compact] shortens both rows. The rows under [header] have
+ * The question and its choices, each a fruit and its number. [compact] shortens both rows. The rows under [header] have
  * fixed heights, so no question can move the board. The choices are not buttons: the player steers.
  */
 @Composable
@@ -55,20 +53,26 @@ internal fun QuestionCard(question: MathQuestion, number: Int, compact: Boolean,
         val choiceSize = largestSize(type.mathChoice, choiceHeight)
         Row(Modifier.fillMaxWidth().height(choiceHeight)) {
             for (value in question.options) {
-                val letter = question.letterOf(value)
-                val choice = stringResource(R.string.mdas_choice_spoken, letter, value)
-                Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
-                    BasicText(buildAnnotatedString {
-                        withStyle(SpanStyle(color = colors.gold)) { append(letter) }
-                        append(" $value")
-                    }, Modifier.semantics { contentDescription = choice }.lineBox(choiceHeight),
-                        style = type.mathChoice.copy(color = colors.cream, textAlign = TextAlign.Center), maxLines = 1, softWrap = false,
+                val fruit = question.fruitOf(value)
+                val choice = stringResource(R.string.mdas_choice_spoken, stringResource(fruit.nameResource()), value)
+                Row(Modifier.weight(1f).fillMaxHeight(), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(dims.choiceGap, Alignment.CenterHorizontally)) {
+                    // The icon follows the row, so the compact card gets a smaller one.
+                    FruitIcon(fruit, choiceHeight * CHOICE_ICON, Modifier.testTag("fruit_${fruit.name}"))
+                    // As lineBox, but only as wide as the number, so that it stays beside its fruit.
+                    BasicText("$value", Modifier.weight(1f, fill = false)
+                        .semantics { contentDescription = choice }
+                        .height(choiceHeight).wrapContentHeight(unbounded = true),
+                        style = type.mathChoice.copy(color = colors.cream), maxLines = 1, softWrap = false,
                         autoSize = TextAutoSize.StepBased(10.sp, choiceSize, 1.sp))
                 }
             }
         }
     }
 }
+
+/** The fruit icon's share of the choice row: 28 of 32 dp. */
+private const val CHOICE_ICON = .875f
 
 /** The style's size, or less where large system text would make its line taller than [height]. */
 @Composable

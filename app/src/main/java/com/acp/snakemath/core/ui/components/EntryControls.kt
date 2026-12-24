@@ -11,6 +11,7 @@ import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,10 +21,13 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 
+/** [playIcon] gives the larger label with the play triangle, as on the mode cards. */
 @Composable
-fun EntryPrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun EntryPrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
+    playIcon: Boolean = false) {
     val colors = SnakeMathTheme.colors
     val dims = SnakeMathTheme.dimens
     val interactions = remember { MutableInteractionSource() }
@@ -34,11 +38,19 @@ fun EntryPrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = M
         .clickable(interactions, indication = null, role = Role.Button, onClick = withTapSound(onClick))
         .then(if (focused) Modifier.border(dims.border, colors.cream, CircleShape) else Modifier),
         contentAlignment = Alignment.Center) {
-        Box(Modifier.fillMaxSize().padding(top = if (pressed) 4.dp else 0.dp,
+        val face = Modifier.fillMaxSize().padding(top = if (pressed) 4.dp else 0.dp,
             bottom = if (pressed) 2.dp else 6.dp)
-            .background(Brush.verticalGradient(listOf(colors.primaryTop, colors.primaryMiddle, colors.primaryBottom)), CircleShape))
+        Box(face.background(Brush.verticalGradient(listOf(colors.primaryTop, colors.primaryMiddle, colors.primaryBottom)), CircleShape))
         // The raised face is decoration; the label uses the full stable hit bounds.
-        BasicText(text, style = SnakeMathTheme.typography.entryAction.copy(color = colors.onPrimary))
+        if (playIcon) {
+            val style = SnakeMathTheme.typography.modeAction
+            Row(face.padding(horizontal = dims.smallGap), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(dims.smallGap, Alignment.CenterHorizontally)) {
+                PlayIcon(Modifier.size(dims.entryPlayIcon))
+                BasicText(text, style = style.copy(color = colors.onPrimary), maxLines = 1, softWrap = false,
+                    autoSize = TextAutoSize.StepBased(12.sp, style.fontSize, 1.sp))
+            }
+        } else BasicText(text, style = SnakeMathTheme.typography.entryAction.copy(color = colors.onPrimary))
     }
 }
 

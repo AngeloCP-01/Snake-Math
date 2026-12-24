@@ -250,7 +250,7 @@ class ClassicCricketScreenTest {
             }
         }
         rule.onNodeWithText("PLAY").performClick()
-        rule.onNodeWithText("CLASSIC").performClick()
+        rule.onNodeWithContentDescription("Play Classic Apple").performClick()
         rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
         return rule.runOnIdle {
             ViewModelProvider(checkNotNull(controller.currentBackStackEntry))[GameViewModel::class.java]

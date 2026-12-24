@@ -13,6 +13,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.dp
 import com.acp.snakemath.app.MainActivity
 import com.acp.snakemath.core.model.*
+import com.acp.snakemath.core.ui.theme.GameDrawingTokens
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import org.junit.Assert.*
 import org.junit.Rule
@@ -183,24 +184,15 @@ class GameBoardTest {
         assertEquals(3L, history.headOrdinal)
         assertEquals(4, history.visits.size)
     }
-    @Test fun twoDigitFixtureLabelKeepsSeparateGlyphAdvances() {
-        show(pose((8 downTo 2).map { GridPoint(it, 8) }), listOf(RenderApple(GridPoint(5, 8), "51")))
-        val pixels = rule.onNodeWithTag("board").captureToImage().toPixelMap()
-        val scale = pixels.width / 268.0
-        val cell = 20 * scale
-        val centerX = 124 * scale
-        val centerY = 184 * scale
-        var left = pixels.width; var right = -1
-        for (y in (centerY - cell * .25).toInt()..(centerY + cell * .35).toInt()) {
-            for (x in (centerX - cell * .4).toInt()..(centerX + cell * .4).toInt()) {
-                val color = pixels[x, y]
-                if (color.red > .7f && color.green > .65f && color.blue > .4f) {
-                    left = minOf(left, x); right = maxOf(right, x)
-                }
-            }
-        }
-        val width = right - left + 1
-        assertTrue("Two digits must span separate advances: ${width}px / $cell", width > cell * .28)
-        assertTrue("Label fill must stay inside the apple: ${width}px / $cell", width < cell * .62)
+    @Test fun answerFruitsAreToldApartOverTheBody() {
+        show(pose((8 downTo 2).map { GridPoint(it, 8) }), Fruit.entries.mapIndexed { at, fruit ->
+            RenderApple(GridPoint(2 + at * 2, 8), fruit, GameDrawingTokens.ANSWER_FRUIT_SCALE)
+        })
+        val orange = pixel(2.5, 8.5)
+        assertTrue("Orange: $orange", orange.red > .85f && orange.green in .4f..0.7f && orange.blue < .25f)
+        val guava = pixel(4.5, 8.6)
+        assertTrue("Guava: $guava", guava.red > .85f && guava.green > .6f && guava.blue > .6f)
+        val apple = pixel(6.5, 8.55)
+        assertTrue("Apple: $apple", apple.red > .75f && apple.green < .35f)
     }
 }

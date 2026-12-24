@@ -12,6 +12,7 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
 import com.acp.snakemath.app.MainActivity
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
@@ -20,6 +21,7 @@ import com.acp.snakemath.feature.home.assertTextFits
 import com.acp.snakemath.feature.home.assertSeparatedAbove
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -39,24 +41,38 @@ class ModesLayoutTest {
                 }
                 val viewport = rule.onNodeWithTag("bounded_viewport").getUnclippedBoundsInRoot()
                 rule.onAllNodes(SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsActions.ScrollBy)).assertCountEquals(0)
-                for (label in listOf("CLASSIC", "MDAS")) {
-                    val node = rule.onNodeWithText(label)
-                    node.assertWidthIsEqualTo(224.dp).assertHeightIsEqualTo(56.dp)
-                    assertFullyContained(node, viewport)
+                val where = "${width}x$height font=$scale scores=$scores"
+                for (name in listOf("Play Classic Apple", "Play MDAS Learning")) {
+                    val node = rule.onNodeWithContentDescription(name)
+                    node.assertHeightIsEqualTo(56.dp)
+                    val button = assertFullyContained(node, viewport)
+                    val wide = button.right - button.left
+                    // The designed widths: tablet, phone, and a small phone, where large text may take more.
+                    when (width) {
+                        1024 -> node.assertWidthIsEqualTo(224.dp)
+                        390 -> if (scale == 1f) node.assertWidthIsEqualTo(168.dp)
+                            else assertTrue("$where: PLAY is $wide", wide >= 128.dp && wide <= 168.5.dp)
+                        else -> if (scale == 1f) node.assertWidthIsEqualTo(148.dp)
+                            else assertTrue("$where: PLAY is $wide", wide >= 128.dp && wide <= 148.5.dp)
+                    }
                 }
+                assertCards(width, scale, viewport, where)
                 for (name in listOf("Back to Home", "About Classic Apple", "About MDAS Learning")) {
                     val icon = rule.onNodeWithContentDescription(name)
                     icon.assertWidthIsEqualTo(48.dp).assertHeightIsEqualTo(48.dp)
                     assertFullyContained(icon, viewport)
                 }
-                if (width < 840) assertSeparatedAbove(rule.onNodeWithText("CLASSIC").getUnclippedBoundsInRoot(),
+                if (width < 840) assertSeparatedAbove(
+                    rule.onNodeWithContentDescription("Play Classic Apple").getUnclippedBoundsInRoot(),
                     rule.onNodeWithText("MDAS LEARNING").getUnclippedBoundsInRoot())
-                val classic = rule.onNodeWithText("CLASSIC").getUnclippedBoundsInRoot()
-                val mdas = rule.onNodeWithText("MDAS").getUnclippedBoundsInRoot()
+                val classic = rule.onNodeWithContentDescription("Play Classic Apple").getUnclippedBoundsInRoot()
+                val mdas = rule.onNodeWithContentDescription("Play MDAS Learning").getUnclippedBoundsInRoot()
                 assertDisjoint(classic, mdas)
                 for ((title, label, action, info, score) in listOf(
-                    CardFixture("CLASSIC APPLE", "Classic best", "CLASSIC", "About Classic Apple", scores.classicBest),
-                    CardFixture("MDAS LEARNING", "MDAS best", "MDAS", "About MDAS Learning", scores.mdasBest))) {
+                    CardFixture("CLASSIC APPLE", "Classic best", "Play Classic Apple", "About Classic Apple",
+                        scores.classicBest),
+                    CardFixture("MDAS LEARNING", "MDAS best", "Play MDAS Learning", "About MDAS Learning",
+                        scores.mdasBest))) {
                     val scoreNode = rule.onNodeWithContentDescription("$label, ${score ?: "unavailable"}")
                     // assertTextFits measures at the unshrunk size, so check the shrunk paragraph itself.
                     val layouts = mutableListOf<TextLayoutResult>()
@@ -66,17 +82,28 @@ class ModesLayoutTest {
                     val scoreBounds = scoreNode.getUnclippedBoundsInRoot()
                     val infoBounds = rule.onNodeWithContentDescription(info).getUnclippedBoundsInRoot()
                     val titleBounds = rule.onNodeWithText(title).getUnclippedBoundsInRoot()
-                    val actionBounds = rule.onNodeWithText(action).getUnclippedBoundsInRoot()
+                    val actionBounds = rule.onNodeWithContentDescription(action).getUnclippedBoundsInRoot()
                     assertDisjoint(scoreBounds, infoBounds)
                     assertSeparatedAbove(titleBounds, scoreBounds)
-                    assertSeparatedAbove(titleBounds, infoBounds)
-                    assertSeparatedAbove(scoreBounds, actionBounds)
+                    // Info now stands beside the name, and the score beside PLAY.
+                    assertDisjoint(titleBounds, infoBounds)
+                    assertTrue("$where: $title $titleBounds runs under info $infoBounds",
+                        titleBounds.right <= infoBounds.left + .5.dp)
+                    assertDisjoint(scoreBounds, actionBounds)
+                    assertTrue("$where: score $scoreBounds must stand left of PLAY $actionBounds",
+                        scoreBounds.right <= actionBounds.left + .5.dp)
                     assertSeparatedAbove(infoBounds, actionBounds)
                 }
                 val texts = rule.onAllNodes(SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
                 repeat(texts.fetchSemanticsNodes().size) {
-                    val isScore = texts[it].fetchSemanticsNode().config[SemanticsProperties.Text].single().text.contains(" best: ")
-                    try { assertFullyContained(texts[it], viewport); if (!isScore) assertTextFits(texts[it]) }
+                    val text = texts[it].fetchSemanticsNode().config[SemanticsProperties.Text].single().text
+                    // These shrink to their space, which assertTextFits cannot measure.
+                    val shrinks = text in setOf("CHOOSE A MODE", "CLASSIC APPLE", "MDAS LEARNING", "PLAY", "BEST",
+                        "—", "${scores.classicBest}", "${scores.mdasBest}")
+                    try {
+                        assertFullyContained(texts[it], viewport)
+                        if (shrinks) assertShrunkTextFits(texts[it], text) else assertTextFits(texts[it])
+                    }
                     catch (failure: AssertionError) {
                         val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
                         texts[it].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult) { it(layouts) }
@@ -87,6 +114,58 @@ class ModesLayoutTest {
             }
         }
         org.junit.Assert.assertTrue(failures.joinToString("\n"), failures.isEmpty())
+    }
+
+    private fun assertShrunkTextFits(node: SemanticsNodeInteraction, what: String) {
+        val layouts = mutableListOf<TextLayoutResult>()
+        node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        assertEquals("$what lines", 1, layouts.single().lineCount)
+        assertFalse("$what is cut", layouts.single().hasVisualOverflow)
+    }
+
+    private fun exists(tag: String) = rule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+
+    /**
+     * Everything lies inside its card, and the picture overlaps nothing. When space is short the
+     * description goes first, then the answers in the picture, then the picture.
+     */
+    private fun assertCards(width: Int, scale: Float, viewport: DpRect, where: String) {
+        for (mode in listOf("classic", "mdas")) {
+            val mdas = mode == "mdas"
+            val card = assertFullyContained(rule.onNodeWithTag("mode_card_$mode"), viewport)
+            val name = if (mdas) "MDAS LEARNING" else "CLASSIC APPLE"
+            val copy = if (mdas) "Solve it. Eat the right fruit." else "Eat apples. Avoid your own body."
+            val pictureTag = if (mdas && exists("mode_picture_mdas_answers")) "mode_picture_mdas_answers"
+                else "mode_picture_$mode"
+            val about = rule.onAllNodesWithText(copy).fetchSemanticsNodes().isNotEmpty()
+            val picture = exists(pictureTag)
+            val answers = pictureTag == "mode_picture_mdas_answers"
+            if (about) assertTrue("$where: $mode keeps its description but drops the picture or answers",
+                picture && (!mdas || answers))
+            val play = rule.onNodeWithContentDescription(if (mdas) "Play MDAS Learning" else "Play Classic Apple")
+            val info = rule.onNodeWithContentDescription(if (mdas) "About MDAS Learning" else "About Classic Apple")
+            val pieces = buildList {
+                add(rule.onNodeWithText(name)); add(play); add(info)
+                if (about) add(rule.onNodeWithText(copy))
+                if (picture) add(rule.onNodeWithTag(pictureTag))
+            }
+            for (piece in pieces) assertFullyContained(piece, card)
+            if (picture) {
+                val scene = rule.onNodeWithTag(pictureTag).getUnclippedBoundsInRoot()
+                assertTrue("$where: the $mode picture is only ${scene.bottom - scene.top}",
+                    scene.bottom - scene.top >= 63.5.dp)
+                for (below in listOf(rule.onNodeWithText(name), play, info)) {
+                    assertSeparatedAbove(scene, below.getUnclippedBoundsInRoot())
+                }
+            }
+            // The three designs, at the ordinary text size.
+            if (scale == 1f) {
+                assertTrue("$where: $mode has no picture", picture)
+                if (width > 320) assertTrue("$where: $mode has no description", about)
+                if (width > 320 && mdas) assertTrue("$where: no answers in the picture", answers)
+                if (width == 320) assertFalse("$where: no room for a $mode description", about)
+            }
+        }
     }
 
     private fun assertDisjoint(a: androidx.compose.ui.unit.DpRect, b: androidx.compose.ui.unit.DpRect) {

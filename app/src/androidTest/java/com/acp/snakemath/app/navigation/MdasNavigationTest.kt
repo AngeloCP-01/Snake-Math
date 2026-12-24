@@ -66,7 +66,7 @@ class MdasNavigationTest {
         host()
         for ((label, level) in listOf("Easy" to MdasDifficulty.EASY, "Medium" to MdasDifficulty.MEDIUM,
             "Hard" to MdasDifficulty.HARD)) {
-            click("PLAY"); click("MDAS"); click(label); click("PLAY")
+            click("PLAY"); click("Play MDAS Learning"); click(label); click("PLAY")
             rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
             val state = owner().uiState.value
             assertEquals(GamePhase.READY, state.phase)
@@ -79,7 +79,7 @@ class MdasNavigationTest {
 
     @Test fun backPausesThenHomeLeaves() {
         host()
-        click("PLAY"); click("MDAS"); click("Hard"); click("PLAY")
+        click("PLAY"); click("Play MDAS Learning"); click("Hard"); click("PLAY")
         back()
         rule.onNodeWithText("PAUSED").assertIsDisplayed()
         back()
@@ -90,13 +90,13 @@ class MdasNavigationTest {
             assertEquals(1, controller.currentBackStack.value.count { it.destination.hasRoute<Home>() })
             assertEquals(0, controller.currentBackStack.value.count { it.destination.hasRoute<Game>() })
         }
-        click("PLAY"); click("MDAS")
+        click("PLAY"); click("Play MDAS Learning")
         rule.onNodeWithText("Easy").assertIsSelected()
     }
 
     @Test fun mdasBestReachesHeaderAndHome() {
         host()
-        click("PLAY"); click("MDAS"); click("PLAY")
+        click("PLAY"); click("Play MDAS Learning"); click("PLAY")
         rule.onNodeWithContentDescription("Best, 30").assertIsDisplayed()
         rule.runOnIdle { scores.submit(GameMode.MDAS, 40) }
         rule.onNodeWithContentDescription("Best, 40").assertIsDisplayed()
@@ -107,7 +107,7 @@ class MdasNavigationTest {
 
     @Test fun experimentLaunchDoesNotSaveMdas() {
         host(Intent().putExtra(RENDERER_RUN_EXTRA, "T027-navigation"))
-        click("PLAY"); click("MDAS"); click("PLAY")
+        click("PLAY"); click("Play MDAS Learning"); click("PLAY")
         rule.onNodeWithContentDescription("Best, unavailable").assertIsDisplayed()
         assertEquals(null, owner().uiState.value.best)
     }

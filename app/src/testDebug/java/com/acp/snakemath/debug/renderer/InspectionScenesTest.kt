@@ -12,16 +12,17 @@ class InspectionScenesTest {
     }
     @Test fun repeatedFixturesStartFacingTheirIncomingRouteAndNeverReverseTheActiveHeading() {
         val scenes = inspectionScenes(BoardSize(12, 16))
-        for (id in listOf("crossing-labels", "repeated")) {
+        for (id in listOf("crossing-fruits", "repeated")) {
             val frame = frameAt(scenes.first { it.id == id }, 0)
             assertEquals(com.acp.snakemath.core.model.Direction.LEFT, frame.pose.committedHeading)
             assertNotEquals(frame.pose.committedHeading.opposite(), frame.pose.plannedMove!!.direction)
         }
     }
-    @Test fun crossingLabelFixtureStartsWithThreeAnswersAwayFromTheHead() {
-        val scene = inspectionScenes(BoardSize(12, 16)).first { it.id == "crossing-labels" }
+    @Test fun crossingFixtureStartsWithThreeDifferentFruitsAwayFromTheHead() {
+        val scene = inspectionScenes(BoardSize(12, 16)).first { it.id == "crossing-fruits" }
         val first = frameAt(scene, 0)
         assertEquals(3, first.apples.size)
+        assertEquals(com.acp.snakemath.core.ui.drawing.Fruit.entries.toList(), first.apples.map { it.fruit })
         assertFalse(first.apples.any { it.cell == com.acp.snakemath.core.model.GridPoint(3, 8) })
     }
     @Test fun negativeLiftedHeadsKeepTrustedDestinationsOnTheCorrectWrappedCell() {
@@ -47,7 +48,7 @@ class InspectionScenesTest {
             assertTrue(scenes.map { it.id }.containsAll(listOf("ready", "first-up", "straight-right", "straight-up",
                 "straight-left", "straight-down", "clockwise", "counterclockwise", "short", "long", "growth",
                 "lethal", "terminal", "head-right", "head-left", "head-up", "head-down", "tail-right",
-                "tail-left", "tail-up", "tail-down", "corner-wrap", "crossing-labels", "full-board", "repeated")))
+                "tail-left", "tail-up", "tail-down", "corner-wrap", "crossing-fruits", "full-board", "repeated")))
             assertEquals(scenes.size, scenes.map { it.id }.toSet().size)
             for (scene in scenes) for (frame in scene.frames) for (f in listOf(0f, .25f, .35f, .5f, .75f, 1f)) {
                 assertEquals(board, frame.pose.history.board)

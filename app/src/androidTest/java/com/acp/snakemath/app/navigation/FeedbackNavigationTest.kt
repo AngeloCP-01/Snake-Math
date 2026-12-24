@@ -64,7 +64,7 @@ class FeedbackNavigationTest {
     @Test fun buttonsTick() {
         host()
         var taps = 0
-        for (label in listOf("Settings", "Back to Home", "PLAY", "CLASSIC", "Pause", "RESUME")) {
+        for (label in listOf("Settings", "Back to Home", "PLAY", "Play Classic Apple", "Pause", "RESUME")) {
             click(label)
             assertTaps(++taps)
         }
@@ -75,7 +75,7 @@ class FeedbackNavigationTest {
 
     @Test fun recreationKeepsOneOwner() {
         val content = host()
-        click("PLAY"); click("CLASSIC")
+        click("PLAY"); click("Play Classic Apple")
         rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
         rule.waitUntil(5_000) { sounds.loads == 1 }
         assertTaps(2)
@@ -89,7 +89,7 @@ class FeedbackNavigationTest {
 
     @Test fun experimentLaunchIsSilent() {
         host(Intent().putExtra(RENDERER_RUN_EXTRA, "T029-feedback"))
-        click("PLAY"); click("CLASSIC"); click("Pause")
+        click("PLAY"); click("Play Classic Apple"); click("Pause")
         rule.waitForIdle()
         Thread.sleep(300)
         assertEquals(0, sounds.loads)

@@ -86,7 +86,7 @@ class ClassicBestScoreTest {
             SnakeMathTheme { SnakeMathNavHost(controller, bestScores = scores) }
         }
         rule.onNodeWithText("PLAY").performClick()
-        rule.onNodeWithText("CLASSIC").performClick()
+        rule.onNodeWithContentDescription("Play Classic Apple").performClick()
         rule.onNodeWithContentDescription("Best, 20").assertIsDisplayed()
         rule.runOnIdle { scores.submit(GameMode.CLASSIC, 30) }
         rule.onNodeWithContentDescription("Best, 30").assertIsDisplayed()

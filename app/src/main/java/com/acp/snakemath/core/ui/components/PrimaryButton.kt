@@ -1,7 +1,6 @@
 package com.acp.snakemath.core.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.Canvas
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Size
@@ -16,7 +15,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
@@ -46,18 +44,7 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
             }
             .padding(horizontal = dims.gutter, vertical = dims.smallGap), contentAlignment = Alignment.Center) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(dims.smallGap)) {
-                Canvas(Modifier.size(28.dp)) {
-                    val triangle = Path().apply {
-                        moveTo(size.width * .2f, size.height * .17f)
-                        quadraticTo(size.width * .2f, size.height * .07f, size.width * .3f, size.height * .13f)
-                        lineTo(size.width * .85f, size.height * .44f)
-                        quadraticTo(size.width * .95f, size.height * .5f, size.width * .85f, size.height * .56f)
-                        lineTo(size.width * .3f, size.height * .87f)
-                        quadraticTo(size.width * .2f, size.height * .93f, size.width * .2f, size.height * .83f)
-                        close()
-                    }
-                    drawPath(triangle, colors.onPrimary)
-                }
+                PlayIcon(Modifier.size(28.dp))
                 BasicText(text, style = SnakeMathTheme.typography.button.copy(color = colors.onPrimary))
             }
         }

@@ -2,6 +2,7 @@ package com.acp.snakemath.debug.renderer
 
 import com.acp.snakemath.core.model.*
 import com.acp.snakemath.core.ui.drawing.*
+import com.acp.snakemath.core.ui.theme.GameDrawingTokens
 import kotlin.math.floor
 
 class InspectionFrame(val pose: SnakeRenderPose, apples: List<RenderApple>) {
@@ -20,7 +21,7 @@ fun inspectionScenes(board: BoardSize): List<InspectionScene> {
         (0 until size).map { cell(head.x - heading.dx * it, head.y - heading.dy * it) }
     fun script(id: String, cells: List<GridPoint>, heading: Direction,
         directions: List<Direction> = List(64) { heading }, grows: Boolean = false,
-        lethal: Boolean = false, first: Boolean = false, labels: Boolean = false, still: Boolean = false,
+        lethal: Boolean = false, first: Boolean = false, answers: Boolean = false, still: Boolean = false,
         collectibles: List<RenderApple> = listOf(RenderApple(cell(board.columns - 3, 3)))): InspectionScene {
         var history = RenderHistoryReducer.reset(id.hashCode().toLong(), board, cells)
         var committed = heading
@@ -28,8 +29,9 @@ fun inspectionScenes(board: BoardSize): List<InspectionScene> {
             val head = history.visits.last().point
             val current = cell(floor(head.x).toInt(), floor(head.y).toInt())
             val move = if (still) null else PlannedMove(direction, board.neighbor(current, direction), grows, lethal)
-            val apples = if (labels) listOf(cell(3, 8), cell(5, 8), cell(3, 10), cell(5, 10))
-                .filter { it != current }.take(3).zip(listOf("51", "57", "49")) { point, label -> RenderApple(point, label) }
+            val apples = if (answers) listOf(cell(3, 8), cell(5, 8), cell(3, 10), cell(5, 10))
+                .filter { it != current }.take(3).zip(Fruit.entries) { point, fruit ->
+                    RenderApple(point, fruit, GameDrawingTokens.ANSWER_FRUIT_SCALE) }
             else collectibles
             val frame = InspectionFrame(SnakeRenderPose(history, committed, move, first && index == 0), apples)
             if (move != null) history = RenderHistoryReducer.commit(history, move)
@@ -69,12 +71,12 @@ fun inspectionScenes(board: BoardSize): List<InspectionScene> {
     val loop = listOf(cell(3, 8), cell(4, 8), cell(5, 8), cell(5, 9), cell(5, 10), cell(4, 10), cell(3, 10), cell(3, 9))
     val crossing = (0 until 48).map { loop[it % loop.size] }
     val crossingTravel = List(80) { listOf(Direction.LEFT, Direction.DOWN, Direction.RIGHT, Direction.UP)[it / 5 % 4] }
-    result += script("crossing-labels", crossing, Direction.LEFT, crossingTravel, labels = true)
+    result += script("crossing-fruits", crossing, Direction.LEFT, crossingTravel, answers = true)
     val full = (0 until board.rows).flatMap { y ->
         (0 until board.columns).map { x -> cell(if (y % 2 == 0) x else board.columns - 1 - x, y) }
     }
     result += script("full-board", full.asReversed(), Direction.LEFT, listOf(Direction.LEFT), still = true, collectibles = emptyList())
     val repeated = (0 until board.columns * board.rows + 65).map { loop[it % loop.size] }
-    result += script("repeated", repeated, Direction.LEFT, crossingTravel, labels = true)
+    result += script("repeated", repeated, Direction.LEFT, crossingTravel, answers = true)
     return result.toList()
 }

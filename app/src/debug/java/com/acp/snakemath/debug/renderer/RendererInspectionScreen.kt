@@ -221,7 +221,7 @@ private fun sceneLabel(id: String): Int = when (id) {
     "tail-up" -> R.string.inspection_tail_up
     "tail-down" -> R.string.inspection_tail_down
     "corner-wrap" -> R.string.inspection_corner_wrap
-    "crossing-labels" -> R.string.inspection_crossing_labels
+    "crossing-fruits" -> R.string.inspection_crossing_fruits
     "full-board" -> R.string.inspection_full_board
     "repeated" -> R.string.inspection_repeated
     else -> error("Unknown inspection scene $id")

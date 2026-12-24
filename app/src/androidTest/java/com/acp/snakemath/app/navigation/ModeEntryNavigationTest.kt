@@ -43,7 +43,7 @@ class ModeEntryNavigationTest {
 
     @Test fun classicAndEveryMdasLevelCarryExactConfiguration() {
         val controller = host()
-        click("CLASSIC")
+        click("Play Classic Apple")
         rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
         rule.runOnIdle { assertEquals(Game("CLASSIC"), controller.currentBackStackEntry!!.toRoute<Game>()) }
         rule.runOnIdle {
@@ -59,9 +59,9 @@ class ModeEntryNavigationTest {
         }
         back(); click("HOME"); click("PLAY")
         for ((label, value) in listOf("Easy" to "EASY", "Medium" to "MEDIUM", "Hard" to "HARD")) {
-            click("MDAS")
+            click("Play MDAS Learning")
             rule.runOnIdle { assertTrue(controller.currentDestination!!.hasRoute<Difficulty>()) }
-            click(label); click("Back to modes"); click("MDAS")
+            click(label); click("Back to modes"); click("Play MDAS Learning")
             rule.onNodeWithText(label).assertIsSelected()
             click("PLAY")
             rule.runOnIdle { assertEquals(Game("MDAS", value), controller.currentBackStackEntry!!.toRoute<Game>()) }
@@ -71,8 +71,8 @@ class ModeEntryNavigationTest {
 
     @Test fun sameTurnSelectionAndMixedStartsUseFirstActionAndLatestLevel() {
         val controller = host()
-        val classic = action("CLASSIC")
-        val mdas = action("MDAS")
+        val classic = action("Play Classic Apple")
+        val mdas = action("Play MDAS Learning")
         rule.runOnIdle { mdas(); classic(); mdas() }
         rule.runOnIdle { assertEquals(1, controller.currentBackStack.value.count { it.destination.hasRoute<Difficulty>() }) }
         val hard = action("Hard")
@@ -86,21 +86,21 @@ class ModeEntryNavigationTest {
 
     @Test fun classicHomeDiscardsUnderlyingHardSelection() {
         host()
-        click("MDAS"); rule.onNodeWithText("Easy").assertIsSelected()
-        click("Hard"); click("Back to modes"); click("CLASSIC"); back(); click("HOME"); click("PLAY")
-        click("MDAS"); rule.onNodeWithText("Easy").assertIsSelected()
+        click("Play MDAS Learning"); rule.onNodeWithText("Easy").assertIsSelected()
+        click("Hard"); click("Back to modes"); click("Play Classic Apple"); back(); click("HOME"); click("PLAY")
+        click("Play MDAS Learning"); rule.onNodeWithText("Easy").assertIsSelected()
         click("PLAY"); back(); click("HOME")
-        click("PLAY"); click("MDAS"); rule.onNodeWithText("Easy").assertIsSelected()
+        click("PLAY"); click("Play MDAS Learning"); rule.onNodeWithText("Easy").assertIsSelected()
         click("Hard"); click("Back to modes"); click("Back to Home")
-        click("PLAY"); click("MDAS"); rule.onNodeWithText("Easy").assertIsSelected()
+        click("PLAY"); click("Play MDAS Learning"); rule.onNodeWithText("Easy").assertIsSelected()
     }
 
     @Test fun departedEntryCallbacksCannotAffectNewerScreens() {
         val controller = host()
-        val oldClassic = action("CLASSIC")
-        val oldMdas = action("MDAS")
+        val oldClassic = action("Play Classic Apple")
+        val oldMdas = action("Play MDAS Learning")
         val oldBack = action("Back to Home")
-        click("MDAS")
+        click("Play MDAS Learning")
         val oldHard = action("Hard")
         val oldPlay = action("PLAY")
         val oldDiffBack = action("Back to modes")
@@ -115,11 +115,11 @@ class ModeEntryNavigationTest {
 
     @Test fun oldDifficultyCallbacksCannotChangeRestoredVisit() {
         val controller = host()
-        click("MDAS")
+        click("Play MDAS Learning")
         val staleHard = action("Hard")
         val stalePlay = action("PLAY")
         val staleBack = action("Back to modes")
-        click("Back to modes"); click("MDAS"); click("Medium")
+        click("Back to modes"); click("Play MDAS Learning"); click("Medium")
         rule.runOnIdle { staleHard(); stalePlay(); staleBack() }
         rule.onNodeWithText("Medium").assertIsSelected()
         rule.runOnIdle { assertTrue(controller.currentDestination!!.hasRoute<Difficulty>()) }
@@ -147,7 +147,7 @@ class ModeEntryNavigationTest {
             assertEquals(1, controller.currentBackStack.value.count { it.destination.hasRoute<Modes>() })
             assertEquals(0, controller.currentBackStack.value.count { it.destination.hasRoute<Difficulty>() })
         }
-        click("MDAS"); rule.onNodeWithText("Easy").assertIsSelected()
+        click("Play MDAS Learning"); rule.onNodeWithText("Easy").assertIsSelected()
     }
 
     @Test fun injectedValidGameWithoutDifficultyUsesActualHistory() {
@@ -169,27 +169,27 @@ class ModeEntryNavigationTest {
     }
 
     @Test fun systemBackTraversesBothFlowsAndRetainsLevel() {
-        host(); click("CLASSIC"); back()
+        host(); click("Play Classic Apple"); back()
         rule.onNodeWithText("PAUSED").assertIsDisplayed()
         back(); rule.onNodeWithText("PAUSED").assertIsDisplayed()
         click("RESTART"); rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
         back(); click("HOME"); click("PLAY")
-        click("MDAS"); click("Hard"); click("PLAY"); back()
+        click("Play MDAS Learning"); click("Hard"); click("PLAY"); back()
         rule.onNodeWithText("PAUSED").assertIsDisplayed()
         back(); rule.onNodeWithText("PAUSED").assertIsDisplayed()
         click("HOME"); click("PLAY")
-        click("MDAS"); click("Hard"); back(); click("MDAS")
+        click("Play MDAS Learning"); click("Hard"); back(); click("Play MDAS Learning")
         rule.onNodeWithText("Hard").assertIsSelected()
-        back(); rule.onNodeWithText("Modes").assertIsDisplayed()
+        back(); rule.onNodeWithText("CHOOSE A MODE").assertIsDisplayed()
         back(); rule.onNodeWithText("PLAY").assertIsDisplayed()
     }
 
     @Test fun repeatedMixedReturnsKeepFirstTargetAndOriginalHome() {
         val controller = host()
-        click("MDAS")
+        click("Play MDAS Learning")
         val staleHard = action("Hard")
         click("Back to modes")
-        val start = action("CLASSIC")
+        val start = action("Play Classic Apple")
         rule.runOnIdle { start(); staleHard() }
         back()
         val restart = action("RESTART")
@@ -200,7 +200,7 @@ class ModeEntryNavigationTest {
         rule.runOnIdle { oldHome(); home(); home() }
         rule.onNodeWithText("PLAY").assertIsDisplayed()
         click("PLAY")
-        click("MDAS"); rule.onNodeWithText("Easy").assertIsSelected(); click("PLAY")
+        click("Play MDAS Learning"); rule.onNodeWithText("Easy").assertIsSelected(); click("PLAY")
         back()
         val restartAgain = action("RESTART")
         val homeAgain = action("HOME")

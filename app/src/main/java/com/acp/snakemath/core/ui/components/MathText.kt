@@ -6,6 +6,7 @@ import com.acp.snakemath.R
 import com.acp.snakemath.core.model.MathExpression
 import com.acp.snakemath.core.model.MathOperator
 import com.acp.snakemath.core.model.MathQuestion
+import com.acp.snakemath.core.ui.drawing.Fruit
 
 /** The expression as it is read on screen: "5 + 3 × 2". */
 @Composable
@@ -32,5 +33,5 @@ internal fun MathExpression.spoken(): String = joined(operators.map {
 private fun MathExpression.joined(words: List<String>): String =
     words.foldIndexed(operands.first().toString()) { index, text, word -> "$text $word ${operands[index + 1]}" }
 
-/** The letter for an answer is its position in [MathQuestion.options]. Used by the card and the apples. */
-internal fun MathQuestion.letterOf(value: Int): String = "ABC"[options.indexOf(value)].toString()
+/** The fruit for an answer is its position in [MathQuestion.options]. Used by the card and the board. */
+internal fun MathQuestion.fruitOf(value: Int): Fruit = Fruit.entries[options.indexOf(value)]

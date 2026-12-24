@@ -34,13 +34,13 @@ class NavigationRecreationTest {
     private fun recreateFrom(destination: String) {
         click("PLAY")
         val staleModesBack = action("Back to Home")
-        click("MDAS"); click("Hard")
+        click("Play MDAS Learning"); click("Hard")
         val staleHard = action("Easy")
         val stalePlay = action("PLAY")
         val staleDiffBack = action("Back to modes")
         when (destination) {
             "Modes" -> click("Back to modes")
-            "Classic" -> { click("Back to modes"); click("CLASSIC") }
+            "Classic" -> { click("Back to modes"); click("Play Classic Apple") }
             "MDAS" -> click("PLAY")
         }
         // Establish the rendered destination/owner before recreating its Activity.
@@ -55,7 +55,7 @@ class NavigationRecreationTest {
                 // Paused content is intentionally hidden from accessibility behind the overlay.
                 rule.onNodeWithText("CLASSIC APPLE",useUnmergedTree = true).assertExists()
                 rule.onNodeWithText("PAUSED").assertIsDisplayed()
-                click("HOME"); click("PLAY"); click("MDAS")
+                click("HOME"); click("PLAY"); click("Play MDAS Learning")
                 rule.onNodeWithText("Easy").assertIsSelected()
                 return
             }
@@ -65,11 +65,11 @@ class NavigationRecreationTest {
                 val state = gameOwner().uiState.value
                 assertEquals(GamePhase.PAUSED, state.phase)
                 assertEquals(MdasDifficulty.HARD, state.mdas.config.difficulty)
-                click("HOME"); click("PLAY"); click("MDAS")
+                click("HOME"); click("PLAY"); click("Play MDAS Learning")
                 rule.onNodeWithText("Easy").assertIsSelected()
                 return
             }
-            "Modes" -> { rule.onNodeWithText("Modes").assertIsDisplayed(); click("MDAS") }
+            "Modes" -> { rule.onNodeWithText("CHOOSE A MODE").assertIsDisplayed(); click("Play MDAS Learning") }
         }
         rule.onNodeWithText("Hard").assertIsSelected()
     }

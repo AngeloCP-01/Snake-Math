@@ -30,13 +30,14 @@ import com.acp.snakemath.core.model.Direction
 import com.acp.snakemath.core.ui.components.ForestBackground
 import com.acp.snakemath.core.ui.components.LivesPill
 import com.acp.snakemath.core.ui.components.QuestionCard
-import com.acp.snakemath.core.ui.components.letterOf
+import com.acp.snakemath.core.ui.components.fruitOf
 import com.acp.snakemath.core.ui.components.lineBox
 import com.acp.snakemath.core.ui.components.spoken
 import com.acp.snakemath.core.ui.components.text
 import com.acp.snakemath.core.ui.drawing.GameBoard
 import com.acp.snakemath.core.ui.drawing.RenderApple
 import com.acp.snakemath.core.ui.drawing.SnakeRenderPose
+import com.acp.snakemath.core.ui.theme.GameDrawingTokens
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import com.acp.snakemath.feature.game.GameHeader
 import com.acp.snakemath.feature.game.GameOverlayHost
@@ -135,7 +136,9 @@ private fun MdasBoard(state: GameUiState, fraction: () -> Float, enabled: Boolea
         SnakeRenderPose(state.history, mdas.direction, mdas.plannedMove, state.firstInterval)
     }
     val apples = remember(mdas.question, mdas.answers) {
-        mdas.answers.map { RenderApple(it.cell, mdas.question.letterOf(it.value)) }
+        mdas.answers.map {
+            RenderApple(it.cell, mdas.question.fruitOf(it.value), GameDrawingTokens.ANSWER_FRUIT_SCALE)
+        }
     }
     val description = stringResource(R.string.mdas_board_description)
     val board = mdas.config.board

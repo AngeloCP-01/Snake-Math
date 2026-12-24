@@ -89,6 +89,24 @@ internal fun RestartIcon(modifier: Modifier) {
     }
 }
 
+/** The triangle on a PLAY button. */
+@Composable
+internal fun PlayIcon(modifier: Modifier) {
+    val ink = SnakeMathTheme.colors.onPrimary
+    Canvas(modifier) {
+        val triangle = Path().apply {
+            moveTo(size.width * .2f, size.height * .17f)
+            quadraticTo(size.width * .2f, size.height * .07f, size.width * .3f, size.height * .13f)
+            lineTo(size.width * .85f, size.height * .44f)
+            quadraticTo(size.width * .95f, size.height * .5f, size.width * .85f, size.height * .56f)
+            lineTo(size.width * .3f, size.height * .87f)
+            quadraticTo(size.width * .2f, size.height * .93f, size.width * .2f, size.height * .83f)
+            close()
+        }
+        drawPath(triangle, ink)
+    }
+}
+
 @Composable
 internal fun Trophy(modifier: Modifier) {
     val colors = SnakeMathTheme.colors

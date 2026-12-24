@@ -11,6 +11,7 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
 import com.acp.snakemath.app.MainActivity
 import com.acp.snakemath.core.model.MdasDifficulty
+import com.acp.snakemath.core.ui.drawing.LocalStillBoardObserver
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -25,8 +26,11 @@ class ModesScreenTest {
         rule.onNodeWithText("MDAS LEARNING").assertExists()
         rule.onNodeWithContentDescription("Classic best, 120").assertExists()
         rule.onNodeWithContentDescription("MDAS best, 340").assertExists()
-        rule.onNodeWithText("CLASSIC").assertHasClickAction()
-        rule.onNodeWithText("MDAS").assertHasClickAction()
+        for (name in listOf("Play Classic Apple", "Play MDAS Learning")) {
+            rule.onNodeWithContentDescription(name).assertHasClickAction().assertTextEquals("PLAY")
+        }
+        for (text in listOf("CHOOSE A MODE", "Eat apples. Avoid your own body.", "Solve it. Eat the right fruit.",
+            "120", "340")) rule.onNodeWithText(text).assertIsDisplayed()
     }
 
     @Test fun unavailableScoresAndIndependentActions() {
@@ -38,9 +42,10 @@ class ModesScreenTest {
         } }
         rule.onNodeWithContentDescription("Classic best, unavailable").assertExists()
         rule.onNodeWithContentDescription("MDAS best, unavailable").assertExists()
+        rule.onAllNodesWithText("—").assertCountEquals(2)
         listOf("Easy", "Medium", "Hard").forEach { rule.onNodeWithText(it).assertDoesNotExist() }
-        rule.onNodeWithText("CLASSIC").performClick()
-        rule.onNodeWithText("MDAS").performClick()
+        rule.onNodeWithContentDescription("Play Classic Apple").performClick()
+        rule.onNodeWithContentDescription("Play MDAS Learning").performClick()
         rule.onNodeWithContentDescription("Back to Home").performClick()
         rule.runOnIdle { assertEquals(1, classic); assertEquals(1, mdas); assertEquals(1, backs) }
     }
@@ -52,7 +57,7 @@ class ModesScreenTest {
         } }
         for ((name, copy) in listOf(
             "About Classic Apple" to "Wrap around the edges. Avoid your own body.",
-            "About MDAS Learning" to "Solve the question. Find its apple. Five lives to keep learning.")) {
+            "About MDAS Learning" to "Solve the question. Find its fruit. Five lives to keep learning.")) {
             rule.onNodeWithText(copy).assertDoesNotExist()
             rule.onNodeWithContentDescription(name).performClick()
             rule.onNodeWithText(copy).assertIsDisplayed()
@@ -63,9 +68,33 @@ class ModesScreenTest {
             androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
                 .sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
             rule.onNodeWithText(copy).assertDoesNotExist()
-            rule.onNodeWithText("Modes").assertExists()
+            rule.onNodeWithText("CHOOSE A MODE").assertExists()
         }
         rule.runOnIdle { assertEquals(0, starts) }
+    }
+
+    /** The pictures are still: one draw each, then nothing until their size changes. */
+    @Test fun picturesDrawOnceAndThenRest() {
+        var draws = 0
+        var state by mutableStateOf(ModesUiState(120, 340))
+        rule.activity.setContent {
+            CompositionLocalProvider(LocalStillBoardObserver provides { draws++ }) {
+                SnakeMathTheme { ModesScreen(state, {}, {}, {}) }
+            }
+        }
+        rule.onRoot().captureToImage()
+        rule.runOnIdle { assertEquals("One draw for each picture", 2, draws) }
+        rule.mainClock.advanceTimeBy(3_000)
+        // Changes elsewhere on the screen: a new score and a pressed button.
+        rule.runOnIdle { state = ModesUiState(990, 3170) }
+        rule.onNodeWithText("3170").assertIsDisplayed()
+        val play = rule.onNodeWithContentDescription("Play Classic Apple")
+        play.performTouchInput { down(center) }
+        rule.mainClock.advanceTimeBy(500)
+        rule.onRoot().captureToImage()
+        play.performTouchInput { up() }
+        rule.onRoot().captureToImage()
+        rule.runOnIdle { assertEquals("The pictures were drawn again", 2, draws) }
     }
 
     @OptIn(ExperimentalTestApi::class)

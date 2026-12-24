@@ -49,7 +49,7 @@ class MusicNavigationTest {
     /** A running round asks for a frame all the time, so the test clock stops waiting for it. */
     private fun startRound() {
         rule.runOnUiThread { rule.activity.content() }
-        click("PLAY"); click("CLASSIC")
+        click("PLAY"); click("Play Classic Apple")
         rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
         assertEquals(0, opened)
         rule.mainClock.autoAdvance = false

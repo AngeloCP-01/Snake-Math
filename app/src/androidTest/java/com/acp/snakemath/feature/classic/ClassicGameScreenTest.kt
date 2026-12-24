@@ -37,7 +37,7 @@ class ClassicGameScreenTest {
             SnakeMathTheme { SnakeMathNavHost(controller) }
         }
         rule.onNodeWithText("PLAY").performClick()
-        rule.onNodeWithText("CLASSIC").performClick()
+        rule.onNodeWithContentDescription("Play Classic Apple").performClick()
         rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
         rule.runOnIdle {
             val owner = ViewModelProvider(controller.currentBackStackEntry!!)[GameViewModel::class.java]

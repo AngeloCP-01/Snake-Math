@@ -12,12 +12,9 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.draw.CacheDrawScope
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.core.content.res.ResourcesCompat
 import com.acp.snakemath.R
 import com.acp.snakemath.core.model.BoardSize
 import com.acp.snakemath.core.ui.theme.SnakeMathColors
@@ -40,9 +37,7 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
     modifier: Modifier, classicRunning: Boolean?, ambient: ClassicAmbientBoard?, description: String? = null) {
     val head = rememberPreparedSnakeHead().asAndroidBitmap()
     val ambientDrawing = if (ambient != null) remember { ClassicAmbientDrawing() } else null
-    val context = LocalContext.current
-    val resources = LocalResources.current
-    val font = remember(resources) { ResourcesCompat.getFont(context, R.font.baloo2_extra_bold) }
+    val appleDrawing = remember { AppleDrawing() }
     val colors = SnakeMathTheme.colors
     val dims = SnakeMathTheme.dimens
     val spoken = description ?: stringResource(R.string.game_board_description)
@@ -79,7 +74,6 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
         val candidate = if (isClassic) createClassicMesh(pose, head, session) else null
         if (HAS_BOARD_VARIANT && layout != null) variant?.prepare(candidate, layout.cellPx)
         val snake by lazy(LazyThreadSafetyMode.NONE) { SnakeDrawing(head, pose, session.options, probe) }
-        val appleDrawing = AppleDrawing(font)
         val drawing = layout?.takeUnless { session.options.retainBoard }?.let { style.drawing(this, it, board) }
         onDrawBehind {
             if (layout != null) drawIntoCanvas { composeCanvas ->

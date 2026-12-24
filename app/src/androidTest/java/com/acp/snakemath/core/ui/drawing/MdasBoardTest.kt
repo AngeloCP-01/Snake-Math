@@ -28,6 +28,7 @@ import com.acp.snakemath.core.model.BoardSize
 import com.acp.snakemath.core.model.Direction
 import com.acp.snakemath.core.model.GridPoint
 import com.acp.snakemath.core.model.PlannedMove
+import com.acp.snakemath.core.ui.theme.GameDrawingTokens
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import java.io.File
 import java.util.concurrent.CountDownLatch
@@ -41,7 +42,7 @@ import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 
-/** The board as MDAS uses it: lettered apples and a body that may cross itself. 25 dp cells. */
+/** The board as MDAS uses it: three answer fruits and a body that may cross itself. 25 dp cells. */
 class MdasBoardTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
@@ -148,50 +149,72 @@ class MdasBoardTest {
         }
     }
 
-    @Test fun labelLooksTheSameOnAndOffTheBody() {
+    private fun answerFruit(cell: GridPoint, fruit: Fruit) =
+        RenderApple(cell, fruit, GameDrawingTokens.ANSWER_FRUIT_SCALE)
+
+    @Test fun fruitLooksTheSameOnAndOffTheBody() {
         val cell = GridPoint(5, 8)
         fun row(y: Int) = straight((9 downTo 1).map { GridPoint(it, y) })
-        for (mesh in renderers()) for (label in listOf("A", "B", "C")) {
-            val apples = listOf(RenderApple(cell, label))
+        for (mesh in renderers()) for (fruit in Fruit.entries) {
+            val apples = listOf(answerFruit(cell, fruit))
             val on = show(row(8), apples, 0f, mesh)
             val off = show(row(2), apples, 0f, mesh)
             val layout = layout(on)
             var largest = 0
-            for (y in pixels(layout.playable.top, cell.y + .325, cell.y + .675, layout.cellPx)) {
-                for (x in pixels(layout.playable.left, cell.x + .25, cell.x + .75, layout.cellPx)) {
+            // Well inside all three shapes, so that only the fruit itself is compared.
+            for (y in pixels(layout.playable.top, cell.y + .4, cell.y + .75, layout.cellPx)) {
+                for (x in pixels(layout.playable.left, cell.x + .3, cell.x + .7, layout.cellPx)) {
                     val a = on.getPixel(x, y)
                     val b = off.getPixel(x, y)
                     largest = maxOf(largest, listOf(0, 8, 16).maxOf { abs((a shr it and 255) - (b shr it and 255)) })
                 }
             }
-            assertTrue("${name(mesh)} $label differs by $largest levels", largest <= 8)
+            assertTrue("${name(mesh)} $fruit differs by $largest levels", largest <= 8)
         }
     }
 
-    @Test fun labelsAreLargeAndStayInsideTheApple() {
+    /** Shape and brightness must tell the fruits apart, not only colour. */
+    @Test fun threeFruitsDifferAndAreLarge() {
         val cell = GridPoint(5, 4)
-        val density = rule.activity.resources.displayMetrics.density
-        for (mesh in renderers()) for (label in listOf("A", "B", "C")) {
-            val image = show(straight((9 downTo 7).map { GridPoint(it, 12) }), listOf(RenderApple(cell, label)),
-                0f, mesh)
-            val layout = layout(image)
-            var left = Int.MAX_VALUE; var right = -1; var top = Int.MAX_VALUE; var bottom = -1
-            for (y in pixels(layout.playable.top, cell.y - .1, cell.y + 1.1, layout.cellPx)) {
-                for (x in pixels(layout.playable.left, cell.x - .1, cell.x + 1.1, layout.cellPx)) {
-                    val color = image.getPixel(x, y)
-                    // Cream fill only: the outline and the apple are far less green and blue.
-                    if (Color.red(color) > 225 && Color.green(color) > 210 && Color.blue(color) > 170) {
-                        left = minOf(left, x); right = maxOf(right, x)
-                        top = minOf(top, y); bottom = maxOf(bottom, y)
+        val pose = straight((9 downTo 7).map { GridPoint(it, 12) })
+        for (mesh in renderers()) {
+            val empty = show(pose, emptyList(), 0f, mesh)
+            val layout = layout(empty)
+            val across = pixels(layout.playable.left, cell.x - .25, cell.x + 1.25, layout.cellPx)
+            val down = pixels(layout.playable.top, cell.y - .25, cell.y + 1.25, layout.cellPx)
+            val shapes = mutableMapOf<Fruit, Set<Pair<Int, Int>>>()
+            val brightness = mutableMapOf<Fruit, Double>()
+            for (fruit in Fruit.entries) {
+                val image = show(pose, listOf(answerFruit(cell, fruit)), 0f, mesh)
+                val ink = buildSet {
+                    for (y in down) for (x in across) {
+                        val a = image.getPixel(x, y)
+                        val b = empty.getPixel(x, y)
+                        if (listOf(0, 8, 16).any { abs((a shr it and 255) - (b shr it and 255)) > 24 }) add(x to y)
                     }
                 }
+                assertTrue("${name(mesh)} $fruit is not drawn", ink.isNotEmpty())
+                val width = (ink.maxOf { it.first } - ink.minOf { it.first } + 1) / layout.cellPx
+                val height = (ink.maxOf { it.second } - ink.minOf { it.second } + 1) / layout.cellPx
+                Log.i("MdasBoardTest", "ink ${name(mesh)} $fruit width=$width height=$height cell")
+                assertTrue("${name(mesh)} $fruit is $width of a cell wide", width in .7..1.1)
+                assertTrue("${name(mesh)} $fruit is $height of a cell tall", height in .8..1.25)
+                shapes[fruit] = ink
+                brightness[fruit] = ink.sumOf { (x, y) ->
+                    val c = image.getPixel(x, y)
+                    .2126 * Color.red(c) + .7152 * Color.green(c) + .0722 * Color.blue(c)
+                } / ink.size
             }
-            assertTrue("${name(mesh)} $label has no ink", right >= 0)
-            val height = (bottom - top + 1) / density
-            val width = (right - left + 1) / layout.cellPx
-            Log.i("MdasBoardTest", "ink ${name(mesh)} $label height=${height}dp width=$width cell")
-            assertTrue("${name(mesh)} $label is $height dp tall", height >= 9.5)
-            assertTrue("${name(mesh)} $label is $width of a cell wide", width <= .8)
+            for ((first, second) in listOf(Fruit.ORANGE to Fruit.GUAVA, Fruit.ORANGE to Fruit.APPLE,
+                Fruit.GUAVA to Fruit.APPLE)) {
+                val a = shapes.getValue(first)
+                val b = shapes.getValue(second)
+                val apart = ((a - b).size + (b - a).size).toDouble() / (a + b).size
+                val lighter = abs(brightness.getValue(first) - brightness.getValue(second))
+                Log.i("MdasBoardTest", "${name(mesh)} $first/$second shape=$apart brightness=$lighter")
+                assertTrue("${name(mesh)} $first and $second have the same shape: $apart", apart > .08)
+                assertTrue("${name(mesh)} $first and $second are as bright: $lighter", lighter > 20)
+            }
         }
     }
 
@@ -204,7 +227,7 @@ class MdasBoardTest {
         rule.onNodeWithContentDescription("Snake game board").assertExists()
     }
 
-    /** Opt-in (t027Stills=true): pictures of crossings, letters and the apple without one. */
+    /** Opt-in (t027Stills=true): pictures of crossings, the answer fruits and Classic's apple. */
     @Test fun saveCrossingStills() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("t027Stills") == "true")
         val folder = File(rule.activity.filesDir, "t027/stills").apply { mkdirs() }
@@ -228,14 +251,13 @@ class MdasBoardTest {
             still("tail-${index++}", crossPose(moves), emptyList(), phase)
         }
 
-        val labels = listOf("A", "B", "C")
-        still("labels", straight((10 downTo 1).map { GridPoint(it, 8) }),
-            labels.mapIndexed { at, label -> RenderApple(GridPoint(2 + at * 3, 8), label) } +
-                labels.mapIndexed { at, label -> RenderApple(GridPoint(2 + at * 3, 4), label) } +
+        still("fruits", straight((10 downTo 1).map { GridPoint(it, 8) }),
+            Fruit.entries.mapIndexed { at, fruit -> answerFruit(GridPoint(2 + at * 3, 8), fruit) } +
+                Fruit.entries.mapIndexed { at, fruit -> answerFruit(GridPoint(2 + at * 3, 4), fruit) } +
                 // The top corner, where the enlarged leaf reaches past the grid.
-                RenderApple(GridPoint(0, 0), "C"), 0f)
-        still("head-over-apple", straight((6 downTo 2).map { GridPoint(it, 8) }),
-            listOf(RenderApple(GridPoint(7, 8), "A")), .5f)
+                answerFruit(GridPoint(0, 0), Fruit.APPLE), 0f)
+        still("head-over-fruit", straight((6 downTo 2).map { GridPoint(it, 8) }),
+            listOf(answerFruit(GridPoint(7, 8), Fruit.ORANGE)), .5f)
         still("classic-apple", straight((7 downTo 2).map { GridPoint(it, 8) }),
             listOf(RenderApple(GridPoint(3, 3)), RenderApple(GridPoint(4, 8)), RenderApple(GridPoint(0, 0))), 0f)
     }

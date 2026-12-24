@@ -64,7 +64,8 @@ Use a vertical gradient: `lime-300 #C1EB43` → `lime-400 #B1E630` → `lime-500
 | Snake spots / dark spots / shadow | `#72A71A` / `#649A16` / `#071611` at 40% |
 | Snake face | Comes from the head region of the atlas PNG, not from tokens |
 | Apple body / highlight / stem and leaf / shadow | `#D83D26` / `#F17D54` / `#749B36` / `#092019` at 40% |
-| Apple letter / outline | `#FFF4D3` / `#9A271E` |
+| Orange body / highlight / dots | `#F28A1B` / `#FFC05C` / `#C9650C` |
+| Guava skin / flesh / core / seeds | `#C5DC5A` / `#F58A94` / `#FBC3BE` / `#FFF4D3` |
 | Trophy | `#FCCD20` → `#F5B10A` |
 | Rock / shade | `#80776A` / `#615D57` |
 
@@ -149,7 +150,7 @@ Each entry gives the anatomy, the size, then the tokens.
 ### Question card
 - Full width minus the gutters, radius 24, `panel-900` fill, 2dp border, at least 96dp tall.
 - `title.s` "FIND THE ANSWER", with leaf sprigs overlapping the top-left and top-right corners.
-- Below it, the `math.expression` line, then the choices "A 16", "B 11" and "C 13" in one row, in the same order as the letters on the apples ([DD-052](../decisions/DD-052-letters-on-answer-apples.md)).
+- Below it, the `math.expression` line, then the three choices in one row, always orange, guava, apple. Each is a fruit icon (28 of the row's 32dp) and its number ([DD-055](../decisions/DD-055-fruits-for-mdas-answers.md)).
 - Short screens use a compact layout. The text shrinks to stay on one line, and the board keeps its size during a round. Tablets put the card in the side rail.
 
 ### Game board
@@ -161,7 +162,7 @@ Each entry gives the anatomy, the size, then the tokens.
 
 ### Answer apple
 - Drawn procedurally inside its cell, with no image (as in the prototype). Body `#D83D26`, highlight `#F17D54`, stem and leaf `#749B36`, soft shadow `#092019` at 40%.
-- Each apple carries only its letter, A, B or C, in Baloo 2 ExtraBold, `#FFF4D3` with a `#9A271E` outline. A lettered apple is drawn 1.15 times larger. Sizes are in `GameDrawingTokens`. The number itself is in the question card ([DD-052](../decisions/DD-052-letters-on-answer-apples.md)).
+- MDAS answers are an orange, a guava cut in half and an apple, drawn 1.15 times larger than Classic's apple. They differ in shape, leaves and brightness, not only colour. No text on the fruit; the number is in the question card. Colours are in `GameDrawingTokens` ([DD-055](../decisions/DD-055-fruits-for-mdas-answers.md)).
 - All three apples look identical. Never style the correct one differently.
 
 ### Snake — approved smooth-joins v3
@@ -222,7 +223,7 @@ The [historical browser behavior notes](../assets/game/grid-gameplay-prototype.m
   - Up to **2 turns are queued**. A reversal is rejected against the last queued direction.
   - Turns apply at cell boundaries. The first swipe starts the round (state `ready` → `running`).
 - **Classic:** one apple; **+10** and one-cell growth per apple. Wrap at every border; only self-collision ends the round. Filling the board completes it.
-- **MDAS:** 5 lives and 3 apples with different answers, marked A, B and C.
+- **MDAS:** 5 lives and 3 fruits with different answers: orange, guava and apple.
   - A correct answer gives **+10** and grows the snake.
   - A wrong answer costs one life, with no growth, and moves to the next question.
   - Wrap at every border and pass through the body without a penalty, pause, reset or question change from overlap alone.
@@ -252,7 +253,7 @@ The [historical browser behavior notes](../assets/game/grid-gameplay-prototype.m
 
 Preserve 16dp gutters and at least 48dp controls. Compact native spacing/type on constrained layouts supersedes the old fixed gaps and fixed mascot dimensions; tablet Home keeps its implemented two-column composition, with broader visual acceptance still pending. The Modes-only scrolling permission does not apply to Home.
 
-**Agreed Modes target:** P-005/DD-010 place Easy/Medium/Hard inline in the MDAS card, initially Easy per fresh visit, with accessible selection and age-guided skill descriptions. Stack phone cards and use landscape tablet columns when readable; Modes may scroll at constrained bounds/font scale while retaining 48dp controls. Scores are independently labeled/unavailable until persistence. Classic instructions explain wrapping/avoiding the body. PLAY reaches an honest non-playable mode/level panel under DD-009, not a game board. T-005 is approved; native implementation/visual fit awaits Session B verification; other gallery screens are not approved by this direction.
+**Modes screen (since T-033):** two cards, stacked on phones and side by side from 840dp. Each has a still board picture, the name in cream and lime, one line of description, an info button, the trophy with the best score, and PLAY. When space is short the description goes first, then the answers in the picture, then the picture. Buttons keep their touch size. The MDAS level is chosen on its own screen. See the [designs](modes-redesign/phone.png) and [DD-056](../decisions/DD-056-modes-screen-cards.md).
 
 **MDAS gameplay**, top to bottom:
 - header row: compact logo · score panel · pause, with a 12dp gap

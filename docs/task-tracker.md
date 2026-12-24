@@ -5,7 +5,9 @@
 
 ## Current position
 
-- **In progress: screen redesigns, asked for by Dev on 2026-12-24.** [T-032](requirements/T-032-mdas-answer-fruits.md) gives the MDAS answers fruits instead of letters. [T-033](requirements/T-033-modes-screen-redesign.md) redesigns the Modes screen; Dev approved the pictures. After that: Dev's next screens, the full phone suite on a fresh emulator, the final check of the whole game and Dev's test on the Vivo.
+- **Next: more screen redesigns, one at a time, as Dev names them.** Then Dev's test on the Vivo and the final check of the whole game. The full phone suite runs again only after a large gameplay change or before a release (Dev, 2026-12-24).
+
+- **T-032 and T-033 Done (2026-12-24).** The MDAS answers are an orange, a guava and an apple instead of letters. The Modes screen shows a picture of each game. [Worklog](worklog/T-032-T-033-2026-12-24.md) · [T-032](requirements/T-032-mdas-answer-fruits.md) · [T-033](requirements/T-033-modes-screen-redesign.md) · [DD-055](decisions/DD-055-fruits-for-mdas-answers.md) · [DD-056](decisions/DD-056-modes-screen-cards.md)
 
 - **T-030 Done (2026-12-24).** The secondary buttons look like buttons. Dev played it on a real phone: "played smoothly". Dev stopped the full phone suite before it finished. [Worklog](worklog/T-030-2026-12-24.md) · [T-030](requirements/T-030-button-design.md) · [DD-053](decisions/DD-053-raised-secondary-buttons.md)
 
@@ -242,7 +244,7 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 
 - [x] **M6.1** Display mathematical question. [T-027](worklog/T-027-2026-12-24.md)
 - [x] **M6.2** Display three answer apples. [T-027](worklog/T-027-2026-12-24.md)
-- [x] **M6.3** Add numerical labels. (Letters A, B and C, [DD-052](decisions/DD-052-letters-on-answer-apples.md).) [T-027](worklog/T-027-2026-12-24.md)
+- [x] **M6.3** Add numerical labels. (Letters at first, now fruits, [DD-055](decisions/DD-055-fruits-for-mdas-answers.md).) [T-027](worklog/T-027-2026-12-24.md)
 - [x] **M6.4** Implement correct/wrong answer handling. [T-027](worklog/T-027-2026-12-24.md)
 - [x] **M6.5** Display remaining lives. [T-027](worklog/T-027-2026-12-24.md)
 - [x] **M6.6** Implement results screen. [T-027](worklog/T-027-2026-12-24.md)
@@ -260,6 +262,8 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 - [ ] **Edge crossings of a long snake.** **Partial (2026-12-24):** Classic now holds 30 fps. MDAS draws 28 fps at 96 cells, up from 11. [Worklog](worklog/T-031-2026-12-24.md) [ISS-031](issues/ISS-031-long-wrap-frame-rate.md) · [P-031](requirements/P-031-long-snake-edge-crossings.md) · [T-031](requirements/T-031-long-snake-edge-crossings.md) · [DD-054](decisions/DD-054-draw-the-snake-without-outlines.md)
 - [ ] **Move timing.** **Partial (2026-12-24):** the snake makes 93% of its moves, up from 84%. The target is 95%. [Worklog](worklog/T-028-2026-12-24.md) · [P-028](requirements/P-028-move-timing.md) · [T-028](requirements/T-028-move-timing.md) · [DD-049](decisions/DD-049-absorb-short-move-delays.md) [T-024 worklog](worklog/T-024-2026-12-23.md#unresolved)
 - [x] **Button design.** **Done (2026-12-24).** [Worklog](worklog/T-030-2026-12-24.md). Dev asked on 2026-12-23 for buttons that look like buttons instead of plain text, following the design system. It covers RESTART, HOME, SETTINGS, CREDITS, Back and Pause. [P-030](requirements/P-030-button-design.md) · [T-030](requirements/T-030-button-design.md) · [DD-053](decisions/DD-053-raised-secondary-buttons.md)
+- [x] **Fruits for the MDAS answers.** [T-032](requirements/T-032-mdas-answer-fruits.md)
+- [x] **Modes screen redesign.** [T-033](requirements/T-033-modes-screen-redesign.md)
 
 ## Detailed records
 

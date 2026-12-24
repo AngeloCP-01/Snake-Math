@@ -133,7 +133,7 @@ MDAS stands for:
 2. The game generates a mathematical question.
 3. The question is displayed on the screen.
 4. Three apples appear on the game board.
-5. Each apple stands for one numerical answer, shown by its letter A, B or C.
+5. Each fruit (orange, guava or apple) stands for one numerical answer.
 6. One apple contains the correct answer.
 7. The other two apples contain incorrect answers.
 8. The player controls the snake through swipe gestures to collect an answer apple.
@@ -270,7 +270,7 @@ The list above describes the playable product. Classic has been playable since T
 - Five-life indicator.
 - Mathematical question panel.
 - Game board.
-- Three answer choices, A, B and C, and three apples with those letters.
+- Three answer choices, each a fruit with its number, and the same three fruits on the board: orange, guava and apple.
 - Swipe-to-move hint.
 
 ### Pause Screen
@@ -322,7 +322,7 @@ For gameplay, maintain grid-based logic but render the snake using smooth connec
 
 The approved renderer combines a continuous shaded body and integrated tapered tail with the original gameplay head artwork, feathered at its rear attachment. Spaced spots replace tightly packed body pods. Snake width is a visual calibration choice, not a hard one-cell restriction; alignment and smooth assembly are the requirement. See [the renderer specification](assets/game/path-snake/smooth-joins-v3.md).
 
-The MDAS answer apples carry a clearly readable letter, A, B or C. The question card shows the number for each letter ([DD-052](decisions/DD-052-letters-on-answer-apples.md)).
+The MDAS answers are three different fruits: orange, guava and apple. They differ in shape as well as colour. The question card shows the number for each fruit ([DD-055](decisions/DD-055-fruits-for-mdas-answers.md)).
 
 ---
 

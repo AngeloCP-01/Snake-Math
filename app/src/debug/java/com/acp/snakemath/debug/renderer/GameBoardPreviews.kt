@@ -15,7 +15,7 @@ private fun PhoneTurnPreview() { BoardPreview(BoardSize(12, 16), "clockwise", 7)
 
 @Preview(widthDp = 600, heightDp = 480, showBackground = true, backgroundColor = 0xFF023E21)
 @Composable
-private fun TabletCrossingPreview() { BoardPreview(BoardSize(20, 16), "crossing-labels", 0) }
+private fun TabletCrossingPreview() { BoardPreview(BoardSize(20, 16), "crossing-fruits", 0) }
 
 @Composable
 private fun BoardPreview(board: BoardSize, id: String, interval: Int) {

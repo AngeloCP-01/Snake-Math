@@ -14,6 +14,8 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
@@ -66,24 +68,30 @@ class MdasGameScreenTest {
         return probe.draws.last().apples
     }
 
-    @Test fun lettersMatchTheChoices() {
+    private val fruitNames = listOf("orange", "guava", "apple")
+
+    @Test fun fruitsMatchTheChoices() {
         for (options in listOf(listOf(16, 11, 13), listOf(144, 9, 100))) {
             val state = mdasFixture().asking(MathQuestion(MIXED, options[1], options))
             val probe = ShadingParityProbe()
             show(state, probe)
-            val lefts = listOf("A", "B", "C").zip(options).map { (letter, value) ->
-                rule.onNodeWithContentDescription("$letter, $value").assertTextEquals("$letter $value")
-                    .getUnclippedBoundsInRoot().left
+            val lefts = Fruit.entries.zip(options).map { (fruit, value) ->
+                val number = rule.onNodeWithContentDescription("${fruitNames[fruit.ordinal]}, $value")
+                    .assertTextEquals("$value").getUnclippedBoundsInRoot()
+                val icon = rule.onNodeWithTag("fruit_${fruit.name}").getUnclippedBoundsInRoot()
+                assertTrue("$fruit stands left of $value: $icon $number",
+                    icon.right <= number.left && icon.bottom > number.top && icon.top < number.bottom)
+                icon.left
             }
-            assertEquals("A, B and C read left to right", lefts.sorted(), lefts)
+            assertEquals("Orange, guava and apple read left to right", lefts.sorted(), lefts)
             val apples = drawnApples(probe, state)
             assertEquals(3, apples.size)
             for (answer in state.mdas.answers) {
-                assertEquals("${answer.value}", listOf("A", "B", "C")[options.indexOf(answer.value)],
-                    apples.single { it.cell == answer.cell }.label)
+                assertEquals("${answer.value}", Fruit.entries[options.indexOf(answer.value)],
+                    apples.single { it.cell == answer.cell }.fruit)
             }
         }
-        // A one-life round ends on apple B, so the other two stay on the board with their own letters.
+        // A one-life round ends on the guava, so the other two stay on the board as the same fruits.
         val asked = mdasFixture(GamePhase.RUNNING, lives = 1)
             .asking(MathQuestion(MIXED, 16, listOf(16, 11, 13)))
         val ahead = asked.mdas.config.board.neighbor(asked.mdas.snake.first(), asked.mdas.direction)
@@ -100,14 +108,29 @@ class MdasGameScreenTest {
             CompositionLocalProvider(LocalShadingParityProbe provides probe) { SnakeMathTheme { Screen(shown.value) } }
         }
         rule.waitForIdle()
-        assertEquals(listOf("A", "B", "C"), drawnApples(probe, before).map { it.label })
+        assertEquals(Fruit.entries.toList(), drawnApples(probe, before).map { it.fruit })
         rule.runOnIdle { shown.value = state }
-        assertEquals(listOf("A", "C"), drawnApples(probe, state).map { it.label })
+        assertEquals(listOf(Fruit.ORANGE, Fruit.APPLE), drawnApples(probe, state).map { it.fruit })
+    }
+
+    /** The card draws each fruit itself, so check that the icon beside a number is that fruit. */
+    @Test fun cardIconsShowTheirFruit() {
+        show(mdasFixture())
+        fun colour(fruit: Fruit, down: Float): Color {
+            val pixels = rule.onNodeWithTag("fruit_${fruit.name}").captureToImage().toPixelMap()
+            return pixels[pixels.width / 2, (pixels.height * down).toInt()]
+        }
+        val orange = colour(Fruit.ORANGE, .5f)
+        assertTrue("Orange: $orange", orange.red > .85f && orange.green in .4f..0.7f && orange.blue < .25f)
+        val guava = colour(Fruit.GUAVA, .62f)
+        assertTrue("Guava: $guava", guava.red > .85f && guava.green > .6f && guava.blue > .6f)
+        val apple = colour(Fruit.APPLE, .5f)
+        assertTrue("Apple: $apple", apple.red > .75f && apple.green < .35f)
     }
 
     @Test fun readyShowsEverything() {
         show(mdasFixture())
-        for (text in listOf("5 + 3 × 2 = ?", "A 16", "B 11", "C 13", "FIND THE ANSWER", "MDAS LEARNING",
+        for (text in listOf("5 + 3 × 2 = ?", "16", "11", "13", "FIND THE ANSWER", "MDAS LEARNING",
             "SWIPE TO MOVE")) rule.onNodeWithText(text).assertIsDisplayed()
         for (description in listOf("Pause", "5 of 5 lives left", "Best, unavailable"))
             rule.onNodeWithContentDescription(description).assertIsDisplayed()
@@ -119,8 +142,8 @@ class MdasGameScreenTest {
     @Test fun questionAndAnswersAreSpoken() {
         show(mdasFixture())
         rule.onNodeWithContentDescription("Question 1. What is 5 plus 3 times 2?").assert(polite())
-        for (choice in listOf("A, 16", "B, 11", "C, 13")) rule.onNodeWithContentDescription(choice).assertExists()
-        rule.onNodeWithContentDescription("Snake game board. Answer apples A, B and C").assertExists()
+        for (choice in listOf("orange, 16", "guava, 11", "apple, 13")) rule.onNodeWithContentDescription(choice).assertExists()
+        rule.onNodeWithContentDescription("Snake game board. Answer fruits: orange, guava and apple").assertExists()
         show(mdasFixture(expression = MathExpression(listOf(9, 4), listOf(MathOperator.SUBTRACT))))
         rule.onNodeWithContentDescription("Question 1. What is 9 minus 4?").assertExists()
         rule.onNodeWithText("9 − 4 = ?").assertExists()
@@ -168,7 +191,7 @@ class MdasGameScreenTest {
         rule.onNodeWithText("RESTART").performClick()
         rule.onNodeWithText("HOME").performClick()
         for (description in listOf("Question 1. What is 5 plus 3 times 2?",
-            "Snake game board. Answer apples A, B and C", "Pause"))
+            "Snake game board. Answer fruits: orange, guava and apple", "Pause"))
             rule.onNodeWithContentDescription(description).assertDoesNotExist()
         rule.onNodeWithText("5 + 3 × 2 = ?").assertDoesNotExist()
         rule.onNodeWithTag("mdas_board").assertDoesNotExist()

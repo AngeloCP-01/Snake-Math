@@ -9,14 +9,14 @@ import com.acp.snakemath.feature.game.*
 /** 5 + 3 × 2, with the options 16, 11 and 13. */
 internal val MIXED = MathExpression(listOf(5, 3, 2), listOf(MathOperator.ADD, MathOperator.MULTIPLY))
 
-/** The real answer as option B, between two wrong ones. */
+/** The real answer as the second option, the guava, between two wrong ones. */
 internal fun questionFor(expression: MathExpression): MathQuestion {
     val answer = checkNotNull(MathEvaluator.evaluate(expression))
     return MathQuestion(expression, answer, listOf(answer + 5, answer, answer + 2))
 }
 
 /**
- * Apples A, B and C stand apart from the snake. GAME_OVER is a one-life round ticked onto apple A,
+ * The three fruits stand apart from the snake. GAME_OVER is a one-life round ticked onto the orange,
  * the first option.
  */
 internal fun mdasFixture(phase: GamePhase = GamePhase.READY, tablet: Boolean = false, score: Int = 0,
@@ -42,6 +42,6 @@ internal fun mdasFixture(phase: GamePhase = GamePhase.READY, tablet: Boolean = f
     return GameUiState(1, round, phase, history, true, GameInterval(240, 0, null), true, best = best)
 }
 
-/** The same round asking [question], with its options on the same three apples. */
+/** The same round asking [question], with its options on the same three fruits. */
 internal fun GameUiState.asking(question: MathQuestion): GameUiState = copy(round = mdas.copy(question = question,
     answers = mdas.answers.zip(question.options) { apple, value -> AnswerApple(value, apple.cell) }))

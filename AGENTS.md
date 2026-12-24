@@ -140,7 +140,7 @@ docs(agents): align shared project guidance
 - Forest background `#023E21`, dark panels `#053F1C`, cream text `#F7F2BB`, gold scores `#F7D548` and lime primary actions. Preserve the gradient, raised button lip and rounded panel treatment.
 - Bundle Baloo 2 ExtraBold and Nunito Bold locally. Use custom theme tokens/CompositionLocals; avoid forcing the full palette into Material roles.
 - Use a 4dp spacing grid, 16dp screen gutters and at least 48dp touch targets. Handle system insets, font scaling and small screens.
-- Keep the MDAS expression and the A/B/C choices readable. Apples carry only the letter ([DD-052](docs/decisions/DD-052-letters-on-answer-apples.md)) and otherwise look identical. Decoration stays clear of occupied playable cells.
+- Keep the MDAS expression and its choices readable. The answers are an orange, a guava and an apple; the question card shows each fruit with its number ([DD-055](docs/decisions/DD-055-fruits-for-mdas-answers.md)). Decoration stays clear of occupied playable cells.
 - Copy only allowlisted artwork from `docs/assets/README.md`. Keep source PNGs unchanged; mockups, browser exports and archived studies are references, not runtime backgrounds.
 - Preserve the continuous body/tail and original atlas head. Static mascot art is for Home; loading uses its separate proposed motion contract.
 - Consult `screen-designs.md` for phone/tablet layout proposals. Preserve their review status; THEMES and extra skins remain deferred. Loading ends on real readiness, with no artificial delay.

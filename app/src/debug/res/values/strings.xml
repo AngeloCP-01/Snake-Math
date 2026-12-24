@@ -35,7 +35,7 @@
     <string name="inspection_tail_up">Tail wraps up</string>
     <string name="inspection_tail_down">Tail wraps down</string>
     <string name="inspection_corner_wrap">Corner / two-axis wrap</string>
-    <string name="inspection_crossing_labels">Crossing body / labels</string>
+    <string name="inspection_crossing_fruits">Crossing body / fruits</string>
     <string name="inspection_full_board">Full-board Classic pose</string>
     <string name="inspection_repeated">Repeated trail beyond board area</string>
 </resources>

@@ -42,7 +42,7 @@ class BestScoreNavigationTest {
         host(FakeBestScoreRepository(BestScoresState.Ready(BestScores(120, 340))))
         assertScores(120, 340)
         rule.onNodeWithText("PLAY").performClick()
-        rule.onNodeWithText("CLASSIC").assertExists()
+        rule.onNodeWithContentDescription("Play Classic Apple").assertExists()
         assertScores(120, 340)
     }
 

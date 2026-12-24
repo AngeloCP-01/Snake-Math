@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
 import com.acp.snakemath.app.MainActivity
 import com.acp.snakemath.core.model.*
+import com.acp.snakemath.core.ui.drawing.Fruit
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import com.acp.snakemath.feature.game.GamePhase
 import com.acp.snakemath.feature.game.GameUiState
@@ -137,9 +138,10 @@ class MdasGameLayoutTest {
         expression.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(paragraphs) }
         val expressionSize = paragraphs.single().run { multiParagraph.height / layoutInput.density.density } / 1.6f
         assertTrue("Expression is $expressionSize dp", expressionSize >= 35f)
-        for (choice in listOf("A 144", "B 132", "C 120")) {
+        for ((fruit, choice) in Fruit.entries.zip(listOf("144", "132", "120"))) {
             piece(choice, rule.onNodeWithText(choice))
             assertShrunkTextFits(rule.onNodeWithText(choice), choice)
+            piece(fruit.name, rule.onNodeWithTag("fruit_${fruit.name}"))
         }
         val message = rule.onNodeWithText("Not quite. 19 + 81 ÷ 9 = 28")
         piece("message", message)

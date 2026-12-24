@@ -117,7 +117,7 @@ The gameplay, pause and results rows are implemented. Settings is implemented si
 | Home | `HomeViewModel` | Both repository best scores in the existing best-score panel, clearly labeled Classic and MDAS; PLAY and Settings navigation. Both values also appear in Modes |
 | Mode selection | `ModesViewModel` | Both persisted bests; selected MDAS difficulty; starting a mode creates a fresh round |
 | Classic gameplay | Shared `GameViewModel` | Classic engine state, score/best, one apple, pause and swipe commands |
-| MDAS gameplay | Same shared owner, selected MDAS mode | Five-life state, persistent expression, choices A, B and C beside it, three apples with those letters ([DD-052](decisions/DD-052-letters-on-answer-apples.md)) and feedback |
+| MDAS gameplay | Same shared owner, selected MDAS mode | Five-life state, persistent expression, three choices beside it, each a fruit and its number, and the same fruits on the board ([DD-055](decisions/DD-055-fruits-for-mdas-answers.md)) and feedback |
 | Pause | Existing game owner | Frozen board; Resume, Restart and Home. No second loop or navigation entry |
 | Results | Existing game owner | Final score, effective best and result reason. Retry replaces the round in place |
 | Settings | `SettingsViewModel` | Sound, music and vibration as observable repository data; writes persist across restarts |

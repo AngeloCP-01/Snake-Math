@@ -7,7 +7,11 @@ import com.acp.snakemath.core.model.PlannedMove
 
 data class SnakeRenderPose(val history: RenderHistory, val committedHeading: Direction,
     val plannedMove: PlannedMove?, val firstInterval: Boolean)
-data class RenderApple(val cell: GridPoint, val label: String? = null)
+/** The three MDAS answer fruits, in the order the question card lists them. */
+enum class Fruit { ORANGE, GUAVA, APPLE }
+
+/** A fruit on the board. Classic has the plain apple; [scale] enlarges the answer fruits. */
+data class RenderApple(val cell: GridPoint, val fruit: Fruit = Fruit.APPLE, val scale: Float = 1f)
 
 object ClassicRenderAdapter {
     fun pose(state: ClassicState, history: RenderHistory, firstInterval: Boolean) =
