@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>Modes redesign</title>
+<!-- Mockup only. Open with ?tablet for the tablet layout. The app would draw these scenes with its own renderer. -->
+<style>
+@font-face{font-family:Baloo;src:url(../../../app/src/main/res/font/baloo2_extra_bold.ttf)}
+@font-face{font-family:Nun;src:url(../../../app/src/main/res/font/nunito_bold.ttf)}
+*{box-sizing:border-box;margin:0}
+body{position:relative;width:390px;height:844px;font-family:Baloo;color:#F7F2BB;background:#023E21 url(../../../app/src/main/res/drawable-nodpi/forest_background_v1.png) center/cover;overflow:hidden}
+main{position:absolute;inset:40px 0 24px;padding:16px;display:flex;flex-direction:column;gap:12px}
+header{display:flex;align-items:center;gap:12px;font-size:22px;height:48px;flex:none}
+.back{width:48px;height:48px;border-radius:50%;background:linear-gradient(#1D7A2A,#197126);border:2px solid #50A037;display:grid;place-items:center}
+.cards{flex:1;display:flex;flex-direction:column;gap:16px;min-height:0}
+.card{flex:1;min-height:0;display:flex;flex-direction:column;background:#053F1C;border:2px solid #195C20;border-radius:24px;box-shadow:0 6px 14px rgba(0,0,0,.3);padding:8px}
+.scene{flex:1;min-height:0;border-radius:16px;overflow:hidden;background:#01411E;border:3px solid #58B437;position:relative}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.text{padding:8px 8px 0;display:flex;align-items:center}
+.name{flex:1;font-size:22px;line-height:28px}.name b{color:#A6DA24;font-weight:inherit}
+.about{font:16px/20px Nun;margin-top:2px}
+.info{width:48px;height:48px;display:grid;place-items:center;margin-right:-8px}
+.row{display:flex;align-items:center;gap:8px;padding:8px 8px 6px}
+.best{flex:1;display:flex;align-items:center;gap:10px;font-size:14px;line-height:16px}
+.best i{font:normal 26px/28px Baloo;color:#F7D548;display:block}
+.play{width:168px;height:56px;border-radius:99px;background:#3C851B;position:relative}
+.play span{position:absolute;inset:0 0 6px;border-radius:99px;background:linear-gradient(#C1EB43,#B1E630 45%,#9EDE1E 80%,#95DC18);color:#03481A;font-size:24px;display:flex;align-items:center;justify-content:center;gap:8px}
+.ask{position:absolute;left:0;right:0;top:0;text-align:center;background:#023814;border-bottom:2px solid #195C20;padding:4px 0 2px}
+.ask p{font-size:26px;line-height:30px;color:#FDF0B7}.ask div{font-size:16px;line-height:22px;display:flex;justify-content:center;gap:26px}.ask span{display:flex;align-items:center;gap:6px}.ask em{font-style:normal;color:#A6DA24;margin-right:5px}
+html{background:#000}.small{width:320px;height:568px}.small main{inset:24px 0 0;padding:12px 16px;gap:8px}.small .cards{gap:10px}.small .about,.small .ask div{display:none}.small .ask p{font-size:22px;line-height:24px}.small .text{padding-top:2px}.small .row{padding:0 8px 4px}.small .play{width:148px}.tablet{width:1024px;height:768px}.tablet .cards{flex-direction:row}.tablet .name{font-size:28px;line-height:34px}.tablet .about{font-size:18px;line-height:24px}
+.tablet .ask p{font-size:36px;line-height:44px}.tablet .ask div{font-size:22px;line-height:32px}.tablet .play{width:224px}
+</style><body><main><header><div class="back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F7F2BB" stroke-width="3.4"><path d="M20 12H6M12 5l-7 7 7 7"/></svg></div>CHOOSE A MODE</header><div class="cards" id="cards"></div></main>
+<script src="fruits.js"></script><script>
+const small=location.search.includes('small'),tablet=location.search.includes('tablet');if(tablet)document.body.className='tablet';if(location.search.includes('small'))document.body.className='small';
+const apple=(x,y,n)=>fruitAt(n||'apple',x,y,1.15);
+function snake(d,hx,hy,rot,tail,spots){const s=(w,c,o=1,t='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="butt" opacity="${o}" ${t}/>`;
+ const W=.7,[tx,ty]=tail;const cone=(k,c)=>`<path d="M${tx+.02} ${ty-W/2*k}Q${tx-.75} ${ty-W/2*k} ${tx-1.05} ${ty}Q${tx-.75} ${ty+W/2*k} ${tx+.02} ${ty+W/2*k}Z" fill="${c}"/>`;
+ return `<g opacity=".4" transform="translate(.03 .08)">${cone(1,'#071611')}${s(W,'#071611')}</g>${cone(1,'#769F0F')}${s(W,'#769F0F')}${cone(.86,'#8ABA16')}${s(W*.86,'#8ABA16')}${cone(.62,'#97C918')}${s(W*.62,'#97C918')}${cone(.34,'#A2D41B')}${s(W*.34,'#A2D41B')}`+
+ spots.map(([x,y,r,q],i)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.66}" transform="rotate(${q} ${x} ${y})" fill="${i%2?'#649A16':'#72A71A'}"/>`).join('')+
+ `<g transform="translate(${hx} ${hy}) rotate(${rot})"><svg x="-.62" y="-.44" width="1.28" height=".88" viewBox="25 150 665 455" preserveAspectRatio="none" overflow="hidden"><image href="../../../app/src/main/res/drawable-nodpi/snake_path_parts_v1.png" width="2172" height="724" mask="url(#neck)"/></svg></g>`}
+const grid=(w,h)=>{let g='';for(let i=-4;i<=w+4;i++)g+=`M${i} -4V${h+4}`;for(let j=-4;j<=h+4;j++)g+=`M-4 ${j}H${w+4}`;return `<path d="${g}" stroke="#125425" stroke-width=".035" fill="none"/>`};
+const defs='<defs><linearGradient id="ng"><stop offset="0" stop-color="#000"/><stop offset=".42" stop-color="#fff"/></linearGradient><mask id="neck" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="724"><rect x="25" width="665" height="724" fill="url(#ng)"/></mask></defs>';
+const wrap=(vb,align,body)=>`<svg viewBox="${vb}" preserveAspectRatio="${align}">${defs}${body}</svg>`;
+const classic=small?wrap('0 .4 9 2.2','xMidYMid meet',grid(9,3)+snake('M2.2 1.5H5',5.12,1.5,0,[2.22,1.5],[[2,1.4,.13,10],[2.7,1.63,.15,-8],[3.4,1.38,.14,12],[4.2,1.62,.14,-10]])+apple(7,1)):wrap(tablet?'0 -1.5 9 7':'0 0 9 4.4','xMidYMid meet',grid(9,5)+snake('M2.4 3.5H3.7Q4.5 3.5 4.5 2.7V2.3Q4.5 1.5 5.3 1.5H6',6.12,1.5,0,[2.42,3.5],[[2.3,3.38,.13,10],[3.1,3.65,.15,-8],[3.9,3.35,.14,15],[4.63,2.7,.14,80],[4.38,2.05,.14,95],[5.05,1.62,.14,-20],[5.6,1.4,.13,5]])+apple(7.4,1));
+const mdas=small?wrap('0 -.25 11 2.6','xMidYMid meet',grid(11,3)+snake('M2.2 1.5H4',4.12,1.5,0,[2.22,1.5],[[2,1.4,.13,10],[2.7,1.63,.15,-8],[3.4,1.38,.14,12]])+apple(5,1,'orange')+apple(7,1,'guava')+apple(9,1,'apple')):wrap(tablet?'0 -3 10 8':'0 -2 10 5.2','xMidYMid meet',grid(10,3)+snake('M2.2 1.5H4',4.12,1.5,0,[2.22,1.5],[[2,1.4,.13,10],[2.7,1.63,.15,-8],[3.4,1.38,.14,12]])+apple(6,1,'orange')+apple(8,0,'guava')+apple(8,2,'apple'));
+const ask='<div class="ask"><p>5 + 3 × 2 = ?</p><div>'+[['orange',11],['guava',16],['apple',13]].map(([n,v])=>`<span>${fruitIcon(n,tablet?28:22)}${v}</span>`).join('')+'</div></div>';
+const trophy='<svg width="34" height="34" viewBox="0 0 100 100"><g fill="none" stroke="#F5B10A" stroke-width="7"><ellipse cx="27" cy="35" rx="20" ry="18"/><ellipse cx="73" cy="35" rx="20" ry="18"/></g><path d="M44 50h12v30H44zM28 80h44v12H28z" fill="#F5B10A"/><path d="M25 10h50C77 65 23 65 25 10Z" fill="#FCCD20"/></svg>';
+const info='<div class="info"><svg width="24" height="24" fill="none" stroke="#F7F2BB" stroke-width="2"><circle cx="12" cy="12" r="11"/><path d="M12 11v7"/><circle cx="12" cy="7" r=".8" fill="#F7F2BB"/></svg></div>';
+const card=(scene,a,b,copy,best)=>`<section class="card"><div class="scene">${scene}</div><div class="text"><div style="flex:1"><div class="name">${a} <b>${b}</b></div><div class="about">${copy}</div></div>${info}</div><div class="row"><div class="best">${trophy}<div>BEST<i>${best}</i></div></div><div class="play"><span><svg width="17" height="19"><path d="M2 2l13 7.5L2 17z" fill="#03481A" stroke="#03481A" stroke-width="2.5" stroke-linejoin="round"/></svg>PLAY</span></div></div></section>`;
+document.getElementById('cards').innerHTML=card(classic,'CLASSIC','APPLE','Eat apples. Avoid your own body.',120)+card(mdas+ask,'MDAS','LEARNING','Solve it. Eat the right fruit.',340);
+</script>

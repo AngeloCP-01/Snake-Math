@@ -5,7 +5,7 @@
 
 ## Current position
 
-- **Next: screen redesigns, asked for by Dev on 2026-12-24.** Which screens is still open. After that: the full phone suite on a fresh emulator, the final check of the whole game and Dev's test on the Vivo.
+- **In progress: screen redesigns, asked for by Dev on 2026-12-24.** [T-032](requirements/T-032-mdas-answer-fruits.md) gives the MDAS answers fruits instead of letters. [T-033](requirements/T-033-modes-screen-redesign.md) redesigns the Modes screen; Dev approved the pictures. After that: Dev's next screens, the full phone suite on a fresh emulator, the final check of the whole game and Dev's test on the Vivo.
 
 - **T-030 Done (2026-12-24).** The secondary buttons look like buttons. Dev played it on a real phone: "played smoothly". Dev stopped the full phone suite before it finished. [Worklog](worklog/T-030-2026-12-24.md) · [T-030](requirements/T-030-button-design.md) · [DD-053](decisions/DD-053-raised-secondary-buttons.md)
 

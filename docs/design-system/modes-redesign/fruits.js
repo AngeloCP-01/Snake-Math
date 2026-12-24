@@ -1,0 +1,9 @@
+// Fruit shapes in cell units, centred on 0,0. The app draws the same shapes in Kotlin.
+const SHADOW='<ellipse cx=".02" cy=".25" rx=".34" ry=".16" fill="#092019" opacity=".4"/>';
+const STEM='<rect x="-.02" y="-.46" width=".06" height=".2" fill="#749B36"/>',LEAF='<ellipse cx=".14" cy="-.46" rx=".16" ry=".08" transform="rotate(-28 .14 -.46)" fill="#749B36"/>';
+const FRUIT={
+apple:SHADOW+'<path d="M0-.26C-.5-.5-.5.4-.14.4Q0 .48 .14 .4C.5 .4 .5-.5 0-.26Z" fill="#D83D26"/><ellipse cx="-.2" cy="-.08" rx=".06" ry=".12" transform="rotate(23 -.2 -.08)" fill="#F17D54"/>'+STEM+LEAF,
+orange:SHADOW+'<circle cy=".05" r=".37" fill="#F28A1B"/><ellipse cx="-.17" cy="-.1" rx=".07" ry=".12" transform="rotate(40 -.17 -.1)" fill="#FFC05C"/><g fill="#C9650C"><circle cx=".1" cy=".1" r=".025"/><circle cx=".21" cy="-.03" r=".025"/><circle cx="-.04" cy=".24" r=".025"/><circle cx=".17" cy=".25" r=".025"/><circle cx="-.2" cy=".16" r=".025"/></g><ellipse cx="-.15" cy="-.33" rx=".17" ry=".08" transform="rotate(18 -.15 -.33)" fill="#749B36"/><ellipse cx=".15" cy="-.33" rx=".17" ry=".08" transform="rotate(-18 .15 -.33)" fill="#749B36"/>',
+guava:SHADOW+'<path d="M0-.4C.2-.4 .2-.2 .3-.06C.5 .22 .28 .44 0 .44C-.28 .44-.5 .22-.3-.06C-.2-.2-.2-.4 0-.4Z" fill="#C5DC5A"/><path d="M0-.3C.13-.3 .13-.13 .22 0C.38 .2 .21 .36 0 .36C-.21 .36-.38 .2-.22 0C-.13-.13-.13-.3 0-.3Z" fill="#F58A94"/><ellipse cy=".13" rx=".13" ry=".13" fill="#FBC3BE"/><g fill="#FFF4D3"><circle cx="-.16" cy=".08" r=".032"/><circle cx=".16" cy=".08" r=".032"/><circle cx="-.13" cy=".24" r=".032"/><circle cx=".13" cy=".24" r=".032"/><circle cy="-.07" r=".032"/><circle cy=".29" r=".032"/></g>'};
+const fruitAt=(n,x,y,k=1.15)=>`<g transform="translate(${x+.5} ${y+.5}) scale(${k})">${FRUIT[n]}</g>`;
+const fruitIcon=(n,px)=>`<svg width="${px}" height="${px}" viewBox="-.5 -.56 1 1.06">${FRUIT[n]}</svg>`;

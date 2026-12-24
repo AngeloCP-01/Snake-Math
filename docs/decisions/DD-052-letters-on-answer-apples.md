@@ -1,6 +1,6 @@
 # DD-052 Letters on the answer apples, numbers in the question card
 
-**Decided by:** Dev chose the letters. Claude chose the layout details, open to Dev's correction. · **Date:** 2026-12-23 · **Status:** accepted
+**Decided by:** Dev chose the letters. Claude chose the layout details, open to Dev's correction. · **Date:** 2026-12-23 · **Status:** replaced by [DD-055](DD-055-fruits-for-mdas-answers.md) on 2026-12-24
 **Satisfies:** [T-027](../requirements/T-027-mdas-gameplay.md) · **Replaces:** the "Numbers" part of [DD-048](DD-048-mdas-board-drawing.md)
 
 ## Question

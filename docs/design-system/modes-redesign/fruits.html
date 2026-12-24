@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>MDAS fruits</title><style>
+@font-face{font-family:Baloo;src:url(../../../app/src/main/res/font/baloo2_extra_bold.ttf)}
+body{margin:0;width:780px;height:640px;background:#023E21;color:#F7F2BB;font:16px/22px Baloo;padding:16px;box-sizing:border-box}
+.big{display:flex;gap:40px;margin-bottom:12px}.big div{text-align:center}.r{display:flex;gap:16px}.p{width:358px}
+.q{background:#023814;border:2px solid #195C20;border-radius:24px;text-align:center;padding:8px 12px}.q p{margin:0;font-size:44px;line-height:52px;color:#FDF0B7}.c{display:flex}.c span{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;font-size:24px;height:32px}
+.b{margin-top:8px;border:6px solid #58B437;border-radius:24px;background:#01411E;overflow:hidden}.b svg{display:block}
+</style><svg width="0" height="0" style="position:absolute"><filter id="cb"><feColorMatrix values=".367 .861 -.228 0 0 .280 .673 .047 0 0 -.012 .043 .969 0 0 0 0 0 1 0"/></filter></svg><div class="big" id="big"></div><div class="r"><div class="p" id="a"></div><div class="p" id="b" style="filter:url(#cb)"></div></div><script src="fruits.js"></script><script>
+big.innerHTML=['orange','guava','apple'].map(n=>'<div>'+fruitIcon(n,130)+'<br>'+n+'</div>').join('');
+let g='';for(let i=0;i<=12;i++)g+='M'+i+' 0V8';for(let i=0;i<=8;i++)g+='M0 '+i+'H12';
+const h='<div class="q">FIND THE ANSWER<p>48 ÷ 6 + 115 = ?</p><div class="c">'+[['orange',123],['guava',8],['apple',131]].map(([n,v])=>'<span>'+fruitIcon(n,28)+v+'</span>').join('')+'</div></div><div class="b"><svg width="346" height="231" viewBox="0 0 12 8"><path d="'+g+'" stroke="#125425" stroke-width=".035"/>'+fruitAt('orange',2,1)+fruitAt('guava',8,2)+fruitAt('apple',4,5)+'</svg></div>';
+a.innerHTML='NORMAL SIGHT'+h;b.innerHTML='RED-GREEN COLOUR BLIND'+h;</script>
