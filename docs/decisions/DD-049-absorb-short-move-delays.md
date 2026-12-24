@@ -1,6 +1,6 @@
 # DD-049 Absorb short move delays, never rush after a long one
 
-**Decided by:** Claude under Dev's advance approval, not yet read by Dev · **Date:** 2026-12-23 · **Status:** accepted. It takes effect only if T-028's first measurement supports it.
+**Decided by:** Claude under Dev's advance approval, not yet read by Dev · **Date:** 2026-12-23 · **Status:** accepted and in the game since 2026-12-24
 **Satisfies:** [P-028](../requirements/P-028-move-timing.md) and [T-028](../requirements/T-028-move-timing.md)
 
 ## Question
@@ -38,4 +38,5 @@ This gives firm limits:
 - The active time used by crickets must restart from the same moment as the interval. Otherwise the clock drifts.
 - `interval.startedAtMillis` is now when the move was due, not when it was committed. The T-021 and T-022 reports read it as the commit time. Do not reuse them to time newer builds.
 - MDAS shares the loop and gets the same change.
+- **Measured (2026-12-24):** T-028's first check failed, because the estimate was 92 to 97% and it asked for 96. Claude went on. The pace rose from 85 to 94%. About one move in six is still over 60 ms late, so the 95% target is missed ([evidence](../verification/T-028/README.md)).
 - If phones often exceed 60 ms, make the work cheaper. Do not raise the limit.

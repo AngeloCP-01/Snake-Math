@@ -13,6 +13,7 @@ import org.junit.After
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
+import kotlin.random.Random
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class GameViewModelTest {
@@ -269,6 +270,98 @@ class GameViewModelTest {
         assertEquals("A slow collection must still commit only one cell", GridPoint(8, 8),
             vm.uiState.value.classic.snake.first())
         assertEquals(10, vm.uiState.value.classic.score)
+        assertEquals(1000L, vm.uiState.value.interval.startedAtMillis)
+        clock = 1239L; advanceTimeBy(239); runCurrent()
+        assertEquals(GridPoint(8, 8), vm.uiState.value.classic.snake.first())
+        clock = 1240L; advanceTimeBy(1); runCurrent()
+        assertEquals(GridPoint(9, 8), vm.uiState.value.classic.snake.first())
+    }
+    private class TestClock(var now: Long = 0L)
+    /** Wakes the loop so that the pending move is committed [late] ms after it was due. */
+    private fun TestScope.commitLate(vm: GameViewModel, clock: TestClock, late: Long) {
+        val due = checkNotNull(vm.uiState.value.interval.startedAtMillis) + 240
+        val wait = due - clock.now
+        clock.now = due + late
+        advanceTimeBy(wait); runCurrent()
+    }
+
+    @Test fun shortDelaysDoNotAddUp() = gameTest {
+        val clock = TestClock()
+        val vm = owner(clock = { clock.now }); vm.start(); runCurrent()
+        for (move in 1..40) {
+            commitLate(vm, clock, 35)
+            val state = vm.uiState.value
+            assertEquals("Head after move $move", GridPoint((7 + move) % 12, 8), state.classic.snake.first())
+            assertEquals("Start after move $move", 240L * move, state.interval.startedAtMillis)
+            assertEquals("Active time after move $move", clock.now, state.activeMillisAt(clock.now))
+        }
+    }
+    @Test fun slowRulesCountAsDelay() = gameTest {
+        var clock = 0L
+        var selections = 0
+        val vm = owner(clock = { clock }, choose = {
+            if (selections++ == 0) 101 else { clock = 275L; 0 }
+        })
+        vm.start(); runCurrent()
+        clock = 240L; advanceTimeBy(240); runCurrent()
+        assertEquals(GridPoint(8, 8), vm.uiState.value.classic.snake.first())
+        assertEquals(10, vm.uiState.value.classic.score)
+        assertEquals(240L, vm.uiState.value.interval.startedAtMillis)
+    }
+    @Test fun movesNeverRush() = gameTest {
+        val clock = TestClock()
+        val vm = owner(clock = { clock.now }); vm.start(); runCurrent()
+        val random = Random(28)
+        val delays = List(500) { random.nextLong(0, 401) }
+        val commits = mutableListOf<Long>()
+        for (late in delays) {
+            commitLate(vm, clock, late)
+            // A second move in the same wake is a second commit at the same time.
+            while (commits.size < vm.uiState.value.history.headOrdinal - 2) commits += clock.now
+        }
+        for (i in 1 until commits.size) {
+            val gap = commits[i] - commits[i - 1]
+            assertTrue("Gap before move ${i + 1} is $gap ms", gap >= 180)
+        }
+        for (i in commits.indices) for (j in i + 1 until commits.size) {
+            val between = commits[j] - commits[i]
+            assertTrue("Moves ${i + 1} to ${j + 1} took $between ms", between >= 240L * (j - i) - 60)
+        }
+        for (i in 0 until commits.size - 1) if (delays[i] > 60) {
+            assertTrue("Short move after a delay of ${delays[i]} ms", commits[i + 1] - commits[i] >= 240)
+        }
+        assertEquals(500, commits.size)
+    }
+    @Test fun motionFollowsRealTime() = gameTest {
+        val clock = TestClock()
+        val vm = owner(clock = { clock.now }); vm.start(); runCurrent()
+        commitLate(vm, clock, 35)
+        val state = vm.uiState.value
+        assertEquals(275.0, state.grassTimeMillis(state.interval.fractionAt(275)), 0.01)
+    }
+    @Test fun pauseAfterAShortDelayKeepsTime() = gameTest {
+        val clock = TestClock()
+        val vm = owner(clock = { clock.now }); vm.start(); runCurrent()
+        val id = vm.uiState.value.sessionId
+        commitLate(vm, clock, 35)
+        clock.now = 330; vm.pause(id)
+        val paused = vm.uiState.value
+        assertEquals(.375f, paused.interval.fractionAt(clock.now), 0f)
+        assertEquals(330L, paused.activeMillisAt(clock.now))
+        clock.now = 5330; vm.resume(id); runCurrent()
+        clock.now = 5479; advanceTimeBy(149); runCurrent()
+        assertEquals(GridPoint(8, 8), vm.uiState.value.classic.snake.first())
+        clock.now = 5480; advanceTimeBy(1); runCurrent()
+        assertEquals(GridPoint(9, 8), vm.uiState.value.classic.snake.first())
+        assertEquals(480L, vm.uiState.value.activeMillisAt(clock.now))
+    }
+    @Test fun overduePauseGivesNoShortMove() = gameTest {
+        var clock = 0L
+        val vm = owner(clock = { clock }); vm.start(); runCurrent()
+        val id = vm.uiState.value.sessionId
+        clock = 340L; vm.pause(id)
+        clock = 1000L; vm.resume(id); runCurrent()
+        assertEquals(GridPoint(8, 8), vm.uiState.value.classic.snake.first())
         assertEquals(1000L, vm.uiState.value.interval.startedAtMillis)
         clock = 1239L; advanceTimeBy(239); runCurrent()
         assertEquals(GridPoint(8, 8), vm.uiState.value.classic.snake.first())

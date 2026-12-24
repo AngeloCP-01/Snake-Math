@@ -22,10 +22,12 @@ import com.acp.snakemath.core.ui.drawing.LocalClassicMeshObserver
 import com.acp.snakemath.core.ui.drawing.WithClassicRendererExperiment
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import com.acp.snakemath.feature.game.ClassicGameRoute
+import com.acp.snakemath.feature.game.ClassicRules
 import com.acp.snakemath.feature.game.GamePhase
 import com.acp.snakemath.feature.game.GameUiState
 import com.acp.snakemath.feature.game.GameViewModel
 import com.acp.snakemath.testutil.FrameFacts
+import com.acp.snakemath.testutil.PaceRecorder
 import com.acp.snakemath.testutil.rendererIntent
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -66,6 +68,7 @@ class ClassicLengthPlaybackTest {
 
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             lateinit var owner: GameViewModel
+            lateinit var recorder: PaceRecorder
             val playStarted = CountDownLatch(1)
             var startedAt = 0L
             var startHead = 0L
@@ -86,8 +89,10 @@ class ClassicLengthPlaybackTest {
                 val config = ClassicConfig(board, snake, directionBetween(board, snake[1], snake[0]))
                 val apples = Random(9)
                 // A roll of 99 never opens a cricket window; the fixed seed always draws the same grass.
-                owner = GameViewModel(config, SystemClock::elapsedRealtime, { apples.nextInt(it) },
-                    enableCrickets = true, chooseCricket = { 99 }, chooseHop = { 0 }, nextGrassSeed = { 9L })
+                recorder = PaceRecorder(ClassicRules(config, { apples.nextInt(it) },
+                    enableCrickets = true, chooseCricket = { 99 }, chooseHop = { 0 }, nextGrassSeed = { 9L }))
+                owner = GameViewModel(recorder, recorder::now)
+                recorder.owner = owner
                 activity.viewModelStore.put("classic-length", owner)
                 activity.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                 activity.setContent {
@@ -166,6 +171,7 @@ class ClassicLengthPlaybackTest {
             instrumentation.runOnMainSync {
                 owner.pause(owner.uiState.value.sessionId)
                 renderer = observed.summary()
+                recorder.log(TAG, endedAt)
             }
             Log.i(TAG, "renderer mode=$mode $renderer")
             Log.i(TAG, JSONObject().put("cells", cells).put("finalCells", finalState.classic.snake.size)

@@ -179,3 +179,7 @@ On the tablet, the bounded mesh preserved the ten tested poses and reduced spot 
 ### T-024 long-snake play (2026-12-23)
 
 On the Pixel 6 Pro API 34 emulator, ordinary Classic in the debug and pacing builds now uses the mesh with only the visible body submitted for each wrapped copy. In the pacing build at 96 cells, the mean rate rose from 8.2 to 39.2 fps inside the board and from 0.55 to 36.9 fps while wrapping. No mesh run paused for more than 250 ms. Moves still reached only 87–92% of the 240 ms schedule at 32 cells and longer, so the timing issue remains open. Release still uses the current renderer. Phones and the tablet were not measured. [Results](../verification/T-024/README.md) · [Worklog](../worklog/T-024-2026-12-23.md)
+
+### T-028 move timing (2026-12-24)
+
+The game loop wakes about 44 ms late per move in the emulator, at 3 cells as much as at 96. Short delays no longer add up, so the snake now makes 93% of its moves instead of 84%. About one move in six is still over 60 ms late. Why the loop wakes late is unknown. The T-021 and T-022 reports read `interval.startedAtMillis` as the commit time, so do not use them on newer builds. [Evidence](../verification/T-028/README.md) · [DD-049](../decisions/DD-049-absorb-short-move-delays.md)

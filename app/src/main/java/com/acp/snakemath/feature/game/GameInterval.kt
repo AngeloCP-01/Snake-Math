@@ -12,4 +12,9 @@ data class GameInterval(val tickMillis: Long, val elapsedMillis: Long, val start
         if (startedAtMillis == null) this else copy(elapsedMillis = elapsedAt(nowMillis), startedAtMillis = null)
     fun resume(nowMillis: Long): GameInterval =
         if (startedAtMillis != null) this else copy(startedAtMillis = nowMillis)
+    /** When the next move starts counting. A short delay is absorbed. After a longer one the next move gets its full time. */
+    fun nextStartAt(committedAtMillis: Long): Long {
+        val due = checkNotNull(startedAtMillis) + tickMillis - elapsedMillis
+        return if (committedAtMillis - due in 0..tickMillis / 4) due else committedAtMillis
+    }
 }

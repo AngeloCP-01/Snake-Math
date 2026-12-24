@@ -174,13 +174,15 @@ class GameViewModel internal constructor(
                 val round = rules.tick(before.round, activeMillis)
                 val phase = round.phase()
                 val history = RenderHistoryReducer.commit(before.history, plan)
-                // Transition work must not consume the following interval or trigger a catch-up commit.
+                // A short delay, transition work included, is absorbed into the next interval.
+                // A longer one is not caught up, so moves never rush (DD-049).
                 val committedAt = nowMillis()
+                val nextStartAt = before.interval.nextStartAt(committedAt)
                 val after = before.copy(round = round, phase = phase,
                     history = history, firstInterval = false,
-                    interval = if (phase == GamePhase.RUNNING) GameInterval(tickMillis, 0, committedAt)
+                    interval = if (phase == GamePhase.RUNNING) GameInterval(tickMillis, 0, nextStartAt)
                         else before.interval.pause(committedAt),
-                    activeMillisAtSegmentStart = if (phase == GamePhase.RUNNING) before.activeMillisAt(committedAt)
+                    activeMillisAtSegmentStart = if (phase == GamePhase.RUNNING) before.activeMillisAt(nextStartAt)
                         else activeMillis, best = bestFor(round.score))
                 state.value = after
                 if (round.score > before.round.score) bestScores?.submit(rules.mode, round.score)

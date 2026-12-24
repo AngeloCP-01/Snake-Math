@@ -1,0 +1,21 @@
+T-028 paired timing runs, before (unchanged game) and after (short delays absorbed). Written before the first run,
+2026-12-24 06:39.
+
+Order: repeat 1 is before then after, case by case (interior 3, wrap 32, interior 96, wrap 96).
+Repeat 2 is after then before, case by case in the same case order.
+
+A run counts as disturbed if Roblox used more than 10% of all cores over the sample (roblox_cpu_pct), or another
+program of the PC used more than 3% of all cores (pc_top, seen just before the run; "another program" is any
+process other than the emulator, qemu-system-x86_64, and RobloxPlayerBeta), or a build was running.
+A visible Roblox window alone does not mark a run. A disturbed run is replaced once and both rows are kept.
+The rule applies to both builds equally. No row is removed.
+
+APKs (sha256):
+ffec1c2e2dc2137afb5f8845e1c29a16a1fe8d86d66f44d98d4ed220e3a99ec2 *before/app-pacing-androidTest.apk
+0835e5ce26bad684e7ece4411cc2fd3826fd0019c09e05a40de806d6596c5e7a *before/app-pacing.apk
+ffec1c2e2dc2137afb5f8845e1c29a16a1fe8d86d66f44d98d4ed220e3a99ec2 *after/app-pacing-androidTest.apk
+a20c3e1e05d093f3bb5e3f2b42a5805bae75d339d35f457d3c0172a90ccf8c8c *after/app-pacing.apk
+
+Added 06:58, after the first 16 runs, none disturbed. All eight "after" runs missed a limit, so the plan's
+Step 4 reruns each case once. Each rerun is paired with a "before" run in the same order as above, so that the two
+builds stay matched in time. Rows 9 to 16 of each CSV are these reruns.

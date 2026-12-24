@@ -145,6 +145,7 @@ fi
     echo "# $renderer"
     echo "# pc_top=$pc"
     echo "# conditions $conditions"
+    fixture_log | grep '^pace ' | sed 's/^/# /'
     a shell cat /data/local/tmp/t024-ts.txt | tr -d '\r'
 } > "$dump"
 row=$(bash "$here/summarize.sh" "$dump" 2>&1) || die "$row"

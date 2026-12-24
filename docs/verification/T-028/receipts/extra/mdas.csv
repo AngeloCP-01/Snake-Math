@@ -1,0 +1,5 @@
+build,mode,course,cells,repeat,fps,gaps,over100,over250,longest_ms,moves,expected_moves,result
+pacing,default,interior,64,1,27.6,693,8,0,200,135,146.0,fail:fps+over100+moves
+pacing,default,wrap,64,1,20.0,502,31,0,250,127,146.1,fail:fps+over100+moves
+pacing,default,wrap,64,1,26.2,657,1,0,138,135,146.1,fail:fps+moves
+pacing,default,interior,64,1,26.4,662,6,1,300,132,146.0,fail:fps+over250+moves
