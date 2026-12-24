@@ -4,7 +4,7 @@
 
 ## Now
 
-Since [T-031](../worklog/T-031-2026-12-24.md) (2026-12-24) Classic holds 30 fps at every tested length. MDAS across edges draws 28.2 fps at 96 cells and 29.3 and 31.8 at 64. The rest of this record describes the state before that.
+Since [T-031](../worklog/T-031-2026-12-24.md) (2026-12-24) Classic holds 30 fps at every tested length. MDAS across edges draws 28.2 fps at 96 cells and 29.3 and 31.8 at 64. Dev played the APK of 2026-12-24 on the Vivo and called it smooth. No frame rate was measured there. The rest of this record describes the state before that.
 
 ## Symptom
 
