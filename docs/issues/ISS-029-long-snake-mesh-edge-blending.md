@@ -1,6 +1,6 @@
 # ISS-029 Mesh edges differ slightly from the reference on a long snake
 
-**Found by:** Claude during T-024 · **Date:** 2026-12-23 · **Status:** open, awaiting Dev's visual decision
+**Found by:** Claude during T-024 · **Date:** 2026-12-23 · **Status:** look accepted by Dev on 2026-12-24 ([DD-063](../decisions/DD-063-mesh-in-release.md)). The test still fails until [T-043](../requirements/T-043-mesh-in-release.md) changes its limit
 
 ## Symptom
 

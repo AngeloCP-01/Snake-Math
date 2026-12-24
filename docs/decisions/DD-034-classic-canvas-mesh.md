@@ -31,3 +31,5 @@ Compare actual displayed motion and game timing on both local profiles once test
 This work is independent of the conditional comparison in [DD-031](DD-031-classic-wrap-responsiveness.md) and [DD-032](DD-032-t018-vivo-diagnosis.md). Neither that allowance nor [DD-033’s Vivo visit](DD-033-vivo-trace-import-reliability.md) is used here. Local checks can resume in Session B. Physical-phone testing remains paused.
 
 **Update (2026-12-23):** [DD-039](DD-039-mesh-default-in-test-builds.md) supersedes the current-renderer default for ordinary Classic in the debug and pacing builds only. The release conditions above still apply.
+
+**Update (2026-12-24):** [DD-063](DD-063-mesh-in-release.md) brings the mesh to the release build too.
