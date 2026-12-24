@@ -15,7 +15,7 @@ Players earn coins in both modes. The coins are saved and shown on Home and on t
 3. When the gold coin comes (Claude's choice): one check every 20 seconds of play, a chance of one in two, and it stays 8 seconds. A ring shows the time left. Pausing stops the clock.
 4. It appears on a free cell: not on the snake, a fruit or a cricket. New fruits and crickets avoid its cell. If no cell is free, no coin comes.
 5. Save coins as they are earned. They stay when the player leaves, restarts or loses the round. A coin is counted once.
-6. Home shows the coins. The results card shows the coins of this round and the total. The Classic score box shows the coins of the round if there is room; Math Fruits has no room for it.
+6. Home shows the coins. The results card shows the coins of this round and the total. In Classic a small coin count stands beside the mode name during play. Math Fruits has no room for it.
 7. Sound: use the cricket sound for the gold coin.
 
 ## Definition of done
