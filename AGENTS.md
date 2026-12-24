@@ -4,7 +4,7 @@
 - **App:** Snake & Math — native Android Snake game with Classic Apple and Math Fruits modes; title remains tentative. Math Fruits was called MDAS Learning until 2026-12-24 ([DD-058](docs/decisions/DD-058-math-fruits-name.md)); code, storage and older records still say MDAS.
 - **Stack:** Kotlin, Jetpack Compose, Compose Canvas, MVVM, StateFlow, Coroutines, Preferences DataStore, JUnit and Compose UI Testing.
 - **Structure:** One Android application module initially; keep the game and math engines independent of Android and Compose.
-- **Scope:** Local best scores and minimal settings. Backend, accounts, cloud sync, ads, purchases, multiplayer and themes/skin selection are outside the initial release.
+- **Scope:** Local best scores and minimal settings. Backend, accounts, cloud sync, ads, real-money purchases and multiplayer are outside the initial release. Coins, snakes and boards were approved on 2026-12-24 ([DD-062](docs/decisions/DD-062-coins-snakes-boards.md)), starting with the grass board trial.
 - **Product source:** Read `docs/snake-math-prd.md` and `docs/android-prototype-handoff.md` before implementation. The tracker and approved task determine the authorized scope; historical browser handoffs do not replace the session approval gates.
 - **Shared instructions:** This file applies to Codex and Claude. `CLAUDE.md` imports it; maintain project guidance here.
 - **Workflow:** Follow the Superpowers skills and Session Protocol. Session A plans and obtains approvals, Session B implements and tests, then Session A reviews, independently tests and writes the worklog. Repository templates determine document format and location.
@@ -143,7 +143,7 @@ docs(agents): align shared project guidance
 - Keep the MDAS expression and its choices readable. The answers are an orange, a guava and an apple; the question card shows each fruit with its number ([DD-055](docs/decisions/DD-055-fruits-for-mdas-answers.md)). Decoration stays clear of occupied playable cells.
 - Copy only allowlisted artwork from `docs/assets/README.md`. Keep source PNGs unchanged; mockups, browser exports and archived studies are references, not runtime backgrounds.
 - Preserve the continuous body/tail and original atlas head. Static mascot art is for Home; loading uses its separate proposed motion contract.
-- Consult `screen-designs.md` for phone/tablet layout proposals. Preserve their review status; THEMES and extra skins remain deferred. Loading ends on real readiness, with no artificial delay.
+- Consult `screen-designs.md` for phone/tablet layout proposals. Preserve their review status; snakes and boards follow [DD-062](docs/decisions/DD-062-coins-snakes-boards.md). Loading ends on real readiness, with no artificial delay.
 
 ## Autonomous Decision Rules
 

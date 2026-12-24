@@ -14,7 +14,7 @@ The existing screen galleries were inspected for both phone and tablet. They est
 
 The PRD fixes Kotlin, Compose/Canvas, MVVM, StateFlow, Coroutines and Preferences DataStore. This architecture retains those decisions. Home styling and smooth-joins v3 are approved references; screen extensions and loading motion are prepared proposals whose existing review status is unchanged by this document.
 
-Version 1 includes both modes, selectable MDAS difficulty, swipe controls, local best scores and minimal sound, music and vibration settings. Accounts, servers, online scores, saved rounds, themes, extra skins and automatic difficulty progression remain outside this design. It must work offline, avoid multiple loops, preserve one authoritative state and avoid replacing the approved snake with disconnected segment art.
+Version 1 includes both modes, selectable MDAS difficulty, swipe controls, local best scores and minimal sound, music and vibration settings. Accounts, servers, online scores, saved rounds and automatic difficulty progression remain outside this design. Coins, snakes and boards were approved later ([DD-062](decisions/DD-062-coins-snakes-boards.md)) and are not described here yet. It must work offline, avoid multiple loops, preserve one authoritative state and avoid replacing the approved snake with disconnected segment art.
 
 ## 2. Approach and decisions
 

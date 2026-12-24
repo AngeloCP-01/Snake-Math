@@ -273,6 +273,8 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 - [x] **Results screen redesign.** [T-036](requirements/T-036-results-redesign.md)
 - [ ] **Pause screen redesign.** [T-037](requirements/T-037-pause-redesign.md)
 - [ ] **Settings screen redesign.** [T-038](requirements/T-038-settings-redesign.md)
+- [ ] **Grass board trial.** Approved 2026-12-24. Living grass, heavy fruits, the mouth. Next after the APK. [T-039](requirements/T-039-grass-board-trial.md) · [P-032](requirements/P-032-coins-snakes-boards.md) · [DD-062](decisions/DD-062-coins-snakes-boards.md)
+- [ ] **Snakes, more boards, coins and shop.** Only if the trial is smooth. Tasks not written yet
 
 ## Detailed records
 

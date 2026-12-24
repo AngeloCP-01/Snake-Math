@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Boards and snakes</title><style>
+@font-face{font-family:Baloo;src:url(../../../app/src/main/res/font/baloo2_extra_bold.ttf)}*{box-sizing:border-box;margin:0}body{background:#023E21;color:#F7F2BB;font:22px Baloo;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:14px;width:1140px}
+div{text-align:center;line-height:34px}canvas{width:100%;display:block;border-radius:20px;border:5px solid}</style><body><script src="../modes-redesign/fruits.js"></script><script src="head.js"></script><script src="scene.js"></script><script>
+const snakes=location.search.includes('snakes'),names=Object.keys(snakes?SKINS:BOARDS),other=Object.keys(snakes?BOARDS:SKINS);
+loadArt().then(()=>names.forEach((n,i)=>{const d=document.createElement('div'),c=document.createElement('canvas');c.width=720;c.height=snakes?400:560;d.append(c,n);document.body.append(d);const b=snakes?'GRASS':n,s=snakes?n:['LEAFY','TIGER','BERRY','LOLLY','CORAL','GALAXY'][i];c.style.borderColor=BOARDS[b].frame;
+new Scene(c,snakes?{w:7.2,h:4,board:b,skin:s,seed:i+3,len:7.6,path:[[1.300,3.100],[5.700,3.100],[5.700,1],[2.900,1]].map(p=>[p[0]-.1,p[1]-.05])}:{w:9,h:7,board:b,skin:s,seed:i+3,len:6,path:[[-1,1.500],[1.500,1.500],[1.500,5.500],[4.500,5.500],[4.500,2.500],[6.500,2.500]],fruits:[['apple',7.700,4.600],['coin',3,1.300]]}).draw()}))</script>

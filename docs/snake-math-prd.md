@@ -240,7 +240,7 @@ Proposed visual treatment: a snake in the home mascot's design slithers after a 
 - Best scores.
 - Settings.
 
-Show separate **Classic** and **MDAS** best scores with explicit labels in the established panel. Show the saved values. If they cannot be read, show a dash with an accessible description, never a made-up zero. THEMES/skin selection remains deferred.
+Show separate **Classic** and **MDAS** best scores with explicit labels in the established panel. Show the saved values. If they cannot be read, show a dash with an accessible description, never a made-up zero. A SHOP button and a coin count follow with the shop ([DD-062](decisions/DD-062-coins-snakes-boards.md)).
 
 Home must fit its title, subtitle, mascot, PLAY, both labeled scores and Settings within the safe drawing area **without scrolling**. Preserve native text, 16dp gutters and at least 48dp controls; adapt spacing/type and allocate remaining height to the mascot. Keep the tighter two-line title with matched outline/fill metrics and `0.8.em` line height, trimmed font padding and one accessible app-name label. These confirmed T-004 corrections supersede older mockup spacing and scrolling fallbacks: [DD-008](decisions/DD-008-home-fits-without-scrolling.md), [title correction evidence](verification/T-004/README.md#automated-checks). Finite tested layouts do not establish universal fit at arbitrary font/window sizes.
 
@@ -732,7 +732,7 @@ The agreed M1.7 delivery boundary was the non-playable navigation foundation in 
 - Teacher dashboards.
 - 3D graphics.
 - Directional buttons.
-- Themes/skin selection in the initial Android prototype; the mockup's THEMES button is a visual reference, not implemented scope.
+- Real money, ads and daily gifts for coins. Coins, snakes and boards themselves were approved on 2026-12-24 ([DD-062](decisions/DD-062-coins-snakes-boards.md)); the mockup's THEMES button is only a visual reference.
 
 ---
 

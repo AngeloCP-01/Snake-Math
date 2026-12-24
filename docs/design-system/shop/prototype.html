@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Living boards: open me in a browser</title>
+<!-- Live mockup. The snake moves by itself. ?board=SNOW&snake=TIGER&still=1 for pictures. -->
+<style>
+@font-face{font-family:Baloo;src:url(../../../app/src/main/res/font/baloo2_extra_bold.ttf)}
+*{box-sizing:border-box;margin:0}body{background:#011C0E;color:#F7F2BB;font-family:Baloo,sans-serif;display:flex;justify-content:center;gap:28px;padding:16px;flex-wrap:wrap}
+.phone{position:relative;width:390px;height:844px;border-radius:26px;background:#023E21 url(../../../app/src/main/res/drawable-nodpi/forest_background_v1.png) center/cover;padding:40px 16px 0;overflow:hidden}
+.top{display:flex;gap:10px;align-items:center}.box{flex:1;height:72px;display:flex;justify-content:space-evenly;align-items:center;text-align:center;font-size:14px;line-height:18px;background:#053F1C;border:2px solid #195C20;border-radius:20px}.box b{display:block;font-size:26px;line-height:30px;color:#F7D548;font-weight:400}
+.back{width:48px;height:48px;border-radius:50%;background:linear-gradient(#1D7A2A,#197126);border:2px solid #50A037;display:grid;place-items:center;font-size:13px}
+.chips{display:flex;gap:10px;justify-content:center;margin:12px 0 26px}.chip{display:flex;align-items:center;height:40px;padding:0 16px;border-radius:99px;background:#023814;border:2px solid #195C20;font-size:17px}.chip i{font-style:normal;color:#A6DA24;margin-left:5px}
+canvas{display:block}#c{width:358px;height:auto;border:7px solid;border-radius:26px}
+.side{width:300px;padding-top:30px}.side h2{font-size:20px;margin:18px 0 8px;font-weight:400}.side p{font:16px/22px Nunito,sans-serif}.b{display:inline-block;margin:0 8px 8px 0;padding:10px 16px;border-radius:99px;border:2px solid #50A037;background:#197126;color:#F7F2BB;font:16px Baloo,sans-serif;cursor:pointer}.b.a{background:#A6DA24;color:#03481A;border-color:#C1EB43}
+</style><div class="phone"><div class="top"><div class="box"><div>SCORE<b>60</b></div><div>BEST<b>120</b></div></div><div class="back">❚❚</div></div><div class="chips"><div class="chip">CLASSIC <i>APPLE</i></div></div><canvas id="c" width="1032" height="1376"></canvas></div>
+<div class="side"><h2>BOARD</h2><div id="bs"></div><h2>SNAKE</h2><div id="ss"></div><h2>WATCH FOR</h2><p id="tip"></p></div>
+<script src="../modes-redesign/fruits.js"></script><script src="head.js"></script><script src="scene.js"></script><script>
+const q=new URLSearchParams(location.search);let board=q.get('board')||'GRASS',snk=q.get('snake')||'LEAFY',sc;
+const TIP={GRASS:'The mouth opens for a fruit and a bump travels down the body. New fruits land with weight. Grass bends away from the snake, lies flat behind it and slowly stands up again.',SNOW:'The snake leaves a groove in the snow. Fresh snow fills it after a few seconds.',DESERT:'A groove in the sand, with small heaps at its sides. The wind smooths it out.',NIGHT:'The snake leaves a glow in the dark grass, among fireflies.',CANDY:'A ribbon of icing on chocolate that melts away.',STONE:'A wet shine on the stones that dries.'};
+const PATH=[[2.5,13.5],[2.5,9.5],[6.5,9.5],[6.5,5.5],[2.5,5.5],[2.5,2.5],[9.5,2.5],[9.5,7.5],[8.5,7.5],[8.5,11.5],[10.5,11.5],[10.5,14.5],[5.5,14.5],[5.5,13.5]];
+function set(){const s=sc?sc.s:+(q.get('at')||41);sc=new Scene(c,{board,skin:snk,path:PATH,closed:true,start:s,len:9,fruits:[{n:'apple',s:s+8,hop:17,kinds:['apple','orange','guava']},{n:'coin',s:s+15,hop:24}]});sc.fruits.forEach(f=>{const p=sc.at(f.s);f.x=p[0];f.y=p[1]});for(let i=0;i<(+q.get('steps')||0);i++)sc.step(1/60);c.style.borderColor=BOARDS[board].frame;tip.textContent=TIP[board];sc.draw();
+ const mk=(el,list,cur,f)=>{el.innerHTML='';for(const n of list){const b=document.createElement('button');b.className='b'+(n===cur?' a':'');b.textContent=n;b.onclick=()=>{f(n);set()};el.append(b)}};mk(bs,Object.keys(BOARDS),board,n=>board=n);mk(ss,Object.keys(SKINS),snk,n=>snk=n)}
+loadArt().then(()=>{set();if(q.get('time')){const a=performance.now();for(let i=0;i<120;i++){sc.step(1/60);sc.draw()}console.log('ms per frame '+((performance.now()-a)/120).toFixed(1))}if(q.get('still'))return;let last=performance.now();const f=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;sc.step(dt);sc.draw();requestAnimationFrame(f)};requestAnimationFrame(f)});
+</script>
