@@ -189,7 +189,7 @@ Coins come only from playing ([DD-062](decisions/DD-062-coins-snakes-boards.md))
 
 ### Shop
 
-Coins buy snakes ([DD-062](decisions/DD-062-coins-snakes-boards.md)): LEAFY is free, BERRY 100, TIGER 150, LOLLY 200, CORAL 300, GALAXY 400. A snake changes only the look, never the rules. A tap on a card shows the snake. Buying takes the coins and gives the snake in one saved step and does not put it in use. The chosen snake appears in both modes from the next round opened. The mascot on Home stays green. Boards follow in [T-042](requirements/T-042-boards.md).
+Coins buy snakes and boards ([DD-062](decisions/DD-062-coins-snakes-boards.md)): LEAFY is free, BERRY 100, TIGER 150, LOLLY 200, CORAL 300, GALAXY 400. Boards: GRASS is free, SNOW 100, DESERT 150, NIGHT 200, CANDY 250, STONE 300. Both change only the look, never the rules. The shop has a SNAKES and a BOARDS tab. A tap on a card shows the thing. Buying takes the coins and gives the thing in one saved step and does not put it in use. The chosen snake and board appear in both modes from the next round opened. The mascot on Home stays green.
 
 ## 2.2 Mathematical Question Generation
 

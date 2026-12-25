@@ -2,7 +2,6 @@ package com.acp.snakemath.core.ui.drawing
 
 import com.acp.snakemath.core.model.SnakeSkin
 import com.acp.snakemath.core.ui.theme.GameDrawingTokens as Tokens
-import com.acp.snakemath.core.ui.theme.GrassTokens
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -13,7 +12,7 @@ class SkinLookTest {
         val leafy = SkinLook.of(SnakeSkin.LEAFY)
         assertArrayEquals(Tokens.ribbonColors, leafy.ribbons)
         assertEquals(Tokens.SNAKE_BASE, leafy.base)
-        assertEquals(GrassTokens.jaw[0], leafy.line)
+        assertEquals(Tokens.jaw[0], leafy.line)
         assertTrue(leafy.sprites.isEmpty())
     }
 

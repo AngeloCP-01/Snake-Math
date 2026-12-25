@@ -1,15 +1,18 @@
 package com.acp.snakemath.core.ui.drawing
 
 import com.acp.snakemath.core.model.BoardSize
+import kotlin.math.PI
+import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
+import kotlin.math.sin
 import kotlin.math.sqrt
 import kotlin.random.Random
 
 internal const val BLADES_PER_CELL = 12
-/** Pressed grass stands up again in about three seconds. Times are counted in moves of 240 ms. */
+/** Pressed grass stands up again in about three seconds on GRASS. Times are counted in moves of 240 ms. */
 internal const val GRASS_FADE_MOVES = 12.5f
 internal const val GRASS_COLORS = 5
 internal const val MOVE_SECONDS = .24f
@@ -31,6 +34,39 @@ internal class RoutePiece {
         this.outX = outX
         this.outY = outY
         return this
+    }
+
+    /**
+     * A ribbon [half] a cell wide to each side of the piece, for the wide trails: [PIECE_POINTS] sections,
+     * each the two edges' x and y around the middle of the cell. A corner is a quarter circle about the
+     * cell's corner, so that the inner edge never folds over itself while [half] is below half a cell.
+     */
+    fun ribbon(half: Float, out: FloatArray) {
+        val turn = inX * outY - inY * outX
+        for (i in 0 until PIECE_POINTS) {
+            val at = i * 4
+            val t = i / (PIECE_POINTS - 1f)
+            if (turn == 0) {
+                val x = -.5f * inX + t * inX
+                val y = -.5f * inY + t * inY
+                out[at] = x - inY * half
+                out[at + 1] = y + inX * half
+                out[at + 2] = x + inY * half
+                out[at + 3] = y - inX * half
+            } else {
+                val angle = t * HALF_PI
+                val ux = -outX * cos(angle) + inX * sin(angle)
+                val uy = -outY * cos(angle) + inY * sin(angle)
+                val cx = -.5f * inX + .5f * outX
+                val cy = -.5f * inY + .5f * outY
+                val first = .5f - turn * half
+                val second = .5f + turn * half
+                out[at] = cx + ux * first
+                out[at + 1] = cy + uy * first
+                out[at + 2] = cx + ux * second
+                out[at + 3] = cy + uy * second
+            }
+        }
     }
 
     /**
@@ -56,18 +92,21 @@ internal class RoutePiece {
 
     companion object {
         const val PIECE_POINTS = 7
+        private const val HALF_PI = (PI / 2).toFloat()
     }
 }
 
 /**
  * The blades of one board and how far each is pressed. It knows nothing of Android, and only drawing
  * uses it. Positions are in cells. A blade is pressed by the body (held until the next move), by a
- * stretch it has left (standing up again over [GRASS_FADE_MOVES]) or for one frame (a fruit, or the head on
- * its way). All arrays are made once, so pressing allocates nothing.
+ * stretch it has left (standing up again over [fadeMoves]) or for one frame (a fruit, or the head on
+ * its way). All arrays are made once, so pressing allocates nothing. The defaults are GRASS's.
  */
-internal class GrassField(val board: BoardSize, seed: Int = 7) {
+internal class GrassField(val board: BoardSize, seed: Int = 7, val perCell: Int = BLADES_PER_CELL,
+    val fadeMoves: Float = GRASS_FADE_MOVES, colors: Int = GRASS_COLORS, low: Float = .26f,
+    range: Float = .16f, wide: Float = .1f) {
     private val cells = board.columns * board.rows
-    val size = cells * BLADES_PER_CELL
+    val size = cells * perCell
 
     val x = FloatArray(size)
     val y = FloatArray(size)
@@ -111,32 +150,35 @@ internal class GrassField(val board: BoardSize, seed: Int = 7) {
 
     init {
         val random = Random(seed)
-        val raw = Array(BLADES_PER_CELL) { FloatArray(6) }
+        val raw = Array(perCell) { FloatArray(6) }
         for (cell in 0 until cells) {
             val column = cell % board.columns
             val row = cell / board.columns
+            // Where the blades do not fill all four quarters, the quarter left empty differs from cell to cell.
+            val turn = if (perCell % 4 == 0) 0 else cell % 4
             for (k in raw.indices) {
-                val wide = .1f * (.8f + random.nextFloat() * .5f)
-                // Each quarter of the cell holds three blades.
-                val at = ((k % 2 + random.nextFloat()) / 2).coerceIn(wide / 2, 1 - wide / 2)
+                val across = wide * (.8f + random.nextFloat() * .5f)
+                // Each quarter of the cell holds its share of the blades.
+                val quarter = k + turn
+                val at = ((quarter % 2 + random.nextFloat()) / 2).coerceIn(across / 2, 1 - across / 2)
                 val blade = raw[k]
                 blade[0] = column + at
-                blade[1] = row + (k / 2 % 2 + random.nextFloat()) / 2
-                blade[2] = .26f + random.nextFloat() * .16f
-                blade[3] = wide
-                blade[4] = ((random.nextFloat() - .5f) * .22f).coerceIn(wide / 2 - at, 1 - wide / 2 - at)
+                blade[1] = row + (quarter / 2 % 2 + random.nextFloat()) / 2
+                blade[2] = low + random.nextFloat() * range
+                blade[3] = across
+                blade[4] = ((random.nextFloat() - .5f) * .22f).coerceIn(across / 2 - at, 1 - across / 2 - at)
                 blade[5] = random.nextFloat()
             }
             // Lower blades are drawn over higher ones.
             raw.sortBy { it[1] }
             for ((k, blade) in raw.withIndex()) {
-                val i = cell * BLADES_PER_CELL + k
+                val i = cell * perCell + k
                 x[i] = blade[0]
                 y[i] = blade[1]
                 height[i] = blade[2]
                 width[i] = blade[3]
                 lean[i] = blade[4]
-                color[i] = random.nextInt(GRASS_COLORS)
+                color[i] = random.nextInt(colors)
                 phase[i] = blade[5] * 6.3f
             }
         }
@@ -165,7 +207,7 @@ internal class GrassField(val board: BoardSize, seed: Int = 7) {
     fun release(time: Float) {
         for (cell in 0 until cells) {
             if (!held(cell)) continue
-            for (i in cell * BLADES_PER_CELL until (cell + 1) * BLADES_PER_CELL) {
+            for (i in cell * perCell until (cell + 1) * perCell) {
                 if (bodyPass[i] == pass) rest(i, bodyPress[i], bodyX[i], bodyY[i], time)
             }
         }
@@ -190,7 +232,7 @@ internal class GrassField(val board: BoardSize, seed: Int = 7) {
             if (letGoIn[cell] != change) {
                 letGoIn[cell] = change
                 cellBody[cell] = 0
-                for (i in cell * BLADES_PER_CELL until (cell + 1) * BLADES_PER_CELL) {
+                for (i in cell * perCell until (cell + 1) * perCell) {
                     bodyPass[i] = 0
                     frontPass[i] = 0
                     underPass[i] = 0
@@ -217,7 +259,7 @@ internal class GrassField(val board: BoardSize, seed: Int = 7) {
             if (bodyPass[i] != pass) {
                 bodyPass[i] = pass
                 bodyPress[i] = 0f
-                cellBody[i / BLADES_PER_CELL] = pass
+                cellBody[i / perCell] = pass
             }
             if (p >= bodyPress[i]) {
                 bodyPress[i] = p
@@ -269,7 +311,7 @@ internal class GrassField(val board: BoardSize, seed: Int = 7) {
             pushX = bodyX[i]
             pushY = bodyY[i]
         }
-        val resting = restPress[i] - max(0f, time - restSince[i]) / GRASS_FADE_MOVES
+        val resting = restPress[i] - max(0f, time - restSince[i]) / fadeMoves
         if (resting > p) {
             p = resting
             pushX = restX[i]
@@ -300,13 +342,13 @@ internal class GrassField(val board: BoardSize, seed: Int = 7) {
     fun inFront(i: Int) = frontPass[i] == pass && underPass[i] != pass
 
     private fun rest(i: Int, p: Float, towardX: Float, towardY: Float, time: Float) {
-        if (p <= 0f || p < restPress[i] - max(0f, time - restSince[i]) / GRASS_FADE_MOVES) return
+        if (p <= 0f || p < restPress[i] - max(0f, time - restSince[i]) / fadeMoves) return
         restPress[i] = p
         restSince[i] = time
         restX[i] = towardX
         restY[i] = towardY
-        val cell = i / BLADES_PER_CELL
-        cellRestUntil[cell] = max(cellRestUntil[cell], time + p * GRASS_FADE_MOVES)
+        val cell = i / perCell
+        cellRestUntil[cell] = max(cellRestUntil[cell], time + p * fadeMoves)
     }
 
     private fun forFrame(i: Int, p: Float, towardX: Float, towardY: Float) {
@@ -316,7 +358,7 @@ internal class GrassField(val board: BoardSize, seed: Int = 7) {
         framePress[i] = p
         frameX[i] = towardX
         frameY[i] = towardY
-        cellFrame[i / BLADES_PER_CELL] = frame
+        cellFrame[i / perCell] = frame
     }
 
     /**
@@ -348,7 +390,7 @@ internal class GrassField(val board: BoardSize, seed: Int = 7) {
         bottom += reach
         forNeighbourCells(piece.column, piece.row) cells@{ cell ->
           if (onlyLetGo && letGoIn[cell] != change) return@cells
-          for (i in cell * BLADES_PER_CELL until (cell + 1) * BLADES_PER_CELL) {
+          for (i in cell * perCell until (cell + 1) * perCell) {
             val bladeX = across(x[i] - centerX, board.columns)
             val bladeY = across(y[i] - .05f - centerY, board.rows)
             if (bladeX < left || bladeX > right || bladeY < top || bladeY > bottom) continue
@@ -400,7 +442,7 @@ internal class GrassField(val board: BoardSize, seed: Int = 7) {
 
     private inline fun forNeighbours(column: Int, row: Int, blade: (Int) -> Unit) {
         forNeighbourCells(column, row) { cell ->
-            for (k in cell * BLADES_PER_CELL until (cell + 1) * BLADES_PER_CELL) blade(k)
+            for (k in cell * perCell until (cell + 1) * perCell) blade(k)
         }
     }
 

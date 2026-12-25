@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withTranslation
 import com.acp.snakemath.core.model.BoardSize
+import com.acp.snakemath.core.model.BoardTheme
 import com.acp.snakemath.core.model.Direction
 import com.acp.snakemath.core.model.GOLD_COIN_STAY_MILLIS
 import com.acp.snakemath.core.model.GridPoint
@@ -37,9 +38,9 @@ import kotlinx.coroutines.withContext
 internal data class PictureCell(val column: Int, val row: Int)
 
 /**
- * A moment on the grass, in cells. [snake] lists its cells from the head, the head facing right and [phase]
+ * A moment on a board, in cells. [snake] lists its cells from the head, the head facing right and [phase]
  * of the way into the next cell; [trail] cells behind the tail still show where it passed. [view] is what
- * must be seen; the grass fills the rest of the picture.
+ * must be seen; the board fills the rest of the picture.
  */
 internal class PictureScene(val view: BoardRect, val snake: List<PictureCell>, val trail: List<PictureCell>,
     val phase: Float = .1f, val apple: PictureCell? = null, val coin: PictureCell? = null)
@@ -48,12 +49,12 @@ internal class PictureScene(val view: BoardRect, val snake: List<PictureCell>, v
 private const val RING_LEFT = .75f
 
 /**
- * One still picture of the game on the grass board, drawn once with the game's own drawing code into a
+ * One still picture of the game on a board, drawn once with the game's own drawing code into a
  * bitmap of [width] by [height] pixels. Takes a while, so it is made off the main thread.
  */
 @WorkerThread
 internal fun renderPicture(resources: Resources, skin: SnakeSkin, scene: PictureScene, width: Int,
-    height: Int): Bitmap {
+    height: Int, theme: BoardTheme = BoardTheme.GRASS): Bitmap {
     val view = scene.view
     val cell = min(width / view.width, height / view.height)
     // Where the picture's origin cell starts, with the view in the middle.
@@ -71,11 +72,11 @@ internal fun renderPicture(resources: Resources, skin: SnakeSkin, scene: Picture
         left + (board.columns - shiftColumn) * cell, top + (board.rows - shiftRow) * cell)
     val whole = BoardRect(0.0, 0.0, width.toDouble(), height.toDouble())
 
-    val motion = BoardMotion(board).apply { animate = false }
-    val grass = GrassDrawing(motion.grass, raster = true)
-    grass.prepare(BoardLayout(cell, playable, whole, whole), 0f, null)
+    val motion = BoardMotion(board, look = BoardLook.of(theme)).apply { animate = false }
+    val ground = GroundDrawing(motion.grass, motion.look, raster = true)
+    ground.prepare(BoardLayout(cell, playable, whole, whole), 0f, null)
 
-    // The snake arrives move by move, so that the grass keeps the trail it left.
+    // The snake arrives move by move, so that the ground keeps the trail it left.
     val path = (scene.snake + scene.trail).map { it.onBoard() }
     val length = scene.snake.size
     var history = RenderHistoryReducer.reset(0, board, path.takeLast(length))
@@ -94,10 +95,10 @@ internal fun renderPicture(resources: Resources, skin: SnakeSkin, scene: Picture
 
     val bitmap = createBitmap(width, height)
     val canvas = Canvas(bitmap)
-    grass.drawGround(canvas)
+    ground.drawGround(canvas)
     canvas.translate(playable.left.toFloat(), playable.top.toFloat())
     canvas.scale(cell.toFloat(), cell.toFloat())
-    grass.draw(canvas, motion, layered = false)
+    ground.draw(canvas, motion, layered = false)
     val options = ClassicRendererOptions.Reference
     val snake = SnakeDrawing(SkinHeads.of(resources, skin), last, options, skin = skin)
     val geometry = buildSnakeGeometry(last, scene.phase).also(snake::prepare)
@@ -111,30 +112,31 @@ internal fun renderPicture(resources: Resources, skin: SnakeSkin, scene: Picture
         coins.drawRing(this, RenderCoin(coin, (GOLD_COIN_STAY_MILLIS * RING_LEFT).toLong(), 1).ringAt(0f))
     }
     snake.head(canvas, geometry, options)
-    grass.drawFront(canvas, motion, layered = false)
+    ground.drawFront(canvas, motion, layered = false)
     bitmap.prepareToDraw()
     return bitmap
 }
 
 /**
- * Shows [scene] with the snake in [skin], made off the main thread at its own size. The last picture stays
- * until the next is ready. [tag] is set, with the skin's id, once the picture of that skin is shown.
+ * Shows [scene] with the snake in [skin] on the board [theme], made off the main thread at its own size. The
+ * last picture stays until the next is ready. [tag] is set, with the ids of the skin and the board, once the
+ * picture of those is shown.
  */
 @Composable
-internal fun GrassPicture(skin: SnakeSkin, scene: PictureScene, modifier: Modifier = Modifier,
+internal fun BoardPicture(skin: SnakeSkin, theme: BoardTheme, scene: PictureScene, modifier: Modifier = Modifier,
     tag: String? = null) {
     val resources = LocalResources.current
     var size by remember { mutableStateOf(IntSize.Zero) }
-    val shown by produceState<Pair<SnakeSkin, Bitmap>?>(null, skin, scene, size) {
+    val shown by produceState<Pair<String, Bitmap>?>(null, skin, theme, scene, size) {
         if (size.width > 0 && size.height > 0) value = withContext(Dispatchers.Default) {
-            skin to renderPicture(resources, skin, scene, size.width, size.height)
+            "${skin.id}_${theme.id}" to renderPicture(resources, skin, scene, size.width, size.height, theme)
         }
     }
     Box(modifier.onSizeChanged { size = it }) {
         val (of, bitmap) = shown ?: return@Box
         val image = remember(bitmap) { bitmap.asImageBitmap() }
         Image(image, null, Modifier.fillMaxSize()
-            .then(if (tag != null) Modifier.testTag("${tag}_${of.id}") else Modifier),
+            .then(if (tag != null) Modifier.testTag("${tag}_$of") else Modifier),
             contentScale = ContentScale.Crop)
     }
 }

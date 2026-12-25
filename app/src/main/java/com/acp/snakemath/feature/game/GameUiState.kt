@@ -1,5 +1,6 @@
 package com.acp.snakemath.feature.game
 
+import com.acp.snakemath.core.model.BoardTheme
 import com.acp.snakemath.core.model.ClassicState
 import com.acp.snakemath.core.model.MdasState
 import com.acp.snakemath.core.model.RoundState
@@ -26,6 +27,8 @@ data class GameUiState(
     val coinTotal: Int? = null,
     /** The snake of this round, taken from the wallet when the round opened. */
     val skin: SnakeSkin = SnakeSkin.LEAFY,
+    /** The board it is played on, taken in the same way. */
+    val boardTheme: BoardTheme = BoardTheme.GRASS,
 ) {
     /**
      * The time the round has been played at [fraction] of the current interval, which is what the board

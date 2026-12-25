@@ -17,28 +17,30 @@ import androidx.compose.ui.semantics.semantics
 import androidx.core.graphics.withTranslation
 import com.acp.snakemath.R
 import com.acp.snakemath.core.model.BoardSize
+import com.acp.snakemath.core.model.BoardTheme
 import com.acp.snakemath.core.model.SnakeSkin
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import com.acp.snakemath.core.ui.theme.GameDrawingTokens
-import com.acp.snakemath.core.ui.theme.GrassTokens
 import androidx.compose.ui.unit.Dp
 
 /**
  * Stateless board. The owner supplies committed history, collectibles, any gold [coin] and visual phase.
- * [classicRunning]: Not null for a live round in either mode. [skin] changes only how the snake looks.
+ * [classicRunning]: Not null for a live round in either mode. [skin] changes only how the snake looks, and
+ * [theme] only how the board does.
  */
 @Composable
 fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> Float,
     modifier: Modifier = Modifier, classicRunning: Boolean? = null, description: String? = null,
-    coin: RenderCoin? = null, skin: SnakeSkin = SnakeSkin.LEAFY) {
-    GameBoard(pose, apples, fraction, modifier, classicRunning, ambient = null, description, coin, skin)
+    coin: RenderCoin? = null, skin: SnakeSkin = SnakeSkin.LEAFY, theme: BoardTheme = BoardTheme.GRASS) {
+    GameBoard(pose, apples, fraction, modifier, classicRunning, ambient = null, description, coin, skin, theme)
 }
 
 @Composable
 internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> Float,
     modifier: Modifier, classicRunning: Boolean?, ambient: ClassicAmbientBoard?, description: String? = null,
-    coin: RenderCoin? = null, skin: SnakeSkin = SnakeSkin.LEAFY) {
+    coin: RenderCoin? = null, skin: SnakeSkin = SnakeSkin.LEAFY, theme: BoardTheme = BoardTheme.GRASS) {
     val head = rememberSkinHead(skin)
+    val look = BoardLook.of(theme)
     val ambientDrawing = if (ambient != null) remember { ClassicAmbientDrawing() } else null
     val appleDrawing = remember { AppleDrawing() }
     val fruitWeight = remember(appleDrawing) { FruitWeight(appleDrawing, CoinDrawing()) }
@@ -48,8 +50,8 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
     val session = classicRendererSession(isClassic)
     val board = pose.history.board
     // What the ground, the fruits and the mouth remember between frames. It only draws.
-    val motion = remember(board) { BoardMotion(board) }
-    val grass = remember(motion) { GrassDrawing(motion.grass) }
+    val motion = remember(board, look) { BoardMotion(board, look = look) }
+    val ground = remember(motion) { GroundDrawing(motion.grass, motion.look) }
     val bump = remember(motion, skin) { SnakeBump(motion.bumps, SkinLook.of(skin).ribbons) }
     val mouth = remember(skin) { MouthDrawing(SkinLook.of(skin).line) }
     val effects = LocalBoardEffects.current
@@ -70,12 +72,12 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
             dims.boardFieldRadius, dims.boardGridStroke)
     }
     fun CacheDrawScope.staticBoard(layout: BoardLayout): StaticBoardDrawing {
-        grass.prepare(layout, style.fieldRadius.toPx(), effects.onBake)
-        grass.onRecord = effects.onRecord
-        grass.layerAllowed = effects.layer
-        return style.drawing(this, layout, grass)
+        ground.prepare(layout, style.fieldRadius.toPx(), effects.onBake)
+        ground.onRecord = effects.onRecord
+        ground.layerAllowed = effects.layer
+        return style.drawing(this, layout, ground, look)
     }
-    val static = if (session.options.retainBoard) remember(board, style, isClassic, observer, grass, effects) {
+    val static = if (session.options.retainBoard) remember(board, style, isClassic, observer, ground, effects) {
         Modifier.drawWithCache {
             val layout = style.fit(this, board)
             val drawing = layout?.let { staticBoard(it) }
@@ -83,7 +85,7 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
                 if (drawing != null) drawIntoCanvas {
                     recordClassicStaticBoard(isClassic) {
                         // Where the ground is a layer, the moving parts draw it, here as everywhere.
-                        drawing.draw(it.nativeCanvas, ground = !grass.layers(it.nativeCanvas))
+                        drawing.draw(it.nativeCanvas, still = !ground.layers(it.nativeCanvas))
                     }
                     observer?.invoke()
                 }
@@ -98,8 +100,8 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
         val drawing = layout?.takeUnless { session.options.retainBoard }?.let { staticBoard(it) }
         // The retained experiment draws the ground on its own layer, which must be ready here as well.
         if (layout != null && drawing == null) {
-            grass.prepare(layout, style.fieldRadius.toPx(), effects.onBake)
-            grass.layerAllowed = effects.layer
+            ground.prepare(layout, style.fieldRadius.toPx(), effects.onBake)
+            ground.layerAllowed = effects.layer
         }
         onDrawBehind {
             if (layout != null) drawIntoCanvas { composeCanvas ->
@@ -115,14 +117,14 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
                     // Phase is read only in drawing; immutable resources remain cached.
                     val phase = fraction()
                     // Where the ground is a layer of its own, it is drawn again only when it changes.
-                    val layered = grass.layers(canvas)
+                    val layered = ground.layers(canvas)
                     motion.pressEachFrame = !layered
                     motion.update(pose, apples, phase, coin?.cell)
                     if (drawing != null) {
-                        recordClassicStaticBoard(isClassic) { drawing.draw(canvas, ground = !layered) }
+                        recordClassicStaticBoard(isClassic) { drawing.draw(canvas, still = !layered) }
                         observer?.invoke()
                     }
-                    if (layered) grass.drawLayer(canvas, motion)
+                    if (layered) ground.drawLayer(canvas, motion)
                     val grid = layout.playable
                     val cell = layout.cellPx.toFloat()
                     canvas.save()
@@ -133,7 +135,7 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
                     val open = motion.mouth
                     mesh?.tongue = open <= MOUTH_SHUT
                     snake.takeIf { mesh == null }?.tongue = open <= MOUTH_SHUT
-                    grass.draw(canvas, motion, layered)
+                    ground.draw(canvas, motion, layered)
                     if (ambient != null) ambientDrawing?.draw(canvas, ambient, phase)
                     val geometry = ClassicTrace.prepare(tracing) {
                         mesh?.prepare(phase, meshWork) ?: buildSnakeGeometry(pose, phase).also(snake::prepare)
@@ -197,7 +199,7 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
                         else snake.head(canvas, geometry, options, work, meshWork)
                     }
                     work?.layersRecorded(headStart)
-                    grass.drawFront(canvas, motion, layered)
+                    ground.drawFront(canvas, motion, layered)
                     canvas.restore()
                     if (work != null) {
                         if (tracing) work.record()
@@ -229,30 +231,31 @@ private data class StaticBoardStyle(
             frame.toPx().toDouble(), clearance.toPx().toDouble())
     }
 
-    fun drawing(scope: CacheDrawScope, layout: BoardLayout, grass: GrassDrawing) = with(scope) {
-        StaticBoardDrawing(layout, grass, frameRadius.toPx(), gridStroke.toPx())
+    fun drawing(scope: CacheDrawScope, layout: BoardLayout, ground: GroundDrawing, look: BoardLook) = with(scope) {
+        StaticBoardDrawing(layout, ground, look, frameRadius.toPx(), gridStroke.toPx())
     }
 }
 
 /** The frame and, unless it is a layer of its own, the still ground. */
 private class StaticBoardDrawing(
     layout: BoardLayout,
-    private val grass: GrassDrawing,
+    private val ground: GroundDrawing,
+    private val look: BoardLook,
     private val frameRadius: Float,
     private val gridStroke: Float,
 ) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val frame = layout.frame.asRectF()
 
-    fun draw(canvas: Canvas, ground: Boolean = true) {
-        paint.color = GrassTokens.FRAME_HIGHLIGHT
+    fun draw(canvas: Canvas, still: Boolean = true) {
+        paint.color = look.frameHighlight
         canvas.drawRoundRect(frame, frameRadius, frameRadius, paint)
-        paint.color = GrassTokens.FRAME
+        paint.color = look.frame
         canvas.save()
         canvas.clipRect(frame.left, frame.top + gridStroke * 2, frame.right, frame.bottom)
         canvas.drawRoundRect(frame, frameRadius, frameRadius, paint)
         canvas.restore()
-        if (ground) grass.drawGround(canvas)
+        if (still) ground.drawGround(canvas)
     }
 }
 

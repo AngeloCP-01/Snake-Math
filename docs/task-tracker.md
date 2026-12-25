@@ -5,7 +5,11 @@
 
 ## Current position
 
-- **In progress: [T-042](requirements/T-042-boards.md) five more boards (started 2026-12-25).** After it: one full phone suite and one APK for Dev. The full phone suite runs again only after a large gameplay change or before a release (Dev, 2026-12-24).
+- **Next: [T-044](requirements/T-044-board-surroundings.md) the game screen around the board matches the board.** Asked for by Dev on 2026-12-25. Pictures first, then Dev approves, then the build.
+
+- **Dev is testing** `SnakeMath-test-2026-12-25-shop.apk` on real phones. The full phone suite runs again only after a large gameplay change or before a release (Dev, 2026-12-24).
+
+- **T-042 Done (2026-12-25).** Five more boards and a BOARDS tab in the shop. No board is slower than GRASS. The full phone suite ran once for everything since T-039. [Worklog](worklog/T-042-2026-12-25.md) · [T-042](requirements/T-042-boards.md) · [DD-062](decisions/DD-062-coins-snakes-boards.md)
 
 - **T-041 Done (2026-12-25).** Shop with six snakes, opened from a SHOP button on Home. No new snake is clearly slower than LEAFY. LEAFY itself measured 28.5 against 30.1 fps before, to be measured again on a fresh emulator. [Worklog](worklog/T-041-2026-12-25.md) · [T-041](requirements/T-041-shop-and-snakes.md) · [DD-062](decisions/DD-062-coins-snakes-boards.md)
 
@@ -291,7 +295,8 @@ M7.1 to M7.7 are not reviewed yet. Several finished tasks did part of this work.
 - [x] **Faster snake drawing in the final version.** [Worklog](worklog/T-043-2026-12-25.md) [T-043](requirements/T-043-mesh-in-release.md) · [DD-063](decisions/DD-063-mesh-in-release.md)
 - [x] **Coins.** [Worklog](worklog/T-040-2026-12-25.md) · [T-040](requirements/T-040-coins.md)
 - [x] **Shop and six snakes.** [Worklog](worklog/T-041-2026-12-25.md) · [T-041](requirements/T-041-shop-and-snakes.md)
-- [ ] **Five more boards.** **In progress.** The grass trial was somewhat slower than the old board. Dev played it on 2026-12-25 and said to proceed with the next steps. [T-042](requirements/T-042-boards.md)
+- [x] **Five more boards.** [Worklog](worklog/T-042-2026-12-25.md) · [T-042](requirements/T-042-boards.md)
+- [ ] **Game screen matches the board.** Design first. [T-044](requirements/T-044-board-surroundings.md)
 
 ## Detailed records
 

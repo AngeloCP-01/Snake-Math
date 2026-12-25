@@ -9,13 +9,16 @@ import android.graphics.Path
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.graphics.RadialGradient
+import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.RenderNode
 import android.graphics.Shader
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.core.graphics.createBitmap
-import com.acp.snakemath.core.ui.theme.GrassTokens as Tokens
+import com.acp.snakemath.core.model.BoardTheme
+import com.acp.snakemath.core.ui.theme.BoardTokens
+import com.acp.snakemath.core.ui.theme.GrassTokens
 import kotlin.math.PI
 import kotlin.math.ceil
 import kotlin.math.cos
@@ -31,18 +34,29 @@ private const val VERTICES = 3
 /** A blade drawn by itself is a triangle, a little wider than the curved one of the still picture. */
 private const val HALF_SHARE = .6f
 private const val TRAIL_VERTICES = RoutePiece.PIECE_POINTS * 2
-private const val HOLLOW_POINTS = 12
+/** Corners of GRASS's dent, and of the other boards', whose bright rims would show twelve as corners. */
+private const val GRASS_DENT_POINTS = 12
+private const val DENT_POINTS = 20
 private const val MAX_HOLLOWS = 8
+/** A dent wider than this to one side reaches the cells beside its own. */
+private const val WIDE_DENT = .55
+private const val CRUMB_POINTS = 6
+/** How far the temporary layer reaches past the cells where trails cross, for their offset layers. */
+private const val CROSSING_MARGIN = .3f
+/** A firefly's glow is in the texture at this many strengths, each this many pixels across. */
+private const val FLY_LEVELS = 8
+private const val FLY_SIZE = 32
 
 /** A blade pressed less than this looks as if it stands. */
 private const val BENT = .15f
 
 /**
- * The living ground. The ground with its standing blades and flowers is drawn once into one picture, and
- * the bare ground into another. Where grass bends, the bare ground covers the standing blades and they
- * are drawn one by one, so a pressed blade is never seen standing as well. All that lies under the snake
- * goes in batches of triangles from arrays made here, textured from the bare ground and a few spots of
- * colour kept under it: separate draws cost far more than the triangles.
+ * The living ground of one board, as its [look] says. The ground with its standing blades and flowers is
+ * drawn once into one picture, and the bare ground into another. Where blades bend, the bare ground covers
+ * the standing blades and they are drawn one by one, so a pressed blade is never seen standing as well. All
+ * that lies under the snake goes in batches of triangles from arrays made here, textured from the bare ground
+ * and a few spots of colour kept under it: separate draws cost far more than the triangles. Boards without
+ * blades have only the trail and the fruits' dents on their ground.
  *
  * On Android 10 and later the whole ground is one layer, drawn again only when the snake moves or the
  * fruits change. A frame then draws only what moves within a move: the grass the head is bending, the
@@ -50,15 +64,33 @@ private const val BENT = .15f
  * the frame draws all that is bent. Android's hardware canvas draws triangles from Android 10 (API 29),
  * and before that the grass stays still.
  */
-internal class GrassDrawing(private val field: GrassField,
+internal class GroundDrawing(private val field: GrassField,
+    private val look: BoardLook,
     /** For a picture drawn without the graphics hardware. */
     private val raster: Boolean = false) {
     private val board = field.board
+    private val per = field.perCell
+    private val bladed = look.blades != null
+    /** The blade of a cell that may sway. */
+    private val swaying = min(SWAYING, per - 1)
+    /** GRASS's one narrow trail is drawn as it always was; the others are ribbons of several layers. */
+    private val plainTrail = look.theme == BoardTheme.GRASS
+
+    // Where each colour is in the rows below the ground: blades, pressed, the trail's layers each fading
+    // over SHADES places, the dent's colours and the crumbs, fading in the same way.
+    private val trailShades = PRESSED + 1
+    private val dentShade = trailShades + look.trail.size * SHADES
+    private val crumbShade = dentShade + look.dent.size
+    private val palette = crumbShade + if (look.crumb != null) SHADES else 0
     private var layoutWidth = 0.0
     private var layoutHeight = 0.0
     private var cellPx = 0.0
     private val groundPaint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
     private val batchPaint = Paint(Paint.FILTER_BITMAP_FLAG)
+    /** Draws in place of what is there, for trail pieces that cross within one layer. */
+    private val replacePaint = Paint(Paint.FILTER_BITMAP_FLAG).apply {
+        xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC)
+    }
     /** Where in the texture each colour is. */
     private var paletteRow = 0f
     private val groundRect = RectF()
@@ -84,25 +116,52 @@ internal class GrassDrawing(private val field: GrassField,
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val stem = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Tokens.STEM
+        color = GrassTokens.STEM
         style = Paint.Style.STROKE
         strokeWidth = .04f
     }
 
-    // Room for every cell covered and every blade, the longest trail and every hollow.
-    private val batch = Batch(cells * 4 + MAX_TRAIL * TRAIL_VERTICES + MAX_HOLLOWS * HOLLOW_POINTS +
-        field.size * VERTICES, cells * 6 + MAX_TRAIL * (RoutePiece.PIECE_POINTS - 1) * 6 +
-        MAX_HOLLOWS * (HOLLOW_POINTS - 2) * 3 + field.size * VERTICES)
+    private val dentPoints = if (plainTrail) GRASS_DENT_POINTS else DENT_POINTS
+    private val dentShapes = look.dent.map { layer ->
+        FloatArray(dentPoints * 2) { i ->
+            val angle = (i / 2) * 2 * PI / dentPoints
+            (if (i % 2 == 0) cos(angle) * layer.halfWide else sin(angle) * layer.halfHigh).toFloat()
+        }
+    }
+    private val dentSpreads = bladed && look.dent.any { it.halfWide > WIDE_DENT }
+    /** The cells a fruit's dent reaches, filled by [dentCells]. */
+    private val dentReach = IntArray(6)
+    private val crumbs = if (look.crumb != null) Crumbs() else null
+    private val crumbCircle = FloatArray(CRUMB_POINTS * 2) { i ->
+        val angle = (i / 2) * 2 * PI / CRUMB_POINTS
+        (if (i % 2 == 0) cos(angle) else sin(angle)).toFloat()
+    }
+    private val flies = if (look.fireflies) Fireflies(board.columns, board.rows) else null
+
+    // Room for every cell covered and every blade, the longest trail with all its layers and crumbs, and
+    // every dent.
+    private val trailRoom = (MAX_TRAIL + TAIL_ROOM) * look.trail.size
+    private val crumbRoom = if (crumbs == null) 0 else (MAX_TRAIL + TAIL_ROOM) * Crumbs.PER_CELL
+    private val batch = Batch(cells * 4 + trailRoom * TRAIL_VERTICES + crumbRoom * CRUMB_POINTS +
+        MAX_HOLLOWS * look.dent.size * dentPoints + field.size * VERTICES,
+        cells * 6 + trailRoom * (RoutePiece.PIECE_POINTS - 1) * 6 + crumbRoom * (CRUMB_POINTS - 2) * 3 +
+            MAX_HOLLOWS * look.dent.size * (dentPoints - 2) * 3 + field.size * VERTICES)
     private val front = Batch(field.size * VERTICES, field.size * VERTICES)
+    private val glow = Batch((flies?.count ?: 0) * 4, (flies?.count ?: 0) * 6)
+    /** Where in the texture the firefly glows are. */
+    private var flyTop = 0f
 
     private val points = FloatArray(RoutePiece.PIECE_POINTS * 2)
-    private val hollowShape = FloatArray(HOLLOW_POINTS * 2) { i ->
-        val angle = (i / 2) * 2 * PI / HOLLOW_POINTS
-        (if (i % 2 == 0) cos(angle) * .52 else sin(angle) * .27).toFloat()
-    }
+    private val ribbon = FloatArray(RoutePiece.PIECE_POINTS * 4)
+    // Which cells hold one trail piece and which more, in the look numbered trailLook, and the columns and
+    // rows that the latter lie between.
+    private val trailSeen = IntArray(cells)
+    private val trailCrossed = IntArray(cells)
+    private var trailLook = 0
+    private val crossing = Rect()
 
-    // A few flowers on every board, each wholly inside a cell that has no swaying blade.
-    private val flowers = (board.columns * board.rows * 9 + 96) / 192
+    // A few flowers on GRASS, each wholly inside a cell that has no swaying blade.
+    private val flowers = if (look.flowers) (board.columns * board.rows * 9 + 96) / 192 else 0
     private val flowerX = FloatArray(flowers)
     private val flowerY = FloatArray(flowers)
     private val flowerPhase = FloatArray(flowers)
@@ -119,8 +178,8 @@ internal class GrassDrawing(private val field: GrassField,
             flowerY[i] = row + .45f + random.nextFloat() * .53f
             flowerPhase[i] = random.nextFloat() * 6
             flowerCell[i] = row * board.columns + column
-            val first = flowerCell[i] * BLADES_PER_CELL
-            flowerBlade[i] = (first until first + BLADES_PER_CELL).minBy {
+            val first = flowerCell[i] * per
+            flowerBlade[i] = (first until first + per).minBy {
                 hypot(field.x[it] - flowerX[i], field.y[it] - flowerY[i])
             }
         }
@@ -140,6 +199,7 @@ internal class GrassDrawing(private val field: GrassField,
             layoutHeight = ground.height
             val bare = bakeGround(layout)
             batchPaint.shader = BitmapShader(bare, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+            replacePaint.shader = batchPaint.shader
             groundPaint.shader = BitmapShader(bakeStill(layout, bare), Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
             offsetLeft = (layout.playable.left - ground.left).toFloat()
             offsetTop = (layout.playable.top - ground.top).toFloat()
@@ -180,12 +240,39 @@ internal class GrassDrawing(private val field: GrassField,
         if (layered) drawMoving(canvas, motion) else drawAll(canvas, motion)
     }
 
-    /** The blades just below the body, drawn over its edge after the snake. */
+    /** The blades just below the body, drawn over its edge after the snake, and the fireflies over all. */
     fun drawFront(canvas: Canvas, motion: BoardMotion, layered: Boolean) {
         if (!supports(canvas)) return
         // With a layer they were worked out when it was drawn, for the body as it is held.
         if (!layered) buildFront(motion)
         front.draw(canvas, batchPaint)
+        drawFireflies(canvas, motion)
+    }
+
+    /** They stand still where animations are removed, and with the round's time when it is paused. */
+    private fun drawFireflies(canvas: Canvas, motion: BoardMotion) {
+        val flies = flies ?: return
+        val seconds = if (motion.animate) motion.time * MOVE_SECONDS else 0f
+        glow.clear()
+        for (i in 0 until flies.count) {
+            val level = (flies.alpha(i, seconds) * FLY_LEVELS).toInt().coerceAtMost(FLY_LEVELS) - 1
+            if (level < 0) continue
+            val x = flies.x(i, seconds)
+            val y = flies.y(i, seconds)
+            // A pixel in from each side, as filtering would mix in the colours that lie beside the glow.
+            val left = level * FLY_SIZE + 1f
+            val right = left + FLY_SIZE - 2
+            val top = flyTop + 1
+            val bottom = top + FLY_SIZE - 2
+            val first = glow.vertexCount
+            glow.corner(x - FLY_REACH, y - FLY_REACH, left, top)
+            glow.corner(x + FLY_REACH, y - FLY_REACH, right, top)
+            glow.corner(x - FLY_REACH, y + FLY_REACH, left, bottom)
+            glow.corner(x + FLY_REACH, y + FLY_REACH, right, bottom)
+            glow.triangle(first, first + 1, first + 2)
+            glow.triangle(first + 1, first + 3, first + 2)
+        }
+        glow.draw(canvas, batchPaint)
     }
 
     private fun supports(canvas: Canvas) = !canvas.isHardwareAccelerated || Build.VERSION.SDK_INT >= 29
@@ -198,19 +285,19 @@ internal class GrassDrawing(private val field: GrassField,
         findBent(at)
         batch.clear()
         for (cell in 0 until cells) if (bent[cell]) addCover(cell)
-        addTrails(motion, at, null)
+        trails(canvas, motion, at, null)
         for (i in 0 until min(motion.fruitCount, MAX_HOLLOWS)) {
-            if (motion.fruitWeightAt(i) > .5f) addHollow(motion, i)
+            if (motion.fruitWeightAt(i) > .5f) addDent(motion, i)
         }
         for (cell in 0 until cells) {
-            val first = cell * BLADES_PER_CELL
+            val first = cell * per
             if (bent[cell]) {
                 addCell(cell, seconds, sway)
                 continue
             }
             // The tips that reach into a covered cell above are drawn again.
             if (cell >= board.columns && bent[cell - board.columns]) addTips(cell, seconds, sway)
-            if (sways(first + SWAYING)) add(batch, first + SWAYING, 0f, seconds, sway, false)
+            if (sways(first + swaying)) add(batch, first + swaying, 0f, seconds, sway, false)
         }
         batch.draw(canvas, batchPaint)
         for (i in 0 until flowers) {
@@ -240,22 +327,6 @@ internal class GrassDrawing(private val field: GrassField,
         findLive(motion, at)
         buildFront(motion)
 
-        batch.clear()
-        for (cell in 0 until cells) if (bent[cell]) addCover(cell)
-        addTrails(motion, at, null)
-        for (i in 0 until min(motion.fruitCount, MAX_HOLLOWS)) {
-            if (!landing[i] && motion.fruitWeightAt(i) > .5f) addHollow(motion, i)
-        }
-        val seconds = at * MOVE_SECONDS
-        val sway = if (motion.animate) 1f else 0f
-        for (cell in 0 until cells) {
-            if (bent[cell]) {
-                if (!live[cell]) addCell(cell, seconds, sway)
-            } else if (cell >= board.columns && bent[cell - board.columns]) {
-                addTips(cell, seconds, sway)
-            }
-        }
-
         val left = floor(groundRect.left).toInt()
         val top = floor(groundRect.top).toInt()
         node.setPosition(left, top, ceil(groundRect.right).toInt(), ceil(groundRect.bottom).toInt())
@@ -269,6 +340,21 @@ internal class GrassDrawing(private val field: GrassField,
             canvas.clipRect(gridLeft, gridTop, gridLeft + board.columns * size, gridTop + board.rows * size)
             canvas.translate(gridLeft, gridTop)
             canvas.scale(size, size)
+            batch.clear()
+            for (cell in 0 until cells) if (bent[cell]) addCover(cell)
+            trails(canvas, motion, at, null)
+            for (i in 0 until min(motion.fruitCount, MAX_HOLLOWS)) {
+                if (!landing[i] && motion.fruitWeightAt(i) > .5f) addDent(motion, i)
+            }
+            val seconds = at * MOVE_SECONDS
+            val sway = if (motion.animate) 1f else 0f
+            for (cell in 0 until cells) {
+                if (bent[cell]) {
+                    if (!live[cell]) addCell(cell, seconds, sway)
+                } else if (cell >= board.columns && bent[cell - board.columns]) {
+                    addTips(cell, seconds, sway)
+                }
+            }
             batch.draw(canvas, batchPaint)
             for (i in 0 until flowers) {
                 val cell = flowerCell[i]
@@ -291,22 +377,40 @@ internal class GrassDrawing(private val field: GrassField,
             var changes = false
             // Only what was pressed for this frame can lie lower than [findBent] just found it.
             if (field.pressedForFrame(cell)) {
-                for (i in cell * BLADES_PER_CELL until (cell + 1) * BLADES_PER_CELL) {
+                for (i in cell * per until (cell + 1) * per) {
                     val p = field.pressure(i, at)
                     if (p > pressed[i] + .02f && (p > BENT || bent[cell])) changes = true
                 }
             }
             live[cell] = changes
         }
-        // A fruit's hollow reaches into the cell below, so the two are drawn together.
-        for (i in 0 until min(motion.fruitCount, MAX_HOLLOWS)) {
-            val cell = motion.fruitRow(i) * board.columns + motion.fruitColumn(i)
-            val below = if (cell + board.columns < cells) cell + board.columns else cell
-            if (landing[i] || live[cell] || live[below]) {
-                live[cell] = true
-                live[below] = true
-            }
-        }
+        // A fruit's dent reaches into the cells around, so they are drawn together.
+        for (i in 0 until min(motion.fruitCount, MAX_HOLLOWS)) spread(live, motion, i, landing[i])
+    }
+
+    /** Marks all the cells the dent of [fruit] reaches if [marked] or any of them is marked already. */
+    private fun spread(marks: BooleanArray, motion: BoardMotion, fruit: Int, marked: Boolean) {
+        val count = dentCells(motion, fruit)
+        var any = marked
+        for (i in 0 until count) if (marks[dentReach[i]]) any = true
+        if (any) for (i in 0 until count) marks[dentReach[i]] = true
+    }
+
+    /** Puts the cells the dent of [fruit] reaches into [dentReach] and returns how many there are. */
+    private fun dentCells(motion: BoardMotion, fruit: Int): Int {
+        val column = motion.fruitColumn(fruit)
+        val cell = motion.fruitRow(fruit) * board.columns + column
+        val below = if (cell + board.columns < cells) cell + board.columns else cell
+        dentReach[0] = cell
+        dentReach[1] = below
+        if (!dentSpreads) return 2
+        val left = if (column > 0) -1 else 0
+        val right = if (column < board.columns - 1) 1 else 0
+        dentReach[2] = cell + left
+        dentReach[3] = cell + right
+        dentReach[4] = below + left
+        dentReach[5] = below + right
+        return 6
     }
 
     /** What moves within a move, over the layer. */
@@ -319,7 +423,7 @@ internal class GrassDrawing(private val field: GrassField,
             var covered = false
             if (live[cell]) {
                 covered = bent[cell]
-                for (i in cell * BLADES_PER_CELL until (cell + 1) * BLADES_PER_CELL) {
+                for (i in cell * per until (cell + 1) * per) {
                     // The blades drawn over the snake's edge stay as the body holds them.
                     if (!field.inFront(i)) press(i, at)
                     if (pressed[i] > BENT) covered = true
@@ -327,21 +431,14 @@ internal class GrassDrawing(private val field: GrassField,
             }
             drawn[cell] = covered
         }
-        for (i in 0 until min(motion.fruitCount, MAX_HOLLOWS)) {
-            val cell = motion.fruitRow(i) * board.columns + motion.fruitColumn(i)
-            val below = if (cell + board.columns < cells) cell + board.columns else cell
-            if (drawn[cell] || drawn[below]) {
-                drawn[cell] = true
-                drawn[below] = true
-            }
-        }
+        for (i in 0 until min(motion.fruitCount, MAX_HOLLOWS)) spread(drawn, motion, i, false)
 
         batch.clear()
         for (cell in 0 until cells) if (drawn[cell]) addCover(cell)
-        addTrails(motion, at, drawn)
+        trails(canvas, motion, at, drawn)
         for (i in 0 until min(motion.fruitCount, MAX_HOLLOWS)) {
             val cell = motion.fruitRow(i) * board.columns + motion.fruitColumn(i)
-            if ((landing[i] || drawn[cell]) && motion.fruitWeightAt(i) > .5f) addHollow(motion, i)
+            if ((landing[i] || drawn[cell]) && motion.fruitWeightAt(i) > .5f) addDent(motion, i)
         }
         for (cell in 0 until cells) {
             if (drawn[cell]) {
@@ -352,8 +449,8 @@ internal class GrassDrawing(private val field: GrassField,
                 // What the cover above took from this cell: its bent blades from the layer, or its tips.
                 if (bent[cell]) addReaching(cell, seconds, sway) else addTips(cell, seconds, sway)
             }
-            val swaying = cell * BLADES_PER_CELL + SWAYING
-            if (!bent[cell] && sways(swaying)) add(batch, swaying, 0f, seconds, sway, false)
+            val one = cell * per + swaying
+            if (!bent[cell] && sways(one)) add(batch, one, 0f, seconds, sway, false)
         }
         batch.draw(canvas, batchPaint)
         for (i in 0 until flowers) {
@@ -378,7 +475,7 @@ internal class GrassDrawing(private val field: GrassField,
         for (cell in 0 until cells) {
             var any = false
             if (field.live(cell, at)) {
-                for (i in cell * BLADES_PER_CELL until (cell + 1) * BLADES_PER_CELL) {
+                for (i in cell * per until (cell + 1) * per) {
                     press(i, at)
                     if (pressed[i] > BENT) any = true
                 }
@@ -389,13 +486,13 @@ internal class GrassDrawing(private val field: GrassField,
 
     /** Whether the blade is one of those that sway: one in every other cell, in a chequered pattern. */
     private fun sways(i: Int): Boolean {
-        val cell = i / BLADES_PER_CELL
-        return i % BLADES_PER_CELL == SWAYING && (cell % board.columns + cell / board.columns) % 2 == 0
+        val cell = i / per
+        return bladed && i % per == swaying && (cell % board.columns + cell / board.columns) % 2 == 0
     }
 
     /** Every blade of a covered cell that shows beside the body. */
     private fun addCell(cell: Int, seconds: Float, sway: Float) {
-        for (i in cell * BLADES_PER_CELL until (cell + 1) * BLADES_PER_CELL) {
+        for (i in cell * per until (cell + 1) * per) {
             if (!field.hidden(i)) add(batch, i, pressed[i], seconds, sway, false)
         }
     }
@@ -403,7 +500,7 @@ internal class GrassDrawing(private val field: GrassField,
     /** The standing blades of a cell that reach above it, but the swaying one. */
     private fun addTips(cell: Int, seconds: Float, sway: Float) {
         val top = (cell / board.columns).toFloat()
-        for (i in cell * BLADES_PER_CELL until (cell + 1) * BLADES_PER_CELL) {
+        for (i in cell * per until (cell + 1) * per) {
             if (!sways(i) && field.y[i] - field.height[i] < top) add(batch, i, 0f, seconds, sway, false)
         }
     }
@@ -411,7 +508,7 @@ internal class GrassDrawing(private val field: GrassField,
     /** The blades of a bent cell that may reach above it. */
     private fun addReaching(cell: Int, seconds: Float, sway: Float) {
         val top = (cell / board.columns).toFloat()
-        for (i in cell * BLADES_PER_CELL until (cell + 1) * BLADES_PER_CELL) {
+        for (i in cell * per until (cell + 1) * per) {
             if (!field.hidden(i) && field.y[i] - field.height[i] < top) {
                 add(batch, i, pressed[i], seconds, sway, false)
             }
@@ -424,7 +521,7 @@ internal class GrassDrawing(private val field: GrassField,
         front.clear()
         for (cell in 0 until cells) {
             if (!bent[cell] || !field.held(cell)) continue
-            for (i in cell * BLADES_PER_CELL until (cell + 1) * BLADES_PER_CELL) {
+            for (i in cell * per until (cell + 1) * per) {
                 if (field.inFront(i) && pressed[i] > .05f && !nearFruit(motion, i)) {
                     add(front, i, pressed[i], seconds, sway, true)
                 }
@@ -448,14 +545,21 @@ internal class GrassDrawing(private val field: GrassField,
         batch.triangle(first + 1, first + 3, first + 2)
     }
 
-    private fun addHollow(motion: BoardMotion, fruit: Int) {
+    /** The ground giving way under a fruit, one oval over another. */
+    private fun addDent(motion: BoardMotion, fruit: Int) {
         val x = motion.fruitColumn(fruit) + .5f
-        val y = motion.fruitRow(fruit) + .88f
-        val first = batch.vertexCount
-        for (i in 0 until HOLLOW_POINTS) {
-            batch.swatch(x + hollowShape[i * 2], y + hollowShape[i * 2 + 1], HOLLOW + .5f)
+        for (layer in look.dent.indices) {
+            val y = motion.fruitRow(fruit) + look.dent[layer].down
+            addOval(x, y, dentShapes[layer], 1f, dentShade + layer + .5f)
         }
-        for (i in 1 until HOLLOW_POINTS - 1) batch.triangle(first, first + i, first + i + 1)
+    }
+
+    /** A filled outline of one colour around [x], [y]: [shape]'s points times [size]. */
+    private fun addOval(x: Float, y: Float, shape: FloatArray, size: Float, shade: Float) {
+        val first = batch.vertexCount
+        val points = shape.size / 2
+        for (i in 0 until points) batch.swatch(x + shape[i * 2] * size, y + shape[i * 2 + 1] * size, shade)
+        for (i in 1 until points - 1) batch.triangle(first, first + i, first + i + 1)
     }
 
     /** A corner of a triangle of one colour, taken from below the ground. */
@@ -502,8 +606,112 @@ internal class GrassDrawing(private val field: GrassField,
     }
 
     private fun strength(age: Float): Float {
-        val left = 1 - (age - 1).coerceAtLeast(0f) / GRASS_FADE_MOVES
+        val left = 1 - (age - 1).coerceAtLeast(0f) / look.fadeMoves
         return left.coerceIn(0f, 1f)
+    }
+
+    /**
+     * The trail as it was at [at], in the cells marked in [only], or in all of them. It joins the batch;
+     * where pieces cross on a board with a ribbon trail, the batch is drawn onto [canvas] on the way.
+     */
+    private fun trails(canvas: Canvas, motion: BoardMotion, at: Float, only: BooleanArray?) {
+        if (plainTrail) {
+            addTrails(motion, at, only)
+            return
+        }
+        val crosses = findCrossings(motion, only)
+        for (layer in look.trail.indices) addRibbons(layer, motion, at, only, crossed = false)
+        if (crosses) {
+            // The cells where pieces cross, a layer of the trail at a time on its own, where a newer piece
+            // replaces an older one instead of adding to it, so that a crossing is no darker than the trail.
+            // The temporary layers are no larger than those cells.
+            batch.draw(canvas, batchPaint)
+            for (layer in look.trail.indices) {
+                batch.clear()
+                addRibbons(layer, motion, at, only, crossed = true)
+                canvas.saveLayer(crossing.left - CROSSING_MARGIN, crossing.top - CROSSING_MARGIN,
+                    crossing.right + CROSSING_MARGIN, crossing.bottom + CROSSING_MARGIN, null)
+                batch.draw(canvas, replacePaint)
+                canvas.restore()
+            }
+            batch.clear()
+        }
+        if (crumbs != null) addCrumbs(motion, at, only)
+    }
+
+    /** Marks the cells in which two of the pieces to be drawn lie, and says whether there are any. */
+    private fun findCrossings(motion: BoardMotion, only: BooleanArray?): Boolean {
+        trailLook++
+        crossing.setEmpty()
+        for (i in 0 until motion.trailCount + motion.tailCount) {
+            val piece = if (i < motion.trailCount) motion.trail(i) else motion.tail(i - motion.trailCount)
+            val cell = piece.row * board.columns + piece.column
+            if (only != null && !only[cell]) continue
+            if (trailSeen[cell] == trailLook) {
+                trailCrossed[cell] = trailLook
+                crossing.union(piece.column, piece.row, piece.column + 1, piece.row + 1)
+            }
+            trailSeen[cell] = trailLook
+        }
+        return !crossing.isEmpty
+    }
+
+    private inline fun forTrailPieces(motion: BoardMotion, at: Float, only: BooleanArray?,
+        draw: (piece: RoutePiece, start: Float, end: Float) -> Unit) {
+        val since = motion.time - at
+        for (i in 0 until motion.trailCount) {
+            val piece = motion.trail(i)
+            if (only != null && !only[piece.row * board.columns + piece.column]) continue
+            val age = motion.trailAge(i) - since
+            // A wide trail would end in a square where it begins, so its oldest piece comes in from nothing.
+            val start = if (i == 0) 0f else strength(age + 1)
+            val end = strength(age)
+            if (start > 0f || end > 0f) draw(piece, start, end)
+        }
+        for (i in 0 until motion.tailCount) {
+            val piece = motion.tail(i)
+            if (only != null && !only[piece.row * board.columns + piece.column]) continue
+            // It shows beside the thin end of the body too, so there it thins out towards the head.
+            draw(piece, if (i == 0 && motion.trailCount == 0) 0f else 1f,
+                if (i > 0 && i == motion.tailCount - 1) 0f else 1f)
+        }
+    }
+
+    /** One layer of the trail, in the cells where pieces cross if [crossed], and in all others if not. */
+    private fun addRibbons(layer: Int, motion: BoardMotion, at: Float, only: BooleanArray?, crossed: Boolean) {
+        val shape = look.trail[layer]
+        val base = trailShades + layer * SHADES + .5f
+        val last = RoutePiece.PIECE_POINTS - 1
+        forTrailPieces(motion, at, only) { piece, start, end ->
+            if ((trailCrossed[piece.row * board.columns + piece.column] == trailLook) != crossed) {
+                return@forTrailPieces
+            }
+            piece.ribbon(shape.width / 2, ribbon)
+            val x = piece.column + .5f + shape.dx
+            val y = piece.row + .5f + shape.dy
+            val first = batch.vertexCount
+            for (i in 0..last) {
+                val shade = base + (start + (end - start) * i / last) * (SHADES - 1)
+                batch.swatch(x + ribbon[i * 4], y + ribbon[i * 4 + 1], shade)
+                batch.swatch(x + ribbon[i * 4 + 2], y + ribbon[i * 4 + 3], shade)
+            }
+            for (i in 0 until last) {
+                val from = first + i * 2
+                batch.triangle(from, from + 1, from + 2)
+                batch.triangle(from + 1, from + 3, from + 2)
+            }
+        }
+    }
+
+    private fun addCrumbs(motion: BoardMotion, at: Float, only: BooleanArray?) {
+        val crumbs = crumbs ?: return
+        forTrailPieces(motion, at, only) { piece, start, end ->
+            val shade = crumbShade + .5f + (start + end) / 2 * (SHADES - 1)
+            for (k in 0 until Crumbs.PER_CELL) {
+                crumbs.place(piece, k)
+                addOval(piece.column + .5f + crumbs.x, piece.row + .5f + crumbs.y, crumbCircle, crumbs.radius, shade)
+            }
+        }
     }
 
     /** The trail as it was at [at], in the cells marked in [only], or in all of them. */
@@ -533,11 +741,11 @@ internal class GrassDrawing(private val field: GrassField,
             val dx = points[after * 2] - points[before * 2]
             val dy = points[after * 2 + 1] - points[before * 2 + 1]
             val length = hypot(dx, dy)
-            val nx = if (length == 0f) 0f else -dy / length * Tokens.TRAIL_HALF_WIDTH
-            val ny = if (length == 0f) 0f else dx / length * Tokens.TRAIL_HALF_WIDTH
+            val nx = if (length == 0f) 0f else -dy / length * GrassTokens.TRAIL_HALF_WIDTH
+            val ny = if (length == 0f) 0f else dx / length * GrassTokens.TRAIL_HALF_WIDTH
             val x = piece.column + .5f + points[i * 2]
             val y = piece.row + .5f + points[i * 2 + 1]
-            val shade = SHADE + .5f + (start + (end - start) * i / last) * (SHADES - 1)
+            val shade = trailShades + .5f + (start + (end - start) * i / last) * (SHADES - 1)
             batch.swatch(x + nx, y + ny, shade)
             batch.swatch(x - nx, y - ny, shade)
         }
@@ -557,66 +765,91 @@ internal class GrassDrawing(private val field: GrassField,
         val x = flowerX[i] + shift
         val y = flowerY[i] - .32f * (1 - e * .72f)
         canvas.drawLine(flowerX[i], flowerY[i], x, y, stem)
-        paint.color = Tokens.petals[i % Tokens.petals.size]
+        paint.color = GrassTokens.petals[i % GrassTokens.petals.size]
         canvas.drawCircle(x + .06f, y, .045f, paint)
         canvas.drawCircle(x + .019f, y + .048f, .045f, paint)
         canvas.drawCircle(x - .049f, y + .029f, .045f, paint)
         canvas.drawCircle(x - .049f, y - .029f, .045f, paint)
         canvas.drawCircle(x + .019f, y - .048f, .045f, paint)
-        paint.color = Tokens.FLOWER_HEART
+        paint.color = GrassTokens.FLOWER_HEART
         canvas.drawCircle(x, y, .035f, paint)
     }
 
-    /** Colour, patches of light and shade, and the blades in the ring between the cells and the frame. */
+    /** Colour, the board's own ground, and the blades in the ring between the cells and the frame. */
     private fun bakeGround(layout: BoardLayout): Bitmap {
         val area = layout.field
-        val width = ceil(area.width).toInt().coerceAtLeast(PALETTE)
+        val width = ceil(area.width).toInt().coerceAtLeast(if (flies == null) palette else FLY_LEVELS * FLY_SIZE)
         val height = ceil(area.height).toInt().coerceAtLeast(1)
-        // The colours of the blades, the trail and the hollows lie in a few rows below the ground.
-        val bitmap = createBitmap(width, height + PALETTE_ROWS)
+        // The colours of what moves lie in a few rows below the ground, and below them the firefly glows.
+        val bitmap = createBitmap(width, height + PALETTE_ROWS + if (flies == null) 0 else FLY_SIZE)
         val canvas = Canvas(bitmap)
-        canvas.drawColor(Tokens.GROUND)
+        canvas.drawColor(look.ground)
         val swatch = Paint().apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC) }
-        for (i in 0 until PALETTE) {
-            swatch.color = when {
-                i < GRASS_COLORS -> Tokens.blades[i]
-                i == PRESSED -> Tokens.PRESSED
-                i == HOLLOW -> Tokens.HOLLOW
-                else -> Tokens.trail(Tokens.TRAIL_ALPHA * (i - SHADE) / (SHADES - 1))
-            }
+        for (i in 0 until palette) {
+            swatch.color = paletteColor(i)
             canvas.drawRect(i.toFloat(), height.toFloat(), i + 1f, height + PALETTE_ROWS.toFloat(), swatch)
         }
         paletteRow = height + PALETTE_ROWS / 2 + .5f
+        stillHeight = height
+        if (flies != null) bakeGlows(canvas, height + PALETTE_ROWS)
         canvas.clipRect(0, 0, width, height)
         canvas.translate((layout.playable.left - area.left).toFloat(), (layout.playable.top - area.top).toFloat())
         canvas.scale(layout.cellPx.toFloat(), layout.cellPx.toFloat())
         val random = Random(GROUND_SEED)
-        val blot = Paint(Paint.ANTI_ALIAS_FLAG)
-        for (i in 0 until 30 * board.columns * board.rows / 192) {
-            val x = random.nextFloat() * board.columns
-            val y = random.nextFloat() * board.rows
-            val radius = 1 + random.nextFloat() * 2
-            val tone = Tokens.blots[i % Tokens.blots.size]
-            blot.shader = RadialGradient(x, y, radius, tone, tone and 0x00FFFFFF, Shader.TileMode.CLAMP)
-            canvas.drawCircle(x, y, radius, blot)
-        }
-        val blade = Paint(Paint.ANTI_ALIAS_FLAG)
-        val path = Path()
-        for (i in 0 until (board.columns + board.rows) * 2 * BLADES_PER_CELL) {
-            val x = random.nextFloat() * (board.columns + 1) - .5f
-            val y = random.nextFloat() * (board.rows + 1) - .2f
-            if (x > .05f && x < board.columns - .05f && y > .1f && y < board.rows) continue
-            blade.color = Tokens.blades[random.nextInt(GRASS_COLORS)]
-            standing(path, x, y, .26f + random.nextFloat() * .16f, .1f, (random.nextFloat() - .5f) * .22f)
-            canvas.drawPath(path, blade)
+        paintGround(canvas, look.theme, board.columns, board.rows, random)
+        val blades = look.blades
+        if (blades != null) {
+            val blade = Paint(Paint.ANTI_ALIAS_FLAG)
+            val path = Path()
+            for (i in 0 until (board.columns + board.rows) * 2 * per) {
+                val x = random.nextFloat() * (board.columns + 1) - .5f
+                val y = random.nextFloat() * (board.rows + 1) - .2f
+                if (x > .05f && x < board.columns - .05f && y > .1f && y < board.rows) continue
+                blade.color = blades.colors[random.nextInt(blades.colors.size)]
+                standing(path, x, y, blades.low + random.nextFloat() * blades.range, blades.wide,
+                    (random.nextFloat() - .5f) * .22f)
+                canvas.drawPath(path, blade)
+            }
         }
         bitmap.prepareToDraw()
         return bitmap
     }
 
+    private var stillHeight = 0
+
+    private fun paletteColor(i: Int): Int {
+        fun faded(rgb: Int, alpha: Float) = ((alpha * 255).toInt() shl 24) or rgb
+        return when {
+            i < PRESSED -> look.blades?.colors?.getOrNull(i) ?: 0
+            i == PRESSED -> look.blades?.pressed ?: 0
+            i < dentShade -> {
+                val layer = look.trail[(i - trailShades) / SHADES]
+                faded(layer.rgb, layer.alpha * ((i - trailShades) % SHADES) / (SHADES - 1))
+            }
+            i < crumbShade -> look.dent[i - dentShade].argb
+            else -> faded(look.crumb ?: 0, (i - crumbShade).toFloat() / (SHADES - 1))
+        }
+    }
+
+    /** The soft dot of a firefly at each strength, side by side from [top] of the texture. */
+    private fun bakeGlows(canvas: Canvas, top: Int) {
+        flyTop = top.toFloat()
+        val clear = Paint().apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.CLEAR) }
+        canvas.drawRect(0f, flyTop, canvas.width.toFloat(), flyTop + FLY_SIZE, clear)
+        val dot = Paint(Paint.ANTI_ALIAS_FLAG)
+        val rgb = BoardTokens.Night.FIREFLY
+        for (level in 0 until FLY_LEVELS) {
+            val x = (level + .5f) * FLY_SIZE
+            val y = flyTop + FLY_SIZE / 2
+            val alpha = (.8f * (level + 1) / FLY_LEVELS * 255).toInt()
+            dot.shader = RadialGradient(x, y, FLY_SIZE * .47f, (alpha shl 24) or rgb, rgb, Shader.TileMode.CLAMP)
+            canvas.drawCircle(x, y, FLY_SIZE * .47f, dot)
+        }
+    }
+
     /** The bare ground with every standing blade and flower on it. */
     private fun bakeStill(layout: BoardLayout, bare: Bitmap): Bitmap {
-        val bitmap = createBitmap(bare.width, bare.height - PALETTE_ROWS)
+        val bitmap = createBitmap(bare.width, stillHeight)
         val canvas = Canvas(bitmap)
         canvas.drawBitmap(bare, 0f, 0f, null)
         canvas.translate((layout.playable.left - layout.field.left).toFloat(),
@@ -624,9 +857,10 @@ internal class GrassDrawing(private val field: GrassField,
         canvas.scale(layout.cellPx.toFloat(), layout.cellPx.toFloat())
         val blade = Paint(Paint.ANTI_ALIAS_FLAG)
         val path = Path()
-        for (i in 0 until field.size) {
+        val colors = look.blades?.colors
+        if (colors != null) for (i in 0 until field.size) {
             if (sways(i)) continue
-            blade.color = Tokens.blades[field.color[i]]
+            blade.color = colors[field.color[i]]
             standing(path, field.x[i], field.y[i], field.height[i], field.width[i], field.lean[i])
             canvas.drawPath(path, blade)
         }
@@ -688,12 +922,10 @@ internal class GrassDrawing(private val field: GrassField,
 
     private companion object {
         const val PRESSED = GRASS_COLORS
-        const val SHADE = PRESSED + 1
         const val SHADES = 16
-        const val HOLLOW = SHADE + SHADES
-        const val PALETTE = HOLLOW + 1
         const val PALETTE_ROWS = 4
         const val MAX_TRAIL = 24
+        const val TAIL_ROOM = 2
         const val GROUND_SEED = 7
         const val FLOWER_SEED = 11
     }

@@ -13,10 +13,13 @@ import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
@@ -39,19 +42,22 @@ import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import com.acp.snakemath.R
+import com.acp.snakemath.core.model.BoardTheme
+import com.acp.snakemath.core.model.ShopItem
+import com.acp.snakemath.core.model.ShopKind
 import com.acp.snakemath.core.model.SnakeSkin
 import com.acp.snakemath.core.ui.components.*
+import com.acp.snakemath.core.ui.drawing.BoardLook
+import com.acp.snakemath.core.ui.drawing.BoardPicture
 import com.acp.snakemath.core.ui.drawing.BoardRect
-import com.acp.snakemath.core.ui.drawing.GrassPicture
 import com.acp.snakemath.core.ui.drawing.PictureCell
 import com.acp.snakemath.core.ui.drawing.PictureScene
-import com.acp.snakemath.core.ui.theme.GrassTokens
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 
-/** The snake being looked at, the six cards and the one button for it. */
+/** A snake on a board, the SNAKES and BOARDS tabs, the tab's six cards and the one button for the shown one. */
 @Composable
-fun ShopScreen(state: ShopUiState, onShow: (SnakeSkin) -> Unit, onBuy: (SnakeSkin) -> Unit,
-    onUse: (SnakeSkin) -> Unit, onBackHome: () -> Unit, modifier: Modifier = Modifier) {
+fun ShopScreen(state: ShopUiState, onTab: (ShopKind) -> Unit, onShow: (ShopItem) -> Unit,
+    onBuy: (ShopItem) -> Unit, onUse: (ShopItem) -> Unit, onBackHome: () -> Unit, modifier: Modifier = Modifier) {
     val dims = SnakeMathTheme.dimens
     ForestBackground {
         BoxWithConstraints(modifier.fillMaxSize().safeDrawingPadding()) {
@@ -69,15 +75,20 @@ fun ShopScreen(state: ShopUiState, onShow: (SnakeSkin) -> Unit, onBuy: (SnakeSki
                 ShopHeader(state, onBackHome, screenWidth - dims.gutter * 2)
                 if (wide) {
                     Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(dims.gap)) {
-                        ShopPreview(state.selected, widePreview, Modifier.weight(1f).fillMaxHeight())
+                        ShopPreview(state.skin, state.board, widePreview, Modifier.weight(1f).fillMaxHeight())
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(gap)) {
-                            ShopCards(state, onShow, Modifier.weight(1f).fillMaxWidth())
+                            ShopTabs(state.tab, onTab)
+                            key(state.tab) { ShopCards(state, onShow, Modifier.weight(1f).fillMaxWidth()) }
                             button()
                         }
                     }
                 } else {
-                    if (!short) ShopPreview(state.selected, tallPreview, Modifier.fillMaxWidth().height(150.dp))
-                    ShopCards(state, onShow, Modifier.weight(1f).fillMaxWidth())
+                    if (!short) {
+                        ShopPreview(state.skin, state.board, tallPreview, Modifier.fillMaxWidth().height(150.dp))
+                    }
+                    ShopTabs(state.tab, onTab)
+                    // Each tab has its own pictures and its own place in the list.
+                    key(state.tab) { ShopCards(state, onShow, Modifier.weight(1f).fillMaxWidth()) }
                     button()
                 }
             }
@@ -102,9 +113,46 @@ private fun ShopHeader(state: ShopUiState, onBackHome: () -> Unit, width: Dp) {
     }
 }
 
+/** SNAKES or BOARDS, as tabs. */
+@Composable
+private fun ShopTabs(tab: ShopKind, onTab: (ShopKind) -> Unit) {
+    val colors = SnakeMathTheme.colors
+    val shape = RoundedCornerShape(50)
+    val names = ShopKind.entries.map { kind ->
+        stringResource(if (kind == ShopKind.SNAKE) R.string.shop_snakes else R.string.shop_boards)
+    }
+    val base = SnakeMathTheme.typography.modeName.copy(fontSize = 17.sp, lineHeight = 1.25.em,
+        textAlign = TextAlign.Center)
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        // Both names at one size, which is the largest at which both fit.
+        val style = sharedStyle(names, base, maxWidth / 2 - 16.dp)
+        Row(Modifier.fillMaxWidth().height(SnakeMathTheme.dimens.touchMin).clip(shape)
+            .background(colors.questionCard).border(2.dp, colors.border, shape).selectableGroup()) {
+            for ((index, kind) in ShopKind.entries.withIndex()) {
+                val selected = kind == tab
+                Box(Modifier.weight(1f).fillMaxHeight().testTag("shop_tab_${kind.name.lowercase()}")
+                    .clip(shape)
+                    .then(if (!selected) Modifier else Modifier
+                        .background(Brush.verticalGradient(listOf(colors.secondaryTop, colors.secondaryBottom)))
+                        .border(2.dp, colors.secondaryRing, shape))
+                    .selectable(selected, role = Role.Tab, onClick = withTapSound { onTab(kind) })
+                    .padding(horizontal = 8.dp),
+                    contentAlignment = Alignment.Center) {
+                    BasicText(names[index], style = style.copy(
+                        color = if (selected) colors.cream else colors.shopOwned), maxLines = 1, softWrap = false)
+                }
+            }
+        }
+    }
+}
+
 private fun cells(vararg at: Int) = List(at.size / 2) { PictureCell(at[it * 2], at[it * 2 + 1]) }
 
 private val cardScene = PictureScene(BoardRect(0.0, -.45, 3.6, 1.35), cells(2, 0, 1, 0, 0, 0), cells(-1, 0, -2, 0), .15f)
+
+/** LEAFY turning on a board towards an apple, for the board cards. */
+private val boardScene = PictureScene(BoardRect(0.0, -.3, 5.4, 2.4), cells(3, 0, 2, 0, 2, 1, 1, 1),
+    cells(0, 1, -1, 1), 0f, apple = PictureCell(4, 1))
 
 private val tallPreview = PictureScene(BoardRect(0.0, -.45, 9.0, 3.35),
     cells(5, 0, 4, 0, 3, 0, 3, 1, 3, 2, 2, 2, 1, 2, 0, 2), cells(-1, 2, -2, 2), coin = PictureCell(7, 1))
@@ -114,31 +162,37 @@ private val widePreview = PictureScene(BoardRect(0.0, 0.0, 9.0, 11.5),
     cells(-1, 2, -2, 2), apple = PictureCell(3, 9), coin = PictureCell(7, 8))
 
 @Composable
-private fun ShopPreview(skin: SnakeSkin, scene: PictureScene, modifier: Modifier) {
+private fun ShopPreview(skin: SnakeSkin, theme: BoardTheme, scene: PictureScene, modifier: Modifier) {
     val shape = RoundedCornerShape(20.dp)
-    GrassPicture(skin, scene, modifier.border(3.dp, androidx.compose.ui.graphics.Color(GrassTokens.FRAME), shape)
+    BoardPicture(skin, theme, scene, modifier.border(3.dp, Color(BoardLook.of(theme).frame), shape)
         .padding(3.dp).clip(RoundedCornerShape(17.dp)).testTag("shop_preview"), tag = "shop_preview")
 }
 
 @Composable
-private fun skinName(skin: SnakeSkin) = stringResource(when (skin) {
+private fun itemName(item: ShopItem) = stringResource(when (item) {
     SnakeSkin.LEAFY -> R.string.shop_leafy
     SnakeSkin.BERRY -> R.string.shop_berry
     SnakeSkin.TIGER -> R.string.shop_tiger
     SnakeSkin.LOLLY -> R.string.shop_lolly
     SnakeSkin.CORAL -> R.string.shop_coral
     SnakeSkin.GALAXY -> R.string.shop_galaxy
+    BoardTheme.GRASS -> R.string.shop_grass
+    BoardTheme.SNOW -> R.string.shop_snow
+    BoardTheme.DESERT -> R.string.shop_desert
+    BoardTheme.NIGHT -> R.string.shop_night
+    BoardTheme.CANDY -> R.string.shop_candy
+    BoardTheme.STONE -> R.string.shop_stone
 })
 
 /** Two cards across. They fill the height there is; with large text or little room the list scrolls. */
 @Composable
-private fun ShopCards(state: ShopUiState, onShow: (SnakeSkin) -> Unit, modifier: Modifier) {
+private fun ShopCards(state: ShopUiState, onShow: (ShopItem) -> Unit, modifier: Modifier) {
     val type = SnakeMathTheme.typography
     val nameStyle = type.modeName.copy(fontSize = 15.sp, lineHeight = 20.sp,
         color = SnakeMathTheme.colors.cream)
     val statusStyle = type.modeName.copy(fontSize = 14.sp, lineHeight = 20.sp)
     val measurer = rememberTextMeasurer()
-    val names = SnakeSkin.entries.map { skinName(it) }
+    val names = state.cards.map { itemName(it.item) }
     val statuses = listOf(stringResource(R.string.shop_in_use), stringResource(R.string.shop_owned))
     BoxWithConstraints(modifier) {
         val density = LocalDensity.current
@@ -159,8 +213,8 @@ private fun ShopCards(state: ShopUiState, onShow: (SnakeSkin) -> Unit, modifier:
             for (row in state.cards.chunked(2)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(spacing)) {
                     for (card in row) {
-                        ShopCardView(card, card.skin == state.selected, stacked, label, nameStyle, statusStyle,
-                            { onShow(card.skin) }, Modifier.weight(1f).height(height))
+                        ShopCardView(card, card.item == state.selected, stacked, label, nameStyle, statusStyle,
+                            { onShow(card.item) }, Modifier.weight(1f).height(height))
                     }
                 }
             }
@@ -173,20 +227,24 @@ private fun ShopCardView(card: ShopCard, selected: Boolean, stacked: Boolean, la
     nameStyle: TextStyle, statusStyle: TextStyle, onShow: () -> Unit, modifier: Modifier) {
     val colors = SnakeMathTheme.colors
     val shape = RoundedCornerShape(18.dp)
-    val name = skinName(card.skin)
+    val name = itemName(card.item)
     val spoken = when (val status = card.status) {
         ShopStatus.InUse -> stringResource(R.string.shop_card_in_use, name)
         ShopStatus.Owned -> stringResource(R.string.shop_card_owned, name)
         is ShopStatus.Price -> pluralStringResource(R.plurals.shop_card_price, status.coins, name, status.coins)
     }
-    Column(modifier.testTag("shop_card_${card.skin.id}").clip(shape)
+    Column(modifier.testTag("shop_card_${card.item.id}").clip(shape)
         .background(if (selected) colors.shopSelected else colors.panel)
         .border(if (selected) 3.dp else 2.dp, if (selected) colors.lime else colors.border, shape)
         .selectable(selected, role = Role.RadioButton, onClick = withTapSound(onShow))
         .semantics { contentDescription = spoken }
         .padding(6.dp)) {
-        GrassPicture(card.skin, cardScene, Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(12.dp)),
-            tag = "shop_picture")
+        val picture = Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(12.dp))
+        // A snake is shown on GRASS, a board with LEAFY turning on it.
+        when (val item = card.item) {
+            is SnakeSkin -> BoardPicture(item, BoardTheme.GRASS, cardScene, picture, tag = "shop_picture")
+            is BoardTheme -> BoardPicture(SnakeSkin.LEAFY, item, boardScene, picture, tag = "shop_picture")
+        }
         val title: @Composable (Modifier) -> Unit = {
             BasicText(name, it, style = nameStyle, maxLines = 1, softWrap = false,
                 autoSize = TextAutoSize.StepBased(8.sp, nameStyle.fontSize, .5.sp))
@@ -226,9 +284,9 @@ private fun CardStatus(status: ShopStatus, style: TextStyle) {
 private const val COIN = "coin"
 
 @Composable
-private fun ShopButton(action: ShopAction, skin: SnakeSkin, onBuy: (SnakeSkin) -> Unit,
-    onUse: (SnakeSkin) -> Unit, modifier: Modifier, size: Int) {
-    val name = skinName(skin)
+private fun ShopButton(action: ShopAction, item: ShopItem, onBuy: (ShopItem) -> Unit,
+    onUse: (ShopItem) -> Unit, modifier: Modifier, size: Int) {
+    val name = itemName(item)
     fun priced(before: String, after: String) = buildAnnotatedString {
         append(before)
         append(" ")
@@ -258,8 +316,8 @@ private fun ShopButton(action: ShopAction, skin: SnakeSkin, onBuy: (SnakeSkin) -
         }
     }
     val enabled = action is ShopAction.Buy || action == ShopAction.Use
-    // The button names the snake it showed, so a second tap asks for the same one again.
-    val press = { if (action is ShopAction.Buy) onBuy(skin) else onUse(skin) }
+    // The button names the thing it showed, so a second tap asks for the same one again.
+    val press = { if (action is ShopAction.Buy) onBuy(item) else onUse(item) }
     val style = SnakeMathTheme.typography.modeAction.copy(fontSize = size.sp, lineHeight = (size + 6).sp,
         color = SnakeMathTheme.colors.onPrimary, textAlign = TextAlign.Center)
     PrimaryFace(press, modifier.testTag("shop_action").alpha(if (enabled) 1f else .55f)
@@ -283,5 +341,7 @@ private fun ShopPreviewScreen() {
     val cards = SnakeSkin.entries.map {
         ShopCard(it, if (it == SnakeSkin.LEAFY) ShopStatus.InUse else ShopStatus.Price(it.price))
     }
-    SnakeMathTheme { ShopScreen(ShopUiState(240, false, SnakeSkin.TIGER, cards, ShopAction.Buy(150)), {}, {}, {}, {}) }
+    val state = ShopUiState(240, false, ShopKind.SNAKE, SnakeSkin.TIGER, SnakeSkin.TIGER, BoardTheme.GRASS, cards,
+        ShopAction.Buy(150))
+    SnakeMathTheme { ShopScreen(state, {}, {}, {}, {}, {}) }
 }

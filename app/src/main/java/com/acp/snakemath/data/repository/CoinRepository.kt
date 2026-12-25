@@ -1,5 +1,6 @@
 package com.acp.snakemath.data.repository
 
+import com.acp.snakemath.core.model.BoardTheme
 import com.acp.snakemath.core.model.ShopItem
 import com.acp.snakemath.core.model.ShopKind
 import com.acp.snakemath.core.model.SnakeSkin
@@ -29,6 +30,10 @@ fun CoinsState.totalOrNull(): Int? = (this as? CoinsState.Ready)?.total
 /** The snake to play with: the free one until the file has been read. */
 val CoinsState.snake: SnakeSkin
     get() = (this as? CoinsState.Ready)?.inUse(ShopKind.SNAKE) as? SnakeSkin ?: SnakeSkin.LEAFY
+
+/** The board to play on: GRASS until the file has been read. */
+val CoinsState.boardTheme: BoardTheme
+    get() = (this as? CoinsState.Ready)?.inUse(ShopKind.BOARD) as? BoardTheme ?: BoardTheme.GRASS
 
 /** The one owner of the coins and of what they bought, which are saved together. */
 interface CoinRepository {

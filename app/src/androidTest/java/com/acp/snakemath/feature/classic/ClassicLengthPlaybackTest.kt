@@ -22,7 +22,8 @@ import com.acp.snakemath.core.model.GameSettings
 import com.acp.snakemath.core.model.GoldCoin
 import com.acp.snakemath.core.model.GridPoint
 import com.acp.snakemath.core.model.RoundState
-import com.acp.snakemath.core.model.ShopKind
+import com.acp.snakemath.core.model.BoardTheme
+import com.acp.snakemath.core.model.ShopItem
 import com.acp.snakemath.core.model.SnakeSkin
 import com.acp.snakemath.core.ui.drawing.ClassicMeshWork
 import com.acp.snakemath.core.ui.drawing.LocalClassicMeshObserver
@@ -67,7 +68,8 @@ import org.junit.Test
  * copies on every frame, which costs time and so is not for timed runs; smLengthAudio=true plays the
  * real effects and music with the round. Without it the round is silent. smLengthCoin=true leaves a gold coin
  * and its ring on the board for the whole play. smLengthSkin=leafy | berry | tiger | lolly | coral |
- * galaxy plays in that snake, from a wallet in memory.
+ * galaxy plays in that snake, from a wallet in memory, and smLengthBoard=grass | snow | desert | night |
+ * candy | stone on that board.
  */
 class ClassicLengthPlaybackTest {
     @Test fun playAtFixedLength() {
@@ -84,11 +86,12 @@ class ClassicLengthPlaybackTest {
         val audio = arguments.getString("smLengthAudio") == "true"
         val coin = arguments.getString("smLengthCoin") == "true"
         val skin = arguments.getString("smLengthSkin")?.let { id -> SnakeSkin.entries.single { it.id == id } }
+        val theme = arguments.getString("smLengthBoard")?.let { id -> BoardTheme.entries.single { it.id == id } }
         // As a round would find it, made already.
         if (skin != null) SkinHeads.of(InstrumentationRegistry.getInstrumentation().targetContext.resources, skin)
-        val wallet = skin?.let {
-            FakeCoinRepository(CoinsState.Ready(0, setOf(it), mapOf(ShopKind.SNAKE to it)))
-        }
+        val used = listOfNotNull<ShopItem>(skin, theme)
+        val wallet = if (used.isEmpty()) null else
+            FakeCoinRepository(CoinsState.Ready(0, used.toSet(), used.associateBy { it.kind }))
         val rendererIntent = rendererIntent(mode)
 
         // Frames are observed only when this is set: after the timed play, or with smLengthCopies.
@@ -224,6 +227,7 @@ class ClassicLengthPlaybackTest {
             }
             Log.i(TAG, "renderer mode=$mode $renderer")
             if (skin != null) assertEquals(skin, finalState.skin)
+            if (theme != null) assertEquals(theme, finalState.boardTheme)
             Log.i(TAG, JSONObject().put("cells", cells).put("finalCells", finalState.classic.snake.size)
                 .put("mode", mode).put("course", course).put("elapsedMs", endedAt - startedAt)
                 .put("moves", finalState.history.headOrdinal - startHead)

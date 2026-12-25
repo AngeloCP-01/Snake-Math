@@ -1,6 +1,7 @@
 package com.acp.snakemath.core.ui.drawing
 
 import com.acp.snakemath.core.model.BoardSize
+import com.acp.snakemath.core.model.BoardTheme
 import com.acp.snakemath.core.model.Direction
 import com.acp.snakemath.core.model.GridPoint
 import kotlin.math.PI
@@ -75,8 +76,14 @@ internal fun bumpDistance(seconds: Float) = seconds * 7f - .1f
  * mouth and the bumps. It is worked out from the poses it is shown and never changes the game. Time is
  * the round's own, in moves, so everything stops while the game is paused.
  */
-internal class BoardMotion(val board: BoardSize, seed: Int = 7) {
-    val grass = GrassField(board, seed)
+internal class BoardMotion(val board: BoardSize, seed: Int = 7,
+    val look: BoardLook = BoardLook.of(BoardTheme.GRASS)) {
+    /** Only boards with blades have any to press; the others keep the trail alone. */
+    private val bladed = look.blades != null
+    val grass = look.blades.let {
+        if (it == null) GrassField(board, seed)
+        else GrassField(board, seed, it.perCell, look.fadeMoves, it.colors.size, it.low, it.range, it.wide)
+    }
 
     /** Off when the system asks for no animations: no fall, no swaying, no bump. */
     var animate = true
@@ -251,6 +258,7 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7) {
      * With [near], a settled fruit is pressed only if one of the cells around it is marked there.
      */
     fun pressGround(ahead: Float = this.ahead, landing: Float = -1f, near: BooleanArray? = null) {
+        if (!bladed) return
         grass.startFrame()
         if (ahead > 0f) grass.pressPiece(incoming, ahead)
         for (i in 0 until fruitCount) {
@@ -301,7 +309,7 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7) {
     private fun press(history: RenderHistory, heading: Direction, moved: Boolean, whole: Boolean) {
         val visits = history.visits
         val now = history.headOrdinal.toFloat()
-        if (moved) grass.release(now)
+        if (moved && bladed) grass.release(now)
         holding.count = 0
         tailCount = 0
         for (i in 0 until visits.size) {
@@ -332,7 +340,7 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7) {
                 if (visit.ordinal > trailOrdinal) {
                     trailOrdinal = visit.ordinal
                     addTrail(piece, now)
-                    grass.leave(piece, now)
+                    if (bladed) grass.leave(piece, now)
                 }
             } else {
                 // The snake never turns straight back, so a mistaken pair would only be one cell long.
@@ -347,14 +355,16 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7) {
                 }
             }
         }
-        if (whole) {
+        if (!bladed) {
+            // Nothing is held on a board without blades.
+        } else if (whole) {
             grass.startBody()
             for (i in 0 until holding.count) grass.holdBody(holding.piece(i), holding.tailEnd(i))
         } else {
             holdChanges()
         }
         held = holding.also { holding = held }
-        while (trailCount > 0 && now - trailSince[trailFirst] > GRASS_FADE_MOVES + 1) {
+        while (trailCount > 0 && now - trailSince[trailFirst] > look.fadeMoves + 1) {
             trailFirst = (trailFirst + 1) % TRAIL
             trailCount--
         }
@@ -429,7 +439,7 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7) {
                     wasKind[i] != fruitKind[i])) changed = true
         }
         if (changed) version++
-        if (fresh || !fruitWeight) return
+        if (fresh || !fruitWeight || !bladed) return
         for (old in 0 until before) {
             var stays = false
             if (!renewed || wasKind[old] == COIN) for (i in 0 until fruitCount) {
@@ -478,7 +488,8 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7) {
         /** The gold coin's kind, after the fruits' own. */
         const val COIN = -1
         const val MAX_BUMPS = 3
-        const val TRAIL = 20
+        /** Room for the longest fade, SNOW's and DESERT's 21 moves. */
+        const val TRAIL = 24
         const val TAIL_PIECES = 2
         const val LONG_AGO = 1_000_000f
     }

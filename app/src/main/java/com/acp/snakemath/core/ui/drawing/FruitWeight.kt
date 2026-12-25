@@ -3,7 +3,7 @@ package com.acp.snakemath.core.ui.drawing
 import android.graphics.Canvas
 import android.graphics.Paint
 import androidx.core.graphics.withTranslation
-import com.acp.snakemath.core.ui.theme.GrassTokens as Tokens
+import com.acp.snakemath.core.ui.theme.GameDrawingTokens as Tokens
 
 /**
  * Draws the fruits and the gold coin on the board with their weight: a deeper shadow, and a short fall with

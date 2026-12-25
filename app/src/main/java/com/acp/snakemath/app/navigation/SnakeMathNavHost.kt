@@ -108,6 +108,7 @@ fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modi
                     factory = viewModelFactory { initializer { ShopViewModel(coins, entry.savedStateHandle) } })
                 val state by owner.uiState.collectAsStateWithLifecycle()
                 ShopScreen(state,
+                    onTab = { if (isCurrent()) owner.showTab(it) },
                     onShow = { if (isCurrent()) owner.show(it) },
                     onBuy = { if (isCurrent()) owner.buy(it) },
                     onUse = { if (isCurrent()) owner.use(it) },

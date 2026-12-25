@@ -37,6 +37,10 @@ object GameDrawingTokens {
     /** The gold coin's time ring, in cells. */
     const val COIN_RING_RADIUS = .52f
     const val COIN_RING_WIDTH = .07f
+    /** The deeper shadow that gives a fruit its weight, on every board. */
+    const val FRUIT_SHADOW = 0x6B06140C
+    /** The lower jaw, outermost first: outline, lip, inside and tongue. */
+    val jaw = intArrayOf(0xFF35520A.toInt(), 0xFFE9D65C.toInt(), 0xFF7C1024.toInt(), 0xFFE8505C.toInt())
     /** The MDAS answer fruits are drawn this much larger than Classic's apple. */
     const val ANSWER_FRUIT_SCALE = 1.15f
 
@@ -51,7 +55,7 @@ object GameDrawingTokens {
     }
 }
 
-/** The grass board, from the GRASS preview (DD-062). */
+/** The GRASS board, from the GRASS preview (DD-062). The other boards' colours are in [BoardTokens]. */
 object GrassTokens {
     /** The frame belongs to the board's look; the pictures on other screens keep theirs. */
     const val FRAME = 0xFF8BD450.toInt()
@@ -63,18 +67,15 @@ object GrassTokens {
         0xFF2C8F3C.toInt())
     /** A flattened blade catches the light. */
     const val PRESSED = 0xFF8AD46A.toInt()
+    /** Without alpha, which is [TRAIL_ALPHA] where the trail is fresh. */
+    const val TRAIL = 0x0F5122
     const val TRAIL_ALPHA = .6f
     const val TRAIL_HALF_WIDTH = .33f
-    fun trail(alpha: Float) = ((alpha * 255).toInt() shl 24) or 0x0F5122
     /** The hollow a fruit presses into the ground. */
     const val HOLLOW = 0x990F5122.toInt()
-    /** The deeper shadow that gives a fruit its weight. */
-    const val FRUIT_SHADOW = 0x6B06140C
     const val STEM = 0xFF4FAF4A.toInt()
     val petals = intArrayOf(0xFFFFFFFF.toInt(), 0xFFFFE27A.toInt(), 0xFFF3C6E6.toInt())
     const val FLOWER_HEART = 0xFFF2A81D.toInt()
-    /** The lower jaw, outermost first: outline, lip, inside and tongue. */
-    val jaw = intArrayOf(0xFF35520A.toInt(), 0xFFE9D65C.toInt(), 0xFF7C1024.toInt(), 0xFFE8505C.toInt())
 }
 
 /** The five bought snakes, from the shop design's SKINS. Their order here is the shop's. */

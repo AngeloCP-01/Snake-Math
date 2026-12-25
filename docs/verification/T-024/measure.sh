@@ -10,6 +10,7 @@
 # COIN=1 keeps a gold coin on the Classic board (T-040) and marks the dump "# coin=on". A test APK from before
 # T-040 ignores it.
 # SKIN=<id> plays in that snake (T-041) and marks the dump "# skin=<id>". A test APK from before T-041 ignores it.
+# BOARD=<id> plays on that board (T-042) and marks the dump "# board=<id>". A test APK from before T-042 ignores it.
 # Uses emulator-5554 only. Run one measurement at a time, with no build running.
 set -u
 export MSYS_NO_PATHCONV=1
@@ -100,8 +101,10 @@ coin=
 [ "${COIN:-}" = 1 ] && coin="-e smLengthCoin true"
 skin=
 [ -n "${SKIN:-}" ] && skin="-e smLengthSkin $SKIN"
-# $audio, $coin and $skin are left unquoted so that each splits into its three words, or into none.
-timeout 150 "$adb" -s emulator-5554 shell am instrument -w -e smLengthCells "$cells" -e smLengthMode "$mode" -e smLengthCourse "$course" $audio $coin $skin \
+board=
+[ -n "${BOARD:-}" ] && board="-e smLengthBoard $BOARD"
+# $audio, $coin, $skin and $board are left unquoted so that each splits into its three words, or into none.
+timeout 150 "$adb" -s emulator-5554 shell am instrument -w -e smLengthCells "$cells" -e smLengthMode "$mode" -e smLengthCourse "$course" $audio $coin $skin $board \
     -e class "$fixture" "$runner" > "$instr" 2>&1 &
 instrumentation=$!
 
@@ -159,6 +162,7 @@ fi
     [ -z "$audio" ] || echo "# audio=on"
     [ -z "$coin" ] || echo "# coin=on"
     [ -z "$skin" ] || echo "# skin=$SKIN"
+    [ -z "$board" ] || echo "# board=$BOARD"
     fixture_log | grep '^pace ' | sed 's/^/# /'
     a shell cat /data/local/tmp/t024-ts.txt | tr -d '\r'
 } > "$dump"

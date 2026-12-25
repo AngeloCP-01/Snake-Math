@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.preferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import com.acp.snakemath.core.model.BoardTheme
 import com.acp.snakemath.core.model.ShopKind
 import com.acp.snakemath.core.model.SnakeSkin
 import com.acp.snakemath.data.preferences.CoinStore
@@ -292,6 +293,27 @@ class PreferencesCoinRepositoryTest {
         runCurrent()
         assertEquals(11, preferences.coins)
         assertEquals(emptySet<String>(), preferences.snakes)
+    }
+
+    @Test fun aBoardIsBoughtAndUsedWithoutTouchingTheSnakes() = runTest {
+        val preferences = FakePreferences(400, snakes = setOf("berry"), snake = "berry")
+        val repository = repository(preferences)
+        runCurrent()
+        repository.buy(BoardTheme.SNOW)
+        repository.buy(BoardTheme.SNOW)
+        runCurrent()
+        assertEquals(300, preferences.coins)
+        assertEquals(1, preferences.updates)
+        assertEquals(BoardTheme.GRASS, repository.state.value.boardTheme)
+        repository.use(BoardTheme.SNOW)
+        runCurrent()
+        assertEquals(BoardTheme.SNOW, repository.state.value.boardTheme)
+        assertEquals(SnakeSkin.BERRY, repository.state.value.snake)
+        assertEquals("berry", preferences.snake)
+        repository.use(BoardTheme.STONE)
+        repository.use(BoardTheme.GRASS)
+        runCurrent()
+        assertEquals(BoardTheme.GRASS, repository.state.value.boardTheme)
     }
 
     private class FakePreferences(coins: Int = 0, snakes: Set<String>? = null, snake: String? = null) :

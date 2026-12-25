@@ -49,5 +49,33 @@ class SkinViewModelTest {
 
     @Test fun aRoundWithoutAWalletIsLeafy() = runTest {
         assertEquals(SnakeSkin.LEAFY, owner(null).uiState.value.skin)
+        assertEquals(BoardTheme.GRASS, owner(null).uiState.value.boardTheme)
+    }
+
+    private fun boardWallet(theme: BoardTheme) =
+        CoinsState.Ready(10, setOf(theme), mapOf(ShopKind.BOARD to theme))
+
+    @Test fun aRoundTakesTheBoardInUseWhenItOpensAndKeepsIt() = runTest {
+        val coins = FakeCoinRepository(boardWallet(BoardTheme.NIGHT))
+        val owner = owner(coins)
+        val store = ViewModelStore().apply { put("game", owner) }
+        runCurrent()
+        assertEquals(BoardTheme.NIGHT, owner.uiState.value.boardTheme)
+        coins.state.value = boardWallet(BoardTheme.CANDY); runCurrent()
+        assertEquals(BoardTheme.NIGHT, owner.uiState.value.boardTheme)
+        owner.restart(owner.uiState.value.sessionId); runCurrent()
+        assertEquals(BoardTheme.NIGHT, owner.uiState.value.boardTheme)
+        store.clear()
+    }
+
+    @Test fun aWalletReadAfterTheRoundOpenedStillGivesItsBoard() = runTest {
+        val coins = FakeCoinRepository(CoinsState.Loading)
+        val owner = owner(coins)
+        val store = ViewModelStore().apply { put("game", owner) }
+        runCurrent()
+        assertEquals(BoardTheme.GRASS, owner.uiState.value.boardTheme)
+        coins.state.value = boardWallet(BoardTheme.SNOW); runCurrent()
+        assertEquals(BoardTheme.SNOW, owner.uiState.value.boardTheme)
+        store.clear()
     }
 }

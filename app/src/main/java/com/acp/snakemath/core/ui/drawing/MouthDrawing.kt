@@ -3,7 +3,7 @@ package com.acp.snakemath.core.ui.drawing
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
-import com.acp.snakemath.core.ui.theme.GrassTokens as Tokens
+import com.acp.snakemath.core.ui.theme.GameDrawingTokens as Tokens
 
 /** Where the snout of the head picture ends, as a share of the picture's width and in cells from the head. */
 internal const val SNOUT_SHARE = .858f

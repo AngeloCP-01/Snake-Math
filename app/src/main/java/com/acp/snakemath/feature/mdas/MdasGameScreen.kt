@@ -154,7 +154,7 @@ private fun MdasBoard(state: GameUiState, fraction: () -> Float, enabled: Boolea
                 .testTag("mdas_board")
                 .boardSwipeInput(state.sessionId, enabled, dims.gameSwipeThreshold, onTurn),
             classicRunning = state.foregroundEligible && state.phase == GamePhase.RUNNING,
-            description = description, coin = coin, skin = state.skin)
+            description = description, coin = coin, skin = state.skin, theme = state.boardTheme)
     }
 }
 

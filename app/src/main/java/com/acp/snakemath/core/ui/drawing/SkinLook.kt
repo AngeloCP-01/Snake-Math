@@ -2,7 +2,6 @@ package com.acp.snakemath.core.ui.drawing
 
 import com.acp.snakemath.core.model.SnakeSkin
 import com.acp.snakemath.core.ui.theme.GameDrawingTokens as Tokens
-import com.acp.snakemath.core.ui.theme.GrassTokens
 import com.acp.snakemath.core.ui.theme.SkinTokens
 import kotlin.math.PI
 import kotlin.math.abs
@@ -48,7 +47,7 @@ internal class SkinLook private constructor(
         fun of(skin: SnakeSkin): SkinLook = looks[skin.ordinal]
 
         private fun make(skin: SnakeSkin): SkinLook = when (skin) {
-            SnakeSkin.LEAFY -> SkinLook(skin, Tokens.ribbonColors, Tokens.SNAKE_BASE, GrassTokens.jaw[0], 0f,
+            SnakeSkin.LEAFY -> SkinLook(skin, Tokens.ribbonColors, Tokens.SNAKE_BASE, Tokens.jaw[0], 0f,
                 emptyList())
             SnakeSkin.BERRY -> patterned(skin, SkinTokens.berry, .85f, listOf(berry()))
             SnakeSkin.TIGER -> patterned(skin, SkinTokens.tiger, .44f, listOf(stripes(1), stripes(-1)))

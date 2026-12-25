@@ -46,7 +46,7 @@ class MainApplication : Application() {
         settings = PreferencesSettingsRepository(SettingsStore(preferences), scope) {
             Log.w("Settings", "Settings storage failed", it)
         }
-        coins = PreferencesCoinRepository(CoinStore(preferences), scope) {
+        coins = PreferencesCoinRepository(CoinStore(preferences, BuildConfig.START_COINS), scope) {
             Log.w("Coins", "Coin storage failed", it)
         }
     }

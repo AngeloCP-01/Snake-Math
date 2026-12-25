@@ -18,6 +18,7 @@ android {
         versionCode = 1
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("int", "START_COINS", "0")
     }
 
     compileOptions {
@@ -27,6 +28,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     buildTypes {
@@ -36,6 +38,8 @@ android {
             signingConfig = signingConfigs.getByName("debug")
             isDebuggable = false
             matchingFallbacks += "release"
+            // Only a test APK can start with coins, and only when asked: -PsmTestCoins=3000.
+            buildConfigField("int", "START_COINS", providers.gradleProperty("smTestCoins").getOrElse("0"))
         }
     }
     sourceSets.getByName("pacing").kotlin.directories += "src/debug/java/com/acp/snakemath/core/ui/drawing"

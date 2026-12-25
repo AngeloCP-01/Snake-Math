@@ -9,9 +9,12 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.acp.snakemath.app.MainActivity
+import com.acp.snakemath.core.model.BoardTheme
+import com.acp.snakemath.core.model.ShopItem
 import com.acp.snakemath.core.model.SnakeSkin
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import com.acp.snakemath.data.repository.CoinsState
+import com.acp.snakemath.data.repository.boardTheme
 import com.acp.snakemath.data.repository.snake
 import com.acp.snakemath.feature.game.GameDevices
 import com.acp.snakemath.testutil.FakeBestScoreRepository
@@ -20,6 +23,7 @@ import com.acp.snakemath.testutil.FakeMusic
 import com.acp.snakemath.testutil.FakeSettingsRepository
 import com.acp.snakemath.testutil.FakeSounds
 import com.acp.snakemath.testutil.FakeVibration
+import com.acp.snakemath.testutil.captureWindow
 import com.acp.snakemath.testutil.recreateWith
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -45,7 +49,7 @@ class ShopNavigationTest {
     }
 
     private fun start() = rule.runOnUiThread { rule.activity.content() }
-    private fun card(skin: SnakeSkin) = rule.onNodeWithTag("shop_card_${skin.id}")
+    private fun card(item: ShopItem) = rule.onNodeWithTag("shop_card_${item.id}")
     private fun action() = rule.onNodeWithTag("shop_action")
 
     private fun assertShops(count: Int) = rule.runOnIdle {
@@ -65,6 +69,35 @@ class ShopNavigationTest {
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
         rule.onNodeWithText("PLAY").assertIsDisplayed()
         assertShops(0)
+    }
+
+    @Test fun theBoardsTabAndBoardSurviveRecreationAndAUsedOneReachesTheRound() {
+        start()
+        rule.onNodeWithText("SHOP").performClick()
+        card(SnakeSkin.BERRY).performClick()
+        rule.onNodeWithTag("shop_tab_board").performClick()
+        card(BoardTheme.SNOW).performClick()
+        rule.activityRule.scenario.recreateWith(content)
+        rule.waitForIdle()
+        rule.onNodeWithTag("shop_tab_board").assertIsSelected()
+        card(BoardTheme.SNOW).assertIsSelected()
+        action().performClick()
+        action().performClick()
+        card(BoardTheme.SNOW).assertContentDescriptionEquals("SNOW, in use")
+        assertEquals(BoardTheme.SNOW, coins.state.value.boardTheme)
+        // The snake looked at on the other tab is still there.
+        rule.onNodeWithTag("shop_tab_snake").performClick()
+        card(SnakeSkin.BERRY).assertIsSelected()
+        rule.onNodeWithContentDescription("Back to Home").performClick()
+        rule.onNodeWithText("PLAY").performClick()
+        rule.onNodeWithContentDescription("Play Classic Apple").performClick()
+        val board = rule.onNodeWithContentDescription("Snake game board")
+        board.assertIsDisplayed()
+        // A quiet place near the top left is snow, not grass.
+        val picture = rule.captureWindow(board)
+        val colour = picture.getPixel(picture.width / 5, picture.height / 5)
+        assertTrue("Snow on the board: ${Integer.toHexString(colour)}",
+            android.graphics.Color.red(colour) > 170 && android.graphics.Color.blue(colour) > 190)
     }
 
     @Test fun theShownSnakeSurvivesRecreationAndAUsedOneReachesTheRound() {

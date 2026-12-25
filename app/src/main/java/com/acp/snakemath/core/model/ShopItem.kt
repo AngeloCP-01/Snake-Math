@@ -1,12 +1,13 @@
 package com.acp.snakemath.core.model
 
-/** A sort of thing the shop sells. Each sort has its own owned items and one in use (T-042 adds boards). */
+/** A sort of thing the shop sells. Each sort has its own owned items and one in use. */
 enum class ShopKind {
-    SNAKE;
+    SNAKE, BOARD;
 
     /** Everything of this sort, in the shop's order. The first is free and always owned. */
     val items: List<ShopItem> get() = when (this) {
         SNAKE -> SnakeSkin.entries
+        BOARD -> BoardTheme.entries
     }
 }
 
@@ -27,4 +28,16 @@ enum class SnakeSkin(override val id: String, override val price: Int) : ShopIte
     GALAXY("galaxy", 400);
 
     override val kind get() = ShopKind.SNAKE
+}
+
+/** The six boards and their prices (DD-062). How each looks and reacts belongs to the drawing. */
+enum class BoardTheme(override val id: String, override val price: Int) : ShopItem {
+    GRASS("grass", 0),
+    SNOW("snow", 100),
+    DESERT("desert", 150),
+    NIGHT("night", 200),
+    CANDY("candy", 250),
+    STONE("stone", 300);
+
+    override val kind get() = ShopKind.BOARD
 }

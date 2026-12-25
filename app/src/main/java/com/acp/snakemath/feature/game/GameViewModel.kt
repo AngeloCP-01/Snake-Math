@@ -7,9 +7,11 @@ import com.acp.snakemath.core.model.Direction
 import com.acp.snakemath.core.model.GameMode
 import com.acp.snakemath.core.model.MdasConfig
 import com.acp.snakemath.data.repository.BestScoreRepository
+import com.acp.snakemath.core.model.BoardTheme
 import com.acp.snakemath.core.model.SnakeSkin
 import com.acp.snakemath.data.repository.CoinRepository
 import com.acp.snakemath.data.repository.CoinsState
+import com.acp.snakemath.data.repository.boardTheme
 import com.acp.snakemath.data.repository.snake
 import com.acp.snakemath.data.repository.scoresOrNull
 import com.acp.snakemath.data.repository.totalOrNull
@@ -46,6 +48,7 @@ class GameViewModel internal constructor(
 
     /** Null until the wallet has been read. */
     private var skin: SnakeSkin? = (coins?.state?.value as? CoinsState.Ready)?.snake
+    private var boardTheme: BoardTheme? = (coins?.state?.value as? CoinsState.Ready)?.boardTheme
     private val state = MutableStateFlow(freshState(1L, false))
     val uiState: StateFlow<GameUiState> = state.asStateFlow()
     private var tickJob: Job? = null
@@ -63,11 +66,16 @@ class GameViewModel internal constructor(
                     previousBest = current.previousBest ?: savedBest().takeIf { current.round.score == 0 })
             }
         }
-        // The same for the coin total. The snake is taken once, so that it cannot change under a round.
+        // The same for the coin total. The snake and the board are taken once, so that neither can change
+        // under a round.
         if (coins != null) viewModelScope.launch {
             coins.state.collect {
-                if (skin == null && it is CoinsState.Ready) skin = it.snake
-                state.value = state.value.copy(coinTotal = it.totalOrNull(), skin = skin ?: SnakeSkin.LEAFY)
+                if (skin == null && it is CoinsState.Ready) {
+                    skin = it.snake
+                    boardTheme = it.boardTheme
+                }
+                state.value = state.value.copy(coinTotal = it.totalOrNull(), skin = skin ?: SnakeSkin.LEAFY,
+                    boardTheme = boardTheme ?: BoardTheme.GRASS)
             }
         }
     }
@@ -95,7 +103,7 @@ class GameViewModel internal constructor(
             RenderHistoryReducer.reset(id, round.board, round.snake), true,
             GameInterval(tickMillis, 0, null), eligible,
             best = bestFor(round.score), previousBest = savedBest(), coinTotal = coins?.state?.value?.totalOrNull(),
-            skin = skin ?: SnakeSkin.LEAFY)
+            skin = skin ?: SnakeSkin.LEAFY, boardTheme = boardTheme ?: BoardTheme.GRASS)
     }
     fun currentTimeMillis(): Long = nowMillis()
     private fun owns(id: Long) = !departed && state.value.sessionId == id
