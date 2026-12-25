@@ -4,7 +4,7 @@
 
 **Approval:** agreed on 2026-12-23 by Dev in advance, not yet read by Dev. The controlling session reviews this plan before work starts, then reviews and tests the result and writes the worklog.
 
-**Status:** Not started. Needs [T-025](T-025-mdas-engine.md) and [T-026](T-026-saved-best-scores.md) finished and merged.
+**Status:** Closed as partial on 2026-12-24, see the [worklog](../worklog/T-027-2026-12-24.md). It needed [T-025](T-025-mdas-engine.md) and [T-026](T-026-saved-best-scores.md) finished and merged.
 
 **Complexity:** Complex. It changes the shared game loop owner and the shared board drawing.
 

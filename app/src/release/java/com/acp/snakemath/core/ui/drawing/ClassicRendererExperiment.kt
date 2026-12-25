@@ -3,23 +3,20 @@
 package com.acp.snakemath.core.ui.drawing
 
 import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.Canvas
+import android.os.Build
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
-private val referenceSession = ClassicRendererSession()
+private val stillSession = ClassicRendererSession()
+private val liveSession = ordinaryRendererSession(Build.VERSION.SDK_INT)
 
+/** Nothing in the intent is read: a release build has no renderer experiments. */
 @Composable
 internal fun WithClassicRendererExperiment(intent: Intent, content: @Composable () -> Unit) = content()
 
 @Composable
-internal fun classicRendererSession(isClassic: Boolean) = referenceSession
-
-internal fun createClassicMesh(pose: SnakeRenderPose, head: Bitmap, session: ClassicRendererSession): ClassicMeshLayer? = null
-
-internal fun effectiveClassicRenderer(session: ClassicRendererSession, mesh: ClassicMeshLayer?, canvas: Canvas) = session
+internal fun classicRendererSession(isClassic: Boolean) = if (isClassic) liveSession else stillSession
 
 internal fun recordClassicRendererIdentity(session: ClassicRendererSession, tracing: Boolean) = Unit
 

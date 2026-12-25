@@ -1,6 +1,6 @@
 # ISS-029 Mesh edges differ slightly from the reference on a long snake
 
-**Found by:** Claude during T-024 · **Date:** 2026-12-23 · **Status:** look accepted by Dev on 2026-12-24 ([DD-063](../decisions/DD-063-mesh-in-release.md)). The test still fails until [T-043](../requirements/T-043-mesh-in-release.md) changes its limit
+**Found by:** Claude during T-024 · **Date:** 2026-12-23 · **Status:** closed on 2026-12-25. Dev accepted the look ([DD-063](../decisions/DD-063-mesh-in-release.md)) and [T-043](../requirements/T-043-mesh-in-release.md) changed the limit
 
 ## Symptom
 
@@ -16,13 +16,13 @@ The amplified difference image shows thin lines along the body edges and no miss
 
 ## Where it shows
 
-Since T-024, ordinary Classic in the debug and pacing builds uses the mesh, so this edge blending is part of normal play there. Release is unaffected.
+Since T-024, ordinary Classic in the debug and pacing builds uses the mesh, so this edge blending is part of normal play there. Since T-043 the release build draws the same way.
 
 At the real board size, a different 96-cell pose had only 281 large differences in 2,308,064 pixels, inside the limit of 2,308. Compare [ordinary play](../verification/T-024/stills/wrap96-ordinary.png) with the [current renderer](../verification/T-024/stills/wrap96-reference.png).
 
 ## Fix or workaround
 
-None yet. The test and its limit stay unchanged. If Dev accepts the look, replace the total count with a limit suited to edge length. If not, correct the mesh edge before release.
+Dev accepted the look. The limit now follows the length of edge: 2 pixels for every 1,000, which is 26 for this pose. On the grass board 3 to 11 pixels differ by more than 20 levels. The edges still differ, but less against bright grass. [Numbers](../verification/T-043/README.md)
 
 ## Related
 

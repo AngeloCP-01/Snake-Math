@@ -1,7 +1,7 @@
 # T-040 Coins
 
 **Owner:** Dev with Claude · **Created:** 2026-12-24 · **Source:** [P-032](P-032-coins-snakes-boards.md), [DD-062](../decisions/DD-062-coins-snakes-boards.md)
-**Status:** Design and rules approved by Dev on 2026-12-24. Starts after T-039.
+**Status:** Design and rules approved by Dev on 2026-12-24. In progress since 2026-12-25.
 **Implementation:** Sonnet, high effort. Complex: both engines, saved data and three screens.
 
 ## Requirement

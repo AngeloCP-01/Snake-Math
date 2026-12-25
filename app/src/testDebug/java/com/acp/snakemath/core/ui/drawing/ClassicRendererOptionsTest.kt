@@ -2,7 +2,6 @@ package com.acp.snakemath.core.ui.drawing
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -23,13 +22,8 @@ class ClassicRendererOptionsTest {
         }
     }
 
-    @Test fun ordinaryPlayUsesTheMeshFromApi29() {
-        assertEquals(ClassicRendererSession(), ordinaryRendererSession(28))
-        val mesh = ordinaryRendererSession(29)
-        assertEquals("canvas_mesh", mesh.options.mode)
-        assertNull(mesh.runId)
-        assertNull(ordinaryRendererSession(28).runId)
-        assertEquals(mesh, rendererLaunchSelection(null, null, sdk = 29))
+    @Test fun aLaunchWithoutAModeIsOrdinaryPlay() {
+        assertEquals(ordinaryRendererSession(29), rendererLaunchSelection(null, null, sdk = 29))
     }
 
     @Test fun explicitReferenceLaunchStaysReference() {

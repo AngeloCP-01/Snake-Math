@@ -1,0 +1,40 @@
+== none
+wrap96 mesh large=3 limit=26 over4=12214 over8=6176 over12=5539 over16=616 over30=0 max=24
+wrap96 ordinary large=11 limit=26 over4=5322 over8=332 over12=155 over16=37 over30=7 max=50
+soft: OK (1 test) | real: OK (1 test) 
+== tail-missing
+wrap96 mesh large=7061 limit=26 over4=19068 over8=13149 over12=12526 over16=7672 over30=7017 max=136
+wrap96 ordinary large=7060 limit=26 over4=12228 over8=7359 over12=7197 over16=7084 over30=7017 max=136
+soft: OK (1 test) | real: Tests run: 1,  Failures: 1 java.lang.AssertionError: wrap96 mesh: large differences at 7061 pixels, limit 26.446812179459513
+== neck-missing
+wrap96 mesh large=879 limit=26 over4=13333 over8=7236 over12=6539 over16=1551 over30=709 max=91
+wrap96 ordinary large=887 limit=26 over4=6427 over8=1391 over12=1154 over16=974 over30=716 max=91
+soft: OK (1 test) | real: Tests run: 1,  Failures: 1 java.lang.AssertionError: wrap96 mesh: large differences at 879 pixels, limit 26.446812179459513
+== middle-missing
+wrap96 mesh large=345552 limit=26 over4=346147 over8=345864 over12=345728 over16=345617 over30=345238 max=240
+wrap96 ordinary large=345555 limit=26 over4=346024 over8=345765 over12=345686 over16=345610 over30=345245 max=240
+soft: OK (1 test) | real: Tests run: 1,  Failures: 1 java.lang.AssertionError: wrap96 mesh: large differences at 345552 pixels, limit 26.446812179459513
+== spots-missing
+wrap96 mesh large=38336 limit=26 over4=55011 over8=47781 over12=45980 over16=39960 over30=34560 max=62
+wrap96 ordinary large=38344 limit=26 over4=47969 over8=41937 over12=40596 over16=39382 over30=34567 max=62
+soft: OK (1 test) | real: Tests run: 1,  Failures: 1 java.lang.AssertionError: wrap96 mesh: large differences at 38336 pixels, limit 26.446812179459513
+== tail-moved
+wrap96 mesh large=1630 limit=26 over4=13710 over8=7756 over12=7118 over16=2247 over30=1431 max=130
+wrap96 ordinary large=1660 limit=26 over4=9777 over8=3308 over12=2347 over16=1750 over30=1540 max=140
+soft: OK (1 test) | real: Tests run: 1,  Failures: 1 java.lang.AssertionError: wrap96 mesh: large differences at 1630 pixels, limit 26.446812179459513
+== shadow-missing
+wrap96 mesh large=29285 limit=26 over4=41684 over8=41288 over12=40539 over16=30024 over30=29081 max=99
+wrap96 ordinary large=29309 limit=26 over4=36112 over8=35436 over12=32693 over16=29432 over30=29121 max=99
+soft: OK (1 test) | real: Tests run: 1,  Failures: 1 java.lang.AssertionError: wrap96 mesh: large differences at 29285 pixels, limit 26.446812179459513
+== shadow-moved
+wrap96 mesh large=16348 limit=26 over4=28957 over8=22823 over12=22023 over16=17041 over30=16120 max=76
+wrap96 ordinary large=16360 limit=26 over4=17616 over8=16994 over12=16659 over16=16469 over30=16119 max=76
+soft: OK (1 test) | real: Tests run: 1,  Failures: 1 java.lang.AssertionError: wrap96 mesh: large differences at 16348 pixels, limit 26.446812179459513
+== head-missing
+wrap96 mesh large=2006 limit=26 over4=14973 over8=8731 over12=7850 over16=2756 over30=1789 max=204
+wrap96 ordinary large=2005 limit=26 over4=8086 over8=2889 over12=2465 over16=2171 over30=1774 max=204
+soft: OK (1 test) | real: Tests run: 1,  Failures: 1 java.lang.AssertionError: wrap96 mesh: large differences at 2006 pixels, limit 26.446812179459513
+== head-moved
+wrap96 mesh large=1250 limit=26 over4=14598 over8=8073 over12=7040 over16=1966 over30=1062 max=250
+wrap96 ordinary large=1255 limit=26 over4=7702 over8=2229 over12=1656 over16=1384 over30=1064 max=250
+soft: OK (1 test) | real: Tests run: 1,  Failures: 1 java.lang.AssertionError: wrap96 mesh: large differences at 1250 pixels, limit 26.446812179459513

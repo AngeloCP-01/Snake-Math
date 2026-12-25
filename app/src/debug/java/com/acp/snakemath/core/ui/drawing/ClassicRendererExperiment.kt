@@ -1,8 +1,6 @@
 package com.acp.snakemath.core.ui.drawing
 
 import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.Canvas
 import android.os.Build
 import android.os.Trace
 import androidx.compose.foundation.layout.Box
@@ -29,9 +27,6 @@ private val runIdPattern = Regex("[A-Za-z0-9_-]{1,32}")
 internal fun wrapWorkRequested(optIn: Boolean, mode: String?, runId: String?) =
     optIn && mode == "reference" && runId != null && runIdPattern.matches(runId)
 
-internal fun useClassicMesh(mode: String, classic: Boolean, sdk: Int, hardware: Boolean) =
-    classic && mode == "canvas_mesh" && sdk >= 29 && hardware
-
 internal fun ClassicRendererOptions.Companion.resolve(mode: String?) = when (mode) {
     "canvas_mesh" -> Reference.copy(mode = mode)
     "flat_clipped" -> Reference.copy(mode = mode, shadeBody = false)
@@ -49,10 +44,6 @@ internal fun rendererLaunchSelection(intent: Intent) = rendererLaunchSelection(
     intent.getBooleanExtra(MESH_WORK_EXTRA, false),
 )
 
-/** Ordinary play uses the mesh from API 29 (DD-039). It has no run ID, which keeps crickets and grass on. */
-internal fun ordinaryRendererSession(sdk: Int) =
-    if (sdk >= 29) ClassicRendererSession(ClassicRendererOptions.resolve("canvas_mesh")) else ClassicRendererSession()
-
 internal fun rendererLaunchSelection(mode: String?, requestedRunId: String?, wrapWork: Boolean = false,
     meshWork: Boolean = false, sdk: Int = Build.VERSION.SDK_INT): ClassicRendererSession {
     val runId = requestedRunId?.takeIf(runIdPattern::matches)
@@ -66,19 +57,6 @@ internal fun rendererLaunchSelection(mode: String?, requestedRunId: String?, wra
         meshWork && (mode == "reference" || mode == "canvas_mesh"),
     )
 }
-
-internal fun createClassicMesh(pose: SnakeRenderPose, head: Bitmap, session: ClassicRendererSession): ClassicMeshLayer? {
-    if (!useClassicMesh(session.options.mode, true, Build.VERSION.SDK_INT, true)) return null
-    // Only ordinary play draws culled copies. Experiment launches keep their whole copies.
-    val ordinary = session.runId == null
-    return ClassicMeshDrawing(pose, head, session.options.mode, cullCopies = ordinary)
-        .also { it.boundedCopies = ordinary }
-}
-
-internal fun effectiveClassicRenderer(session: ClassicRendererSession, mesh: ClassicMeshLayer?, canvas: Canvas) =
-    if (session.options.mode == "canvas_mesh" && mesh?.supports(canvas) != true) {
-        session.copy(options = ClassicRendererOptions.Reference)
-    } else session
 
 @Composable
 internal fun WithClassicRendererExperiment(intent: Intent, content: @Composable () -> Unit) {

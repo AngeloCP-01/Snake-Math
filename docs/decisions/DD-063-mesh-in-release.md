@@ -1,6 +1,6 @@
 # DD-063 The faster snake drawing in the final version
 
-**Decided by:** Dev · **Date:** 2026-12-24 · **Status:** accepted, not built yet
+**Decided by:** Dev · **Date:** 2026-12-24 · **Status:** accepted, built on 2026-12-25 ([worklog](../worklog/T-043-2026-12-25.md))
 **Satisfies:** [T-043](../requirements/T-043-mesh-in-release.md) · **Replaces:** the release part of [DD-034](DD-034-classic-canvas-mesh.md) and [DD-039](DD-039-mesh-default-in-test-builds.md)
 
 ## Question

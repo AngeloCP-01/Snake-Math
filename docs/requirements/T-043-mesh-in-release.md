@@ -1,7 +1,7 @@
 # T-043 The faster snake drawing in the release build
 
 **Owner:** Dev with Claude · **Created:** 2026-12-24 · **Source:** [DD-063](../decisions/DD-063-mesh-in-release.md)
-**Status:** Approved by Dev on 2026-12-24. Starts right after T-039, before the coins.
+**Status:** Approved by Dev on 2026-12-24. Done on 2026-12-25, except that equal speed is not shown for a short snake. [Worklog](../worklog/T-043-2026-12-25.md)
 **Implementation:** Sonnet, high effort. Complex: moves drawing code between builds.
 
 ## Requirement
@@ -17,12 +17,12 @@ The release build draws both modes exactly like the test APKs, at the same speed
 
 ## Definition of done
 
-- [ ] Release and pacing builds draw the same picture for the same snake, in both modes and across edges
-- [ ] Release is as fast as pacing at 4, 32 and 96 cells, measured in turns
-- [ ] The release APK contains no test tools (checked in the APK)
-- [ ] The old drawing is still used on Android 9 and older (test of the choice, as no such device is here)
-- [ ] The comparison test passes, and fails for each deliberate break
-- [ ] All three builds, unit tests, lint, drawing tests and both modes' game tests pass
+- [x] Release and pacing builds draw the same picture for the same snake, in both modes and across edges
+- [ ] Release is as fast as pacing at 4, 32 and 96 cells, measured in turns. **Partly:** equal at 96 cells, not shown at 4 cells (39 against 43 fps)
+- [x] The release APK contains no test tools (checked in the APK)
+- [x] The old drawing is still used on Android 9 and older (test of the choice, as no such device is here)
+- [x] The comparison test passes, and fails for each deliberate break
+- [x] All three builds, unit tests, lint, drawing tests and both modes' game tests pass
 
 ## Existing behaviour that must not change
 
@@ -39,3 +39,42 @@ The release build draws both modes exactly like the test APKs, at the same speed
 ## Out of scope
 
 - The store's signing key, publishing, new effects
+
+## Implementation report
+
+Sonnet 5.6, 2026-12-25, branch `feature/m8-mesh-release`, not committed. Base `d5766bf`. Details and numbers: [docs/verification/T-043](../verification/T-043/README.md).
+
+### Done
+
+- `ClassicMeshDrawing`, `ClassicMeshBuffer`, `ClassicMeshRoute` and `SoftRibbonColors` moved unchanged from `src/debug` to `src/main`. Their three unit tests moved from `testDebug` to `test`.
+- The choice (`ordinaryRendererSession`, `useClassicMesh`, `createClassicMesh`, `effectiveClassicRenderer`) is now in `main`, in `ClassicRendererOptions.kt`.
+- Release: a live board takes the ordinary session. Still boards keep the old drawing. Nothing is read from the intent. `ClassicMeshWork` got the missing no-op calls.
+- New `ClassicRendererChoiceTest` (it failed to compile against release before the change).
+- `ClassicMeshBoardTest`: the long snake's limit is now 2 per 1,000 pixels of edge (26, was 1,142), and it also compares ordinary play. All other limits are unchanged.
+- `build.gradle.kts`, minify and signing are unchanged.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| `assembleDebug`, `assembleDebugAndroidTest`, `assembleRelease`, `assemblePacing -PsmPacing=true` | pass |
+| `testDebugUnitTest` | 325 of 325 |
+| `lintDebug` | 0 errors, 37 warnings |
+| Emulator: the drawing, Classic and Math Fruits classes, one pass | 100 of 101 |
+| The one failure, `MdasBoardTest#crossingSnakeHasNoHoles`, run again alone | pass |
+| Release against pacing pictures | identical |
+| Comparison test with each of nine deliberate breaks | fails every time |
+| Release APK holds no test tools | yes, only the empty stand-ins |
+| **Release as fast as pacing** | **not shown at 4 cells** |
+
+- The failure was `PixelCopy` result 2 (timeout) while copying the screen, not a picture difference. The emulator was very slow by then: the 101 tests took 1,107 s and that one test 69 s alone.
+- Cricket tests failed earlier only because of the change to 20 points that was made during this task; they pass now.
+- Release speed, all rows kept: at 4 cells 39.4 fps against 43.4 (slower in 9 of 11 pairs), at 32 cells 42.3 against 43.4, at 96 cells 39.0 against 39.0. The last three runs (27.3, 30.2, 38.0 fps) show a slow PC or emulator, on both builds. No more timing was run.
+
+### Open points
+
+- The speed item of the definition of done is open. If it matters, time 4 cells again after a cold boot with the PC quiet. The cause of the gap is unknown.
+- The margin of the new limit is small in pixels: 11 measured, 26 allowed, on this emulator. Another graphics stack may need a new measurement.
+- `fourCopiesUseBatchedShading` (50 cells) keeps its old limit of 1,142 with 5 measured, so it is also loose on grass. Not changed, as the task names the long snake.
+- Release was checked through a temporary test build, signed on a copy with `apksigner`. That code and the `build.gradle.kts` change were removed.
+- The emulator has the normal debug app again. Saved data is byte for byte as before (Classic 80, Math Fruits 30).

@@ -17,6 +17,7 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onNodeWithTag
@@ -44,25 +45,41 @@ class ClassicMeshBoardTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
     private val FIELD = 0xFF023E21.toInt()
+    // For each screen pixel of body edge. Ordinary play differs in 11 pixels on 13,000 of edge.
+    private val LARGE_PER_EDGE_PIXEL = .002
 
     @Test fun fourCopiesUseBatchedShading() {
         compareWithReference(densePose(50), ClassicRendererReplayCourse.TWO_AXIS_WRAP.apple, 4, "head50")
     }
 
-    // Fails on edge anti-aliasing of the unculled mesh; awaiting a visual decision, see ISS-029.
     @Test fun longWrappingSnakeMatchesReference() {
-        compareWithReference(wrapPose(96, firstRow = 12), GridPoint(6, 8), 18, "wrap96")
+        compareWithReference(wrapPose(96, firstRow = 12), GridPoint(6, 8), 18, "wrap96", longSnake = true)
     }
 
-    private fun compareWithReference(pose: SnakeRenderPose, apple: GridPoint, copies: Int, name: String) {
+    /**
+     * The long snake's differences are along its edges, so its limit follows the length of edge on the
+     * board (ISS-029). It also checks ordinary play, which draws culled copies with a soft edge.
+     */
+    private fun compareWithReference(pose: SnakeRenderPose, apple: GridPoint, copies: Int, name: String,
+        longSnake: Boolean = false) {
         assumeTrue(Build.VERSION.SDK_INT >= 29)
-        val selected = mutableStateOf("reference")
+        // Null is a launch without extras, which is ordinary play.
+        val selected = mutableStateOf<String?>("reference")
         val work = mutableListOf<ClassicMeshWork>()
+        var cellPx = 0.0
         rule.activity.setContent {
-            WithClassicRendererExperiment(Intent().putExtra(RENDERER_MODE_EXTRA, selected.value)
-                .putExtra(RENDERER_RUN_EXTRA, "T020-board").putExtra(MESH_WORK_EXTRA, true)) {
+            val intent = selected.value?.let {
+                Intent().putExtra(RENDERER_MODE_EXTRA, it).putExtra(RENDERER_RUN_EXTRA, "T020-board")
+            } ?: Intent()
+            WithClassicRendererExperiment(intent.putExtra(MESH_WORK_EXTRA, true)) {
                 CompositionLocalProvider(LocalClassicMeshObserver provides { work.add(it); Unit }) {
                     SnakeMathTheme {
+                        val dims = SnakeMathTheme.dimens
+                        with(LocalDensity.current) {
+                            cellPx = checkNotNull(fitBoard(pose.history.board, 268.dp.roundToPx().toDouble(),
+                                348.dp.roundToPx().toDouble(), dims.boardFrame.toPx().toDouble(),
+                                dims.boardClearance.toPx().toDouble())).cellPx.toDouble()
+                        }
                         GameBoard(pose, listOf(RenderApple(apple)), { 0f },
                             Modifier.size(268.dp, 348.dp).testTag("meshBoard"), classicRunning = true)
                     }
@@ -89,21 +106,66 @@ class ClassicMeshBoardTest {
             assertEquals(1, mesh.headPreparations)
             assertEquals(control.spotPreparations / control.copies, mesh.spotPreparations)
         }
+        val limit = if (longSnake) visibleEdgePixels(pose, cellPx) * LARGE_PER_EDGE_PIXEL
+            else reference.width * reference.height / 1000.0
+        assertClose(reference, candidate, limit, name, "mesh")
+        if (!longSnake) return
+        rule.runOnIdle { selected.value = null }
+        val ordinary = capture()
+        rule.runOnIdle {
+            val mesh = work.last()
+            assertEquals("canvas_mesh", mesh.effectiveMode)
+            assertEquals(control.copies, mesh.copies)
+            assertTrue(mesh.culled > 0)
+        }
+        assertClose(reference, ordinary, limit, name, "ordinary")
+    }
+
+    private fun assertClose(reference: Bitmap, candidate: Bitmap, limit: Double, name: String, kind: String) {
         val folder = File(rule.activity.filesDir, "t020/visual").apply { mkdirs() }
         save(reference, File(folder, "$name-reference.png"))
-        save(candidate, File(folder, "$name-mesh.png"))
+        save(candidate, File(folder, "$name-$kind.png"))
         val difference = Bitmap.createBitmap(reference.width, reference.height, Bitmap.Config.ARGB_8888)
         var large = 0
+        val histogram = IntArray(256)
         for (y in 0 until reference.height) for (x in 0 until reference.width) {
             val a = reference.getPixel(x, y)
             val b = candidate.getPixel(x, y)
             val delta = listOf(0, 8, 16).maxOf { abs((a shr it and 255) - (b shr it and 255)) }
+            histogram[delta]++
             if (delta > 20) large++
             val level = (delta * 8).coerceAtMost(255)
             difference.setPixel(x, y, 0xff000000.toInt() or (level shl 16) or (level shl 8) or level)
         }
-        save(difference, File(folder, "$name-difference-x8.png"))
-        assertTrue("Large differences at $large pixels", large < reference.width * reference.height / 1000)
+        save(difference, File(folder, "$name-$kind-difference-x8.png"))
+        File(folder, "$name-$kind-count.txt").writeText("$name $kind large=$large limit=${limit.toInt()}" +
+            listOf(4, 8, 12, 16, 30).joinToString("") { at -> " over$at=${histogram.drop(at + 1).sum()}" } +
+            " max=${histogram.indexOfLast { it > 0 }}\n")
+        assertTrue("$name $kind: large differences at $large pixels, limit $limit", large < limit)
+    }
+
+    /** Screen pixels of the body's two sides that show on the board, over all copies. */
+    private fun visibleEdgePixels(pose: SnakeRenderPose, cellPx: Double): Double {
+        val board = pose.history.board
+        val geometry = buildSnakeGeometry(pose, 0f)
+        val frame = SnakeBodySections(pose).at(geometry)
+        val points = geometry.samples.map { it.point }
+        val copies = wrapTranslations(BoardRect(points.minOf { it.x }, points.minOf { it.y },
+            points.maxOf { it.x }, points.maxOf { it.y }).expanded(1.0), board)
+        var cells = 0.0
+        for (part in listOf(frame.tail, frame.middle, frame.head)) for ((a, b) in part.zipWithNext()) {
+            for (side in listOf(-1, 1)) {
+                val ax = a.point.x + side * a.normal.x * a.radius
+                val ay = a.point.y + side * a.normal.y * a.radius
+                val bx = b.point.x + side * b.normal.x * b.radius
+                val by = b.point.y + side * b.normal.y * b.radius
+                cells += hypot(bx - ax, by - ay) * copies.count {
+                    (ax + bx) / 2 + it.x in 0.0..board.columns.toDouble() &&
+                        (ay + by) / 2 + it.y in 0.0..board.rows.toDouble()
+                }
+            }
+        }
+        return cells * cellPx
     }
 
     private data class Layer(val pose: SnakeRenderPose, val bounded: Boolean)

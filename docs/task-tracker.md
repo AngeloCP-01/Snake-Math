@@ -5,7 +5,11 @@
 
 ## Current position
 
-- **Next: [T-043](requirements/T-043-mesh-in-release.md), the faster drawing in the final version.** After it, in this order: [T-040](requirements/T-040-coins.md) coins, [T-041](requirements/T-041-shop-and-snakes.md) shop and snakes, [T-042](requirements/T-042-boards.md) boards. The full phone suite runs again only after a large gameplay change or before a release (Dev, 2026-12-24).
+- **In progress: [T-040](requirements/T-040-coins.md) coins (started 2026-12-25).** After it, in this order: [T-041](requirements/T-041-shop-and-snakes.md) shop and snakes, [T-042](requirements/T-042-boards.md) boards. The full phone suite runs again only after a large gameplay change or before a release (Dev, 2026-12-24).
+
+- **T-043 Done, with one open point (2026-12-25).** The final version draws the snake like the test APKs. With a short snake it was a little slower in the emulator, 39 against 43 fps. [Worklog](worklog/T-043-2026-12-25.md) · [T-043](requirements/T-043-mesh-in-release.md) · [DD-063](decisions/DD-063-mesh-in-release.md)
+
+- **Crickets give 20 points** instead of 2 since 2026-12-25 (Dev). Tested. [DD-064](decisions/DD-064-cricket-points.md)
 
 - **T-039 Done, with one limit missed (2026-12-25).** The board is living grass, fruits have weight and the snake opens its mouth. On a fresh emulator it runs at 37 to 50 fps with a very long snake, somewhat below the old board. Dev played it on a Samsung phone: "no lags on both mode". Not yet tried on the Vivo. [Worklog](worklog/T-039-2026-12-25.md) · [T-039](requirements/T-039-grass-board-trial.md) · [P-032](requirements/P-032-coins-snakes-boards.md) · [DD-062](decisions/DD-062-coins-snakes-boards.md)
 
@@ -29,7 +33,7 @@
 
 - **T-025 Done (2026-12-23).** The MDAS engine for Milestone 5 is built, reviewed and tested. It has no screen yet. [Worklog](worklog/T-025-2026-12-23.md) [P-025](requirements/P-025-mdas-engine.md) · [T-025](requirements/T-025-mdas-engine.md) · [DD-040](decisions/DD-040-mdas-number-ranges.md) · [DD-041](decisions/DD-041-mdas-answer-placement.md) · [DD-042](decisions/DD-042-mdas-separate-engine.md)
 
-- **T-024 Partial (2026-12-23).** Ordinary Classic in debug and pacing now stays smooth with a long snake on the phone emulator: 96 cells rose from 8 to 39 fps inside the board and from under 1 to 37 fps while wrapping. The 95% move target is missed. Dev still needs to approve the look ([ISS-029](issues/ISS-029-long-snake-mesh-edge-blending.md)). Release keeps the slower renderer. [P-024](requirements/P-024-long-snake-rendering.md) · [T-024](requirements/T-024-long-snake-rendering.md) · [DD-039](decisions/DD-039-mesh-default-in-test-builds.md) · [Worklog](worklog/T-024-2026-12-23.md)
+- **T-024 Partial (2026-12-23).** Ordinary Classic in debug and pacing now stays smooth with a long snake on the phone emulator: 96 cells rose from 8 to 39 fps inside the board and from under 1 to 37 fps while wrapping. The 95% move target is missed. Dev approved the look on 2026-12-24 ([ISS-029](issues/ISS-029-long-snake-mesh-edge-blending.md)). [T-043](requirements/T-043-mesh-in-release.md) brings this drawing to the release build. [P-024](requirements/P-024-long-snake-rendering.md) · [T-024](requirements/T-024-long-snake-rendering.md) · [DD-039](decisions/DD-039-mesh-default-in-test-builds.md) · [Worklog](worklog/T-024-2026-12-23.md)
 
 - **Dev's standing instruction (2026-12-23).** Claude may continue with the next milestones without waiting: subagents write proposals and tasks, Claude reviews them, other subagents implement, and Claude tests, writes the worklog and merges each finished task to `main`. Dev will read the records and test by hand afterwards. The game must be playable without lag on phones like the Vivo Y04. Test on the emulator for now.
 
@@ -184,7 +188,7 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 
 **Evidence:** [PRD roadmap](snake-math-prd.md#milestone-0--product-discovery-and-technical-planning), [handoff](android-prototype-handoff.md), [renderer contract](assets/game/path-snake/smooth-joins-v3.md), [design system](design-system/README.md).
 
-**Still open for planning:** review remaining detailed [gameplay architecture](architecture.md) and agree per-difficulty operand/intermediate/result/distractor bounds before generator work. T-005 is separately approved; difficulty-selection placement/default/retention and shell restoration are agreed through P-005/DD-010/DD-011 but not implemented. Other screen/loading review status remains documented in the design system. Browser approval does not complete native planning/verification.
+**Planning questions closed:** the number limits per level are in [DD-040](decisions/DD-040-mdas-number-ranges.md) and level selection works since [T-027](worklog/T-027-2026-12-24.md).
 
 ## Milestone 1 — Android Project Foundation
 
@@ -196,7 +200,7 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 - [ ] **M1.4** Create application theme. — Implemented; fonts/assets verified, API 23 rendering pending. [T-004 worklog](worklog/T-004-2026-11-22.md).
 - [x] **M1.5** Implement navigation. — Typed shell, repeated/stale callbacks and Back verified in final 25-test API 34 suite; [evidence](verification/T-004/review-fixes.md). Mode-entry foundation remains M1.7; playable integration belongs to later milestones.
 - [ ] **M1.6** Create basic home screen. — Implemented with dual-score labels and proposed tablet composition; remaining visual/rotation/Studio validation in [worklog](worklog/T-004-2026-11-22.md).
-- [ ] **M1.7** Add the PLAY → mode selection → gameplay flow. — **In progress; acceptance partial:** [T-005](requirements/T-005-play-mode-gameplay-flow.md) implements the DD-009 non-playable foundation. [Worklog](worklog/T-005-2026-11-24.md), [verification](verification/T-005/README.md), [ISS-006](issues/ISS-006-t005-native-acceptance-gaps.md). Final connected tests passed; remaining device/Studio acceptance governs completion; M2–M6 retain gameplay. [T-006](requirements/T-006-bounded-mode-difficulty-flow.md) adds the approved bounded Modes/Difficulty follow-up; API 34 automation is verified; broader/manual acceptance remains partial ([worklog](worklog/T-006-2026-11-28.md)).
+- [ ] **M1.7** Add the PLAY → mode selection → gameplay flow. — **Works for both modes since [T-027](worklog/T-027-2026-12-24.md); the device checks in ISS-006 are still open.** History: [T-005](requirements/T-005-play-mode-gameplay-flow.md) implements the DD-009 non-playable foundation. [Worklog](worklog/T-005-2026-11-24.md), [verification](verification/T-005/README.md), [ISS-006](issues/ISS-006-t005-native-acceptance-gaps.md). Final connected tests passed; remaining device/Studio acceptance governs completion; M2–M6 retain gameplay. [T-006](requirements/T-006-bounded-mode-difficulty-flow.md) adds the approved bounded Modes/Difficulty follow-up; API 34 automation is verified; broader/manual acceptance remains partial ([worklog](worklog/T-006-2026-11-28.md)).
 
 ## Milestone 2 — Classic Game Engine
 
@@ -259,6 +263,8 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 
 ## Milestone 7 — Polish and Quality Assurance
 
+M7.1 to M7.7 are not reviewed yet. Several finished tasks did part of this work. They get a check of their own before the release.
+
 - [ ] **M7.1** Test lifecycle behavior.
 - [ ] **M7.2** Improve animations.
 - [ ] **M7.3** Improve swipe responsiveness.
@@ -278,14 +284,16 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 - [x] **Pause screen redesign.** [T-037](requirements/T-037-pause-redesign.md)
 - [x] **Settings screen redesign.** [T-038](requirements/T-038-settings-redesign.md)
 - [x] **Grass board trial.** Living grass, heavy fruits, the mouth. [Worklog](worklog/T-039-2026-12-25.md) · [T-039](requirements/T-039-grass-board-trial.md) · [P-032](requirements/P-032-coins-snakes-boards.md) · [DD-062](decisions/DD-062-coins-snakes-boards.md)
-- [ ] **Faster snake drawing in the final version.** Dev approved the look on 2026-12-24. [T-043](requirements/T-043-mesh-in-release.md) · [DD-063](decisions/DD-063-mesh-in-release.md)
-- [ ] **Coins.** [T-040](requirements/T-040-coins.md)
+- [x] **Faster snake drawing in the final version.** [Worklog](worklog/T-043-2026-12-25.md) [T-043](requirements/T-043-mesh-in-release.md) · [DD-063](decisions/DD-063-mesh-in-release.md)
+- [ ] **Coins.** **In progress.** [T-040](requirements/T-040-coins.md)
 - [ ] **Shop and six snakes.** [T-041](requirements/T-041-shop-and-snakes.md)
-- [ ] **Five more boards.** Only if the grass trial meets its speed in the emulator. [T-042](requirements/T-042-boards.md)
+- [ ] **Five more boards.** The grass trial was somewhat slower than the old board. Dev played it on 2026-12-25 and said to proceed with the next steps. [T-042](requirements/T-042-boards.md)
 
 ## Detailed records
 
 Records through T-011 Session B are linked above. Its three-cell change and identified APK are verified; its bounded renderer investigation is inconclusive and does not close performance/product acceptance. T-007/T-008/T-009 remain merged with their recorded limits; T-010 is published and closed. Physical/release/tablet/API23 and inherited gaps remain open.
+
+Open issues not named elsewhere here, all about tests and measuring: [ISS-009](issues/ISS-009-native-capture-interruption.md), [ISS-022](issues/ISS-022-vivo-trace-slice-depth.md) and [ISS-030](issues/ISS-030-dense-reference-capture-timeout.md).
 
 | Record | Folder | Template |
 |---|---|---|

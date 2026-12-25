@@ -1,5 +1,9 @@
 package com.acp.snakemath.core.ui.drawing
 
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.os.Build
+
 internal data class ClassicRendererOptions(
     val mode: String = "reference",
     val shadeBody: Boolean = true,
@@ -21,3 +25,24 @@ internal data class ClassicRendererSession(
 ) {
     val identity = "run=${runId ?: "-"} mode=${options.mode}"
 }
+
+/** Ordinary play uses the mesh from API 29, in every build (DD-063). It has no run ID. */
+internal fun ordinaryRendererSession(sdk: Int) =
+    if (sdk >= 29) ClassicRendererSession(ClassicRendererOptions.Reference.copy(mode = "canvas_mesh"))
+    else ClassicRendererSession()
+
+internal fun useClassicMesh(mode: String, classic: Boolean, sdk: Int, hardware: Boolean) =
+    classic && mode == "canvas_mesh" && sdk >= 29 && hardware
+
+internal fun createClassicMesh(pose: SnakeRenderPose, head: Bitmap, session: ClassicRendererSession): ClassicMeshLayer? {
+    if (!useClassicMesh(session.options.mode, true, Build.VERSION.SDK_INT, true)) return null
+    // Only ordinary play draws culled copies. Experiment launches keep their whole copies.
+    val ordinary = session.runId == null
+    return ClassicMeshDrawing(pose, head, session.options.mode, cullCopies = ordinary)
+        .also { it.boundedCopies = ordinary }
+}
+
+internal fun effectiveClassicRenderer(session: ClassicRendererSession, mesh: ClassicMeshLayer?, canvas: Canvas) =
+    if (session.options.mode == "canvas_mesh" && mesh?.supports(canvas) != true) {
+        session.copy(options = ClassicRendererOptions.Reference)
+    } else session
