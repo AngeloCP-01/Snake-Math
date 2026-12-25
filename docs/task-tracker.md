@@ -5,7 +5,7 @@
 
 ## Current position
 
-- **Next: [T-044](requirements/T-044-board-surroundings.md) the game screen around the board matches the board.** Asked for by Dev on 2026-12-25. Pictures first, then Dev approves, then the build.
+- **In progress: [T-044](requirements/T-044-board-surroundings.md) the game screen around the board matches the board (started 2026-12-25).** Dev approved the pictures on 2026-12-25. After it: one APK for Dev.
 
 - **Dev is testing** `SnakeMath-test-2026-12-25-shop.apk` on real phones. The full phone suite runs again only after a large gameplay change or before a release (Dev, 2026-12-24).
 
@@ -296,7 +296,7 @@ M7.1 to M7.7 are not reviewed yet. Several finished tasks did part of this work.
 - [x] **Coins.** [Worklog](worklog/T-040-2026-12-25.md) · [T-040](requirements/T-040-coins.md)
 - [x] **Shop and six snakes.** [Worklog](worklog/T-041-2026-12-25.md) · [T-041](requirements/T-041-shop-and-snakes.md)
 - [x] **Five more boards.** [Worklog](worklog/T-042-2026-12-25.md) · [T-042](requirements/T-042-boards.md)
-- [ ] **Game screen matches the board.** Design first. [T-044](requirements/T-044-board-surroundings.md)
+- [ ] **Game screen matches the board.** **In progress.** [T-044](requirements/T-044-board-surroundings.md)
 
 ## Detailed records
 
