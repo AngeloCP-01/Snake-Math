@@ -49,6 +49,7 @@ None open.
 - In the emulator, at 4, 32 and 96 cells and across edges: the grass board draws at least as many frames per second as the board of today, measured in turns in one session. The goal stays 30.
 - No more moves are missed than today (93% made).
 - Changed by Dev on 2026-12-25: no separate Vivo test of the grass. The emulator figures decide whether the next steps start. Dev can test everything together at the end.
+- **Result, 2026-12-25:** the grass board passes 30 fps and 93% of moves on a freshly started emulator, but draws somewhat fewer frames than the old board. Dev played it on a Samsung phone without lag and told Claude to go on ([T-039 worklog](../worklog/T-039-2026-12-25.md)).
 
 ## 8. Risks and what I do not know yet
 

@@ -19,6 +19,10 @@ internal class SnakeDrawing(head: Bitmap, pose: SnakeRenderPose, options: Classi
     private val sectionCache = SnakeBodySections(pose)
     private val shadingVisibility = createShadingVisibility(options, sectionCache.middle, probe)
     private val headArt = SnakeHead(head)
+    /** Off while the mouth is open. */
+    var tongue
+        get() = headArt.tongue
+        set(value) { headArt.tongue = value }
     private val spot = SnakeSpot()
     private val pathBuilder = SnakeRibbonPath()
     private var start = 0.0

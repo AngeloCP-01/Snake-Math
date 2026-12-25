@@ -47,7 +47,7 @@ class ClassicBestScoreTest {
             rule.mainClock.autoAdvance = false
             rule.runOnUiThread {
                 owner = GameViewModel(ClassicConfig.phone(), { now }, { if (selection++ == 0) 101 else 0 },
-                    enableCrickets = false, chooseCricket = { 0 }, chooseHop = { 0 }, nextGrassSeed = { 0L },
+                    enableCrickets = false, chooseCricket = { 0 }, chooseHop = { 0 },
                     bestScores = repository)
                 rule.activity.viewModelStore.put("best-score-game", owner)
                 rule.activity.setContent { SnakeMathTheme { ClassicGameRoute(owner, {}, { true }) } }

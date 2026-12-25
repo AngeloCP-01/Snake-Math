@@ -230,7 +230,7 @@ class ClassicRendererExperimentTest {
         }
     }
 
-    /** Every corner cell of [corner] must differ from [middle], whose snake stays away from the corners. */
+    /** Every corner cell of [corner] must show snake where [middle], whose snake stays away, does not. */
     private fun assertCornersDrawn(middle: Bitmap, corner: Bitmap, board: BoardSize, insetPx: Double) {
         val layout = checkNotNull(fitBoard(board, middle.width.toDouble(), middle.height.toDouble(), insetPx, 0.0))
         val cell = layout.cellPx.toInt()
@@ -239,7 +239,13 @@ class ClassicRendererExperimentTest {
             val top = (layout.playable.top + row * layout.cellPx).toInt()
             var changed = 0
             for (y in top until top + cell) for (x in left until left + cell) {
-                if (middle.getPixel(x, y) != corner.getPixel(x, y)) changed++
+                // Snake colours only: the grass pressed around a snake changes pixels as well. The body
+                // is yellow-green with little blue; the snout and tongue have more red than green.
+                val color = corner.getPixel(x, y)
+                val red = android.graphics.Color.red(color)
+                val snake = red > .3f * 255 && (android.graphics.Color.blue(color) < .2f * 255 ||
+                    red > android.graphics.Color.green(color))
+                if (snake && middle.getPixel(x, y) != color) changed++
             }
             assertTrue("No snake in corner cell $column,$row: $changed pixels", changed > cell * cell / 50)
         }
@@ -261,7 +267,7 @@ class ClassicRendererExperimentTest {
             val classic = ClassicState(config, cells, heading, emptyList(), GridPoint(6, 5), 0,
                 ClassicStatus.RUNNING, move)
             return GameUiState(1L, classic, GamePhase.RUNNING, RenderHistoryReducer.reset(1L, board, cells), false,
-                GameInterval(240, 0, 0L), true, grassSeed = 9L)
+                GameInterval(240, 0, 0L), true)
         }
         fun step(from: GridPoint, to: GridPoint) = Direction.entries.single { board.neighbor(from, it) == to }
         val wrapped = List(96) { wrapCell(95 - it) }

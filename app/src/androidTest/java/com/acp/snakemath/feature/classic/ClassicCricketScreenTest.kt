@@ -86,7 +86,6 @@ class ClassicCricketScreenTest {
             assertEquals("canvas_mesh", work.effectiveMode)
             assertTrue(work.bases > 0)
             assertEquals("Ordinary play must submit culled outlines", work.shadows + work.bases, work.culled)
-            assertNotNull(game.uiState.value.grassSeed)
             assertNotNull(game.uiState.value.classic.cricketGroup)
         }
         // Forget earlier frames, so that each check sees one drawn after the change.
@@ -147,7 +146,6 @@ class ClassicCricketScreenTest {
                 enableCrickets = true,
                 chooseCricket = { draws.next() },
                 chooseHop = { 0 },
-                nextGrassSeed = { 23L },
             )
             rule.activity.viewModelStore.put("cricket-game", owner)
             rule.activity.setContent {

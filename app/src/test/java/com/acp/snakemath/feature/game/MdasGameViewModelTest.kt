@@ -72,7 +72,6 @@ class MdasGameViewModelTest {
                 assertEquals(head, initial.mdas.snake.first())
                 assertEquals(5, initial.mdas.lives)
                 assertNull(initial.best)
-                assertNull(initial.grassSeed)
                 assertNull(initial.interval.startedAtMillis)
                 vm.start(Direction.LEFT)
                 advanceTimeBy(1000); runCurrent()

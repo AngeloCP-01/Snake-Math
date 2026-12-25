@@ -1,10 +1,12 @@
 # ISS-031 A long snake crossing several edges at once draws below 30 fps
 
-**Found by:** Claude during T-027 · **Date:** 2026-12-24 · **Status:** open, much improved by T-031
+**Found by:** Claude during T-027 · **Date:** 2026-12-24 · **Status:** open, above the limit on a fresh emulator
 
 ## Now
 
 Since [T-031](../worklog/T-031-2026-12-24.md) (2026-12-24) Classic holds 30 fps at every tested length. MDAS across edges draws 28.2 fps at 96 cells and 29.3 and 31.8 at 64. Dev played the APK of 2026-12-24 on the Vivo and called it smooth. No frame rate was measured there. The rest of this record describes the state before that.
+
+**Update, 2026-12-25:** these figures came from an emulator that had been running for many hours. The same APK lost half its speed overnight and got it back after a cold boot. On the fresh emulator the old board drew 53 fps at 96 cells in Math Fruits across edges, and the grass board 45 (one run each, [T-039 timing](../verification/T-039/README.md)). Both are above the limit of 30. Cold boot the emulator before measuring.
 
 ## Symptom
 

@@ -261,7 +261,7 @@ The list above describes the playable product. Classic has been playable since T
 - Game board.
 - Snake.
 - Apple collectible.
-- Occasional roaming crickets and faint swaying grass in Classic.
+- Occasional roaming crickets in Classic.
 - Swipe-to-move hint.
 
 ### MDAS Gameplay

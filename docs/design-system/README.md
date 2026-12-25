@@ -155,10 +155,12 @@ Each entry gives the anatomy, the size, then the tokens.
 
 ### Game board
 - **Frame:** 6dp, `leaf-400` with a `leaf-300` top highlight. Curls of leafy frame at all four corners.
-- **Field:** `#01411E`, with 1dp grid lines in `#0D5426`, radius 24 outside and 18 inside.
+- **Field:** living grass without grid lines since [T-039](../requirements/T-039-grass-board-trial.md) ([DD-062](../decisions/DD-062-coins-snakes-boards.md)): ground `#27863A`, blades in five greens, a few flowers, radius 24 outside and 18 inside. Grass bends away from the snake, lies flat behind it and stands up again in about 3 seconds. Colours are in `GrassTokens`. The still pictures on other screens keep the old field: `#01411E` with 1dp lines in `#0D5426`.
+- **Fruits have weight:** a deeper shadow, pressed grass, and a short fall with a squash when they appear.
+- **Mouth:** it opens about two cells before any fruit, right or wrong alike. The head keeps its shape and a lower jaw shows in front. A bump travels down the body after a bite. With the system's animations off there is no fall, swaying or bump.
 - **Cells:** phones use **12 × 16** in portrait; tablets use **20 × 16** in landscape. Fit square cells to the available board rectangle; source-canvas pixels are not Android dp. Select the profile at session creation and retain it during the round. The mockup's 8 × 9 / 44dp layout is historical.
 - The prototype draws an unstyled checkerboard (`#1D3C2C` / `#203F2F`). The app uses the field above instead.
-- **Decorations.** Keep decorative grass and small rocks clear of occupied cells. [DD-038](../decisions/DD-038-classic-ambient-board.md) specifies Classic’s faint V4 grass and V5 cricket motion. Hide grass beneath the snake, apple and cricket paths. The [crickets](../decisions/DD-037-classic-cricket-rewards.md) are collectibles with logical cells and ground shadows.
+- **Decorations.** [DD-038](../decisions/DD-038-classic-ambient-board.md) specifies the V5 cricket motion. Its faint V4 grass was replaced by the grass board. The [crickets](../decisions/DD-037-classic-cricket-rewards.md) are collectibles with logical cells and ground shadows.
 
 ### Answer apple
 - Drawn procedurally inside its cell, with no image (as in the prototype). Body `#D83D26`, highlight `#F17D54`, stem and leaf `#749B36`, soft shadow `#092019` at 40%.
@@ -311,4 +313,4 @@ Outlined, extruded lettering (logo) is not a plain `Text` style. Draw it twice: 
 - **Device calibration:** verify phone 12 × 16 portrait and tablet 20 × 16 landscape, including orientation behavior, cell size, answer readability, swipe feel and snake scale on devices before release.
 - **Screen review:** [P-005](../requirements/P-005-play-mode-gameplay-flow.md) agrees the written Modes adaptation of the [seven-screen gallery](screens-prototype.html), pending T-005 implementation/validation. Other gallery screens and tablet Home visual acceptance remain under review; no whole-gallery approval is implied.
 - **The prototype's chrome is unstyled.** Its HUD, buttons and fonts are placeholders. When building, use the components in §5, not the prototype's HTML styling.
-- **Art status** (`docs/assets/game/`): the final gameplay snake appearance is approved; its atlas, mascot and background are review masters. The apple is procedural in the prototype; Classic grass and crickets follow DD-038. Production logo, icons and other decorations remain pending. Reference-based generated art provenance is recorded in the asset notes. Visual approval is not publication rights clearance.
+- **Art status** (`docs/assets/game/`): the final gameplay snake appearance is approved; its atlas, mascot and background are review masters. The apple is procedural in the prototype; Classic crickets follow DD-038. Production logo, icons and other decorations remain pending. Reference-based generated art provenance is recorded in the asset notes. Visual approval is not publication rights clearance.

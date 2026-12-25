@@ -102,7 +102,7 @@ class ClassicLengthPlaybackTest {
                 val apples = Random(9)
                 // A roll of 99 never opens a cricket window; the fixed seed always draws the same grass.
                 recorder = PaceRecorder(ClassicRules(config, { apples.nextInt(it) },
-                    enableCrickets = true, chooseCricket = { 99 }, chooseHop = { 0 }, nextGrassSeed = { 9L }))
+                    enableCrickets = true, chooseCricket = { 99 }, chooseHop = { 0 }))
                 owner = GameViewModel(recorder, recorder::now)
                 recorder.owner = owner
                 activity.viewModelStore.put("classic-length", owner)

@@ -19,7 +19,6 @@ internal interface RoundRules {
     /** Returns the same instance when the turn is rejected. */
     fun turn(round: RoundState, direction: Direction): RoundState
     fun tick(round: RoundState, activeMillis: Long): RoundState
-    fun grassSeed(): Long? = null
 }
 
 internal class ClassicRules(
@@ -28,7 +27,6 @@ internal class ClassicRules(
     private val enableCrickets: Boolean = false,
     private val chooseCricket: (Int) -> Int = { 0 },
     private val chooseHop: (Int) -> Int = { 0 },
-    private val nextGrassSeed: () -> Long = { 0L },
 ) : RoundRules {
     override val mode = GameMode.CLASSIC
     override fun create(): RoundState = ClassicEngine.create(config, enableCrickets, chooseIndex)
@@ -39,7 +37,6 @@ internal class ClassicRules(
         return if (enableCrickets) ClassicEngine.tick(state, activeMillis, chooseIndex, chooseCricket, chooseHop)
             else ClassicEngine.tick(state, chooseIndex)
     }
-    override fun grassSeed(): Long? = if (enableCrickets) nextGrassSeed() else null
 }
 
 internal class MdasRules(

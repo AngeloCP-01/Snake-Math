@@ -35,6 +35,9 @@ class GameBoardTest {
         val scale = pixels.width / 268.0
         return pixels[((14 + cellX * 20) * scale).toInt(), ((14 + cellY * 20) * scale).toInt()]
     }
+    /** The body's yellow-green, which the grass is never: grass has little red or some blue. */
+    private fun snake(color: Color) = color.green > .35f && color.red > .3f && color.blue < .2f
+
     @Test fun wrapWorkCountsActualSubmissionsOnlyOnOptedInClassicBoard() {
         val cases = listOf(
             Triple(true, true, 1),
@@ -131,14 +134,14 @@ class GameBoardTest {
                             val py = (layout.playable.top + y * layout.cellPx).toInt().coerceIn(1, pixels.height-2)
                             val visible = (-1..1).any { dx -> (-1..1).any { dy ->
                                 val color = pixels[px+dx, py+dy]
-                                color.green > .35f && color.green > color.red
+                                snake(color) && color.green > color.red
                             } }
                             assertTrue("Continuous $columns $heading/$direction grow=$grows f=$fraction d=$distance", visible)
                             distance += .12
                         }
                         val middle = pixels[(layout.playable.left + columns * .15 * layout.cellPx).toInt(),
                             (layout.playable.top + 3.5 * layout.cellPx).toInt()]
-                        assertTrue("No diagonal wrap shortcut", middle.green < .35f)
+                        assertFalse("No diagonal wrap shortcut", snake(middle))
                     }
                 }
             }
@@ -167,7 +170,7 @@ class GameBoardTest {
         var greenFace = 0
         for (y in 176..191) for (x in 181..190) {
             val color = pixels[(x * scale).toInt(), (y * scale).toInt()]
-            if (color.green > color.red && color.green > .35f) greenFace++
+            if (color.green > color.red && snake(color)) greenFace++
         }
         assertTrue("Head painted after overlapping apple", greenFace > 10)
     }
@@ -177,9 +180,9 @@ class GameBoardTest {
         val p = SnakeRenderPose(history, Direction.RIGHT,
             PlannedMove(Direction.RIGHT, GridPoint(1, 8), false, false), false)
         show(p, emptyList(), .5f)
-        assertTrue(pixel(.55, 8.5).green > .35f)
-        assertTrue(pixel(11.5, 8.5).green > .35f)
-        assertTrue("No across-board shortcut", pixel(6.5, 8.5).green < .35f)
+        assertTrue(snake(pixel(.55, 8.5)))
+        assertTrue(snake(pixel(11.5, 8.5)))
+        assertFalse("No across-board shortcut", snake(pixel(6.5, 8.5)))
         // Full native frame contains no engine transition.
         assertEquals(3L, history.headOrdinal)
         assertEquals(4, history.visits.size)

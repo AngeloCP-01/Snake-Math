@@ -15,7 +15,6 @@ data class GameUiState(
     val firstInterval: Boolean,
     val interval: GameInterval,
     val foregroundEligible: Boolean,
-    val grassSeed: Long? = null,
     /** The higher of the saved best and this round's score. Null means "show a dash". */
     val best: Int? = null,
     /** The saved best from before this round, or null if it was not known before the first point. */
@@ -33,12 +32,5 @@ data class GameUiState(
     internal fun activeMillisAt(nowMillis: Long): Long {
         val segmentMillis = interval.startedAtMillis?.let { (nowMillis - it).coerceAtLeast(0L) } ?: 0L
         return activeMillisAtSegmentStart + segmentMillis
-    }
-
-    /** Shares the visible interval with the snake and crickets so a late wake cannot skip sway. */
-    internal fun grassTimeMillis(intervalFraction: Float): Double {
-        val completedMoves = history.headOrdinal - (classic.config.initialSnake.size - 1L)
-        val fraction = if (phase == GamePhase.COMPLETED) 0f else intervalFraction
-        return completedMoves * interval.tickMillis + fraction.toDouble() * interval.tickMillis
     }
 }

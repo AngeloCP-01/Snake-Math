@@ -29,10 +29,9 @@ class GameViewModelTest {
         enableCrickets: Boolean = false,
         chooseCricket: (Int) -> Int = { 0 },
         chooseHop: (Int) -> Int = { 0 },
-        nextGrassSeed: () -> Long = { 11L },
         bestScores: BestScoreRepository? = null,
     ): GameViewModel = GameViewModel(config, clock, choose, enableCrickets = enableCrickets,
-        chooseCricket = chooseCricket, chooseHop = chooseHop, nextGrassSeed = nextGrassSeed,
+        chooseCricket = chooseCricket, chooseHop = chooseHop,
         bestScores = bestScores).startTestOwner()
 
     private fun GameViewModel.startTestOwner(): GameViewModel {
@@ -159,7 +158,7 @@ class GameViewModelTest {
         assertEquals(0, checkAndPlacementDraws)
         assertEquals(28_000L, skipped.activeMillisAt(now))
         assertEquals(GridPoint(8, 8), skipped.classic.snake.first())
-        assertEquals(240.0, skipped.grassTimeMillis(skipped.interval.fractionAt(now)), 0.0)
+        assertEquals(0f, skipped.interval.fractionAt(now), 0f)
         assertTrue(skipped.classic.cricketGroup!!.crickets.isEmpty())
 
         now = 60_500L; advanceTimeBy(240); runCurrent()
@@ -183,7 +182,7 @@ class GameViewModelTest {
         assertEquals(0, phaseZero.hopStep)
         assertEquals(GridPoint(1, 0), phaseZero.source)
         assertEquals(GridPoint(2, 1), phaseZero.target)
-        val grassBeforePause = inFlight.grassTimeMillis(inFlight.interval.fractionAt(currentTime))
+        val fractionBeforePause = inFlight.interval.fractionAt(currentTime)
 
         clockReads = 0
         vm.pause(id)
@@ -192,8 +191,8 @@ class GameViewModelTest {
         val paused = vm.uiState.value
         assertSame(inFlight.classic, paused.classic)
         assertEquals(15_210L, paused.activeMillisAt(currentTime))
-        assertEquals(15_210.0, grassBeforePause, 0.0)
-        assertEquals(grassBeforePause, paused.grassTimeMillis(paused.interval.fractionAt(currentTime)), 0.0)
+        assertEquals(.375f, fractionBeforePause, 0f)
+        assertEquals(fractionBeforePause, paused.interval.fractionAt(currentTime), 0f)
 
         clockReads = 0
         vm.resume(id); vm.resume(id)
@@ -201,15 +200,13 @@ class GameViewModelTest {
         val resumed = vm.uiState.value
         assertSame(paused.classic, resumed.classic)
         assertEquals(.375f, resumed.interval.fractionAt(currentTime), 0f)
-        assertEquals(grassBeforePause, resumed.grassTimeMillis(resumed.interval.fractionAt(currentTime)), 0.0)
         advanceTimeBy(150); runCurrent()
         val phaseOne = vm.uiState.value.classic.cricketGroup!!.crickets.single()
         assertEquals(1, phaseOne.hopStep)
         assertEquals(phaseZero.target, phaseOne.target)
     }
     @Test fun retryClearsGrowthAndClock() = gameTest {
-        var nextSeed = 11L
-        val vm = owner(enableCrickets = true, nextGrassSeed = { nextSeed++ }, chooseCricket = { bound ->
+        val vm = owner(enableCrickets = true, chooseCricket = { bound ->
             // At 15,120 ms the head is (10, 8). The next cell (11, 8) is free-cell ordinal 103.
             if (bound == 100) 0 else 103
         })
@@ -220,7 +217,6 @@ class GameViewModelTest {
         assertEquals(2, grown.classic.score)
         assertEquals(4, grown.classic.snake.size)
         assertEquals(1, grown.classic.pendingGrowth)
-        assertEquals(11L, grown.grassSeed)
         assertEquals(original.classic.apple, grown.classic.apple)
 
         vm.restart(grown.sessionId)
@@ -229,8 +225,7 @@ class GameViewModelTest {
         assertEquals(0, fresh.classic.pendingGrowth)
         assertEquals(3, fresh.classic.snake.size)
         assertEquals(15_000L, fresh.classic.cricketGroup!!.nextCheckMillis)
-        assertEquals(12L, fresh.grassSeed)
-        assertEquals(0.0, fresh.grassTimeMillis(0f), 0.0)
+        assertEquals(0f, fresh.interval.fractionAt(currentTime), 0f)
         vm.turn(Direction.UP, grown.sessionId)
         vm.pause(grown.sessionId); vm.resume(grown.sessionId); vm.restart(grown.sessionId)
         advanceTimeBy(30_000); runCurrent()
@@ -247,7 +242,6 @@ class GameViewModelTest {
         advanceTimeBy(30_000); runCurrent()
         assertEquals(GamePhase.RUNNING, vm.uiState.value.phase)
         assertNull(vm.uiState.value.classic.cricketGroup)
-        assertNull(vm.uiState.value.grassSeed)
     }
     @Test fun clearancePreventsUpcomingCricketPublication() = gameTest {
         val vm = owner(enableCrickets = true)
@@ -337,7 +331,8 @@ class GameViewModelTest {
         val vm = owner(clock = { clock.now }); vm.start(); runCurrent()
         commitLate(vm, clock, 35)
         val state = vm.uiState.value
-        assertEquals(275.0, state.grassTimeMillis(state.interval.fractionAt(275)), 0.01)
+        assertEquals(GridPoint(8, 8), state.classic.snake.first())
+        assertEquals(35f / 240, state.interval.fractionAt(275), 1e-4f)
     }
     @Test fun pauseAfterAShortDelayKeepsTime() = gameTest {
         val clock = TestClock()

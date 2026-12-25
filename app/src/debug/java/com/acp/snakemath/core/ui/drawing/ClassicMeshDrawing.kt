@@ -42,6 +42,10 @@ internal class ClassicMeshDrawing(
         xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP)
     }
     private val headArt = SnakeHead(bitmap)
+    override var tongue
+        get() = headArt.tongue
+        set(value) { headArt.tongue = value }
+    override var bump: SnakeBump? = null
     private val spots = mutableListOf<SnakeSpot>()
     private var spotCount = 0
     private val outline = Path()
@@ -122,6 +126,7 @@ internal class ClassicMeshDrawing(
                     work?.shadowDrawn()
                     work?.culledDrawn()
                 }
+                bump?.shadow(canvas)
             }
         }
         canvas.restore()
@@ -138,6 +143,8 @@ internal class ClassicMeshDrawing(
                     work?.baseDrawn()
                     work?.culledDrawn()
                 }
+                // Before the spots, so that they lie on the swelling too.
+                bump?.draw(canvas)
                 for (spot in 0 until spotCount) {
                     if (spotBounds[spot].outside(copy, board, cellPx)) continue
                     spots[spot].draw(canvas, spotPaint)
@@ -165,6 +172,7 @@ internal class ClassicMeshDrawing(
         paint.color = Tokens.SNAKE_BASE
         canvas.drawPath(path, paint)
         work?.baseDrawn()
+        bump?.draw(canvas)
         canvas.save()
         canvas.clipPath(path)
         val clip = BoardRect(-translation.x, -translation.y,

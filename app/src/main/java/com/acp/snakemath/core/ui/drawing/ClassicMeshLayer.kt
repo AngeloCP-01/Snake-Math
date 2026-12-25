@@ -5,6 +5,10 @@ import com.acp.snakemath.core.model.BoardSize
 
 internal interface ClassicMeshLayer {
     var boundedCopies: Boolean
+    /** Off while the mouth is open. */
+    var tongue: Boolean
+    /** The swelling after a bite, drawn as part of the body and its shadow. */
+    var bump: SnakeBump?
     fun supports(canvas: Canvas): Boolean
     fun prepare(fraction: Float, work: ClassicMeshWork?): SnakeGeometry
     fun artBounds(): BoardRect

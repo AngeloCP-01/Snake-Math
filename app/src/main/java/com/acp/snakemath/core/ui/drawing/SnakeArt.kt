@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.Rect
 import android.graphics.RectF
 import com.acp.snakemath.core.ui.theme.GameDrawingTokens as Tokens
 import kotlin.math.cos
@@ -87,6 +88,11 @@ internal class SnakeHead(private val bitmap: Bitmap) {
     private var x = 0f
     private var y = 0f
     private var angle = 0f
+    /** Off while the mouth is open: the picture then ends at the snout. */
+    var tongue = true
+    private val snoutSource = Rect(0, 0, (bitmap.width * SNOUT_SHARE).toInt(), bitmap.height)
+    private val snoutRect = RectF(rect.left, rect.top, rect.left + width * snoutSource.width() / bitmap.width,
+        rect.bottom)
     val artExtent = maxOf(Tokens.BODY_WIDTH,
         Tokens.BODY_WIDTH * Tokens.HEAD_HEIGHT * maxOf(1.0, bitmap.width.toDouble() / bitmap.height)) + .5
 
@@ -108,7 +114,8 @@ internal class SnakeHead(private val bitmap: Bitmap) {
         canvas.translate(x, y)
         canvas.rotate(angle)
         paint.color = Color.WHITE
-        canvas.drawBitmap(bitmap, null, rect, paint)
+        if (tongue) canvas.drawBitmap(bitmap, null, rect, paint)
+        else canvas.drawBitmap(bitmap, snoutSource, snoutRect, paint)
         canvas.restore()
     }
 }

@@ -27,8 +27,8 @@ class GameViewModel internal constructor(
 ) : ViewModel() {
     constructor(config: ClassicConfig, nowMillis: () -> Long, chooseIndex: (Int) -> Int,
         tickMillis: Long = 240L, enableCrickets: Boolean, chooseCricket: (Int) -> Int, chooseHop: (Int) -> Int,
-        nextGrassSeed: () -> Long, bestScores: BestScoreRepository? = null) : this(
-        ClassicRules(config, chooseIndex, enableCrickets, chooseCricket, chooseHop, nextGrassSeed),
+        bestScores: BestScoreRepository? = null) : this(
+        ClassicRules(config, chooseIndex, enableCrickets, chooseCricket, chooseHop),
         nowMillis, tickMillis, bestScores)
     constructor(config: ClassicConfig, nowMillis: () -> Long, chooseIndex: (Int) -> Int,
         tickMillis: Long = 240L) : this(ClassicRules(config, chooseIndex), nowMillis, tickMillis)
@@ -77,7 +77,7 @@ class GameViewModel internal constructor(
         return GameUiState(id, round, GamePhase.READY,
             RenderHistoryReducer.reset(id, round.board, round.snake), true,
             GameInterval(tickMillis, 0, null), eligible,
-            grassSeed = rules.grassSeed(), best = bestFor(round.score), previousBest = savedBest())
+            best = bestFor(round.score), previousBest = savedBest())
     }
     fun currentTimeMillis(): Long = nowMillis()
     private fun owns(id: Long) = !departed && state.value.sessionId == id

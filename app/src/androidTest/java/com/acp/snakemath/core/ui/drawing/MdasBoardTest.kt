@@ -49,7 +49,7 @@ class MdasBoardTest {
     private val phone = BoardSize(12, 16)
 
     private data class Scene(val id: Int, val pose: SnakeRenderPose, val apples: List<RenderApple>,
-        val phase: Float, val mesh: Boolean, val description: String?)
+        val phase: Float, val mesh: Boolean, val description: String?, val fruitWeight: Boolean)
 
     private val scene = mutableStateOf<Scene?>(null)
     private var drawn: ClassicMeshWork? = null
@@ -111,7 +111,9 @@ class MdasBoardTest {
             for (cell in cells.drop(3).dropLast(3).distinct() - underHead.toSet()) {
                 val color = image.getPixel((layout.playable.left + (cell.x + .5) * layout.cellPx).toInt(),
                     (layout.playable.top + (cell.y + .5) * layout.cellPx).toInt())
-                if (Color.green(color) <= .35f * 255 || Color.green(color) <= Color.red(color)) {
+                // The body's yellow-green: the grass under it has little red or some blue.
+                if (Color.green(color) <= .35f * 255 || Color.green(color) <= Color.red(color) ||
+                    Color.red(color) <= .3f * 255 || Color.blue(color) >= .2f * 255) {
                     failures.add("${name(mesh)} $course $phase (${cell.x},${cell.y}) ${Integer.toHexString(color)}")
                 }
             }
@@ -178,14 +180,15 @@ class MdasBoardTest {
         val cell = GridPoint(5, 4)
         val pose = straight((9 downTo 7).map { GridPoint(it, 12) })
         for (mesh in renderers()) {
-            val empty = show(pose, emptyList(), 0f, mesh)
+            // The fruit's own picture: without the ground giving way, which would count as its ink.
+            val empty = show(pose, emptyList(), 0f, mesh, fruitWeight = false)
             val layout = layout(empty)
             val across = pixels(layout.playable.left, cell.x - .25, cell.x + 1.25, layout.cellPx)
             val down = pixels(layout.playable.top, cell.y - .25, cell.y + 1.25, layout.cellPx)
             val shapes = mutableMapOf<Fruit, Set<Pair<Int, Int>>>()
             val brightness = mutableMapOf<Fruit, Double>()
             for (fruit in Fruit.entries) {
-                val image = show(pose, listOf(answerFruit(cell, fruit)), 0f, mesh)
+                val image = show(pose, listOf(answerFruit(cell, fruit)), 0f, mesh, fruitWeight = false)
                 val ink = buildSet {
                     for (y in down) for (x in across) {
                         val a = image.getPixel(x, y)
@@ -299,7 +302,7 @@ class MdasBoardTest {
 
     /** Draws the board with the renderer that the intent picks, and returns what reached the screen. */
     private fun show(pose: SnakeRenderPose, apples: List<RenderApple>, phase: Float, mesh: Boolean,
-        description: String? = null): Bitmap {
+        description: String? = null, fruitWeight: Boolean = true): Bitmap {
         if (!hosted) {
             hosted = true
             rule.activity.setContent {
@@ -313,7 +316,8 @@ class MdasBoardTest {
                         }
                     }
                     WithClassicRendererExperiment(intent) {
-                        CompositionLocalProvider(LocalClassicMeshObserver provides { drawn = it }) {
+                        CompositionLocalProvider(LocalClassicMeshObserver provides { drawn = it },
+                            LocalBoardEffects provides BoardEffects(fruitWeight = current.fruitWeight)) {
                             SnakeMathTheme {
                                 GameBoard(current.pose, current.apples, { current.phase },
                                     Modifier.size(328.dp, 428.dp).testTag("mdasBoard"),
@@ -326,7 +330,7 @@ class MdasBoardTest {
         }
         rule.runOnIdle {
             drawn = null
-            scene.value = Scene(++shown, pose, apples, phase, mesh, description)
+            scene.value = Scene(++shown, pose, apples, phase, mesh, description, fruitWeight)
         }
         rule.waitForIdle()
         val started = SystemClock.elapsedRealtime()

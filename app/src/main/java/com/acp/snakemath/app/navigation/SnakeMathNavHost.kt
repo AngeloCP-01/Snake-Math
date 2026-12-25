@@ -133,10 +133,9 @@ fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modi
                                     val appleRandom = Random(Random.nextLong())
                                     val cricketRandom = Random(Random.nextLong())
                                     val hopRandom = Random(Random.nextLong())
-                                    val grassRandom = Random(Random.nextLong())
                                     GameViewModel(roundConfig, SystemClock::elapsedRealtime, appleRandom::nextInt,
                                         enableCrickets = true, chooseCricket = cricketRandom::nextInt,
-                                        chooseHop = hopRandom::nextInt, nextGrassSeed = grassRandom::nextLong,
+                                        chooseHop = hopRandom::nextInt,
                                         bestScores = bestScores)
                                 } else {
                                     GameViewModel(roundConfig, SystemClock::elapsedRealtime, { bound -> Random.nextInt(bound) })
