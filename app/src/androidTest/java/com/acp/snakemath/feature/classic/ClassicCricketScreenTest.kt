@@ -186,7 +186,7 @@ class ClassicCricketScreenTest {
         rule.onNodeWithTag("classic_board").performTouchInput { swipeDown() }
         atMove(50_120L, 4)
         val caught = owner.uiState.value
-        rule.onNodeWithText("2").assertIsDisplayed()
+        rule.onNodeWithText("20").assertIsDisplayed()
         val oneCricketPixels = cricketPixels("one")
         assertTrue("The board should draw both extra gold sprites, then one",
             zeroCricketPixels < oneCricketPixels && oneCricketPixels < twoCricketPixels)
@@ -199,7 +199,7 @@ class ClassicCricketScreenTest {
         rule.onNodeWithTag("classic_board").performTouchInput { swipeLeft() }
         atMove(50_360L, 5)
         val grown = owner.uiState.value
-        assertEquals(2, grown.classic.score)
+        assertEquals(20, grown.classic.score)
         assertEquals(5, grown.classic.snake.size)
         assertEquals(0, grown.classic.pendingGrowth)
         assertEquals(caught.history.tailOrdinal, grown.history.tailOrdinal)
@@ -217,7 +217,7 @@ class ClassicCricketScreenTest {
         settle()
         assertSame(lastValid.history, owner.uiState.value.history)
         val resultsPane = SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "GAME OVER")
-        rule.onNode(hasText("2") and hasAnyAncestor(resultsPane)).assertIsDisplayed()
+        rule.onNode(hasText("20") and hasAnyAncestor(resultsPane)).assertIsDisplayed()
         if (saveStills) saveStill("results", rule.captureWindow(rule.onRoot()))
 
         rule.onNodeWithText("TRY AGAIN").performClick()

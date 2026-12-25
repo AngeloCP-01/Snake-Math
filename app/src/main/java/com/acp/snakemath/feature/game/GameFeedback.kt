@@ -39,9 +39,6 @@ class GameDevices(val vibration: GameVibration, val openSounds: () -> GameSounds
 internal fun musicWanted(game: GameUiState, saved: SettingsState): Boolean =
     saved.loaded && saved.settings.music && game.foregroundEligible && game.phase == GamePhase.RUNNING
 
-/** A rise smaller than a Classic apple's score is a cricket. */
-private const val CLASSIC_APPLE_POINTS = 10
-
 /** What the change from one published state to the next should signal, if anything. */
 internal fun feedbackFor(before: GameUiState, after: GameUiState): GameFeedback? {
     if (before.sessionId != after.sessionId) return null
@@ -54,7 +51,8 @@ internal fun feedbackFor(before: GameUiState, after: GameUiState): GameFeedback?
     return when {
         round is MdasState && round.lives < before.mdas.lives -> GameFeedback.MISTAKE
         rise <= 0 -> null
-        round is ClassicState && rise < CLASSIC_APPLE_POINTS -> GameFeedback.CRICKET
+        // An eaten apple is gone from its cell. When it still lies there, the points came from a cricket.
+        round is ClassicState && round.apple == before.classic.apple -> GameFeedback.CRICKET
         else -> GameFeedback.EAT
     }
 }

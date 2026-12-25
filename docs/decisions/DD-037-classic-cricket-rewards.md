@@ -1,6 +1,6 @@
 # DD-037 Collectible crickets in Classic
 
-**Decided by:** Dev · **Date:** 2026-12-21 · **Status:** accepted
+**Decided by:** Dev · **Date:** 2026-12-21 · **Status:** accepted. The points are replaced by [DD-064](DD-064-cricket-points.md)
 **Satisfies:** [P-023](../requirements/P-023-ambient-board-decorations.md) · [T-023](../requirements/T-023-classic-crickets.md) separately approved by Dev on 2026-12-21
 
 ## Question

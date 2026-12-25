@@ -44,7 +44,7 @@ class RenderHistoryTest {
         assertEquals(4L, growthHistory.headOrdinal)
         assertEquals(13.5, growthHistory.visits.last().point.x, 1e-8)
         assertEquals(grown.snake.size.toLong(), growthHistory.headOrdinal - growthHistory.tailOrdinal + 1)
-        assertEquals(2, grown.score)
+        assertEquals(20, grown.score)
     }
     @Test fun snapshotsOwnListsAndResetReplacesIdentity() {
         val cells = mutableListOf(GridPoint(2, 3), GridPoint(1, 3))

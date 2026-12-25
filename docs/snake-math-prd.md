@@ -103,7 +103,7 @@ Traditional Snake gameplay.
 - Start counting active play on the first valid swipe. Every 15 seconds, roll a 50% chance of appearance. On success choose one cricket 80% of the time or two 20% of the time. Use distinct cells outside the snake and apple. Limit the count to available space. Survivors expire after a 10-second window. Early catches never reset the schedule.
 - Process deadlines on movement boundaries, honoring the current move before expiry. Stop the clock during pause or background. Resume explicitly. Restart or retry resets the clock, crickets and pending growth. No bursts after a delay.
 - Crickets hop in eight directions within the board. Catch one when the wrapped head reaches its logical cell. Use the departure cell during the first flight tick and the target on landing. A miss has no penalty.
-- Each catch awards **2 points and two cells of growth**. Hold the tail for one cell on the catch and one on the next successful move. Accumulate rewards and spend at most one growth unit per move. Retain earned points if the round ends early. Only apple collection replaces the apple. Apple placement takes priority over crickets. Grass is decorative and cannot block movement or spawning.
+- Each catch awards **20 points and two cells of growth** ([DD-064](decisions/DD-064-cricket-points.md)). Hold the tail for one cell on the catch and one on the next successful move. Accumulate rewards and spend at most one growth unit per move. Retain earned points if the round ends early. Only apple collection replaces the apple. Apple placement takes priority over crickets. Grass is decorative and cannot block movement or spawning.
 
 **Features:**
 

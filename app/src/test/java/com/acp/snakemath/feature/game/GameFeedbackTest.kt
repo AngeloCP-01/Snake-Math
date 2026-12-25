@@ -82,7 +82,7 @@ class GameFeedbackTest {
         val cricket = cricketAhead()
         val cricketHeard = collect(cricket)
         cricket.start(); move()
-        assertEquals(2, cricket.uiState.value.classic.score)
+        assertEquals(20, cricket.uiState.value.classic.score)
         assertEquals(listOf(GameFeedback.CRICKET), cricketHeard)
         move()
         assertEquals(listOf(GameFeedback.CRICKET), cricketHeard)

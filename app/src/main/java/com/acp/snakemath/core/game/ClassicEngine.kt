@@ -117,7 +117,7 @@ object ClassicEngine {
     )
 
     private const val SCORE_PER_APPLE = 10
-    private const val SCORE_PER_CRICKET = 2
+    private const val SCORE_PER_CRICKET = 20
     private const val GROWTH_PER_CRICKET = 2
 }
 

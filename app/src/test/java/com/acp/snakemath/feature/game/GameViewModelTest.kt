@@ -214,7 +214,7 @@ class GameViewModelTest {
         vm.start()
         advanceTimeBy(15_360); runCurrent()
         val grown = vm.uiState.value
-        assertEquals(2, grown.classic.score)
+        assertEquals(20, grown.classic.score)
         assertEquals(4, grown.classic.snake.size)
         assertEquals(1, grown.classic.pendingGrowth)
         assertEquals(original.classic.apple, grown.classic.apple)

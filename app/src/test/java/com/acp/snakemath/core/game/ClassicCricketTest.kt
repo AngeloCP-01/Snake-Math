@@ -29,14 +29,14 @@ class ClassicCricketTest {
         assertFalse(plan.collectsApple)
 
         val caught = tick(running)
-        assertEquals(2, caught.score)
+        assertEquals(20, caught.score)
         assertEquals(listOf(cricketCell) + ready.snake, caught.snake)
         assertEquals(1, caught.pendingGrowth)
         assertEquals(ready.apple, caught.apple)
         assertTrue(caught.cricketGroup!!.crickets.isEmpty())
 
         val grown = tick(caught, activeMillis = 480)
-        assertEquals(2, grown.score)
+        assertEquals(20, grown.score)
         assertEquals(ready.snake.size + 2, grown.snake.size)
         assertEquals(0, grown.pendingGrowth)
         assertEquals(ready.apple, grown.apple)
@@ -47,11 +47,11 @@ class ClassicCricketTest {
         var state = ClassicEngine.turn(ready, Direction.RIGHT)
         state = tick(state)
         state = tick(state, activeMillis = 480)
-        assertEquals(4, state.score)
+        assertEquals(40, state.score)
         assertEquals(2, state.pendingGrowth)
         state = tick(state, activeMillis = 720)
         state = tick(state, activeMillis = 960)
-        assertEquals(4, state.score)
+        assertEquals(40, state.score)
         assertEquals(ready.snake.size + 4, state.snake.size)
         assertEquals(0, state.pendingGrowth)
     }
@@ -67,7 +67,7 @@ class ClassicCricketTest {
             state = tick(state, activeMillis = 480, chooseApple = chooseApple)
             state = tick(state, activeMillis = 720)
             assertEquals(1, appleDraws)
-            assertEquals(12, state.score)
+            assertEquals(30, state.score)
             assertEquals(ready.snake.size + 3, state.snake.size)
             assertEquals(0, state.pendingGrowth)
         }
@@ -78,14 +78,14 @@ class ClassicCricketTest {
         val ready = ClassicEngine.create(config, enableCrickets = true) { 0 }
             .copy(cricketGroup = CricketGroup(listOf(cricket(1, GridPoint(0, 2)), cricket(2, GridPoint(2, 0)))))
         val caught = tick(ClassicEngine.turn(ready, Direction.RIGHT))
-        assertEquals(2, caught.score)
+        assertEquals(20, caught.score)
         assertEquals(1, caught.pendingGrowth)
         assertTrue(caught.plannedMove!!.hitsBody)
         val lost = tick(caught, activeMillis = 15_000)
         assertEquals(ClassicStatus.GAME_OVER, lost.status)
         assertEquals(caught.snake, lost.snake)
         assertEquals(caught.apple, lost.apple)
-        assertEquals(2, lost.score)
+        assertEquals(20, lost.score)
         assertEquals(0, lost.pendingGrowth)
         assertSame(caught.cricketGroup, lost.cricketGroup)
     }
@@ -106,7 +106,7 @@ class ClassicCricketTest {
         val takeoff = Cricket(1, source, landing)
         val atSource = ClassicEngine.turn(readyWithCrickets(takeoff), Direction.RIGHT)
         assertEquals(1L, atSource.plannedMove!!.cricketId)
-        assertEquals(2, tick(atSource).score)
+        assertEquals(20, tick(atSource).score)
 
         // The head enters just as the cricket leaves the source. The artwork can cross the head.
         val crossing = ClassicEngine.turn(readyWithCrickets(takeoff.copy(hopStep = 1)), Direction.RIGHT)
@@ -118,12 +118,12 @@ class ClassicCricketTest {
         assertEquals(2, cricket.hopStep)
         assertEquals(setOf(landing), cricket.reservedCells)
         assertEquals(1L, landed.plannedMove!!.cricketId)
-        assertEquals(2, tick(landed).score)
+        assertEquals(20, tick(landed).score)
 
         val landingCatch = takeoff.copy(source = GridPoint(1, 3), target = source, hopStep = 1)
         val running = ClassicEngine.turn(readyWithCrickets(landingCatch), Direction.RIGHT)
         assertEquals(1L, running.plannedMove!!.cricketId)
-        assertEquals(2, tick(running).score)
+        assertEquals(20, tick(running).score)
     }
 
     @Test fun takeoffRespectsQueuedHeadDestinationAndLaterSwipesDoNotChangeThePlan() {
@@ -142,7 +142,7 @@ class ClassicCricketTest {
         val lateSwipe = ClassicEngine.turn(spawned, Direction.LEFT)
         assertSame(plan, lateSwipe.plannedMove)
         assertSame(spawned.cricketGroup, lateSwipe.cricketGroup)
-        assertEquals(2, tick(lateSwipe, activeMillis = 15_360).score)
+        assertEquals(20, tick(lateSwipe, activeMillis = 15_360).score)
     }
 
     @Test fun secondCricketStartsTwoMovesLater() {
@@ -175,12 +175,12 @@ class ClassicCricketTest {
         ))
         val running = ClassicEngine.turn(ready, Direction.RIGHT)
         val expired = tick(running, 25_200)
-        assertEquals(2, expired.score)
+        assertEquals(20, expired.score)
         assertEquals(1, expired.pendingGrowth)
         assertTrue(expired.cricketGroup!!.crickets.isEmpty())
         assertEquals(30_000L, expired.cricketGroup.nextCheckMillis)
         assertNull(expired.cricketGroup.expiresAtMillis)
-        assertEquals(2, tick(expired, 25_440).score)
+        assertEquals(20, tick(expired, 25_440).score)
     }
 
     @Test fun pendingGrowthMakesTailLethal() {
