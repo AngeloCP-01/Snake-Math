@@ -15,6 +15,7 @@ import org.junit.Assert.assertEquals
 import com.acp.snakemath.app.MainActivity
 import org.junit.Rule
 import org.junit.Test
+import com.acp.snakemath.testutil.FakeCoinRepository
 
 class SnakeMathNavigationTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
@@ -31,7 +32,7 @@ class SnakeMathNavigationTest {
             controller = remember { TestNavHostController(context).apply {
                 navigatorProvider.addNavigator(ComposeNavigator())
             } }
-            SnakeMathTheme { SnakeMathNavHost(controller) }
+            SnakeMathTheme { SnakeMathNavHost(controller, coins = FakeCoinRepository()) }
         }
         rule.waitForIdle()
         return controller
@@ -83,7 +84,7 @@ class SnakeMathNavigationTest {
             controller = remember { TestNavHostController(context).apply {
                 navigatorProvider.addNavigator(ComposeNavigator())
             } }
-            SnakeMathTheme { SnakeMathNavHost(controller) }
+            SnakeMathTheme { SnakeMathNavHost(controller, coins = FakeCoinRepository()) }
         }
         rule.runOnIdle { assertTrue(controller.currentDestination!!.hasRoute<Home>()) }
         for (label in listOf("PLAY", "Settings")) {

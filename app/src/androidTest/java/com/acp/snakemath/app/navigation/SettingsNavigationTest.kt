@@ -23,6 +23,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import com.acp.snakemath.testutil.FakeCoinRepository
 
 /** The Settings screen through the app's navigation. Settings, scores and devices are fakes. */
 class SettingsNavigationTest {
@@ -38,7 +39,7 @@ class SettingsNavigationTest {
             SnakeMathTheme {
                 val navigation = rememberNavController()
                 controller = navigation
-                SnakeMathNavHost(navigation, bestScores = FakeBestScoreRepository(), settings = settings,
+                SnakeMathNavHost(navigation, coins = FakeCoinRepository(), bestScores = FakeBestScoreRepository(), settings = settings,
                     devices = devices)
             }
         }
@@ -115,7 +116,7 @@ class SettingsNavigationTest {
     @Test fun switchesChangeTheChoices() {
         rule.activity.setContent {
             SnakeMathTheme {
-                SnakeMathNavHost(rememberNavController(), bestScores = FakeBestScoreRepository(),
+                SnakeMathNavHost(rememberNavController(), coins = FakeCoinRepository(), bestScores = FakeBestScoreRepository(),
                     settings = settings, devices = devices)
             }
         }

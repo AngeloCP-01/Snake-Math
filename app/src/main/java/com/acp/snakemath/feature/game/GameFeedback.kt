@@ -50,7 +50,8 @@ internal fun feedbackFor(before: GameUiState, after: GameUiState): GameFeedback?
     val rise = round.score - before.round.score
     return when {
         round is MdasState && round.lives < before.mdas.lives -> GameFeedback.MISTAKE
-        rise <= 0 -> null
+        // Only the gold coin gives coins without points.
+        rise <= 0 -> GameFeedback.CRICKET.takeIf { round.coins > before.round.coins }
         // An eaten apple is gone from its cell. When it still lies there, the points came from a cricket.
         round is ClassicState && round.apple == before.classic.apple -> GameFeedback.CRICKET
         else -> GameFeedback.EAT

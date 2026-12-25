@@ -23,22 +23,24 @@ import com.acp.snakemath.core.ui.theme.GrassTokens
 import androidx.compose.ui.unit.Dp
 
 /**
- * Stateless board. The owner supplies committed history, collectibles and visual phase.
+ * Stateless board. The owner supplies committed history, collectibles, any gold [coin] and visual phase.
  * [classicRunning]: Not null for a live round in either mode.
  */
 @Composable
 fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> Float,
-    modifier: Modifier = Modifier, classicRunning: Boolean? = null, description: String? = null) {
-    GameBoard(pose, apples, fraction, modifier, classicRunning, ambient = null, description)
+    modifier: Modifier = Modifier, classicRunning: Boolean? = null, description: String? = null,
+    coin: RenderCoin? = null) {
+    GameBoard(pose, apples, fraction, modifier, classicRunning, ambient = null, description, coin)
 }
 
 @Composable
 internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> Float,
-    modifier: Modifier, classicRunning: Boolean?, ambient: ClassicAmbientBoard?, description: String? = null) {
+    modifier: Modifier, classicRunning: Boolean?, ambient: ClassicAmbientBoard?, description: String? = null,
+    coin: RenderCoin? = null) {
     val head = rememberPreparedSnakeHead().asAndroidBitmap()
     val ambientDrawing = if (ambient != null) remember { ClassicAmbientDrawing() } else null
     val appleDrawing = remember { AppleDrawing() }
-    val fruitWeight = remember(appleDrawing) { FruitWeight(appleDrawing) }
+    val fruitWeight = remember(appleDrawing) { FruitWeight(appleDrawing, CoinDrawing()) }
     val dims = SnakeMathTheme.dimens
     val spoken = description ?: stringResource(R.string.game_board_description)
     val isClassic = classicRunning != null
@@ -114,7 +116,7 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
                     // Where the ground is a layer of its own, it is drawn again only when it changes.
                     val layered = grass.layers(canvas)
                     motion.pressEachFrame = !layered
-                    motion.update(pose, apples, phase)
+                    motion.update(pose, apples, phase, coin?.cell)
                     if (drawing != null) {
                         recordClassicStaticBoard(isClassic) { drawing.draw(canvas, ground = !layered) }
                         observer?.invoke()
@@ -169,6 +171,7 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
                         shadingObserver?.invoke(translations.size, fixed, moving)
                     }
                     fruitWeight.draw(canvas, apples, motion)
+                    if (coin != null) fruitWeight.drawCoin(canvas, coin, motion, phase)
                     val headPoint = sampleRoute(geometry, geometry.headDistance).point
                     val headX = headPoint.x.toFloat()
                     val headY = headPoint.y.toFloat()
@@ -181,6 +184,7 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
                             }
                         }
                         fruitWeight.drawSwallowed(canvas, apples, motion, headX, headY)
+                        if (coin != null) fruitWeight.drawSwallowedCoin(canvas, coin, motion, headX, headY)
                     }
                     val headStart = if (work == null) 0L else System.nanoTime()
                     copies { translation ->

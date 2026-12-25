@@ -26,7 +26,11 @@ class MdasState(
     val status: MdasStatus,
     override val plannedMove: PlannedMove?,
     val lastAnswer: AnsweredQuestion?,
+    override val coins: Int = 0,
+    /** Null keeps gold coins off. */
+    val coinField: CoinField? = null,
 ) : RoundState {
+    override val goldCoin: GoldCoin? get() = coinField?.coin
     override val board: BoardSize get() = config.board
     override val snake: List<GridPoint> = snake.toList()
     val pendingTurns: List<Direction> = pendingTurns.toList()
@@ -44,8 +48,10 @@ class MdasState(
         status: MdasStatus = this.status,
         plannedMove: PlannedMove? = this.plannedMove,
         lastAnswer: AnsweredQuestion? = this.lastAnswer,
+        coins: Int = this.coins,
+        coinField: CoinField? = this.coinField,
     ): MdasState = MdasState(
         config, snake, direction, pendingTurns, question, questionNumber, answers, lives, score, status,
-        plannedMove, lastAnswer,
+        plannedMove, lastAnswer, coins, coinField,
     )
 }

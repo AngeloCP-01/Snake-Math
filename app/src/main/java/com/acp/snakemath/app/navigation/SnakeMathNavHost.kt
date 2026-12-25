@@ -19,6 +19,7 @@ import com.acp.snakemath.feature.modes.ModesScreen
 import com.acp.snakemath.feature.modes.ModesViewModel
 import com.acp.snakemath.MainApplication
 import com.acp.snakemath.data.repository.BestScoreRepository
+import com.acp.snakemath.data.repository.CoinRepository
 import com.acp.snakemath.data.repository.SettingsRepository
 import com.acp.snakemath.core.ui.components.LocalTapSound
 import com.acp.snakemath.feature.game.GameDevices
@@ -47,7 +48,8 @@ import kotlin.random.Random
 @Composable
 fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modifier,
     bestScores: BestScoreRepository = applicationBestScores(),
-    settings: SettingsRepository = applicationSettings(), devices: GameDevices = applicationDevices()) {
+    settings: SettingsRepository = applicationSettings(), devices: GameDevices = applicationDevices(),
+    coins: CoinRepository = applicationCoins()) {
     // Renderer experiment launches stay silent and never open a sound device.
     val sounds: SoundsViewModel? = if (classicRendererSession(true).runId != null) null else
         viewModel<SoundsViewModel>(key = "sounds-${System.identityHashCode(devices)}",
@@ -64,7 +66,7 @@ fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modi
             composable<Home> { entry ->
                 val isCurrent = currentEntryGuard(navController, entry)
                 val owner: HomeViewModel = viewModel(viewModelStoreOwner = entry,
-                    factory = viewModelFactory { initializer { HomeViewModel(bestScores) } })
+                    factory = viewModelFactory { initializer { HomeViewModel(bestScores, coins) } })
                 val state by owner.uiState.collectAsStateWithLifecycle()
                 HomeScreen(state,
                     onPlay = {
@@ -133,10 +135,11 @@ fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modi
                                     val appleRandom = Random(Random.nextLong())
                                     val cricketRandom = Random(Random.nextLong())
                                     val hopRandom = Random(Random.nextLong())
+                                    val coinRandom = Random(Random.nextLong())
                                     GameViewModel(roundConfig, SystemClock::elapsedRealtime, appleRandom::nextInt,
                                         enableCrickets = true, chooseCricket = cricketRandom::nextInt,
                                         chooseHop = hopRandom::nextInt,
-                                        bestScores = bestScores)
+                                        bestScores = bestScores, coins = coins, chooseCoin = coinRandom::nextInt)
                                 } else {
                                     GameViewModel(roundConfig, SystemClock::elapsedRealtime, { bound -> Random.nextInt(bound) })
                                 }
@@ -149,7 +152,8 @@ fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modi
                 } else {
                     val configuration = LocalConfiguration.current
                     val difficulty = checkNotNull(config.difficulty)
-                    // Renderer experiment launches keep their rounds out of the saved scores, as in Classic.
+                    // Renderer experiment launches keep their rounds out of the saved scores, as in Classic,
+                    // and have no coins.
                     val saveScores = classicRendererSession(true).runId == null
                     val owner: GameViewModel = viewModel(viewModelStoreOwner = entry,
                         factory = viewModelFactory {
@@ -158,8 +162,11 @@ fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modi
                                     else MdasConfig.phone(difficulty)
                                 val mathRandom = Random(Random.nextLong())
                                 val cellRandom = Random(Random.nextLong())
+                                val coinRandom = Random(Random.nextLong())
+                                val chooseCoin: ((Int) -> Int)? = if (saveScores) coinRandom::nextInt else null
                                 GameViewModel(roundConfig, SystemClock::elapsedRealtime, mathRandom::nextInt,
-                                    cellRandom::nextInt, bestScores = bestScores.takeIf { saveScores })
+                                    cellRandom::nextInt, bestScores = bestScores.takeIf { saveScores },
+                                    coins = coins.takeIf { saveScores }, chooseCoin = chooseCoin)
                             }
                         })
                     RoundFeedback(entry, owner, sounds, settings, devices)
@@ -221,6 +228,9 @@ private fun application(): MainApplication = LocalContext.current.applicationCon
 
 @Composable
 private fun applicationBestScores(): BestScoreRepository = application().bestScores
+
+@Composable
+private fun applicationCoins(): CoinRepository = application().coins
 
 @Composable
 private fun applicationSettings(): SettingsRepository = application().settings

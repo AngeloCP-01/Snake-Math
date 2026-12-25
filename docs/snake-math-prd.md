@@ -183,6 +183,10 @@ The mathematical question should remain visible while the player controls the sn
 
 The three answer apples should be placed in positions that the snake can reasonably reach.
 
+### Coins in both modes
+
+Coins come only from playing ([DD-062](decisions/DD-062-coins-snakes-boards.md)). A Classic apple gives 1. A right answer in Math Fruits gives 1 on Easy, 2 on Medium and 3 on Hard. Crickets and wrong answers give none. A gold coin may appear on a free cell: one check every 20 seconds of play, a chance of one in two, and it stays 8 seconds. It gives 5 coins, no points and no growth, and it is not an answer. Coins are saved as they are earned and are kept when a round is left or lost.
+
 ## 2.2 Mathematical Question Generation
 
 **Target audience:** Children aged **6–12** learning and practicing foundational arithmetic. MDAS uses three selectable difficulty levels aligned with the age bands below. Ages are guidance; players can choose a level that matches their current skills without entering their age.
@@ -240,7 +244,7 @@ Proposed visual treatment: a snake in the home mascot's design slithers after a 
 - Best scores.
 - Settings.
 
-Show separate **Classic** and **MDAS** best scores with explicit labels in the established panel. Show the saved values. If they cannot be read, show a dash with an accessible description, never a made-up zero. A SHOP button and a coin count follow with the shop ([DD-062](decisions/DD-062-coins-snakes-boards.md)).
+Show separate **Classic** and **MDAS** best scores with explicit labels in the established panel. Show the saved values. If they cannot be read, show a dash with an accessible description, never a made-up zero. The coin count stands in the top right corner. A SHOP button follows with the shop ([DD-062](decisions/DD-062-coins-snakes-boards.md)).
 
 Home must fit its title, subtitle, mascot, PLAY, both labeled scores and Settings within the safe drawing area **without scrolling**. Preserve native text, 16dp gutters and at least 48dp controls; adapt spacing/type and allocate remaining height to the mascot. Keep the tighter two-line title with matched outline/fill metrics and `0.8.em` line height, trimmed font padding and one accessible app-name label. These confirmed T-004 corrections supersede older mockup spacing and scrolling fallbacks: [DD-008](decisions/DD-008-home-fits-without-scrolling.md), [title correction evidence](verification/T-004/README.md#automated-checks). Finite tested layouts do not establish universal fit at arbitrary font/window sizes.
 

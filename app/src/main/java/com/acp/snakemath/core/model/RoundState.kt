@@ -7,4 +7,7 @@ sealed interface RoundState {
     val direction: Direction
     val plannedMove: PlannedMove?
     val score: Int
+    /** Earned in this round so far. */
+    val coins: Int
+    val goldCoin: GoldCoin?
 }

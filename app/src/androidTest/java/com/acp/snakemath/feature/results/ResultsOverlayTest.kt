@@ -87,6 +87,13 @@ class ResultsOverlayTest {
             lastAnswer = AnsweredQuestion(1, question, ate)), best = best, previousBest = old)
     }
 
+    /** The same round with [coins] earned in it, out of [total] if that is known. */
+    private fun GameUiState.paying(coins: Int, total: Int?): GameUiState = copy(coinTotal = total,
+        round = when (val round = round) {
+            is ClassicState -> round.copy(coins = coins)
+            is MdasState -> round.copy(coins = coins)
+        })
+
     private fun pane(title: String) = SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, title)
     private fun title(title: String) = rule.onNode(hasText(title) and hasAnyAncestor(pane(title)))
     private fun score(value: Int) = rule.onNode(hasText("SCORE") and hasText("$value"))
@@ -303,15 +310,59 @@ class ResultsOverlayTest {
         rule.onNodeWithText("NEW BEST!").assertDoesNotExist()
     }
 
+    @Test fun theCoinLineShowsTheRoundsCoinsAndTheTotal() {
+        host()
+        for (state in listOf(classic(80, 120, 120), math(40, 340, 340))) {
+            show(state.paying(18, 258))
+            spoken("18 coins this round. You have 258 coins").assertIsDisplayed()
+            onCard("+18 COINS").assertIsDisplayed()
+            onCard("You have 258").assertIsDisplayed()
+            assertReadingOrder(score(state.round.score), spoken("18 coins this round. You have 258 coins"),
+                rule.onNodeWithText("TRY AGAIN"), rule.onNodeWithText("HOME"))
+
+            show(state.paying(1, null))
+            spoken("1 coin this round").assertIsDisplayed()
+            onCard("+1 COIN").assertIsDisplayed()
+            rule.onNodeWithText("You have", substring = true, useUnmergedTree = true).assertDoesNotExist()
+
+            show(state.paying(0, 1))
+            spoken("You have 1 coin").assertIsDisplayed()
+            onCard("You have 1").assertIsDisplayed()
+            rule.onNodeWithText("COIN", substring = true, useUnmergedTree = true).assertDoesNotExist()
+
+            show(state.paying(0, null))
+            assertFalse(placed("result_coins"))
+        }
+    }
+
+    /** The coin line goes only from a card that has already given up its picture. */
+    @Test fun theCoinLineGoesAfterThePicture() {
+        var keptWithoutPicture = false
+        var dropped = false
+        for (height in 800 downTo 320 step 16) {
+            host(390, height)
+            show(classic(80, 120, 120).paying(18, 258))
+            val coins = placed("result_coins")
+            if (!coins) {
+                dropped = true
+                assertFalse("The picture stayed without the coins at $height", placed("result_picture"))
+            } else if (!placed("result_picture")) keptWithoutPicture = true
+            rule.onNodeWithText("TRY AGAIN").assertExists()
+        }
+        assertTrue("No height drops only the picture", keptWithoutPicture)
+        assertTrue("No height drops the coin line", dropped)
+    }
+
     /** The design's screens: nothing has to be scrolled, and the picture is there. */
     @Test fun theDesignedPhonesNeedNoScrolling() {
         for ((width, height) in listOf(390 to 780, 390 to 844, 360 to 728, 1024 to 704)) {
             host(width, height)
             for (state in listOf(classic(80, 120, 120), math(40, 340, 340), classic(150, 150, 120))) {
-                show(state)
+                show(state.paying(18, 258))
                 assertEquals("${width}x$height scrolls", 0f, cardScroll(), 0f)
+                if (height >= 780) assertTrue("${width}x$height has no coin line", placed("result_coins"))
             }
-            show(classic(80, 120, 120))
+            show(classic(80, 120, 120).paying(18, 258))
             assertTrue("${width}x$height has no picture", placed("result_picture"))
         }
         for ((width, height) in listOf(320 to 504, 320 to 568)) {
@@ -351,6 +402,9 @@ class ResultsOverlayTest {
             "first best" to classic(40, 40, 0),
             "complete" to classic(1890, 3170, 3170, GamePhase.COMPLETED),
             "unavailable" to classic(80, null, null),
+            "coins" to classic(1890, 3170, 3170).paying(188, 123_456),
+            "math coins" to math(1890, 3170, 3170, long, 132).paying(188, 123_456),
+            "new best coins" to classic(3170, 3170, 1890).paying(1, 1),
         )
         val failures = mutableListOf<String>()
         for ((width, height) in listOf(320 to 440, 320 to 504, 320 to 568, 360 to 568, 360 to 576,

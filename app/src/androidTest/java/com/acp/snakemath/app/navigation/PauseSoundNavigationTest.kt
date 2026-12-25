@@ -23,6 +23,7 @@ import com.acp.snakemath.testutil.FakeVibration
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
+import com.acp.snakemath.testutil.FakeCoinRepository
 
 /** The pause card's switches through the app's navigation. Settings, scores and devices are fakes. */
 class PauseSoundNavigationTest {
@@ -39,7 +40,7 @@ class PauseSoundNavigationTest {
             SnakeMathTheme {
                 val navigation = rememberNavController()
                 controller = navigation
-                SnakeMathNavHost(navigation, bestScores = FakeBestScoreRepository(), settings = settings,
+                SnakeMathNavHost(navigation, coins = FakeCoinRepository(), bestScores = FakeBestScoreRepository(), settings = settings,
                     devices = devices)
             }
         }

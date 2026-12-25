@@ -56,6 +56,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
+import com.acp.snakemath.testutil.FakeCoinRepository
 
 class ClassicCricketScreenTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
@@ -243,7 +244,7 @@ class ClassicCricketScreenTest {
             }
             WithClassicRendererExperiment(selection) {
                 CompositionLocalProvider(LocalClassicMeshObserver provides observer) {
-                    SnakeMathTheme { SnakeMathNavHost(controller, bestScores = FakeBestScoreRepository()) }
+                    SnakeMathTheme { SnakeMathNavHost(controller, coins = FakeCoinRepository(), bestScores = FakeBestScoreRepository()) }
                 }
             }
         }

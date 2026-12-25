@@ -31,9 +31,11 @@ import com.acp.snakemath.feature.modes.labelResource
 /** The end of a Math Fruits round, with the question that cost the last life. */
 @Composable
 fun MdasResultsOverlay(score: Int, best: Int?, beatenBest: Int?, difficulty: MdasDifficulty,
-    lastAnswer: AnsweredQuestion?, onRetry: () -> Unit, onHome: () -> Unit, modifier: Modifier = Modifier) {
+    lastAnswer: AnsweredQuestion?, onRetry: () -> Unit, onHome: () -> Unit, modifier: Modifier = Modifier,
+    coins: Int = 0, coinTotal: Int? = null) {
     ResultsCard(false, score, best, beatenBest, stringResource(R.string.mdas_mode),
-        stringResource(difficulty.labelResource()).uppercase(), onRetry, onHome, modifier) { look ->
+        stringResource(difficulty.labelResource()).uppercase(), onRetry, onHome, modifier, coins,
+        coinTotal) { look ->
         if (lastAnswer != null) Mistake(lastAnswer, look)
     }
 }

@@ -21,6 +21,7 @@ import com.acp.snakemath.testutil.recreateWith
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
+import com.acp.snakemath.testutil.FakeCoinRepository
 
 /** Sounds through the app's navigation. Settings, scores and devices are fakes. */
 class FeedbackNavigationTest {
@@ -36,7 +37,7 @@ class FeedbackNavigationTest {
             setContent {
                 WithClassicRendererExperiment(intent) {
                     SnakeMathTheme {
-                        SnakeMathNavHost(rememberNavController(), bestScores = scores, settings = settings,
+                        SnakeMathNavHost(rememberNavController(), coins = FakeCoinRepository(), bestScores = scores, settings = settings,
                             devices = devices)
                     }
                 }

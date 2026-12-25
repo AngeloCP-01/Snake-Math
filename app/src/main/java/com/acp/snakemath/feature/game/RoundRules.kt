@@ -27,15 +27,17 @@ internal class ClassicRules(
     private val enableCrickets: Boolean = false,
     private val chooseCricket: (Int) -> Int = { 0 },
     private val chooseHop: (Int) -> Int = { 0 },
+    private val chooseCoin: ((Int) -> Int)? = null,
 ) : RoundRules {
     override val mode = GameMode.CLASSIC
-    override fun create(): RoundState = ClassicEngine.create(config, enableCrickets, chooseIndex)
+    override fun create(): RoundState =
+        ClassicEngine.create(config, enableCrickets, chooseCoin != null, chooseIndex)
     override fun turn(round: RoundState, direction: Direction): RoundState =
         ClassicEngine.turn(round as ClassicState, direction)
     override fun tick(round: RoundState, activeMillis: Long): RoundState {
         val state = round as ClassicState
-        return if (enableCrickets) ClassicEngine.tick(state, activeMillis, chooseIndex, chooseCricket, chooseHop)
-            else ClassicEngine.tick(state, chooseIndex)
+        return ClassicEngine.tick(state, activeMillis, chooseIndex, chooseCricket, chooseHop,
+            chooseCoin ?: { 0 })
     }
 }
 
@@ -43,13 +45,14 @@ internal class MdasRules(
     private val config: MdasConfig,
     private val chooseMath: (Int) -> Int,
     private val chooseCell: (Int) -> Int,
+    private val chooseCoin: ((Int) -> Int)? = null,
 ) : RoundRules {
     override val mode = GameMode.MDAS
-    override fun create(): RoundState = MdasEngine.create(config, chooseMath, chooseCell)
+    override fun create(): RoundState = MdasEngine.create(config, chooseMath, chooseCell, chooseCoin != null)
     override fun turn(round: RoundState, direction: Direction): RoundState =
         MdasEngine.turn(round as MdasState, direction)
     override fun tick(round: RoundState, activeMillis: Long): RoundState =
-        MdasEngine.tick(round as MdasState, chooseMath, chooseCell)
+        MdasEngine.tick(round as MdasState, activeMillis, chooseMath, chooseCell, chooseCoin ?: { 0 })
 }
 
 /** READY, RUNNING, GAME_OVER or COMPLETED. Never PAUSED, which belongs to the owner. */

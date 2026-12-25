@@ -77,6 +77,12 @@ data class SnakeMathTypography(
     val cardFruit: TextStyle = displayStyle(22, 30),
     val cardAction: TextStyle = displayStyle(26, 28),
     val cardSecondary: TextStyle = displayStyle(18, 22),
+    val coinCount: TextStyle = displayStyle(20, 24),
+    // The results card's coin line.
+    val cardCoins: TextStyle = displayStyle(26, 28),
+    val cardCoinsTight: TextStyle = displayStyle(22, 24),
+    val cardCoinsTotal: TextStyle = TextStyle(fontFamily = bodyFamily, fontWeight = FontWeight.Bold,
+        fontSize = 15.sp, lineHeight = 19.sp),
     // The cards of Settings.
     val settingName: TextStyle = displayStyle(22, 26),
     val settingNameTight: TextStyle = displayStyle(20, 24),

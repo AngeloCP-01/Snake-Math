@@ -118,4 +118,21 @@
     <string name="math_subtract_spoken">minus</string>
     <string name="math_multiply_spoken">times</string>
     <string name="math_divide_spoken">divided by</string>
+    <plurals name="coins_total_spoken">
+        <item quantity="one">You have %d coin</item>
+        <item quantity="other">You have %d coins</item>
+    </plurals>
+    <plurals name="coins_this_round_spoken">
+        <item quantity="one">%d coin this round</item>
+        <item quantity="other">%d coins this round</item>
+    </plurals>
+    <plurals name="result_coins">
+        <item quantity="one">+%d COIN</item>
+        <item quantity="other">+%d COINS</item>
+    </plurals>
+    <string name="result_coins_total">You have %d</string>
+    <string name="result_coins_spoken">%1$s. %2$s</string>
+    <string name="coins_added">+%d</string>
+    <string name="coins_loading">Coins, loading</string>
+    <string name="coins_unavailable">Coins, unavailable</string>
 </resources>

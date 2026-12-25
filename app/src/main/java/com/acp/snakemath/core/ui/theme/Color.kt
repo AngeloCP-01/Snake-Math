@@ -44,4 +44,6 @@ data class SnakeMathColors(
     val switchOffBorder: Color = Color(0xFF3F6B3A),
     /** The words and icon of a setting that is off. */
     val offText: Color = Color(0xFF9DB58A),
+    /** The edge of the results card's coin line. */
+    val coinEdge: Color = Color(0xFFDCA41E),
 )

@@ -28,6 +28,7 @@ import kotlinx.coroutines.*
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
+import com.acp.snakemath.testutil.FakeCoinRepository
 
 class ClassicBestScoreTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
@@ -83,7 +84,7 @@ class ClassicBestScoreTest {
             val controller = remember { TestNavHostController(context).apply {
                 navigatorProvider.addNavigator(ComposeNavigator())
             } }
-            SnakeMathTheme { SnakeMathNavHost(controller, bestScores = scores) }
+            SnakeMathTheme { SnakeMathNavHost(controller, coins = FakeCoinRepository(), bestScores = scores) }
         }
         rule.onNodeWithText("PLAY").performClick()
         rule.onNodeWithContentDescription("Play Classic Apple").performClick()

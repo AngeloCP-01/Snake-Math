@@ -1,6 +1,7 @@
 package com.acp.snakemath.feature.classic
 
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.compose.ComposeNavigator
@@ -23,6 +24,7 @@ import java.io.File
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
+import com.acp.snakemath.testutil.FakeCoinRepository
 
 class ClassicGameScreenTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
@@ -34,7 +36,7 @@ class ClassicGameScreenTest {
             controller = remember { TestNavHostController(context).apply {
                 navigatorProvider.addNavigator(ComposeNavigator())
             } }
-            SnakeMathTheme { SnakeMathNavHost(controller) }
+            SnakeMathTheme { SnakeMathNavHost(controller, coins = FakeCoinRepository()) }
         }
         rule.onNodeWithText("PLAY").performClick()
         rule.onNodeWithContentDescription("Play Classic Apple").performClick()
@@ -66,6 +68,23 @@ class ClassicGameScreenTest {
         rule.onNodeWithText("MATH FRUITS").assertDoesNotExist()
         rule.onNodeWithContentDescription("Pause").performClick()
         rule.runOnIdle { assertEquals(listOf("pause"), actions) }
+    }
+    @Test fun theRoundsCoinsStandBesideTheModeName() {
+        val coins = mutableStateOf(0)
+        rule.activity.setContent { SnakeMathTheme {
+            val state = classicFixture(GamePhase.RUNNING)
+            ClassicGameScreen(state.copy(round = state.classic.copy(coins = coins.value)), { 0f }, {}, {}, {}, {}, {})
+        } }
+        rule.onNodeWithContentDescription("0 coins this round").assertIsDisplayed()
+        rule.onNodeWithText("+0", useUnmergedTree = true).assertIsDisplayed()
+        rule.runOnIdle { coins.value = 1 }
+        rule.onNodeWithContentDescription("1 coin this round").assertIsDisplayed()
+        rule.runOnIdle { coins.value = 11 }
+        rule.onNodeWithText("+11", useUnmergedTree = true).assertIsDisplayed()
+        val mode = rule.onNodeWithText("CLASSIC APPLE").getUnclippedBoundsInRoot()
+        val pill = rule.onNodeWithContentDescription("11 coins this round").getUnclippedBoundsInRoot()
+        assertTrue("Side by side: $mode / $pill", mode.right <= pill.left &&
+            pill.top < mode.bottom && mode.top < pill.bottom)
     }
     @Test fun pauseForwardsActionsAndBlocksBoardSemantics() {
         show(GamePhase.PAUSED)

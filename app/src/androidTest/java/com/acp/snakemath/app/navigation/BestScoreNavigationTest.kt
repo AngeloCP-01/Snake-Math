@@ -18,6 +18,7 @@ import com.acp.snakemath.testutil.FakeBestScoreRepository
 import org.junit.Assert.assertSame
 import org.junit.Rule
 import org.junit.Test
+import com.acp.snakemath.testutil.FakeCoinRepository
 
 class BestScoreNavigationTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
@@ -28,7 +29,7 @@ class BestScoreNavigationTest {
             val controller = remember { TestNavHostController(context).apply {
                 navigatorProvider.addNavigator(ComposeNavigator())
             } }
-            SnakeMathTheme { SnakeMathNavHost(controller, bestScores = bestScores) }
+            SnakeMathTheme { SnakeMathNavHost(controller, coins = FakeCoinRepository(), bestScores = bestScores) }
         }
         rule.waitForIdle()
     }

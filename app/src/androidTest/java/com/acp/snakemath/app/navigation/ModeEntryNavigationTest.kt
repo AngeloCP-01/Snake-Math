@@ -18,6 +18,7 @@ import org.junit.Test
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.Lifecycle
 import com.acp.snakemath.feature.game.GameViewModel
+import com.acp.snakemath.testutil.FakeCoinRepository
 
 class ModeEntryNavigationTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
@@ -26,7 +27,7 @@ class ModeEntryNavigationTest {
         rule.activity.setContent {
             val context = LocalContext.current
             controller = remember { TestNavHostController(context).apply { navigatorProvider.addNavigator(ComposeNavigator()) } }
-            SnakeMathTheme { SnakeMathNavHost(controller) }
+            SnakeMathTheme { SnakeMathNavHost(controller, coins = FakeCoinRepository()) }
         }
         rule.waitForIdle()
         rule.onNodeWithText("PLAY").performClick()

@@ -26,6 +26,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import com.acp.snakemath.testutil.FakeCoinRepository
 
 /** MDAS through the app's navigation. The scores are a fake's, so nothing reaches the score file. */
 class MdasNavigationTest {
@@ -40,7 +41,7 @@ class MdasNavigationTest {
                 navigatorProvider.addNavigator(ComposeNavigator())
             } }
             WithClassicRendererExperiment(intent) {
-                SnakeMathTheme { SnakeMathNavHost(controller, bestScores = scores) }
+                SnakeMathTheme { SnakeMathNavHost(controller, coins = FakeCoinRepository(), bestScores = scores) }
             }
         }
         rule.waitForIdle()

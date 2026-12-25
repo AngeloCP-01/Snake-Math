@@ -124,7 +124,7 @@ Each entry gives the anatomy, the size, then the tokens.
 - Pill, at least 136 × 48dp including the edge. Face `#1D7A2A` to `#197126`, 2dp `#50A037` ring, 4dp `#0C4A16` edge below. When pressed, the face moves down 3dp.
 - Cream icon (22dp, the Settings gear 26dp) followed by a `label.m` cream label. CREDITS has a small red heart.
 - As wide as the card on cards, or two sharing a row. Keyboard focus shows a 2dp cream ring.
-- Native Home has Settings only. A SHOP button follows with the shop ([DD-062](../decisions/DD-062-coins-snakes-boards.md)); do not add a THEMES action.
+- Native Home has Settings, and since [T-040](../requirements/T-040-coins.md) a coin count in the top right corner. A SHOP button follows with the shop ([DD-062](../decisions/DD-062-coins-snakes-boards.md)); do not add a THEMES action.
 
 ### Home stat panel: BEST SCORES
 - Rounded `panel-800` surface, radius 16, border/shadow/inner darkening from the native component. Adapt height to content rather than forcing the historical single-score 78dp frame.

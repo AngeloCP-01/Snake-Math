@@ -222,6 +222,59 @@ class BoardMotionTest {
         assertEquals(1f, motion.fruitWeightAt(0), 0f)
     }
 
+    @Test fun theGoldCoinFallsPressesTheGrassAndIsSwallowedLikeAFruit() {
+        val motion = BoardMotion(board)
+        val round = Round(straight(5, 8))
+        val fruit = listOf(RenderApple(GridPoint(2, 2)))
+        motion.update(round.pose(), fruit, 0f)
+        assertEquals(-1, motion.coinIndex)
+        val without = motion.version
+        round.move()
+        motion.update(round.pose(), fruit, 0f, GridPoint(7, 8))
+        assertEquals(1, motion.coinIndex)
+        assertEquals("It drops in", 1.5f, FruitFall().at(motion.fruitAge(1)).up, 0f)
+        repeat(3) { motion.update(round.pose(null), fruit, 0f, GridPoint(7, 8)) }
+        assertTrue(motion.version > without)
+        val there = motion.version
+        motion.update(round.pose(null), fruit, .5f, GridPoint(7, 8))
+        assertEquals("The layer is not drawn again while nothing changes", there, motion.version)
+        assertEquals("Pulled into the mouth", 1, motion.swallowed)
+        // The move that eats it brings a round that has no coin any more.
+        round.move()
+        motion.update(round.pose(), fruit, 0f, null)
+        assertEquals(-1, motion.coinIndex)
+        assertEquals("A bump goes down the body", 0f, motion.bump(0), 0f)
+        assertEquals("The fruit that was not eaten stays put", 0f, FruitFall().at(motion.fruitAge(0)).up, 0f)
+    }
+
+    @Test fun aNewAppleDoesNotDropTheCoinAgainAndATakenCoinDoesNotDropTheFruits() {
+        val motion = BoardMotion(board)
+        val round = Round(straight(5, 8))
+        val coin = GridPoint(2, 2)
+        motion.update(round.pose(), listOf(RenderApple(GridPoint(6, 8))), 0f, coin)
+        round.move()
+        motion.update(round.pose(), listOf(RenderApple(GridPoint(9, 9))), 0f, coin)
+        assertEquals(1.5f, FruitFall().at(motion.fruitAge(0)).up, 0f)
+        assertEquals(0f, FruitFall().at(motion.fruitAge(1)).up, 0f)
+
+        val other = BoardMotion(board)
+        val next = Round(straight(5, 8))
+        val fruits = listOf(RenderApple(GridPoint(2, 2)), RenderApple(GridPoint(3, 3), Fruit.ORANGE))
+        other.update(next.pose(), fruits, 0f, GridPoint(6, 8))
+        next.move()
+        other.update(next.pose(), fruits, 0f, null)
+        assertEquals(0f, FruitFall().at(other.fruitAge(0)).up, 0f)
+        assertEquals(0f, FruitFall().at(other.fruitAge(1)).up, 0f)
+    }
+
+    @Test fun theCoinRingShowsTheTimeLeft() {
+        val coin = RenderCoin(GridPoint(1, 1), millisLeft = 8_000, tickMillis = 240)
+        assertEquals(1f, coin.ringAt(0f), 0f)
+        assertEquals(.985f, coin.ringAt(.5f), .001f)
+        assertEquals(.5f, coin.copy(millisLeft = 4_120).ringAt(.5f), .001f)
+        assertEquals(0f, coin.copy(millisLeft = 100).ringAt(1f), 0f)
+    }
+
     @Test fun withAnimationsRemovedNothingFallsAndNoBumpTravels() {
         val motion = BoardMotion(board).apply { animate = false }
         val round = Round(straight(5, 8))

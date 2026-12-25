@@ -2,7 +2,9 @@ package com.acp.snakemath.feature.home
 
 import com.acp.snakemath.core.model.BestScores
 import com.acp.snakemath.data.repository.BestScoresState
+import com.acp.snakemath.data.repository.CoinsState
 import com.acp.snakemath.testutil.FakeBestScoreRepository
+import com.acp.snakemath.testutil.FakeCoinRepository
 import com.acp.snakemath.testutil.MainDispatcherRule
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runCurrent
@@ -27,6 +29,18 @@ class HomeViewModelTest {
         scores.state.value = BestScoresState.Ready(BestScores(120, 0))
         runCurrent()
         assertEquals(HomeUiState(120, 0), viewModel.uiState.value)
+    }
+
+    @Test fun coinsFollowTheirFile() = runTest {
+        val coins = FakeCoinRepository(CoinsState.Loading)
+        val viewModel = HomeViewModel(FakeBestScoreRepository(), coins)
+        assertEquals(HomeUiState(0, 0, coinsLoading = true), viewModel.uiState.value)
+        coins.state.value = CoinsState.Ready(240)
+        runCurrent()
+        assertEquals(HomeUiState(0, 0, coins = 240), viewModel.uiState.value)
+        coins.state.value = CoinsState.Unavailable
+        runCurrent()
+        assertEquals(HomeUiState(0, 0), viewModel.uiState.value)
     }
 
     @Test fun unavailableShowsNoScores() {

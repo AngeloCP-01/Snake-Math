@@ -88,6 +88,34 @@ class GameFeedbackTest {
         assertEquals(listOf(GameFeedback.CRICKET), cricketHeard)
     }
 
+    /** A round whose gold coin lies one move ahead. */
+    private fun coinAhead(rules: (ClassicConfig) -> RoundRules, round: RoundState) =
+        GameViewModel(object : RoundRules by rules(ClassicConfig.phone()) {
+            override fun create(): RoundState = round
+        }, clock).startTestOwner()
+
+    @Test fun theGoldCoinSoundsLikeACricketInBothModes() = gameTest {
+        val coin = CoinField(GoldCoin(GridPoint(8, 8), 60_000), 80_000)
+        val config = ClassicConfig.phone()
+        val classic = coinAhead({ ClassicRules(it, { 0 }, chooseCoin = { 0 }) },
+            ClassicEngine.create(config) { 0 }.copy(coinField = coin))
+        val apart = listOf(GridPoint(0, 0), GridPoint(0, 1), GridPoint(0, 2))
+        val random = kotlin.random.Random(1)
+        val asked = MdasEngine.create(MdasConfig.phone(MdasDifficulty.EASY), random::nextInt, random::nextInt)
+        val math = coinAhead({ MdasRules(MdasConfig.phone(MdasDifficulty.EASY), { 0 }, { 0 }, chooseCoin = { 0 }) },
+            asked.copy(answers = asked.answers.zip(apart) { answer, cell -> AnswerApple(answer.value, cell) },
+                coinField = coin))
+        for (owner in listOf(classic, math)) {
+            val heard = collect(owner)
+            owner.start(); move()
+            assertEquals(5, owner.uiState.value.round.coins)
+            assertEquals(0, owner.uiState.value.round.score)
+            assertEquals(listOf(GameFeedback.CRICKET), heard)
+            move()
+            assertEquals(listOf(GameFeedback.CRICKET), heard)
+        }
+    }
+
     @Test fun fatalMoveIsGameOver() = gameTest {
         val config = ClassicConfig(BoardSize(4, 4), listOf(GridPoint(1,1), GridPoint(0,1),
             GridPoint(0,0), GridPoint(1,0), GridPoint(2,0), GridPoint(2,1)), Direction.RIGHT)

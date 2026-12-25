@@ -7,7 +7,9 @@ import com.acp.snakemath.core.model.Direction
 import com.acp.snakemath.core.model.GameMode
 import com.acp.snakemath.core.model.MdasConfig
 import com.acp.snakemath.data.repository.BestScoreRepository
+import com.acp.snakemath.data.repository.CoinRepository
 import com.acp.snakemath.data.repository.scoresOrNull
+import com.acp.snakemath.data.repository.totalOrNull
 import com.acp.snakemath.core.ui.drawing.ClassicTrace
 import com.acp.snakemath.core.ui.drawing.RenderHistoryReducer
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,17 +26,20 @@ class GameViewModel internal constructor(
     private val nowMillis: () -> Long,
     private val tickMillis: Long = 240L,
     private val bestScores: BestScoreRepository? = null,
+    private val coins: CoinRepository? = null,
 ) : ViewModel() {
     constructor(config: ClassicConfig, nowMillis: () -> Long, chooseIndex: (Int) -> Int,
         tickMillis: Long = 240L, enableCrickets: Boolean, chooseCricket: (Int) -> Int, chooseHop: (Int) -> Int,
-        bestScores: BestScoreRepository? = null) : this(
-        ClassicRules(config, chooseIndex, enableCrickets, chooseCricket, chooseHop),
-        nowMillis, tickMillis, bestScores)
+        bestScores: BestScoreRepository? = null, coins: CoinRepository? = null,
+        chooseCoin: ((Int) -> Int)? = null) : this(
+        ClassicRules(config, chooseIndex, enableCrickets, chooseCricket, chooseHop, chooseCoin),
+        nowMillis, tickMillis, bestScores, coins)
     constructor(config: ClassicConfig, nowMillis: () -> Long, chooseIndex: (Int) -> Int,
         tickMillis: Long = 240L) : this(ClassicRules(config, chooseIndex), nowMillis, tickMillis)
     constructor(config: MdasConfig, nowMillis: () -> Long, chooseMath: (Int) -> Int, chooseCell: (Int) -> Int,
-        tickMillis: Long = 240L, bestScores: BestScoreRepository? = null) :
-        this(MdasRules(config, chooseMath, chooseCell), nowMillis, tickMillis, bestScores)
+        tickMillis: Long = 240L, bestScores: BestScoreRepository? = null, coins: CoinRepository? = null,
+        chooseCoin: ((Int) -> Int)? = null) :
+        this(MdasRules(config, chooseMath, chooseCell, chooseCoin), nowMillis, tickMillis, bestScores, coins)
 
     private val state = MutableStateFlow(freshState(1L, false))
     val uiState: StateFlow<GameUiState> = state.asStateFlow()
@@ -52,6 +57,10 @@ class GameViewModel internal constructor(
                 state.value = current.copy(best = bestFor(current.round.score),
                     previousBest = current.previousBest ?: savedBest().takeIf { current.round.score == 0 })
             }
+        }
+        // The same for the coin total.
+        if (coins != null) viewModelScope.launch {
+            coins.state.collect { state.value = state.value.copy(coinTotal = it.totalOrNull()) }
         }
     }
 
@@ -77,7 +86,7 @@ class GameViewModel internal constructor(
         return GameUiState(id, round, GamePhase.READY,
             RenderHistoryReducer.reset(id, round.board, round.snake), true,
             GameInterval(tickMillis, 0, null), eligible,
-            best = bestFor(round.score), previousBest = savedBest())
+            best = bestFor(round.score), previousBest = savedBest(), coinTotal = coins?.state?.value?.totalOrNull())
     }
     fun currentTimeMillis(): Long = nowMillis()
     private fun owns(id: Long) = !departed && state.value.sessionId == id
@@ -190,6 +199,8 @@ class GameViewModel internal constructor(
                         else activeMillis, best = bestFor(round.score))
                 state.value = after
                 if (round.score > before.round.score) bestScores?.submit(rules.mode, round.score)
+                // Saved as they are earned, so leaving or losing the round keeps them.
+                if (round.coins > before.round.coins) coins?.add(round.coins - before.round.coins)
                 trace { commit(before, after) }
                 if (phase == GamePhase.RUNNING) trace { plan(after) }
                 if (phase != GamePhase.RUNNING) break

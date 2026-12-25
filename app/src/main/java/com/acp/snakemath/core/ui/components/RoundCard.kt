@@ -54,14 +54,19 @@ private fun roundCardLook(tight: Boolean): RoundCardLook {
         type.cardBest, 72.dp, 60.dp, 54.dp)
 }
 
-private object Droppable
+/** What a card that is too tall leaves out first, and what only after that. */
+private enum class Droppable { DECORATION, LAST }
 
 /** Left out of a [RoundCard] that would not fit with it. Only for a direct part of the card. */
-internal fun Modifier.droppable(): Modifier = layoutId(Droppable)
+internal fun Modifier.droppable(): Modifier = layoutId(Droppable.DECORATION)
+
+/** Left out only of a card that is still too tall without its [droppable] parts. */
+internal fun Modifier.droppableLast(): Modifier = layoutId(Droppable.LAST)
 
 /**
  * A card over a stopped round, with [title] as its name for TalkBack. [win] gives it the gold edge. When
- * it is too tall, its droppable parts are left out, and after that it scrolls.
+ * it is too tall, its droppable parts are left out, the ones marked last only if need be, and after that
+ * it scrolls.
  */
 @Composable
 internal fun RoundCard(title: String, win: Boolean, modifier: Modifier = Modifier,
@@ -83,16 +88,20 @@ internal fun RoundCard(title: String, win: Boolean, modifier: Modifier = Modifie
     }
 }
 
-/** A centred column. When it is taller than [limit], the parts marked droppable are not placed. */
+/** A centred column. While it is taller than [limit], the parts marked droppable are left unplaced. */
 @Composable
 private fun FittedColumn(limit: Dp, gap: Dp, content: @Composable () -> Unit) {
     Layout(content, Modifier.fillMaxWidth()) { measurables, constraints ->
         val free = constraints.copy(minWidth = 0, minHeight = 0, maxHeight = Constraints.Infinity)
-        val parts = measurables.map { (it.layoutId == Droppable) to it.measure(free) }
+        val parts = measurables.map { (it.layoutId as? Droppable) to it.measure(free) }
         val space = gap.roundToPx()
-        fun height(of: List<Pair<Boolean, Placeable>>) =
+        fun height(of: List<Pair<Droppable?, Placeable>>) =
             of.sumOf { it.second.height } + space * (of.size - 1).coerceAtLeast(0)
-        val shown = if (height(parts) <= limit.roundToPx()) parts else parts.filterNot { it.first }
+        var shown = parts
+        for (drop in Droppable.entries) {
+            if (height(shown) <= limit.roundToPx()) break
+            shown = shown.filterNot { it.first == drop }
+        }
         layout(constraints.maxWidth, height(shown)) {
             var top = 0
             for ((_, part) in shown) {

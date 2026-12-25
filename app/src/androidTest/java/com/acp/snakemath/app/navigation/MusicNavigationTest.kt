@@ -17,6 +17,7 @@ import com.acp.snakemath.testutil.recreateWith
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
+import com.acp.snakemath.testutil.FakeCoinRepository
 
 /** The round's music through the app's navigation. Settings, scores and devices are fakes. */
 class MusicNavigationTest {
@@ -30,7 +31,7 @@ class MusicNavigationTest {
     private val content: ComponentActivity.() -> Unit = {
         setContent {
             SnakeMathTheme {
-                SnakeMathNavHost(rememberNavController(), bestScores = scores, settings = settings, devices = devices)
+                SnakeMathNavHost(rememberNavController(), coins = FakeCoinRepository(), bestScores = scores, settings = settings, devices = devices)
             }
         }
     }

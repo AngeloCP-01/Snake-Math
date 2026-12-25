@@ -103,8 +103,13 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7) {
     /** Off when the drawing presses only what it shows moving, with [pressGround]. */
     var pressEachFrame = true
 
+    /** How many things lie on the board: the fruits and, after them, the gold coin. */
     var fruitCount = 0
         private set
+    /** Where in that list the gold coin is, or -1. It lies on the grass and is eaten as a fruit is. */
+    var coinIndex = -1
+        private set
+    private var seenCoin: GridPoint? = null
     private val fruitColumn = IntArray(MAX_FRUITS)
     private val fruitRow = IntArray(MAX_FRUITS)
     private val fruitKind = IntArray(MAX_FRUITS)
@@ -168,7 +173,7 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7) {
 
     val bumps get() = MAX_BUMPS
 
-    fun update(pose: SnakeRenderPose, fruits: List<RenderApple>, fraction: Float) {
+    fun update(pose: SnakeRenderPose, fruits: List<RenderApple>, fraction: Float, coin: GridPoint? = null) {
         val history = pose.history
         val plan = pose.plannedMove?.takeUnless { it.hitsBody }
         val travel = if (plan == null || fraction.isNaN()) 0f else fraction.coerceIn(0f, 1f)
@@ -184,8 +189,12 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7) {
         val row = wrap(floor(head.point.y).toInt(), board.rows)
 
         var ate = false
+        var ateFruit = false
         if (moved) for (i in 0 until fruitCount) {
-            if (fruitColumn[i] == column && fruitRow[i] == row) ate = true
+            if (fruitColumn[i] == column && fruitRow[i] == row) {
+                ate = true
+                if (i != coinIndex) ateFruit = true
+            }
         }
         if (ate) {
             eatenAt[eaten % MAX_BUMPS] = history.headOrdinal.toFloat()
@@ -197,7 +206,9 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7) {
             press(history, heading, moved, whole)
             version++
         }
-        if (fresh || ate || fruits !== seenFruits) takeFruits(fruits, fresh, ate, history.headOrdinal.toFloat())
+        if (fresh || ate || fruits !== seenFruits || coin != seenCoin) {
+            takeFruits(fruits, coin, fresh, ate, ateFruit, history.headOrdinal.toFloat())
+        }
 
         incoming.set(wrap(column + heading.dx, board.columns), wrap(row + heading.dy, board.rows),
             heading.dx, heading.dy, heading.dx, heading.dy)
@@ -207,7 +218,8 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7) {
         var nearest = -1
         val headCell = GridPoint(column, row)
         for (i in 0 until fruitCount) {
-            val gap = mouthGap(board, headCell, heading, travel, fruits[i].cell)
+            val gap = mouthGap(board, headCell, heading, travel,
+                GridPoint(fruitColumn[i], fruitRow[i]))
             if (gap < near) {
                 near = gap
                 nearest = i
@@ -225,6 +237,7 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7) {
 
         seen = history
         seenFruits = fruits
+        seenCoin = coin
         seenDirection = heading
         headOrdinal = history.headOrdinal
         headX = head.point.x
@@ -271,6 +284,7 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7) {
     private fun clear() {
         grass.clear()
         fruitCount = 0
+        coinIndex = -1
         eatenAt.fill(LONG_AGO)
         eaten = 0
         trailFirst = 0
@@ -381,28 +395,34 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7) {
     }
 
     /** A fruit that stays keeps its age. A new one falls, and the grass of a gone one stands up. */
-    private fun takeFruits(fruits: List<RenderApple>, fresh: Boolean, ate: Boolean, now: Float) {
+    private fun takeFruits(fruits: List<RenderApple>, coin: GridPoint?, fresh: Boolean, ate: Boolean,
+        ateFruit: Boolean, now: Float) {
         val before = fruitCount
+        val fruitsBefore = if (coinIndex < 0) before else coinIndex
         for (i in 0 until before) {
             wasColumn[i] = fruitColumn[i]
             wasRow[i] = fruitRow[i]
             wasKind[i] = fruitKind[i]
             wasSince[i] = fruitSince[i]
         }
-        fruitCount = min(fruits.size, MAX_FRUITS)
+        val fruitsNow = min(fruits.size, MAX_FRUITS - 1)
+        coinIndex = if (coin == null) -1 else fruitsNow
+        fruitCount = if (coin == null) fruitsNow else fruitsNow + 1
         var changed = ate || fruitCount != before
-        val renewed = ate && fruitCount >= before
+        val renewed = ateFruit && fruitsNow >= fruitsBefore
         for (i in 0 until fruitCount) {
-            val fruit = fruits[i]
-            fruitColumn[i] = fruit.cell.x
-            fruitRow[i] = fruit.cell.y
-            fruitKind[i] = fruit.fruit.ordinal
+            val cell = if (i == coinIndex) coin!! else fruits[i].cell
+            val kind = if (i == coinIndex) COIN else fruits[i].fruit.ordinal
+            fruitColumn[i] = cell.x
+            fruitRow[i] = cell.y
+            fruitKind[i] = kind
             var since = if (fresh) -LONG_AGO else now
             // Once one is eaten and replaced all on the board are new, even in the same cell. The ones left
-            // after a round's last bite are not.
-            if (!renewed) for (old in 0 until before) {
-                if (wasColumn[old] == fruit.cell.x && wasRow[old] == fruit.cell.y &&
-                    wasKind[old] == fruit.fruit.ordinal) since = wasSince[old]
+            // after a round's last bite are not, and neither is the coin, which is not replaced with them.
+            if (!renewed || kind == COIN) for (old in 0 until before) {
+                if (wasColumn[old] == cell.x && wasRow[old] == cell.y && wasKind[old] == kind) {
+                    since = wasSince[old]
+                }
             }
             fruitSince[i] = since
             if (i < before && (wasColumn[i] != fruitColumn[i] || wasRow[i] != fruitRow[i] ||
@@ -412,7 +432,7 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7) {
         if (fresh || !fruitWeight) return
         for (old in 0 until before) {
             var stays = false
-            if (!renewed) for (i in 0 until fruitCount) {
+            if (!renewed || wasKind[old] == COIN) for (i in 0 until fruitCount) {
                 if (fruitColumn[i] == wasColumn[old] && fruitRow[i] == wasRow[old]) stays = true
             }
             if (!stays) grass.leaveFruit(wasColumn[old], wasRow[old], now)
@@ -455,6 +475,8 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7) {
 
     private companion object {
         const val MAX_FRUITS = 8
+        /** The gold coin's kind, after the fruits' own. */
+        const val COIN = -1
         const val MAX_BUMPS = 3
         const val TRAIL = 20
         const val TAIL_PIECES = 2

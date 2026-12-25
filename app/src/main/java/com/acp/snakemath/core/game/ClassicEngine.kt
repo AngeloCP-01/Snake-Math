@@ -3,6 +3,8 @@ package com.acp.snakemath.core.game
 import com.acp.snakemath.core.model.ClassicConfig
 import com.acp.snakemath.core.model.ClassicState
 import com.acp.snakemath.core.model.ClassicStatus
+import com.acp.snakemath.core.model.CoinField
+import com.acp.snakemath.core.model.CoinValues
 import com.acp.snakemath.core.model.CricketGroup
 import com.acp.snakemath.core.model.Direction
 import com.acp.snakemath.core.model.GridPoint
@@ -31,9 +33,12 @@ object ClassicEngine {
         chooseApple: (Int) -> Int,
         chooseCricket: (Int) -> Int,
         chooseHop: (Int) -> Int,
+        chooseCoin: (Int) -> Int = { 0 },
     ): ClassicState {
         if (state.status != ClassicStatus.RUNNING) return state
         val move = checkNotNull(state.plannedMove)
+        // Decided before the coin's time runs out, so one caught at its last moment counts.
+        val collectsCoin = move.destination == state.goldCoin?.cell
         if (move.hitsBody) return state.copy(
             direction = move.direction,
             pendingTurns = emptyList(),
@@ -48,6 +53,9 @@ object ClassicEngine {
             move.cricketId != null -> SCORE_PER_CRICKET
             else -> 0
         }
+        val coins = state.coins + (if (move.collectsApple) CoinValues.APPLE else 0) +
+            (if (collectsCoin) CoinValues.GOLD_COIN else 0)
+        var coinField = if (collectsCoin) state.coinField?.copy(coin = null) else state.coinField
         // Completion precedes replacement selection and all other draws.
         if (snake.size == state.config.board.columns * state.config.board.rows) return state.copy(
             snake = snake,
@@ -59,6 +67,8 @@ object ClassicEngine {
             plannedMove = null,
             cricketGroup = state.cricketGroup?.copy(crickets = emptyList(), expiresAtMillis = null),
             pendingGrowth = 0,
+            coins = coins,
+            coinField = coinField?.copy(coin = null),
         )
 
         val growth = state.pendingGrowth + when {
@@ -67,16 +77,34 @@ object ClassicEngine {
             else -> 0
         }
         val board = state.config.board
-        val apple = if (move.collectsApple) checkNotNull(ClassicAppleSpawner.spawn(board, snake, chooseApple))
-            else checkNotNull(state.apple)
+        var coinCell = coinField?.coin?.cell
+        val apple = if (move.collectsApple) {
+            val clear = coinCell?.let { ClassicAppleSpawner.spawn(board, snake + it, chooseApple) }
+            // With no other cell left the apple wins and the coin goes.
+            clear ?: checkNotNull(ClassicAppleSpawner.spawn(board, snake, chooseApple)).also { apple ->
+                if (apple == coinCell) {
+                    coinField = coinField?.copy(coin = null)
+                    coinCell = null
+                }
+            }
+        } else checkNotNull(state.apple)
         val nextDirection = state.pendingTurns.firstOrNull() ?: move.direction
         val group = state.cricketGroup?.let { group ->
             val survivors = group.crickets.filterNot {
                 it.id == move.cricketId || (move.collectsApple && apple in it.reservedCells)
             }
             val advanced = CricketRules.advanceHops(group.copy(crickets = survivors))
-            val window = CricketRules.advanceWindow(advanced, activeMillis, board, snake, apple, chooseCricket)
-            CricketRules.planHops(window, board, snake, apple, board.neighbor(snake.first(), nextDirection), chooseHop)
+            val taken = coinCell?.let { snake + it } ?: snake
+            val window = CricketRules.advanceWindow(advanced, activeMillis, board, taken, apple, chooseCricket)
+            CricketRules.planHops(window, board, taken, apple, board.neighbor(snake.first(), nextDirection), chooseHop)
+        }
+        // After the crickets, so that the coin keeps off every cell they have reserved.
+        coinField = coinField?.let { field ->
+            val taken = snake.toMutableSet()
+            taken.add(apple)
+            taken.add(board.neighbor(snake.first(), nextDirection))
+            group?.crickets?.forEach { taken.addAll(it.reservedCells) }
+            GoldCoinRules.advanceWindow(field, activeMillis, board, taken, chooseCoin)
         }
         val moved = state.copy(
             snake = snake,
@@ -85,6 +113,8 @@ object ClassicEngine {
             score = score,
             cricketGroup = group,
             pendingGrowth = growth - if (move.grows) 1 else 0,
+            coins = coins,
+            coinField = coinField,
         )
         return moved.copy(
             pendingTurns = moved.pendingTurns.drop(1),
@@ -103,6 +133,10 @@ object ClassicEngine {
 
     fun create(config: ClassicConfig, chooseIndex: (Int) -> Int): ClassicState =
         create(config, enableCrickets = false, chooseIndex)
+
+    fun create(config: ClassicConfig, enableCrickets: Boolean, enableGoldCoins: Boolean,
+        chooseIndex: (Int) -> Int): ClassicState = create(config, enableCrickets, chooseIndex)
+        .copy(coinField = if (enableGoldCoins) CoinField() else null)
 
     fun create(config: ClassicConfig, enableCrickets: Boolean, chooseIndex: (Int) -> Int): ClassicState = ClassicState(
         config = config,

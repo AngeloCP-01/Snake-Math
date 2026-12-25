@@ -123,7 +123,7 @@ fun MdasGameScreen(state: GameUiState, fraction: () -> Float, onTurn: (Direction
                 if (state.phase == GamePhase.PAUSED) PauseOverlay(state.round, state.best, audio, onResume,
                     onRestart, onHome)
                 else MdasResultsOverlay(mdas.score, state.best, state.beatenBest, mdas.config.difficulty,
-                    mdas.lastAnswer, onRestart, onHome)
+                    mdas.lastAnswer, onRestart, onHome, coins = mdas.coins, coinTotal = state.coinTotal)
             }
         }
     }
@@ -145,6 +145,7 @@ private fun MdasBoard(state: GameUiState, fraction: () -> Float, enabled: Boolea
     val description = stringResource(R.string.mdas_board_description)
     val board = mdas.config.board
     val dims = SnakeMathTheme.dimens
+    val coin = state.boardCoin.let { remember(it) { it } }
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
         val margin = (dims.boardFrame + dims.boardClearance) * 2
         val cell = minOf((maxWidth - margin) / board.columns, (maxHeight - margin) / board.rows).coerceAtLeast(0.dp)
@@ -153,7 +154,7 @@ private fun MdasBoard(state: GameUiState, fraction: () -> Float, enabled: Boolea
                 .testTag("mdas_board")
                 .boardSwipeInput(state.sessionId, enabled, dims.gameSwipeThreshold, onTurn),
             classicRunning = state.foregroundEligible && state.phase == GamePhase.RUNNING,
-            description = description)
+            description = description, coin = coin)
     }
 }
 

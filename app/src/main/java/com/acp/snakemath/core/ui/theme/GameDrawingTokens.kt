@@ -29,6 +29,14 @@ object GameDrawingTokens {
     const val GUAVA_FLESH = 0xFFF58A94.toInt()
     const val GUAVA_CORE = 0xFFFBC3BE.toInt()
     const val GUAVA_SEED = 0xFFFFF4D3.toInt()
+    const val COIN_EDGE = 0xFFC98A12.toInt()
+    const val COIN_FACE = 0xFFF7D548.toInt()
+    const val COIN_RIM = 0xFFDCA41E.toInt()
+    const val COIN_SHINE = 0xFFFFF1A8.toInt()
+    const val COIN_SHADOW = 0x40000000
+    /** The gold coin's time ring, in cells. */
+    const val COIN_RING_RADIUS = .52f
+    const val COIN_RING_WIDTH = .07f
     /** The MDAS answer fruits are drawn this much larger than Classic's apple. */
     const val ANSWER_FRUIT_SCALE = 1.15f
 

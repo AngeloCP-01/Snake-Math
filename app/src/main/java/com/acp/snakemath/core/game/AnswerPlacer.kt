@@ -7,21 +7,35 @@ import kotlin.math.abs
 
 /** Places answer apples in the order of preference set by DD-041. */
 internal object AnswerPlacer {
-    /** [snake] is head first. [nextCell] is where the head goes next. */
     fun place(
         board: BoardSize,
         snake: List<GridPoint>,
         nextCell: GridPoint,
         values: List<Int>,
         chooseCell: (Int) -> Int,
+    ): List<AnswerApple> = place(board, snake, nextCell, values, null, chooseCell)
+
+    /**
+     * [snake] is head first. [nextCell] is where the head goes next. The gold coin's [coinCell] is kept
+     * free, unless the board has no room for the answers without it.
+     */
+    fun place(
+        board: BoardSize,
+        snake: List<GridPoint>,
+        nextCell: GridPoint,
+        values: List<Int>,
+        coinCell: GridPoint?,
+        chooseCell: (Int) -> Int,
     ): List<AnswerApple> {
         val head = snake.first()
         val body = snake.toSet()
+        val room = board.columns * board.rows - setOf(head, nextCell, coinCell).filterNotNull().size
+        val kept = coinCell?.takeIf { room >= values.size }
         // Clear and distant, clear and close, on the body and distant, on the body and close.
         val groups = List(4) { mutableListOf<GridPoint>() }
         for (y in 0 until board.rows) for (x in 0 until board.columns) {
             val cell = GridPoint(x, y)
-            if (cell == head || cell == nextCell) continue
+            if (cell == head || cell == nextCell || cell == kept) continue
             val covered = if (cell in body) 2 else 0
             val close = if (wrappedDistance(board, head, cell) < PREFERRED_HEAD_DISTANCE) 1 else 0
             groups[covered + close] += cell

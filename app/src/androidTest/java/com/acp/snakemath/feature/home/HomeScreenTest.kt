@@ -44,7 +44,7 @@ class HomeScreenTest {
             CompositionLocalProvider(LocalDensity provides Density(1f, fontScale)) {
                 Box(Modifier.requiredSize(width.dp, height.dp).testTag("viewport")
                     .consumeWindowInsets(WindowInsets.safeDrawing)) {
-                    SnakeMathTheme { HomeScreen(HomeUiState(classic, mdas), {}, {}) }
+                    SnakeMathTheme { HomeScreen(HomeUiState(classic, mdas, coins = 100_000), {}, {}) }
                 }
             }
         }
@@ -72,6 +72,8 @@ class HomeScreenTest {
             assertFullyContained(textNodes[index], viewport)
             assertTextFits(textNodes[index])
         }
+        val coins = assertFullyContained(rule.onNodeWithTag("home_coins"), viewport)
+        assertSeparatedAbove(coins, title)
         assertSeparatedAbove(title, subtitle)
         assertSeparatedAbove(subtitle, mascot)
         assertSeparatedAbove(play, panel)
@@ -90,9 +92,10 @@ class HomeScreenTest {
     @Test fun loadingScoresAreBlankAndKeepThePanelSize() {
         show(HomeUiState(120, 340))
         val filled = rule.onNodeWithTag("best_scores_panel").getUnclippedBoundsInRoot()
-        show(HomeUiState(loading = true))
+        show(HomeUiState(loading = true, coinsLoading = true))
         rule.onNodeWithContentDescription("Classic best, loading").assertExists()
         rule.onNodeWithContentDescription("Math best, loading").assertExists()
+        rule.onNodeWithContentDescription("Coins, loading").assertExists()
         rule.onAllNodesWithText("—", useUnmergedTree = true).assertCountEquals(0)
         assertEquals(filled, rule.onNodeWithTag("best_scores_panel").getUnclippedBoundsInRoot())
     }
@@ -113,7 +116,18 @@ class HomeScreenTest {
         show(HomeUiState())
         rule.onNodeWithContentDescription("Classic best, unavailable").assertExists()
         rule.onNodeWithContentDescription("Math best, unavailable").assertExists()
-        rule.onAllNodesWithText("—", useUnmergedTree = true).assertCountEquals(2)
+        rule.onNodeWithContentDescription("Coins, unavailable").assertExists()
+        rule.onAllNodesWithText("—", useUnmergedTree = true).assertCountEquals(3)
+    }
+
+    @Test fun coinsAreShownAndSpoken() {
+        for ((coins, spoken) in listOf(240 to "You have 240 coins", 1 to "You have 1 coin",
+            0 to "You have 0 coins")) {
+            show(HomeUiState(120, 340, coins = coins))
+            rule.onNodeWithContentDescription(spoken).assertIsDisplayed()
+            rule.onNodeWithText("$coins", useUnmergedTree = true).assertIsDisplayed()
+        }
+        rule.onNodeWithText("SHOP").assertDoesNotExist()
     }
 
     @Test fun actionsDispatchSeparateCallbacks() {

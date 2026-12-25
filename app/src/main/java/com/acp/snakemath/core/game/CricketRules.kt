@@ -22,11 +22,14 @@ internal object CricketRules {
         }
     })
 
-    /** Fix takeoff routes for the next interval in identity order. Earlier choices reserve immediately. */
+    /**
+     * Fix takeoff routes for the next interval in identity order. Earlier choices reserve immediately.
+     * [taken] is the snake, and any other cell crickets must keep off.
+     */
     fun planHops(
         group: CricketGroup,
         board: BoardSize,
-        snake: List<GridPoint>,
+        taken: List<GridPoint>,
         apple: GridPoint,
         headDestination: GridPoint,
         chooseIndex: (Int) -> Int,
@@ -34,7 +37,7 @@ internal object CricketRules {
         if (group.crickets.none { it.hopStep == 0 }) return group
 
         val crickets = group.crickets.sortedBy { it.id }.toMutableList()
-        val occupied = snake.toSet() + apple + headDestination
+        val occupied = taken.toSet() + apple + headDestination
         for ((index, cricket) in crickets.withIndex()) {
             if (cricket.hopStep != 0) continue
             // If the head is moving onto the source, leave the cricket in place for that catch.
@@ -68,7 +71,7 @@ internal object CricketRules {
         group: CricketGroup,
         activeMillis: Long,
         board: BoardSize,
-        snake: List<GridPoint>,
+        taken: List<GridPoint>,
         apple: GridPoint,
         chooseIndex: (Int) -> Int,
     ): CricketGroup {
@@ -90,7 +93,7 @@ internal object CricketRules {
         }
 
         val count = if (chooseBoundedIndex(PERCENT_ROLL_BOUND, chooseIndex) < SINGLE_CRICKET_PERCENT) 1 else 2
-        val occupied = snake.toSet()
+        val occupied = taken.toSet()
         val candidates = mutableListOf<GridPoint>()
         for (y in 0 until board.rows) for (x in 0 until board.columns) {
             val point = GridPoint(x, y)

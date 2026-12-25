@@ -14,10 +14,14 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.acp.snakemath.app.MainActivity
 import com.acp.snakemath.core.model.BoardSize
 import com.acp.snakemath.core.model.ClassicConfig
+import com.acp.snakemath.core.model.ClassicState
 import com.acp.snakemath.core.model.ClassicStatus
+import com.acp.snakemath.core.model.CoinField
 import com.acp.snakemath.core.model.Direction
 import com.acp.snakemath.core.model.GameSettings
+import com.acp.snakemath.core.model.GoldCoin
 import com.acp.snakemath.core.model.GridPoint
+import com.acp.snakemath.core.model.RoundState
 import com.acp.snakemath.core.ui.drawing.ClassicMeshWork
 import com.acp.snakemath.core.ui.drawing.LocalClassicMeshObserver
 import com.acp.snakemath.core.ui.drawing.WithClassicRendererExperiment
@@ -33,6 +37,7 @@ import com.acp.snakemath.feature.game.ClassicRules
 import com.acp.snakemath.feature.game.GamePhase
 import com.acp.snakemath.feature.game.GameUiState
 import com.acp.snakemath.feature.game.GameViewModel
+import com.acp.snakemath.feature.game.RoundRules
 import com.acp.snakemath.testutil.FrameFacts
 import com.acp.snakemath.testutil.PaceRecorder
 import com.acp.snakemath.testutil.rendererIntent
@@ -55,7 +60,8 @@ import org.junit.Test
  * Arguments: smLengthCells; smLengthMode reference | mesh_bounded | canvas_mesh | default;
  * smLengthCourse interior | wrap; smLengthSeconds (35); smLengthCopies=true counts translated
  * copies on every frame, which costs time and so is not for timed runs; smLengthAudio=true plays the
- * real effects and music with the round. Without it the round is silent.
+ * real effects and music with the round. Without it the round is silent. smLengthCoin=true leaves a gold coin
+ * and its ring on the board for the whole play.
  */
 class ClassicLengthPlaybackTest {
     @Test fun playAtFixedLength() {
@@ -70,6 +76,7 @@ class ClassicLengthPlaybackTest {
         val seconds = arguments.getString("smLengthSeconds")?.toLong() ?: 35L
         val countAllFrames = arguments.getString("smLengthCopies") == "true"
         val audio = arguments.getString("smLengthAudio") == "true"
+        val coin = arguments.getString("smLengthCoin") == "true"
         val rendererIntent = rendererIntent(mode)
 
         // Frames are observed only when this is set: after the timed play, or with smLengthCopies.
@@ -101,8 +108,10 @@ class ClassicLengthPlaybackTest {
                 val config = ClassicConfig(board, snake, directionBetween(board, snake[1], snake[0]))
                 val apples = Random(9)
                 // A roll of 99 never opens a cricket window; the fixed seed always draws the same grass.
-                recorder = PaceRecorder(ClassicRules(config, { apples.nextInt(it) },
-                    enableCrickets = true, chooseCricket = { 99 }, chooseHop = { 0 }))
+                val rules = ClassicRules(config, { apples.nextInt(it) },
+                    enableCrickets = true, chooseCricket = { 99 }, chooseHop = { 0 })
+                // The head would first reach this cell after the play has ended.
+                recorder = PaceRecorder(if (coin) rules.withCoin(cellAt(COIN_AT)) else rules)
                 owner = GameViewModel(recorder, recorder::now)
                 recorder.owner = owner
                 activity.viewModelStore.put("classic-length", owner)
@@ -208,6 +217,7 @@ class ClassicLengthPlaybackTest {
                 .put("wrapsX", finalWrapsX).put("wrapsY", finalWrapsY).toString())
             assertNull(violation)
             if (audio) assertTrue("The music was not playing", musicPlaying)
+            if (coin) assertTrue("The coin left the board", finalState.round.goldCoin != null)
             assertEquals("Round stopped before the end", GamePhase.RUNNING, finalState.phase)
             assertEquals(ClassicStatus.RUNNING, finalState.classic.status)
             assertTrue(finalState.classic.snake.size >= cells)
@@ -223,6 +233,12 @@ class ClassicLengthPlaybackTest {
                 assertTrue("No crossing of the top or bottom edge", finalWrapsY > 0)
             } else assertEquals("The interior course crossed an edge", 0, finalWrapsX + finalWrapsY)
         }
+    }
+
+    /** The same round with one gold coin on [cell] that never runs out, and no other check. */
+    private fun RoundRules.withCoin(cell: GridPoint): RoundRules = object : RoundRules by this {
+        override fun create(): RoundState = (this@withCoin.create() as ClassicState).copy(
+            coinField = CoinField(GoldCoin(cell, Long.MAX_VALUE / 2), nextCheckMillis = Long.MAX_VALUE))
     }
 
     /**
@@ -248,5 +264,6 @@ class ClassicLengthPlaybackTest {
 
     private companion object {
         const val TAG = "SM.length"
+        const val COIN_AT = 53
     }
 }

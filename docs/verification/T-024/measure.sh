@@ -7,6 +7,8 @@
 # FIXTURE=<class#method> times another playback fixture with the same arguments and log lines (default:
 # ClassicLengthPlaybackTest). RECEIPTS=<folder> writes the CSV and raw/ there instead of receipts/.
 # AUDIO=1 plays the real effects and music with the round (T-029) and marks the dump "# audio=on".
+# COIN=1 keeps a gold coin on the Classic board (T-040) and marks the dump "# coin=on". A test APK from before
+# T-040 ignores it.
 # Uses emulator-5554 only. Run one measurement at a time, with no build running.
 set -u
 export MSYS_NO_PATHCONV=1
@@ -93,8 +95,10 @@ pc=$(pc_load)
 since=$(a shell date +%s | tr -d '\r').000
 audio=
 [ "${AUDIO:-}" = 1 ] && audio="-e smLengthAudio true"
+coin=
+[ "${COIN:-}" = 1 ] && coin="-e smLengthCoin true"
 # $audio is left unquoted so that it splits into its three words, or into none.
-timeout 150 "$adb" -s emulator-5554 shell am instrument -w -e smLengthCells "$cells" -e smLengthMode "$mode" -e smLengthCourse "$course" $audio \
+timeout 150 "$adb" -s emulator-5554 shell am instrument -w -e smLengthCells "$cells" -e smLengthMode "$mode" -e smLengthCourse "$course" $audio $coin \
     -e class "$fixture" "$runner" > "$instr" 2>&1 &
 instrumentation=$!
 
@@ -150,6 +154,7 @@ fi
     echo "# pc_top=$pc"
     echo "# conditions $conditions"
     [ -z "$audio" ] || echo "# audio=on"
+    [ -z "$coin" ] || echo "# coin=on"
     fixture_log | grep '^pace ' | sed 's/^/# /'
     a shell cat /data/local/tmp/t024-ts.txt | tr -d '\r'
 } > "$dump"

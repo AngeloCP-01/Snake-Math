@@ -22,7 +22,11 @@ class ClassicState(
     override val plannedMove: PlannedMove?,
     val cricketGroup: CricketGroup? = null,
     val pendingGrowth: Int = 0,
+    override val coins: Int = 0,
+    /** Null keeps gold coins off. */
+    val coinField: CoinField? = null,
 ) : RoundState {
+    override val goldCoin: GoldCoin? get() = coinField?.coin
     override val board: BoardSize get() = config.board
     override val snake: List<GridPoint> = snake.toList()
     val pendingTurns: List<Direction> = pendingTurns.toList()
@@ -37,7 +41,10 @@ class ClassicState(
         plannedMove: PlannedMove? = this.plannedMove,
         cricketGroup: CricketGroup? = this.cricketGroup,
         pendingGrowth: Int = this.pendingGrowth,
+        coins: Int = this.coins,
+        coinField: CoinField? = this.coinField,
     ): ClassicState = ClassicState(
         config, snake, direction, pendingTurns, apple, score, status, plannedMove, cricketGroup, pendingGrowth,
+        coins, coinField,
     )
 }
