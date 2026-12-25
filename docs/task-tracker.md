@@ -7,9 +7,9 @@
 
 - **T-044 Done (2026-12-25).** The game screen, the pause card and the results card match the board. Not slower. [Worklog](worklog/T-044-2026-12-25.md) · [T-044](requirements/T-044-board-surroundings.md)
 
-- **Next:** what Dev finds while testing. Before a release: a signing key and one full phone suite.
+- **Next:** Dev decides. Before a release: a signing key and one full phone suite.
 
-- **Dev is testing** `SnakeMath-test-2026-12-25-surroundings.apk` on real phones. The full phone suite runs again only after a large gameplay change or before a release (Dev, 2026-12-24).
+- **Dev tested** `SnakeMath-test-2026-12-25-surroundings.apk` on both phones: no lag in either mode. Samsung: Classic 890, Math Fruits 750. Vivo: Classic 770, Math Fruits 550. The full phone suite runs again only after a large gameplay change or before a release (Dev, 2026-12-24).
 
 - **T-042 Done (2026-12-25).** Five more boards and a BOARDS tab in the shop. No board is slower than GRASS. The full phone suite ran once for everything since T-039. [Worklog](worklog/T-042-2026-12-25.md) · [T-042](requirements/T-042-boards.md) · [DD-062](decisions/DD-062-coins-snakes-boards.md)
 
