@@ -149,7 +149,8 @@ class ResultsOverlayTest {
         onCard("BEST").assertIsDisplayed()
         spoken("Best score, 120").assertIsDisplayed()
         assertTrue("The picture is shown", placed("result_picture"))
-        rule.runOnIdle { assertTrue("The picture is drawn", pictureDraws > 0) }
+        // The picture is made off the main thread.
+        rule.waitUntil(20_000) { pictureDraws > 0 }
         rule.onNodeWithText(BUMPED).assertIsDisplayed()
         assertNoPraise()
         assertGold(false)

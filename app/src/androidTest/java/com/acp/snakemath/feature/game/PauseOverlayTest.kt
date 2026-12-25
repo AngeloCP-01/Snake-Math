@@ -122,7 +122,8 @@ class PauseOverlayTest {
         rule.onNodeWithContentDescription("Best score, 120").assertIsDisplayed()
         onCard("BEST").assertIsDisplayed()
         assertTrue("The picture is shown", placed("pause_picture"))
-        rule.runOnIdle { assertTrue("The picture is drawn", pictureDraws > 0) }
+        // The picture is made off the main thread.
+        rule.waitUntil(20_000) { pictureDraws > 0 }
         onCard("LIVES").assertDoesNotExist()
 
         show(classic(best = null))

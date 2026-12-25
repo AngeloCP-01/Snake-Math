@@ -14,6 +14,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
@@ -38,12 +39,14 @@ import kotlinx.coroutines.withContext
 internal data class PictureCell(val column: Int, val row: Int)
 
 /**
- * A moment on a board, in cells. [snake] lists its cells from the head, the head facing right and [phase]
- * of the way into the next cell; [trail] cells behind the tail still show where it passed. [view] is what
+ * A moment on a board, in cells. [snake] lists its cells from the head, the head facing [heading] and [phase]
+ * of the way into the next cell, its tail staying put meanwhile if it [grows]; [trail] cells behind the tail
+ * still show where it passed. [view] is what
  * must be seen; the board fills the rest of the picture.
  */
 internal class PictureScene(val view: BoardRect, val snake: List<PictureCell>, val trail: List<PictureCell>,
-    val phase: Float = .1f, val apple: PictureCell? = null, val coin: PictureCell? = null)
+    val phase: Float = .1f, val apple: PictureCell? = null, val coin: PictureCell? = null,
+    val heading: Direction = Direction.RIGHT, val grows: Boolean = false)
 
 /** How much of the ring around the picture's coin is left. */
 private const val RING_LEFT = .75f
@@ -80,8 +83,8 @@ internal fun renderPicture(resources: Resources, skin: SnakeSkin, scene: Picture
     val path = (scene.snake + scene.trail).map { it.onBoard() }
     val length = scene.snake.size
     var history = RenderHistoryReducer.reset(0, board, path.takeLast(length))
-    fun pose(next: Direction, target: GridPoint) =
-        SnakeRenderPose(history, next, PlannedMove(next, target, grows = false, hitsBody = false), false)
+    fun pose(next: Direction, target: GridPoint, grows: Boolean = false) =
+        SnakeRenderPose(history, next, PlannedMove(next, target, grows, hitsBody = false), false)
     val apples = listOfNotNull(scene.apple?.let { RenderApple(it.onBoard()) })
     val coin = scene.coin?.onBoard()
     for (step in scene.trail.size - 1 downTo 0) {
@@ -90,7 +93,7 @@ internal fun renderPicture(resources: Resources, skin: SnakeSkin, scene: Picture
         motion.update(pose(direction, path[step]), apples, 0f, coin)
         history = RenderHistoryReducer.commit(history, PlannedMove(direction, path[step], false, false))
     }
-    val last = pose(Direction.RIGHT, board.neighbor(path.first(), Direction.RIGHT))
+    val last = pose(scene.heading, board.neighbor(path.first(), scene.heading), scene.grows)
     motion.update(last, apples, scene.phase, coin)
 
     val bitmap = createBitmap(width, height)
@@ -120,11 +123,11 @@ internal fun renderPicture(resources: Resources, skin: SnakeSkin, scene: Picture
 /**
  * Shows [scene] with the snake in [skin] on the board [theme], made off the main thread at its own size. The
  * last picture stays until the next is ready. [tag] is set, with the ids of the skin and the board, once the
- * picture of those is shown.
+ * picture of those is shown. [onDrawn] is told of each draw of a picture.
  */
 @Composable
 internal fun BoardPicture(skin: SnakeSkin, theme: BoardTheme, scene: PictureScene, modifier: Modifier = Modifier,
-    tag: String? = null) {
+    tag: String? = null, onDrawn: (() -> Unit)? = null) {
     val resources = LocalResources.current
     var size by remember { mutableStateOf(IntSize.Zero) }
     val shown by produceState<Pair<String, Bitmap>?>(null, skin, theme, scene, size) {
@@ -136,7 +139,8 @@ internal fun BoardPicture(skin: SnakeSkin, theme: BoardTheme, scene: PictureScen
         val (of, bitmap) = shown ?: return@Box
         val image = remember(bitmap) { bitmap.asImageBitmap() }
         Image(image, null, Modifier.fillMaxSize()
-            .then(if (tag != null) Modifier.testTag("${tag}_$of") else Modifier),
+            .then(if (tag != null) Modifier.testTag("${tag}_$of") else Modifier)
+            .then(if (onDrawn != null) Modifier.drawWithContent { drawContent(); onDrawn() } else Modifier),
             contentScale = ContentScale.Crop)
     }
 }

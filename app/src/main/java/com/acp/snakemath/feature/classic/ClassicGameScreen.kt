@@ -22,10 +22,12 @@ import com.acp.snakemath.R
 import com.acp.snakemath.core.game.ClassicEngine
 import com.acp.snakemath.core.model.ClassicConfig
 import com.acp.snakemath.core.ui.components.CoinPill
-import com.acp.snakemath.core.ui.components.ForestBackground
+import com.acp.snakemath.core.ui.components.BackdropLayout
+import com.acp.snakemath.core.ui.components.BoardBackground
 import com.acp.snakemath.core.ui.components.lineDp
 import com.acp.snakemath.core.ui.components.sharedStyle
 import com.acp.snakemath.core.ui.drawing.*
+import com.acp.snakemath.core.ui.theme.BoardColorTheme
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import com.acp.snakemath.feature.game.*
 import com.acp.snakemath.feature.results.ClassicResultsOverlay
@@ -37,9 +39,20 @@ import com.acp.snakemath.feature.game.GameUiState
 fun ClassicGameScreen(state: GameUiState, fraction: () -> Float, onTurn: (Direction) -> Unit,
     onPause: () -> Unit, onResume: () -> Unit, onRestart: () -> Unit, onHome: () -> Unit,
     modifier: Modifier = Modifier, audio: PauseAudio = PauseAudio()) {
+    // The screen and its cards take the colours and the scenery of the board in use.
+    BoardColorTheme(state.boardTheme) {
+        ClassicGame(state, fraction, onTurn, onPause, onResume, onRestart, onHome, modifier, audio)
+    }
+}
+
+@Composable
+private fun ClassicGame(state: GameUiState, fraction: () -> Float, onTurn: (Direction) -> Unit,
+    onPause: () -> Unit, onResume: () -> Unit, onRestart: () -> Unit, onHome: () -> Unit,
+    modifier: Modifier, audio: PauseAudio) {
     val blocked = state.phase in listOf(GamePhase.PAUSED, GamePhase.GAME_OVER, GamePhase.COMPLETED)
     val dims = SnakeMathTheme.dimens
-    ForestBackground {
+    val backdrop = remember { BackdropLayout() }
+    BoardBackground(state.boardTheme, backdrop, listOf(stringResource(R.string.game_ready_hint))) {
         Box(modifier.fillMaxSize()) {
             BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().padding(dims.gutter)
                 .then(if (blocked) Modifier.clearAndSetSemantics {} else Modifier)) {
@@ -55,12 +68,13 @@ fun ClassicGameScreen(state: GameUiState, fraction: () -> Float, onTurn: (Direct
                                     textAlign = TextAlign.Center))
                             GameHeader(state.classic.score, state.best, false, onPause)
                             Spacer(Modifier.weight(1f))
-                            GameInstructions(true, state.classic.coins, stacked = true)
+                            GameInstructions(true, state.classic.coins, stacked = true, backdrop.railPart)
                             Spacer(Modifier.weight(1f))
                         }
                         Column(Modifier.weight(1f).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
-                            ClassicBoard(state, fraction, !blocked, onTurn, Modifier.weight(1f).fillMaxWidth())
-                            ReadyHint(state.phase)
+                            ClassicBoard(state, fraction, !blocked, onTurn, Modifier.weight(1f).fillMaxWidth(),
+                                backdrop.boardPart)
+                            ReadyHint(state.phase, backdrop.hintPart)
                         }
                     }
                 } else {
@@ -68,17 +82,18 @@ fun ClassicGameScreen(state: GameUiState, fraction: () -> Float, onTurn: (Direct
                         verticalArrangement = Arrangement.spacedBy(dims.smallGap)) {
                         GameHeader(state.classic.score, state.best, showLogo, onPause)
                         GameInstructions(details, state.classic.coins, stacked = false)
-                        ClassicBoard(state, fraction, !blocked, onTurn, Modifier.weight(1f).fillMaxWidth())
-                        ReadyHint(state.phase)
+                        ClassicBoard(state, fraction, !blocked, onTurn, Modifier.weight(1f).fillMaxWidth(),
+                            backdrop.boardPart)
+                        ReadyHint(state.phase, backdrop.hintPart)
                     }
                 }
             }
             if (blocked) GameOverlayHost(state.sessionId) {
                 if (state.phase == GamePhase.PAUSED) PauseOverlay(state.round, state.best, audio, onResume,
-                    onRestart, onHome)
+                    onRestart, onHome, skin = state.skin, theme = state.boardTheme)
                 else ClassicResultsOverlay(state.classic.score, state.best, state.beatenBest,
                     state.phase == GamePhase.COMPLETED, onRestart, onHome, coins = state.classic.coins,
-                    coinTotal = state.coinTotal)
+                    coinTotal = state.coinTotal, skin = state.skin, theme = state.boardTheme)
             }
         }
     }
@@ -86,7 +101,7 @@ fun ClassicGameScreen(state: GameUiState, fraction: () -> Float, onTurn: (Direct
 
 @Composable
 private fun ClassicBoard(state: GameUiState, fraction: () -> Float, enabled: Boolean,
-    onTurn: (Direction) -> Unit, modifier: Modifier) {
+    onTurn: (Direction) -> Unit, modifier: Modifier, boardPart: Modifier) {
     val classic = state.classic
     // Queue-only publications retain these cache inputs and never rebuild the route artwork.
     val pose = remember(classic.direction, classic.plannedMove, state.history, state.firstInterval) {
@@ -103,6 +118,7 @@ private fun ClassicBoard(state: GameUiState, fraction: () -> Float, enabled: Boo
             (maxHeight - margin) / classic.config.board.rows).coerceAtLeast(0.dp)
         GameBoard(pose, apples, fraction,
             Modifier.size(cell * classic.config.board.columns + margin, cell * classic.config.board.rows + margin)
+                .then(boardPart)
                 .testTag("classic_board")
                 .boardSwipeInput(state.sessionId, enabled, dims.gameSwipeThreshold, onTurn),
             classicRunning = state.foregroundEligible && state.phase == GamePhase.RUNNING,
@@ -112,10 +128,10 @@ private fun ClassicBoard(state: GameUiState, fraction: () -> Float, enabled: Boo
 
 /** The mode's name with this round's coins, side by side or, in the narrow rail, [stacked]. */
 @Composable
-private fun GameInstructions(details: Boolean, coins: Int, stacked: Boolean) {
+private fun GameInstructions(details: Boolean, coins: Int, stacked: Boolean, modifier: Modifier = Modifier) {
     val colors = SnakeMathTheme.colors
     val dims = SnakeMathTheme.dimens
-    Column(horizontalAlignment = Alignment.CenterHorizontally,verticalArrangement = Arrangement.spacedBy(dims.smallGap)) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally,verticalArrangement = Arrangement.spacedBy(dims.smallGap)) {
         val label = SnakeMathTheme.typography.label
         // Both pills are as high as the name alone was, so the board keeps its size.
         val height = label.lineDp() + dims.smallGap * 2
@@ -153,10 +169,11 @@ private fun GameInstructions(details: Boolean, coins: Int, stacked: Boolean) {
 }
 
 @Composable
-private fun ReadyHint(phase: GamePhase) {
+private fun ReadyHint(phase: GamePhase, modifier: Modifier) {
     // Retain identical footer allocation so a held contact keeps its board-local origin.
     BasicText(stringResource(R.string.game_ready_hint),
-        modifier = if (phase == GamePhase.READY) Modifier else Modifier.alpha(0f).clearAndSetSemantics {},
+        modifier = modifier.then(if (phase == GamePhase.READY) Modifier
+            else Modifier.alpha(0f).clearAndSetSemantics {}),
         style = SnakeMathTheme.typography.label.copy(color = SnakeMathTheme.colors.cream,textAlign = TextAlign.Center))
 }
 

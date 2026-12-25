@@ -139,6 +139,12 @@ class ClassicGameLifecycleTest {
         val queued = rule.onNodeWithTag("classic_board").captureToImage().asAndroidBitmap()
         assertTrue("Queue-only update cannot reset pose/phase",before.sameAs(queued))
         rule.runOnUiThread { vm.pause(vm.uiState.value.sessionId) }
+        // The card's picture is made off the main thread: the frozen screen is the one that shows it.
+        rule.waitUntil(20_000) {
+            rule.mainClock.advanceTimeByFrame()
+            rule.onAllNodesWithTag("pause_picture_leafy_grass", useUnmergedTree = true)
+                .fetchSemanticsNodes().isNotEmpty()
+        }
         rule.mainClock.advanceTimeBy(32)
         val paused = rule.onRoot().captureToImage().asAndroidBitmap()
         now = 9000; rule.mainClock.advanceTimeBy(100)

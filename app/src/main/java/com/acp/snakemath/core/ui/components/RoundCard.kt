@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.layout.layoutId
@@ -35,9 +36,12 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.acp.snakemath.R
-import com.acp.snakemath.core.ui.drawing.StillBoard
-import com.acp.snakemath.core.ui.drawing.StillScene
-import com.acp.snakemath.core.ui.drawing.rememberPreparedSnakeHead
+import com.acp.snakemath.core.model.BoardTheme
+import com.acp.snakemath.core.model.SnakeSkin
+import com.acp.snakemath.core.ui.drawing.BoardLook
+import com.acp.snakemath.core.ui.drawing.BoardPicture
+import com.acp.snakemath.core.ui.drawing.LocalStillBoardObserver
+import com.acp.snakemath.core.ui.drawing.PictureScene
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 
 /** The sizes of a card over a stopped round, on a phone or on a short one. */
@@ -223,15 +227,22 @@ internal fun CardSecondaryButton(text: String, onClick: () -> Unit, look: RoundC
     PillButton(text, onClick, modifier.heightIn(min = look.secondary), icon, labelStyle, sides)
 }
 
-/** A still picture of the snake in a rounded field, as wide as the card. It has no words. */
+/**
+ * A still picture of the player's snake on their board, in a rounded field as wide as the card. The board's
+ * ground colour shows until the picture is made. It has no words.
+ */
 @Composable
-internal fun CardPicture(scene: StillScene, tag: String, modifier: Modifier = Modifier) {
+internal fun CardPicture(skin: SnakeSkin, theme: BoardTheme, scene: PictureScene, tag: String,
+    modifier: Modifier = Modifier) {
     val colors = SnakeMathTheme.colors
     val dims = SnakeMathTheme.dimens
     val shape = RoundedCornerShape(dims.modePictureRadius)
     Box(modifier.fillMaxWidth().height(dims.resultPictureHeight).testTag(tag).clip(shape)
-        .background(colors.boardField).border(dims.border, colors.border, shape).padding(dims.border)) {
-        StillBoard(scene, scene, 0f, rememberPreparedSnakeHead(), Modifier.fillMaxSize())
+        .background(Color(BoardLook.of(theme).ground)).border(dims.border, colors.border, shape)
+        .padding(dims.border)) {
+        BoardPicture(skin, theme, scene,
+            Modifier.fillMaxSize().clip(RoundedCornerShape(dims.modePictureRadius - dims.border)), tag = tag,
+            onDrawn = LocalStillBoardObserver.current)
     }
 }
 

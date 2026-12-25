@@ -1,6 +1,7 @@
 package com.acp.snakemath.core.ui.theme
 
 import androidx.compose.runtime.*
+import com.acp.snakemath.core.model.BoardTheme
 
 private val LocalColors = staticCompositionLocalOf { SnakeMathColors() }
 private val LocalTypography = staticCompositionLocalOf { SnakeMathTypography() }
@@ -24,4 +25,10 @@ fun SnakeMathTheme(
         LocalDimens provides dimens,
         content = content,
     )
+}
+
+/** The colours of [theme] for [content] alone: the game screen with its cards. */
+@Composable
+internal fun BoardColorTheme(theme: BoardTheme, content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalColors provides remember(theme) { boardColors(theme) }, content = content)
 }

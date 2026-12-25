@@ -22,11 +22,14 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import com.acp.snakemath.R
+import com.acp.snakemath.core.model.BoardTheme
 import com.acp.snakemath.core.model.MdasState
 import com.acp.snakemath.core.model.RoundState
+import com.acp.snakemath.core.model.SnakeSkin
 import com.acp.snakemath.core.ui.components.*
 import com.acp.snakemath.core.ui.drawing.BoardRect
-import com.acp.snakemath.core.ui.drawing.stillScene
+import com.acp.snakemath.core.ui.drawing.PictureCell
+import com.acp.snakemath.core.ui.drawing.PictureScene
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import com.acp.snakemath.feature.modes.labelResource
 
@@ -34,14 +37,20 @@ import com.acp.snakemath.feature.modes.labelResource
 class PauseAudio(val sound: Boolean = true, val music: Boolean = true,
     val onSound: (Boolean) -> Unit = {}, val onMusic: (Boolean) -> Unit = {})
 
-/** The snake at rest, curled as in the design. Cells from the head. */
-private val resting = stillScene(BoardRect(-.2, -.3, 9.2, 3.3), listOf(4 to 1, 3 to 1, 3 to 0, 4 to 0, 5 to 0,
-    6 to 0, 6 to 1, 6 to 2, 5 to 2, 4 to 2, 3 to 2, 2 to 2), .52f)
+/** The snake at rest, curled as in the design, with its trail leading in from the left. Cells from the head. */
+private val resting = PictureScene(BoardRect(-.2, -.3, 9.2, 3.3),
+    snake = listOf(4 to 1, 3 to 1, 3 to 0, 4 to 0, 5 to 0, 6 to 0, 6 to 1, 6 to 2, 5 to 2, 4 to 2, 3 to 2,
+        2 to 2).map { PictureCell(it.first, it.second) },
+    trail = (1 downTo -4).map { PictureCell(it, 2) }, phase = .52f, grows = true)
 
-/** The card of a paused round: how it stands, what to do next, and the sound. */
+/**
+ * The card of a paused round: how it stands, what to do next, and the sound. The picture is of [skin] on
+ * the board [theme].
+ */
 @Composable
 fun PauseOverlay(round: RoundState, best: Int?, audio: PauseAudio, onResume: () -> Unit,
-    onRestart: () -> Unit, onHome: () -> Unit, modifier: Modifier = Modifier) {
+    onRestart: () -> Unit, onHome: () -> Unit, modifier: Modifier = Modifier, skin: SnakeSkin = SnakeSkin.LEAFY,
+    theme: BoardTheme = BoardTheme.GRASS) {
     val title = stringResource(R.string.game_paused)
     val dims = SnakeMathTheme.dimens
     val mdas = round as? MdasState
@@ -50,7 +59,7 @@ fun PauseOverlay(round: RoundState, best: Int?, audio: PauseAudio, onResume: () 
         if (mdas == null) CardModeChip(stringResource(R.string.classic_mode), null, look)
         else CardModeChip(stringResource(R.string.mdas_mode),
             stringResource(mdas.config.difficulty.labelResource()).uppercase(), look)
-        CardPicture(resting, "pause_picture", Modifier.droppable())
+        CardPicture(skin, theme, resting, "pause_picture", Modifier.droppable())
         CardScores(look, { CardScore(round.score, look, it) }) { column ->
             if (mdas == null) Best(best, look, column)
             else Lives(mdas.lives, mdas.config.startingLives, look, column)

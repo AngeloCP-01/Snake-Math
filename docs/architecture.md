@@ -211,6 +211,8 @@ The fallback is defensive behavior, not a relaxation of the PRD's orientation ac
 
 Use safe-area insets, a bounded board and scalable HUD layout. On resizing/form-factor change, retain the current round profile; pause when the host is no longer interactive. A new round started from mode selection can select the new form factor. Accessibility labels cover buttons/lives/score and polite feedback; swipe-only gameplay remains a product constraint rather than a claim of full screen-reader accessibility.
 
+Around the board, `BoardBackground` draws one picture of the board's scenery (T-044). `BackdropScenes` holds what each board has, `fitPile` sizes it to the room left under the board, and `BackdropPainting` makes it once per screen size off the main thread. It has its own layer and is not drawn again while the snake moves. `BoardColorTheme` gives the board's colours to the game screen alone. GRASS keeps the forest picture.
+
 ## 10. Preferences and side effects
 
 | Stored value | Behavior |
