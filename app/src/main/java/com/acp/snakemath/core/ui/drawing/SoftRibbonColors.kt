@@ -13,28 +13,30 @@ internal const val SOFT_TEXELS = 32
  * color at `a`. One whose centre is inside gets `background (1-a)² + base a (1-a) + ribbon a`. Not
  * premultiplied.
  */
-internal fun softRibbonColors(): IntArray = softRow({ Tokens.ribbonColors[it] }) { ribbon, coverage ->
-    if (coverage < .5) return@softRow argb(coverage, Tokens.SNAKE_BASE)
-    fun channel(shift: Int) = (((ribbon shr shift and 255) +
-        (Tokens.SNAKE_BASE shr shift and 255) * (1 - coverage)) / (2 - coverage)).roundToInt() shl shift
-    argb(1 - (1 - coverage) * (1 - coverage), channel(16) or channel(8) or channel(0))
-}
+internal fun softRibbonColors(ribbons: IntArray = Tokens.ribbonColors, base: Int = Tokens.SNAKE_BASE): IntArray =
+    softRow({ ribbons[it] }, ribbons.first(), ribbons.last()) { ribbon, coverage ->
+        if (coverage < .5) return@softRow argb(coverage, base)
+        fun channel(shift: Int) = (((ribbon shr shift and 255) +
+            (base shr shift and 255) * (1 - coverage)) / (2 - coverage)).roundToInt() shl shift
+        argb(1 - (1 - coverage) * (1 - coverage), channel(16) or channel(8) or channel(0))
+    }
 
 /** The same row for the shadow: solid, fading to nothing by plain coverage. The layer gives the strength. */
 internal fun softShadowColors(): IntArray {
     val rgb = Tokens.SNAKE_SHADOW and 0xFFFFFF
-    return softRow({ (0xFF shl 24) or rgb }) { _, coverage -> argb(coverage, rgb) }
+    return softRow({ (0xFF shl 24) or rgb }, 0, 0) { _, coverage -> argb(coverage, rgb) }
 }
 
 private fun argb(alpha: Double, rgb: Int) = ((255 * alpha).roundToInt() shl 24) or (rgb and 0xFFFFFF)
 
-private inline fun softRow(middle: (Int) -> Int, edge: (ribbon: Int, coverage: Double) -> Int): IntArray {
+private inline fun softRow(middle: (Int) -> Int, first: Int, last: Int,
+    edge: (ribbon: Int, coverage: Double) -> Int): IntArray {
     val colors = IntArray(SOFT_TEXELS * 2 + Tokens.RIBBONS)
     for (ribbon in 0 until Tokens.RIBBONS) colors[SOFT_TEXELS + ribbon] = middle(ribbon)
     for (i in 0 until SOFT_TEXELS) {
         val coverage = (i + .5) / SOFT_TEXELS
-        colors[i] = edge(Tokens.ribbonColors.first(), coverage)
-        colors[colors.lastIndex - i] = edge(Tokens.ribbonColors.last(), coverage)
+        colors[i] = edge(first, coverage)
+        colors[colors.lastIndex - i] = edge(last, coverage)
     }
     return colors
 }

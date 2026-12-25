@@ -22,14 +22,19 @@ import com.acp.snakemath.core.model.GameSettings
 import com.acp.snakemath.core.model.GoldCoin
 import com.acp.snakemath.core.model.GridPoint
 import com.acp.snakemath.core.model.RoundState
+import com.acp.snakemath.core.model.ShopKind
+import com.acp.snakemath.core.model.SnakeSkin
 import com.acp.snakemath.core.ui.drawing.ClassicMeshWork
 import com.acp.snakemath.core.ui.drawing.LocalClassicMeshObserver
+import com.acp.snakemath.core.ui.drawing.SkinHeads
 import com.acp.snakemath.core.ui.drawing.WithClassicRendererExperiment
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
+import com.acp.snakemath.data.repository.CoinsState
 import com.acp.snakemath.feature.game.DeviceMusic
 import com.acp.snakemath.feature.game.DeviceSounds
 import com.acp.snakemath.feature.game.RoundFeedbackViewModel
 import com.acp.snakemath.feature.game.SoundsViewModel
+import com.acp.snakemath.testutil.FakeCoinRepository
 import com.acp.snakemath.testutil.FakeSettingsRepository
 import com.acp.snakemath.testutil.FakeVibration
 import com.acp.snakemath.feature.game.ClassicGameRoute
@@ -61,7 +66,8 @@ import org.junit.Test
  * smLengthCourse interior | wrap; smLengthSeconds (35); smLengthCopies=true counts translated
  * copies on every frame, which costs time and so is not for timed runs; smLengthAudio=true plays the
  * real effects and music with the round. Without it the round is silent. smLengthCoin=true leaves a gold coin
- * and its ring on the board for the whole play.
+ * and its ring on the board for the whole play. smLengthSkin=leafy | berry | tiger | lolly | coral |
+ * galaxy plays in that snake, from a wallet in memory.
  */
 class ClassicLengthPlaybackTest {
     @Test fun playAtFixedLength() {
@@ -77,6 +83,12 @@ class ClassicLengthPlaybackTest {
         val countAllFrames = arguments.getString("smLengthCopies") == "true"
         val audio = arguments.getString("smLengthAudio") == "true"
         val coin = arguments.getString("smLengthCoin") == "true"
+        val skin = arguments.getString("smLengthSkin")?.let { id -> SnakeSkin.entries.single { it.id == id } }
+        // As a round would find it, made already.
+        if (skin != null) SkinHeads.of(InstrumentationRegistry.getInstrumentation().targetContext.resources, skin)
+        val wallet = skin?.let {
+            FakeCoinRepository(CoinsState.Ready(0, setOf(it), mapOf(ShopKind.SNAKE to it)))
+        }
         val rendererIntent = rendererIntent(mode)
 
         // Frames are observed only when this is set: after the timed play, or with smLengthCopies.
@@ -112,7 +124,7 @@ class ClassicLengthPlaybackTest {
                     enableCrickets = true, chooseCricket = { 99 }, chooseHop = { 0 })
                 // The head would first reach this cell after the play has ended.
                 recorder = PaceRecorder(if (coin) rules.withCoin(cellAt(COIN_AT)) else rules)
-                owner = GameViewModel(recorder, recorder::now)
+                owner = GameViewModel(recorder, recorder::now, coins = wallet)
                 recorder.owner = owner
                 activity.viewModelStore.put("classic-length", owner)
                 if (audio) {
@@ -211,6 +223,7 @@ class ClassicLengthPlaybackTest {
                 recorder.log(TAG, endedAt)
             }
             Log.i(TAG, "renderer mode=$mode $renderer")
+            if (skin != null) assertEquals(skin, finalState.skin)
             Log.i(TAG, JSONObject().put("cells", cells).put("finalCells", finalState.classic.snake.size)
                 .put("mode", mode).put("course", course).put("elapsedMs", endedAt - startedAt)
                 .put("moves", finalState.history.headOrdinal - startHead)

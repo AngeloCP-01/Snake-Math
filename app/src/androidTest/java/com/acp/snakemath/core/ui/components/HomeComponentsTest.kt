@@ -17,8 +17,8 @@ class HomeComponentsTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
     @Test fun settingsHasMinimumWidthAndVisibleCreamIcon() {
-        rule.activity.setContent { SnakeMathTheme { HomeScreen(HomeUiState(), {}, {}) } }
-        val button = rule.onNodeWithText("Settings")
+        rule.activity.setContent { SnakeMathTheme { HomeScreen(HomeUiState(), {}, {}, {}) } }
+        val button = rule.onNodeWithText("SETTINGS")
         button.assertWidthIsAtLeast(136.dp).assertHeightIsAtLeast(48.dp)
         val gear = rule.onNodeWithTag("settings_gear", useUnmergedTree = true)
         gear.assertWidthIsEqualTo(26.dp).assertHeightIsEqualTo(26.dp)
@@ -30,7 +30,7 @@ class HomeComponentsTest {
     }
 
     @Test fun scorePanelKeepsTrophyBesideBothModeValues() {
-        rule.activity.setContent { SnakeMathTheme { HomeScreen(HomeUiState(120, 340), {}, {}) } }
+        rule.activity.setContent { SnakeMathTheme { HomeScreen(HomeUiState(120, 340), {}, {}, {}) } }
         val trophy = rule.onNodeWithTag("best_scores_trophy", useUnmergedTree = true)
         trophy.assertWidthIsEqualTo(48.dp).assertHeightIsEqualTo(48.dp)
         val pixels = trophy.captureToImage().toPixelMap()

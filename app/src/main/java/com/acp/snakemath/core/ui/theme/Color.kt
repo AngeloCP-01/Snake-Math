@@ -11,6 +11,9 @@ data class SnakeMathColors(
     val panel: Color = Color(0xFF053F1C),
     val border: Color = Color(0xFF195C20),
     val cream: Color = Color(0xFFF7F2BB),
+    /** The card of the shown thing in the shop. */
+    val shopSelected: Color = Color(0xFF0A4F2A),
+    val shopOwned: Color = Color(0xFFC9D3A0),
     val gold: Color = Color(0xFFF7D548),
     val ink: Color = Color(0xFF03371F),
     val onPrimary: Color = Color(0xFF03481A),

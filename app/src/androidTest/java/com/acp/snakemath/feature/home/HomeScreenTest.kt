@@ -44,12 +44,12 @@ class HomeScreenTest {
             CompositionLocalProvider(LocalDensity provides Density(1f, fontScale)) {
                 Box(Modifier.requiredSize(width.dp, height.dp).testTag("viewport")
                     .consumeWindowInsets(WindowInsets.safeDrawing)) {
-                    SnakeMathTheme { HomeScreen(HomeUiState(classic, mdas, coins = 100_000), {}, {}) }
+                    SnakeMathTheme { HomeScreen(HomeUiState(classic, mdas, coins = 100_000), {}, {}, {}) }
                 }
             }
         }
         val viewport = rule.onNodeWithTag("viewport").getUnclippedBoundsInRoot()
-        listOf("PLAY", "Settings", "Classic best", "Math best", "$classic", "$mdas").distinct().forEach { text ->
+        listOf("PLAY", "SHOP", "SETTINGS", "Classic best", "Math best", "$classic", "$mdas").distinct().forEach { text ->
             val nodes = rule.onAllNodesWithText(text, useUnmergedTree = true)
             val count = if (classic == mdas && text == "$classic") 2 else 1
             nodes.assertCountEquals(count)
@@ -66,7 +66,7 @@ class HomeScreenTest {
         val mascot = assertFullyContained(rule.onNodeWithTag("home_mascot", useUnmergedTree = true), viewport)
         val play = assertFullyContained(rule.onNodeWithText("PLAY"), viewport)
         val panel = assertFullyContained(rule.onNodeWithTag("best_scores_panel"), viewport)
-        val settings = assertFullyContained(rule.onNodeWithText("Settings"), viewport)
+        val settings = assertFullyContained(rule.onNodeWithText("SETTINGS"), viewport)
         val textNodes = rule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
         repeat(textNodes.fetchSemanticsNodes().size) { index ->
             assertFullyContained(textNodes[index], viewport)
@@ -78,13 +78,16 @@ class HomeScreenTest {
         assertSeparatedAbove(subtitle, mascot)
         assertSeparatedAbove(play, panel)
         assertSeparatedAbove(panel, settings)
+        val shop = assertFullyContained(rule.onNodeWithText("SHOP"), viewport)
+        assertEquals("SHOP and SETTINGS share a row", settings.top, shop.top)
+        assertTrue("SHOP is left of SETTINGS", shop.right < settings.left)
         if (width > height) {
             assertTrue("Tablet columns overlap", maxOf(title.right, subtitle.right, mascot.right) <=
-                minOf(play.left, panel.left, settings.left))
+                minOf(play.left, panel.left, shop.left))
         } else {
             assertSeparatedAbove(mascot, play)
         }
-        for (text in listOf("PLAY", "Settings")) {
+        for (text in listOf("PLAY", "SHOP", "SETTINGS")) {
             rule.onNodeWithText(text).assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
         }
     }
@@ -100,8 +103,9 @@ class HomeScreenTest {
         assertEquals(filled, rule.onNodeWithTag("best_scores_panel").getUnclippedBoundsInRoot())
     }
 
-    private fun show(state: HomeUiState, play: () -> Unit = {}, settings: () -> Unit = {}) {
-        rule.activity.setContentForTest(state, play, settings)
+    private fun show(state: HomeUiState, play: () -> Unit = {}, settings: () -> Unit = {},
+        shop: () -> Unit = {}) {
+        rule.activity.setContentForTest(state, play, shop, settings)
     }
 
     @Test fun scoresRetainModeAssociation() {
@@ -127,20 +131,23 @@ class HomeScreenTest {
             rule.onNodeWithContentDescription(spoken).assertIsDisplayed()
             rule.onNodeWithText("$coins", useUnmergedTree = true).assertIsDisplayed()
         }
-        rule.onNodeWithText("SHOP").assertDoesNotExist()
     }
 
     @Test fun actionsDispatchSeparateCallbacks() {
         var plays = 0
+        var shops = 0
         var settings = 0
-        show(HomeUiState(), { plays++ }, { settings++ })
+        show(HomeUiState(), { plays++ }, { settings++ }, { shops++ })
         rule.onNodeWithText("PLAY").performClick()
-        rule.runOnIdle { assertEquals(1, plays); assertEquals(0, settings) }
-        rule.onNodeWithText("Settings").performClick()
-        rule.runOnIdle { assertEquals(1, plays); assertEquals(1, settings) }
+        rule.runOnIdle { assertEquals(listOf(1, 0, 0), listOf(plays, shops, settings)) }
+        rule.onNodeWithText("SHOP").performClick()
+        rule.runOnIdle { assertEquals(listOf(1, 1, 0), listOf(plays, shops, settings)) }
+        rule.onNodeWithText("SETTINGS").performClick()
+        rule.runOnIdle { assertEquals(listOf(1, 1, 1), listOf(plays, shops, settings)) }
     }
 }
 
-private fun MainActivity.setContentForTest(state: HomeUiState, play: () -> Unit, settings: () -> Unit) {
-    setContent { SnakeMathTheme { HomeScreen(state, play, settings) } }
+private fun MainActivity.setContentForTest(state: HomeUiState, play: () -> Unit, shop: () -> Unit,
+    settings: () -> Unit) {
+    setContent { SnakeMathTheme { HomeScreen(state, play, shop, settings) } }
 }

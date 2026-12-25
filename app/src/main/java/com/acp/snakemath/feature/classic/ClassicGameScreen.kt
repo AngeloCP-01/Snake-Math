@@ -106,7 +106,7 @@ private fun ClassicBoard(state: GameUiState, fraction: () -> Float, enabled: Boo
                 .testTag("classic_board")
                 .boardSwipeInput(state.sessionId, enabled, dims.gameSwipeThreshold, onTurn),
             classicRunning = state.foregroundEligible && state.phase == GamePhase.RUNNING,
-            ambient = ambient, coin = coin)
+            ambient = ambient, coin = coin, skin = state.skin)
     }
 }
 

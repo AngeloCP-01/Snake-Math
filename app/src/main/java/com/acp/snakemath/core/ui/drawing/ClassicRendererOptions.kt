@@ -1,5 +1,6 @@
 package com.acp.snakemath.core.ui.drawing
 
+import com.acp.snakemath.core.model.SnakeSkin
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.Build
@@ -34,11 +35,12 @@ internal fun ordinaryRendererSession(sdk: Int) =
 internal fun useClassicMesh(mode: String, classic: Boolean, sdk: Int, hardware: Boolean) =
     classic && mode == "canvas_mesh" && sdk >= 29 && hardware
 
-internal fun createClassicMesh(pose: SnakeRenderPose, head: Bitmap, session: ClassicRendererSession): ClassicMeshLayer? {
+internal fun createClassicMesh(pose: SnakeRenderPose, head: Bitmap, session: ClassicRendererSession,
+    skin: SnakeSkin = SnakeSkin.LEAFY): ClassicMeshLayer? {
     if (!useClassicMesh(session.options.mode, true, Build.VERSION.SDK_INT, true)) return null
     // Only ordinary play draws culled copies. Experiment launches keep their whole copies.
     val ordinary = session.runId == null
-    return ClassicMeshDrawing(pose, head, session.options.mode, cullCopies = ordinary)
+    return ClassicMeshDrawing(pose, head, session.options.mode, cullCopies = ordinary, skin = skin)
         .also { it.boundedCopies = ordinary }
 }
 

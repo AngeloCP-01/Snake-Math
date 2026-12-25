@@ -11,8 +11,13 @@ import androidx.compose.ui.platform.LocalResources
 import com.acp.snakemath.R
 import kotlin.math.roundToInt
 
+/** The head picture and where its top left lies in the atlas. */
+internal class PreparedHead(val bitmap: Bitmap, val left: Int, val top: Int)
+
 /** Extracts the approved right-facing face without mutating the atlas. Call outside drawing. */
-fun prepareSnakeHead(source: Bitmap): Bitmap {
+fun prepareSnakeHead(source: Bitmap): Bitmap = prepareHead(source).bitmap
+
+internal fun prepareHead(source: Bitmap): PreparedHead {
     require(source.width >= 683 && source.height >= 600)
     val pixels = IntArray(653 * 445)
     source.getPixels(pixels, 0, 653, 30, 155, 653, 445)
@@ -25,7 +30,7 @@ fun prepareSnakeHead(source: Bitmap): Bitmap {
             right = maxOf(right, x); bottom = maxOf(bottom, y)
         }
     }
-    if (right < left) return Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)
+    if (right < left) return PreparedHead(Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888), 30, 155)
     val width = right - left + 1
     val height = bottom - top + 1
     val output = IntArray(width * height)
@@ -35,7 +40,7 @@ fun prepareSnakeHead(source: Bitmap): Bitmap {
         val alpha = (Color.alpha(original) * mask).roundToInt()
         output[y * width + x] = (original and 0x00FFFFFF) or (alpha shl 24)
     }
-    return Bitmap.createBitmap(output, width, height, Bitmap.Config.ARGB_8888)
+    return PreparedHead(Bitmap.createBitmap(output, width, height, Bitmap.Config.ARGB_8888), 30 + left, 155 + top)
 }
 
 @Composable

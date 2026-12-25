@@ -98,7 +98,7 @@ class PauseSoundNavigationTest {
 
     @Test fun theCardAndSettingsShowTheSameChoices() {
         host()
-        click("Settings")
+        click("SETTINGS")
         click("Music, A tune while you play")
         click("Back to Home")
         click("PLAY"); click("Play Classic Apple")
@@ -113,7 +113,7 @@ class PauseSoundNavigationTest {
         cardSwitch("Music").assertIsOn()
         click("HOME")
 
-        click("Settings")
+        click("SETTINGS")
         rule.onNode(isSwitch and hasContentDescription("Sound, Bites, wins and taps")).assertIsOff()
         rule.onNode(isSwitch and hasContentDescription("Music, A tune while you play")).assertIsOn()
         click("Sound, Bites, wins and taps")

@@ -79,7 +79,7 @@ class NavigationRecreationTest {
     @Test fun classicAndUnderlyingHardSurviveRecreation() = recreateFrom("Classic")
     @Test fun mdasHardAndUnderlyingSelectionSurviveRecreation() = recreateFrom("MDAS")
     @Test fun settingsSurvivesRecreation() {
-        rule.onNodeWithText("Settings").performClick()
+        rule.onNodeWithText("SETTINGS").performClick()
         rule.activityRule.scenario.recreate()
         rule.onNodeWithContentDescription("Sound, Bites, wins and taps").assertIsDisplayed()
         click("Back to Home")

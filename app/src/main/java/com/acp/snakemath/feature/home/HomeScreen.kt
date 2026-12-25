@@ -10,7 +10,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -21,7 +20,8 @@ import com.acp.snakemath.core.ui.components.*
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 
 @Composable
-fun HomeScreen(state: HomeUiState, onPlay: () -> Unit, onSettings: () -> Unit, modifier: Modifier = Modifier) {
+fun HomeScreen(state: HomeUiState, onPlay: () -> Unit, onShop: () -> Unit, onSettings: () -> Unit,
+    modifier: Modifier = Modifier) {
     val baseDimens = SnakeMathTheme.dimens
     val baseType = SnakeMathTheme.typography
     ForestBackground {
@@ -49,7 +49,7 @@ fun HomeScreen(state: HomeUiState, onPlay: () -> Unit, onSettings: () -> Unit, m
                 buttonHeight = 48.dp) else baseDimens.copy(gap = 12.dp)
             SnakeMathTheme(typography = type, dimens = dims) {
                 Column(Modifier.fillMaxSize()) {
-                    HomeCoins(state.coins, state.coinsLoading, Modifier.align(Alignment.End))
+                    WalletPill(state.coins, state.coinsLoading, Modifier.align(Alignment.End).testTag("home_coins"))
                     if (wide) {
                         Row(Modifier.weight(1f).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(baseDimens.gap)) {
@@ -60,7 +60,7 @@ fun HomeScreen(state: HomeUiState, onPlay: () -> Unit, onSettings: () -> Unit, m
                             }
                             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(dims.gap)) {
-                                HomeActions(state, onPlay, onSettings)
+                                HomeActions(state, onPlay, onShop, onSettings)
                             }
                         }
                     } else {
@@ -69,26 +69,13 @@ fun HomeScreen(state: HomeUiState, onPlay: () -> Unit, onSettings: () -> Unit, m
                             HomeHeading()
                             // Controls measure first. Artwork uses only the remaining height.
                             HomeMascot(Modifier.weight(1f, fill = false))
-                            HomeActions(state, onPlay, onSettings)
+                            HomeActions(state, onPlay, onShop, onSettings)
                         }
                     }
                 }
             }
         }
     }
-}
-
-/** All the player's coins: blank while they load, a dash if their file cannot be read. */
-@Composable
-private fun HomeCoins(coins: Int?, loading: Boolean, modifier: Modifier) {
-    val dims = SnakeMathTheme.dimens
-    val spoken = when {
-        coins != null -> pluralStringResource(R.plurals.coins_total_spoken, coins, coins)
-        loading -> stringResource(R.string.coins_loading)
-        else -> stringResource(R.string.coins_unavailable)
-    }
-    val shown = coins?.toString() ?: if (loading) "" else stringResource(R.string.unavailable_value)
-    CoinPill(shown, spoken, dims.coinIconHome, dims.coinPillHeight, modifier.testTag("home_coins"))
 }
 
 @Composable
@@ -106,10 +93,16 @@ private fun HomeMascot(modifier: Modifier) {
 }
 
 @Composable
-private fun HomeActions(state: HomeUiState, onPlay: () -> Unit, onSettings: () -> Unit) {
+private fun HomeActions(state: HomeUiState, onPlay: () -> Unit, onShop: () -> Unit, onSettings: () -> Unit) {
     PrimaryButton(stringResource(R.string.play), onPlay)
     BestScoresPanel(state.classicBest, state.mdasBest, state.loading)
-    PillButton(stringResource(R.string.settings), onSettings, icon = { SettingsGear(Modifier.size(26.dp)) })
+    // Side by side, sharing the width, at every text size.
+    Row(Modifier.widthIn(max = 320.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        PillButton(stringResource(R.string.shop), onShop, Modifier.weight(1f), icon = { CoinIcon(22.dp) },
+            sides = SnakeMathTheme.dimens.smallGap, shrink = true)
+        PillButton(stringResource(R.string.settings), onSettings, Modifier.weight(1f),
+            icon = { SettingsGear(Modifier.size(26.dp)) }, sides = SnakeMathTheme.dimens.smallGap, shrink = true)
+    }
 }
 
 @Preview(widthDp = 390, heightDp = 844)
@@ -118,5 +111,5 @@ private fun HomeActions(state: HomeUiState, onPlay: () -> Unit, onSettings: () -
 @Preview(widthDp = 1024, heightDp = 768)
 @Composable
 private fun HomePreview() {
-    SnakeMathTheme { HomeScreen(HomeUiState(120, 340, coins = 240), {}, {}) }
+    SnakeMathTheme { HomeScreen(HomeUiState(120, 340, coins = 240), {}, {}, {}) }
 }

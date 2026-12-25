@@ -21,7 +21,7 @@ private const val STEP = .1
  * middle, laid over the snake along its own route with the body's shading. It needs triangles, so it is
  * not drawn by a hardware canvas before API 29.
  */
-internal class SnakeBump(bumps: Int) {
+internal class SnakeBump(bumps: Int, ribbons: IntArray = Tokens.ribbonColors) : Swell {
     private val vertices = FloatArray(bumps * SECTIONS * 4)
     private val shades = FloatArray(bumps * SECTIONS * 4)
     private val dark = FloatArray(bumps * SECTIONS * 4) { .5f }
@@ -32,14 +32,20 @@ internal class SnakeBump(bumps: Int) {
             for (corner in CORNERS) index[at++] = (first + corner).toShort()
         }
     }
-    private val bodyPaint = Paint().apply { shader = row(Tokens.ribbonColors) }
+    private val bodyPaint = Paint().apply { shader = row(ribbons) }
     // Opaque: the shadows' layer gives them their strength.
     private val shadowPaint = Paint().apply { shader = row(intArrayOf(Tokens.SNAKE_SHADOW or OPAQUE)) }
     private var count = 0
+    /** Each drawn bump's distance behind the head and along the body. */
+    private val behinds = FloatArray(bumps)
+    private val centres = FloatArray(bumps)
+    private var head = 0.0
+    private var length = 0.0
 
     fun prepare(geometry: SnakeGeometry, motion: BoardMotion) {
         count = 0
-        val length = geometry.headDistance - geometry.tailDistance
+        head = geometry.headDistance
+        length = geometry.headDistance - geometry.tailDistance
         for (bump in 0 until motion.bumps) {
             val behind = motion.bump(bump).toDouble()
             if (behind < 0 || behind > length) continue
@@ -52,10 +58,7 @@ internal class SnakeBump(bumps: Int) {
                     (Tokens.BODY_WIDTH * Tokens.TAPER_LENGTH)).coerceIn(0.0, 1.0)
                 val body = Tokens.BODY_WIDTH * .5 * sqrt(1 - (1 - progress) * (1 - progress))
                 val away = (v - behind) / .36
-                // It eases in at the head and out before the tail.
-                val swell = 1 + .34 * min(1.0, (length - v).coerceAtLeast(0.0) / 2) * min(1.0, v / .5) *
-                    exp(-away * away)
-                val radius = body * swell
+                val radius = body * swell(v, away)
                 val nx = -sin(sample.tangentRadians) * radius
                 val ny = cos(sample.tangentRadians) * radius
                 vertices[at] = (sample.point.x - nx).toFloat()
@@ -68,18 +71,46 @@ internal class SnakeBump(bumps: Int) {
                 shades[at + 3] = .5f
                 at += 4
             }
+            behinds[count] = behind.toFloat()
+            centres[count] = (geometry.headDistance - behind).toFloat()
             count++
         }
     }
 
-    fun draw(canvas: Canvas) = draw(canvas, shades, bodyPaint)
+    /** How much wider the body is at [distance] along it than without a bump. */
+    override fun at(distance: Float): Float {
+        var most = 1f
+        for (bump in 0 until count) {
+            val v = head - distance
+            val away = (v - behinds[bump]) / .36
+            if (away * away < 9) most = maxOf(most, swell(v, away).toFloat())
+        }
+        return most
+    }
 
-    fun shadow(canvas: Canvas) = draw(canvas, dark, shadowPaint)
+    /** It eases in at the head and out before the tail. */
+    private fun swell(behindHead: Double, away: Double) = 1 + .34 *
+        min(1.0, (length - behindHead).coerceAtLeast(0.0) / 2) * min(1.0, (behindHead / .5).coerceAtLeast(0.0)) *
+        exp(-away * away)
 
-    private fun draw(canvas: Canvas, texture: FloatArray, paint: Paint) {
-        if (count == 0 || canvas.isHardwareAccelerated && Build.VERSION.SDK_INT < 29) return
-        canvas.drawVertices(Canvas.VertexMode.TRIANGLES, count * SECTIONS * 4, vertices, 0, texture, 0, null, 0,
-            triangles, 0, count * (SECTIONS - 1) * 6, paint)
+    /** The bumps centred in [from] until [until] along the body. */
+    fun draw(canvas: Canvas, from: Float = Float.NEGATIVE_INFINITY, until: Float = Float.POSITIVE_INFINITY) {
+        if (from == Float.NEGATIVE_INFINITY && until == Float.POSITIVE_INFINITY) {
+            draw(canvas, shades, bodyPaint, 0, count)
+        } else {
+            for (bump in 0 until count) {
+                if (centres[bump] >= from && centres[bump] < until) draw(canvas, shades, bodyPaint, bump, bump + 1)
+            }
+        }
+    }
+
+    fun shadow(canvas: Canvas) = draw(canvas, dark, shadowPaint, 0, count)
+
+    private fun draw(canvas: Canvas, texture: FloatArray, paint: Paint, first: Int, last: Int) {
+        if (first >= last || canvas.isHardwareAccelerated && Build.VERSION.SDK_INT < 29) return
+        val offset = first * SECTIONS * 4
+        canvas.drawVertices(Canvas.VertexMode.TRIANGLES, (last - first) * SECTIONS * 4, vertices, offset, texture,
+            offset, null, 0, triangles, 0, (last - first) * (SECTIONS - 1) * 6, paint)
     }
 
     private fun row(colors: IntArray) = BitmapShader(

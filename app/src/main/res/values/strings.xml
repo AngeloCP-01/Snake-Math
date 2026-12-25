@@ -64,7 +64,7 @@
     <string name="logo_math">&amp; MATH</string>
     <string name="home_subtitle">A little game of growth</string>
     <string name="play">PLAY</string>
-    <string name="settings">Settings</string>
+    <string name="settings">SETTINGS</string>
     <string name="back_home">Back to Home</string>
     <string name="settings_sound">SOUND</string>
     <string name="settings_sound_help">Bites, wins and taps</string>
@@ -135,4 +135,31 @@
     <string name="coins_added">+%d</string>
     <string name="coins_loading">Coins, loading</string>
     <string name="coins_unavailable">Coins, unavailable</string>
+    <string name="shop">SHOP</string>
+    <string name="shop_leafy">LEAFY</string>
+    <string name="shop_berry">BERRY</string>
+    <string name="shop_tiger">TIGER</string>
+    <string name="shop_lolly">LOLLY</string>
+    <string name="shop_coral">CORAL</string>
+    <string name="shop_galaxy">GALAXY</string>
+    <string name="shop_buy">BUY</string>
+    <string name="shop_use">USE %1$s</string>
+    <string name="shop_in_use">IN USE</string>
+    <string name="shop_owned">OWNED</string>
+    <string name="shop_need">NEED</string>
+    <string name="shop_more">%1$d MORE</string>
+    <plurals name="shop_card_price">
+        <item quantity="one">%1$s, %2$d coin</item>
+        <item quantity="other">%1$s, %2$d coins</item>
+    </plurals>
+    <string name="shop_card_owned">%1$s, owned</string>
+    <string name="shop_card_in_use">%1$s, in use</string>
+    <plurals name="shop_buy_spoken">
+        <item quantity="one">Buy %1$s for %2$d coin</item>
+        <item quantity="other">Buy %1$s for %2$d coins</item>
+    </plurals>
+    <plurals name="shop_need_spoken">
+        <item quantity="one">%1$s needs %2$d more coin</item>
+        <item quantity="other">%1$s needs %2$d more coins</item>
+    </plurals>
 </resources>

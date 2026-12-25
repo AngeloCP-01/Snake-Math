@@ -16,6 +16,21 @@ internal class ClassicMeshBuffer(private val soft: Boolean = false) {
     val chunkCount get() = active
     fun chunk(index: Int) = storage[index]
 
+    /** How many intervals begin before [distance] along the body. */
+    fun intervalsBefore(distance: Float): Int {
+        if (distance == Float.NEGATIVE_INFINITY) return 0
+        if (distance == Float.POSITIVE_INFINITY) return Int.MAX_VALUE
+        var count = 0
+        for (index in 0 until chunkCount) {
+            val chunk = chunk(index)
+            for (interval in 0 until chunk.intervalCount) {
+                if (chunk.begins(interval) >= distance) return count
+                count++
+            }
+        }
+        return count
+    }
+
     /** [edge]: half the soft edge's width in cells, so half a pixel. Ignored unless soft. */
     fun prepare(sections: List<BodySection>, edge: Float = 0f) {
         var start = 0
@@ -82,6 +97,9 @@ internal class ClassicMeshChunk(private val soft: Boolean = false) {
     var intervalCount = 0
         private set
     private var bounds = FloatArray(0)
+    private var distances = FloatArray(0)
+    /** Where along the body an interval begins. */
+    fun begins(interval: Int) = distances[interval]
     private var left = 0f
     private var top = 0f
     private var right = 0f
@@ -93,6 +111,7 @@ internal class ClassicMeshChunk(private val soft: Boolean = false) {
         val stride = verticesPerSection * 2
         for (i in 0..intervalCount) {
             val section = sections[start + i]
+            if (i < intervalCount) distances[i] = section.distance.toFloat()
             val x = section.point.x.toFloat()
             val y = section.point.y.toFloat()
             val radius = section.radius.toFloat()
@@ -176,6 +195,7 @@ internal class ClassicMeshChunk(private val soft: Boolean = false) {
         vertices = FloatArray((capacity + 1) * stride)
         texture = FloatArray(vertices.size)
         bounds = FloatArray(capacity * 4)
+        distances = FloatArray(capacity)
         for (section in 0..capacity) {
             val i = section * stride
             for (point in 0 until verticesPerSection) texture[i + point * 2 + 1] = .5f

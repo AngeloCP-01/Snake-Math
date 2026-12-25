@@ -20,7 +20,10 @@ internal const val MOUTH_SHUT = .04f
  * snout and ends in a soft, rounded point. The shape is the preview's, in cells from the head's point,
  * with the head facing right.
  */
-internal class MouthDrawing {
+internal class MouthDrawing(
+    /** The outline, which is the skin's own line colour. */
+    private val line: Int = Tokens.jaw[0],
+) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val layers = Array(Tokens.jaw.size) { Path() }
     private var built = -1f
@@ -30,7 +33,7 @@ internal class MouthDrawing {
         if (open <= MOUTH_SHUT) return
         if (open != built) build(open)
         for (i in layers.indices) {
-            paint.color = Tokens.jaw[i]
+            paint.color = if (i == 0) line else Tokens.jaw[i]
             canvas.drawPath(layers[i], paint)
         }
     }

@@ -109,7 +109,7 @@ class ModeEntryNavigationTest {
         val oldResume = action("RESUME")
         val oldRestart = action("RESTART")
         val oldHome = action("HOME")
-        click("HOME"); click("Settings")
+        click("HOME"); click("SETTINGS")
         rule.runOnIdle { oldHard(); oldPlay(); oldDiffBack(); oldClassic(); oldMdas(); oldBack(); oldResume(); oldRestart(); oldHome() }
         rule.runOnIdle { assertTrue(controller.currentDestination!!.hasRoute<Settings>()) }
     }

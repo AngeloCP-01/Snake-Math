@@ -3,11 +3,11 @@ package com.acp.snakemath.core.ui.drawing
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
+import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.draw.CacheDrawScope
 import androidx.compose.ui.graphics.nativeCanvas
@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.core.graphics.withTranslation
 import com.acp.snakemath.R
 import com.acp.snakemath.core.model.BoardSize
+import com.acp.snakemath.core.model.SnakeSkin
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import com.acp.snakemath.core.ui.theme.GameDrawingTokens
 import com.acp.snakemath.core.ui.theme.GrassTokens
@@ -24,20 +25,20 @@ import androidx.compose.ui.unit.Dp
 
 /**
  * Stateless board. The owner supplies committed history, collectibles, any gold [coin] and visual phase.
- * [classicRunning]: Not null for a live round in either mode.
+ * [classicRunning]: Not null for a live round in either mode. [skin] changes only how the snake looks.
  */
 @Composable
 fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> Float,
     modifier: Modifier = Modifier, classicRunning: Boolean? = null, description: String? = null,
-    coin: RenderCoin? = null) {
-    GameBoard(pose, apples, fraction, modifier, classicRunning, ambient = null, description, coin)
+    coin: RenderCoin? = null, skin: SnakeSkin = SnakeSkin.LEAFY) {
+    GameBoard(pose, apples, fraction, modifier, classicRunning, ambient = null, description, coin, skin)
 }
 
 @Composable
 internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> Float,
     modifier: Modifier, classicRunning: Boolean?, ambient: ClassicAmbientBoard?, description: String? = null,
-    coin: RenderCoin? = null) {
-    val head = rememberPreparedSnakeHead().asAndroidBitmap()
+    coin: RenderCoin? = null, skin: SnakeSkin = SnakeSkin.LEAFY) {
+    val head = rememberSkinHead(skin)
     val ambientDrawing = if (ambient != null) remember { ClassicAmbientDrawing() } else null
     val appleDrawing = remember { AppleDrawing() }
     val fruitWeight = remember(appleDrawing) { FruitWeight(appleDrawing, CoinDrawing()) }
@@ -49,8 +50,8 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
     // What the ground, the fruits and the mouth remember between frames. It only draws.
     val motion = remember(board) { BoardMotion(board) }
     val grass = remember(motion) { GrassDrawing(motion.grass) }
-    val bump = remember(motion) { SnakeBump(motion.bumps) }
-    val mouth = remember { MouthDrawing() }
+    val bump = remember(motion, skin) { SnakeBump(motion.bumps, SkinLook.of(skin).ribbons) }
+    val mouth = remember(skin) { MouthDrawing(SkinLook.of(skin).line) }
     val effects = LocalBoardEffects.current
     val animate = effects.animate ?: rememberAnimationsOn()
     motion.animate = animate
@@ -91,9 +92,9 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
     } else Modifier
     val moving = Modifier.drawWithCache {
         val layout = style.fit(this, board)
-        val candidate = if (isClassic) createClassicMesh(pose, head, session) else null
+        val candidate = if (isClassic) createClassicMesh(pose, head, session, skin) else null
         if (HAS_BOARD_VARIANT && layout != null) variant?.prepare(candidate, layout.cellPx)
-        val snake by lazy(LazyThreadSafetyMode.NONE) { SnakeDrawing(head, pose, session.options, probe) }
+        val snake by lazy(LazyThreadSafetyMode.NONE) { SnakeDrawing(head, pose, session.options, probe, skin) }
         val drawing = layout?.takeUnless { session.options.retainBoard }?.let { staticBoard(it) }
         // The retained experiment draws the ground on its own layer, which must be ready here as well.
         if (layout != null && drawing == null) {
@@ -141,6 +142,10 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
                     ClassicTrace.pose(tracing, pose, classicRunning == true, translations.size)
                     bump.prepare(geometry, motion)
                     mesh?.bump = bump
+                    // Where the bump is not drawn, the marks must not widen for it.
+                    if (mesh == null && (!canvas.isHardwareAccelerated || Build.VERSION.SDK_INT >= 29)) {
+                        snake.bump = bump
+                    }
                     fun copies(draw: (RoutePoint) -> Unit) {
                         for (translation in translations) {
                             canvas.save(); canvas.translate(translation.x.toFloat(), translation.y.toFloat())

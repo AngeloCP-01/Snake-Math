@@ -124,7 +124,7 @@ Each entry gives the anatomy, the size, then the tokens.
 - Pill, at least 136 × 48dp including the edge. Face `#1D7A2A` to `#197126`, 2dp `#50A037` ring, 4dp `#0C4A16` edge below. When pressed, the face moves down 3dp.
 - Cream icon (22dp, the Settings gear 26dp) followed by a `label.m` cream label. CREDITS has a small red heart.
 - As wide as the card on cards, or two sharing a row. Keyboard focus shows a 2dp cream ring.
-- Native Home has Settings, and since [T-040](../requirements/T-040-coins.md) a coin count in the top right corner. A SHOP button follows with the shop ([DD-062](../decisions/DD-062-coins-snakes-boards.md)); do not add a THEMES action.
+- Native Home has Settings, and since [T-040](../requirements/T-040-coins.md) a coin count in the top right corner. A SHOP button stands beside Settings since [T-041](../requirements/T-041-shop-and-snakes.md); do not add a THEMES action.
 
 ### Home stat panel: BEST SCORES
 - Rounded `panel-800` surface, radius 16, border/shadow/inner darkening from the native component. Adapt height to content rather than forcing the historical single-score 78dp frame.
@@ -309,7 +309,7 @@ Outlined, extruded lettering (logo) is not a plain `Text` style. Draw it twice: 
 
 ## 8. Open items
 
-- **THEMES** is retained in the historical home mockup; the approved shop replaces it: see the [live preview](shop/prototype.html) and [DD-062](../decisions/DD-062-coins-snakes-boards.md). Not built yet. Settings remains in product scope.
+- **THEMES** is retained in the historical home mockup; the approved shop replaces it: see the [live preview](shop/prototype.html) and [DD-062](../decisions/DD-062-coins-snakes-boards.md). The snakes are built (T-041), the boards follow (T-042). Settings remains in product scope.
 - **Device calibration:** verify phone 12 × 16 portrait and tablet 20 × 16 landscape, including orientation behavior, cell size, answer readability, swipe feel and snake scale on devices before release.
 - **Screen review:** [P-005](../requirements/P-005-play-mode-gameplay-flow.md) agrees the written Modes adaptation of the [seven-screen gallery](screens-prototype.html), pending T-005 implementation/validation. Other gallery screens and tablet Home visual acceptance remain under review; no whole-gallery approval is implied.
 - **The prototype's chrome is unstyled.** Its HUD, buttons and fonts are placeholders. When building, use the components in §5, not the prototype's HTML styling.

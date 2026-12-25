@@ -76,3 +76,37 @@ object GrassTokens {
     /** The lower jaw, outermost first: outline, lip, inside and tongue. */
     val jaw = intArrayOf(0xFF35520A.toInt(), 0xFFE9D65C.toInt(), 0xFF7C1024.toInt(), 0xFFE8505C.toInt())
 }
+
+/** The five bought snakes, from the shop design's SKINS. Their order here is the shop's. */
+object SkinTokens {
+    /** [shades] run from the body's edge to its middle. */
+    class Body(val shades: IntArray, val line: Int) {
+        val base get() = shades[1]
+    }
+
+    /** How far from the middle, from 0 to 1, each of the four shades is at its fullest. */
+    val stops = floatArrayOf(.93f, .74f, .48f, .17f)
+    val berry = Body(intArrayOf(0xFF1C58A0.toInt(), 0xFF2A71C2.toInt(), 0xFF3987DB.toInt(), 0xFF4F9DEC.toInt()),
+        0xFF0D2F5C.toInt())
+    val tiger = Body(intArrayOf(0xFFC7650C.toInt(), 0xFFE07A15.toInt(), 0xFFF08F25.toInt(), 0xFFFAA540.toInt()),
+        0xFF4A2204.toInt())
+    val lolly = Body(intArrayOf(0xFFD2457D.toInt(), 0xFFE65B93.toInt(), 0xFFF272A7.toInt(), 0xFFF98DBB.toInt()),
+        0xFF6E1B3E.toInt())
+    val coral = Body(intArrayOf(0xFFA01C22.toInt(), 0xFFBE282B.toInt(), 0xFFD63A36.toInt(), 0xFFE34E46.toInt()),
+        0xFF3C0709.toInt())
+    val galaxy = Body(intArrayOf(0xFF2A1760.toInt(), 0xFF38217C.toInt(), 0xFF472C97.toInt(), 0xFF5838B0.toInt()),
+        0xFF120833.toInt())
+    const val BERRY_LIGHT = 0xFFBFE3FF.toInt()
+    const val BERRY_DARK = 0xFF1C58A0.toInt()
+    const val TIGER_STRIPE = 0xFF3B1D08.toInt()
+    const val LOLLY_STRIPE = 0xFFFFF3F8.toInt()
+    const val CORAL_GOLD = 0xFFF7D548.toInt()
+    const val CORAL_DARK = 0xFF1D1414.toInt()
+    const val STAR_WHITE = 0xFFFFFFFF.toInt()
+    const val STAR_GOLD = 0xFFFFE27A.toInt()
+    const val CLOUD_PINK = 0x73E96ACD
+    const val CLOUD_BLUE = 0x6B52C4F0
+    /** Paints over the head picture's own spots, before its colour is changed. */
+    const val HEAD_SPOT_COVER = 0xFFA6DA12.toInt()
+    const val HEAD_STAR = 0xFFFFE9A0.toInt()
+}

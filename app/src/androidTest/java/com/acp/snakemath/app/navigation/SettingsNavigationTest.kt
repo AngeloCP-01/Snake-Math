@@ -47,7 +47,7 @@ class SettingsNavigationTest {
 
     private fun openCredits() {
         rule.runOnUiThread { rule.activity.content() }
-        click("Settings")
+        click("SETTINGS")
         click("CREDITS")
         assertOnCredits()
     }
@@ -87,7 +87,7 @@ class SettingsNavigationTest {
 
     @Test fun repeatedTapsOpenTheCreditsOnce() {
         rule.runOnUiThread { rule.activity.content() }
-        click("Settings")
+        click("SETTINGS")
         val button = rule.onNodeWithText("CREDITS")
         button.performScrollTo()
         val tap = button.fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
@@ -120,7 +120,7 @@ class SettingsNavigationTest {
                     settings = settings, devices = devices)
             }
         }
-        click("Settings")
+        click("SETTINGS")
         click("Sound, Bites, wins and taps")
         click("Vibration, A short buzz as you eat")
         rule.runOnIdle {
@@ -128,7 +128,7 @@ class SettingsNavigationTest {
         }
         assertBuzzes()
         click("Back to Home")
-        click("Settings")
+        click("SETTINGS")
         rule.onNodeWithContentDescription("Sound, Bites, wins and taps").assertIsOff()
         rule.onNodeWithContentDescription("Music, A tune while you play").assertIsOn()
         rule.onNodeWithContentDescription("Vibration, A short buzz as you eat").assertIsOn()

@@ -11,6 +11,7 @@ import android.graphics.RectF
 import android.graphics.Shader
 import android.os.Build
 import com.acp.snakemath.core.model.BoardSize
+import com.acp.snakemath.core.model.SnakeSkin
 import com.acp.snakemath.core.ui.theme.GameDrawingTokens as Tokens
 
 /**
@@ -24,7 +25,17 @@ internal class ClassicMeshDrawing(
     private val mode: String,
     /** Bounded copies then draw only the parts that can reach the board. */
     private val cullCopies: Boolean = false,
+    skin: SnakeSkin = SnakeSkin.LEAFY,
 ) : ClassicMeshLayer {
+    private val look = SkinLook.of(skin)
+    /** A patterned skin's marks, instead of LEAFY's spots. */
+    private val marks = if (look.sprites.isEmpty()) null else SkinMeshMarks(look)
+    private var marksStale = true
+    private var marksCellPx = 0.0
+    /** Where the body is drawn in parts, so that the part nearer the head hides the marks below it. */
+    private val cuts by lazy(LazyThreadSafetyMode.NONE) {
+        if (marks == null) FloatArray(0) else crossingCuts(pose.history, pose.plannedMove, route.at(0f))
+    }
     override var boundedCopies = false
     private val culling get() = boundedCopies && cullCopies
     private val outlineBounds = RectF()
@@ -33,8 +44,8 @@ internal class ClassicMeshDrawing(
     private val route by lazy(LazyThreadSafetyMode.NONE) { ClassicMeshRoute(pose) }
     private val sections by lazy(LazyThreadSafetyMode.NONE) { SnakeBodySections(route::at) }
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-    private val texturePaint by lazy(LazyThreadSafetyMode.NONE) { Paint().apply { shader = ribbonTexture } }
-    private val softBodyPaint by lazy(LazyThreadSafetyMode.NONE) { Paint().apply { shader = softBodyTexture } }
+    private val texturePaint by lazy(LazyThreadSafetyMode.NONE) { Paint().apply { shader = ribbonTexture(look) } }
+    private val softBodyPaint by lazy(LazyThreadSafetyMode.NONE) { Paint().apply { shader = softBodyTexture(look) } }
     private val softShadowPaint by lazy(LazyThreadSafetyMode.NONE) { Paint().apply { shader = softShadowTexture } }
     private val shadowLayer = Paint().apply { alpha = Tokens.SNAKE_SHADOW ushr 24 }
     /** Spots only show where there is body. */
@@ -93,8 +104,9 @@ internal class ClassicMeshDrawing(
         }
         if (!culling) prepareWhole()
         spotCount = 0
+        marksStale = true
         var distance = end - Tokens.BODY_WIDTH * .75
-        while (distance > start + Tokens.BODY_WIDTH * .85) {
+        while (marks == null && distance > start + Tokens.BODY_WIDTH * .85) {
             if (spotCount == spots.size) spots.add(SnakeSpot())
             spots[spotCount].prepare(geometry, distance, spotCount)
             // Also while culling is still off, so that it can be turned on after this frame is prepared.
@@ -135,16 +147,25 @@ internal class ClassicMeshDrawing(
     override fun bodies(canvas: Canvas, copies: List<RoutePoint>, board: BoardSize, cellPx: Double) {
         if (!culling) return super.bodies(canvas, copies, board, cellPx)
         prepareSoft(board, cellPx)
+        prepareMarks(cellPx)
         canvas.saveLayer(0f, 0f, board.columns.toFloat(), board.rows.toFloat(), null)
         for (index in copies.indices) {
             val copy = copies[index]
             canvas.at(copy) {
-                if (softParts(canvas, copy, board, cellPx, softBodyPaint, body = true)) {
+                val clip = clips.getOrPut(copy) { outlineClip(copy, board, cellPx) }
+                var shown = false
+                inParts { from, until, bodyFrom, bodyUntil ->
+                    if (softParts(canvas, copy, board, cellPx, softBodyPaint, body = true, bodyFrom, bodyUntil)) {
+                        shown = true
+                    }
+                    // Before the spots and marks, so that they lie on the swelling too.
+                    bump?.draw(canvas, from, until)
+                    marks?.draw(canvas, clip, atop = true, from, until)
+                }
+                if (shown) {
                     work?.baseDrawn()
                     work?.culledDrawn()
                 }
-                // Before the spots, so that they lie on the swelling too.
-                bump?.draw(canvas)
                 for (spot in 0 until spotCount) {
                     if (spotBounds[spot].outside(copy, board, cellPx)) continue
                     spots[spot].draw(canvas, spotPaint)
@@ -153,6 +174,31 @@ internal class ClassicMeshDrawing(
             }
         }
         canvas.restore()
+    }
+
+    /**
+     * Calls [part] for each part of the body between the cuts, tail first: the marks and the bump centred in
+     * `from until until`, and the body from [part]'s third to its fourth distance. One part without cuts.
+     */
+    private inline fun inParts(part: (from: Float, until: Float, bodyFrom: Float, bodyUntil: Float) -> Unit) {
+        var from = Float.NEGATIVE_INFINITY
+        var bodyFrom = Float.NEGATIVE_INFINITY
+        for (index in 0..cuts.size) {
+            val until = if (index < cuts.size) cuts[index] else Float.POSITIVE_INFINITY
+            // Past the cut far enough that the marks just below it have body under all of them.
+            val bodyUntil = until + .35f
+            part(from, until, bodyFrom, bodyUntil)
+            from = until
+            bodyFrom = bodyUntil
+        }
+    }
+
+    /** Only the draw calls know a pixel's size, which the marks' pictures need. */
+    private fun prepareMarks(cellPx: Double) {
+        if (marks == null || !marksStale && cellPx == marksCellPx) return
+        marks.prepare(geometry, cellPx, bump)
+        marksStale = false
+        marksCellPx = cellPx
     }
 
     /** One whole copy's shadow. Culled copies are drawn by [shadows] instead. */
@@ -169,18 +215,22 @@ internal class ClassicMeshDrawing(
     /** One whole copy's body. Culled copies are drawn by [bodies] instead. */
     override fun body(canvas: Canvas, translation: RoutePoint, board: BoardSize, cellPx: Double) {
         val path = outlineFor(translation, board, cellPx) ?: return
-        paint.color = Tokens.SNAKE_BASE
+        paint.color = look.base
         canvas.drawPath(path, paint)
         work?.baseDrawn()
+        prepareMarks(cellPx)
         bump?.draw(canvas)
         canvas.save()
         canvas.clipPath(path)
         val clip = BoardRect(-translation.x, -translation.y,
             board.columns - translation.x, board.rows - translation.y).expanded(1 / cellPx)
         // Tail first: where the body crosses itself, the part nearer the head stays on top as the tail passes.
-        drawBuffer(canvas, tail, clip)
-        drawBuffer(canvas, middle, clip)
-        drawBuffer(canvas, head, clip)
+        inParts { from, until, bodyFrom, bodyUntil ->
+            drawBuffer(canvas, tail, clip, bodyFrom, bodyUntil)
+            drawBuffer(canvas, middle, clip, bodyFrom, bodyUntil)
+            drawBuffer(canvas, head, clip, bodyFrom, bodyUntil)
+            marks?.draw(canvas, clip, atop = false, from, until)
+        }
         for (index in 0 until spotCount) {
             if (boundedCopies && spotBounds[index].outside(translation, board, cellPx)) continue
             spots[index].draw(canvas, paint)
@@ -246,19 +296,21 @@ internal class ClassicMeshDrawing(
 
     /** Tail first, as [body] does, each visible run once. True if any part of this copy can show. */
     private fun softParts(canvas: Canvas, copy: RoutePoint, board: BoardSize, cellPx: Double, paint: Paint,
-        body: Boolean): Boolean {
+        body: Boolean, from: Float = Float.NEGATIVE_INFINITY, until: Float = Float.POSITIVE_INFINITY): Boolean {
         val clip = clips.getOrPut(copy) { outlineClip(copy, board, cellPx) }
-        val tailDrawn = drawRuns(canvas, softTail, clip, paint, body)
-        val middleDrawn = drawRuns(canvas, softMiddle, clip, paint, body)
-        val headDrawn = drawRuns(canvas, softHead, clip, paint, body)
+        val tailDrawn = drawRuns(canvas, softTail, clip, paint, body, from, until)
+        val middleDrawn = drawRuns(canvas, softMiddle, clip, paint, body, from, until)
+        val headDrawn = drawRuns(canvas, softHead, clip, paint, body, from, until)
         return tailDrawn || middleDrawn || headDrawn
     }
 
     private fun drawRuns(canvas: Canvas, buffer: ClassicMeshBuffer, clip: BoardRect, paint: Paint,
-        body: Boolean): Boolean {
+        body: Boolean, from: Float, until: Float): Boolean {
         var drawn = false
+        val low = buffer.intervalsBefore(from)
+        val high = buffer.intervalsBefore(until)
         buffer.forEachVisibleRun(clip) { first, last ->
-            buffer.forEachPart(first, last) { chunk, start, count ->
+            buffer.forEachPart(maxOf(first, low), minOf(last, high)) { chunk, start, count ->
                 val stride = chunk.verticesPerSection * 2
                 val offset = start * stride
                 canvas.drawVertices(
@@ -299,12 +351,19 @@ internal class ClassicMeshDrawing(
         pathBuilder.ribbon(-1f, 1f, path)
     }
 
-    private fun drawBuffer(canvas: Canvas, buffer: ClassicMeshBuffer, clip: BoardRect) {
+    private fun drawBuffer(canvas: Canvas, buffer: ClassicMeshBuffer, clip: BoardRect, from: Float,
+        until: Float) {
+        val low = buffer.intervalsBefore(from)
+        val high = buffer.intervalsBefore(until)
+        var before = 0
         for (chunk in buffer.chunks) {
             val visible = chunk.visibleRanges(clip)
-            if (visible.isEmpty()) continue
-            val count = visible.last - visible.first + 1
-            val offset = visible.first * 4
+            val start = before
+            before += chunk.intervalCount
+            val first = maxOf(visible.first, low - start)
+            val count = minOf(visible.last + 1, high - start) - first
+            if (visible.isEmpty() || count <= 0) continue
+            val offset = first * 4
             canvas.drawVertices(
                 Canvas.VertexMode.TRIANGLES, (count + 1) * 4, chunk.vertices, offset,
                 chunk.texture, offset, null, 0, chunk.indices, 0, count * 6, texturePaint,
@@ -314,8 +373,12 @@ internal class ClassicMeshDrawing(
     }
 
     private companion object {
-        val ribbonTexture: BitmapShader by lazy(LazyThreadSafetyMode.NONE) { row(Tokens.ribbonColors) }
-        val softBodyTexture: BitmapShader by lazy(LazyThreadSafetyMode.NONE) { row(softRibbonColors()) }
+        /** Each skin's rows of texture, made once. */
+        private val ribbons = HashMap<SnakeSkin, BitmapShader>()
+        private val softBodies = HashMap<SnakeSkin, BitmapShader>()
+        fun ribbonTexture(look: SkinLook) = ribbons.getOrPut(look.skin) { row(look.ribbons) }
+        fun softBodyTexture(look: SkinLook) =
+            softBodies.getOrPut(look.skin) { row(softRibbonColors(look.ribbons, look.base)) }
         val softShadowTexture: BitmapShader by lazy(LazyThreadSafetyMode.NONE) { row(softShadowColors()) }
 
         fun row(colors: IntArray): BitmapShader {

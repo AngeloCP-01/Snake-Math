@@ -50,7 +50,9 @@ private const val BENT = .15f
  * the frame draws all that is bent. Android's hardware canvas draws triangles from Android 10 (API 29),
  * and before that the grass stays still.
  */
-internal class GrassDrawing(private val field: GrassField) {
+internal class GrassDrawing(private val field: GrassField,
+    /** For a picture drawn without the graphics hardware. */
+    private val raster: Boolean = false) {
     private val board = field.board
     private var layoutWidth = 0.0
     private var layoutHeight = 0.0
@@ -451,9 +453,21 @@ internal class GrassDrawing(private val field: GrassField) {
         val y = motion.fruitRow(fruit) + .88f
         val first = batch.vertexCount
         for (i in 0 until HOLLOW_POINTS) {
-            batch.corner(x + hollowShape[i * 2], y + hollowShape[i * 2 + 1], HOLLOW + .5f, paletteRow)
+            batch.swatch(x + hollowShape[i * 2], y + hollowShape[i * 2 + 1], HOLLOW + .5f)
         }
         for (i in 1 until HOLLOW_POINTS - 1) batch.triangle(first, first + i, first + i + 1)
+    }
+
+    /** A corner of a triangle of one colour, taken from below the ground. */
+    private fun Batch.swatch(x: Float, y: Float, shade: Float) {
+        if (!raster) {
+            corner(x, y, shade, paletteRow)
+            return
+        }
+        // Drawn without the hardware, a triangle whose texture places are all one is left out. These lie
+        // on a small circle, so no three of them are in a line, and stay inside the colour.
+        val turn = vertexCount * 2.4f
+        corner(x, y, shade + .1f * cos(turn), paletteRow + .1f * sin(turn))
     }
 
     private fun nearFruit(motion: BoardMotion, i: Int): Boolean {
@@ -481,9 +495,9 @@ internal class GrassDrawing(private val field: GrassField) {
         val tipY = y - high + pushY * .2f
         val shade = (if (e > .3f && !front) PRESSED else field.color[i]) + .5f
         val first = into.vertexCount
-        into.corner(x - half, y, shade, paletteRow)
-        into.corner(tipX, tipY, shade, paletteRow)
-        into.corner(x + half, y, shade, paletteRow)
+        into.swatch(x - half, y, shade)
+        into.swatch(tipX, tipY, shade)
+        into.swatch(x + half, y, shade)
         into.triangle(first, first + 1, first + 2)
     }
 
@@ -524,8 +538,8 @@ internal class GrassDrawing(private val field: GrassField) {
             val x = piece.column + .5f + points[i * 2]
             val y = piece.row + .5f + points[i * 2 + 1]
             val shade = SHADE + .5f + (start + (end - start) * i / last) * (SHADES - 1)
-            batch.corner(x + nx, y + ny, shade, paletteRow)
-            batch.corner(x - nx, y - ny, shade, paletteRow)
+            batch.swatch(x + nx, y + ny, shade)
+            batch.swatch(x - nx, y - ny, shade)
         }
         for (i in 0 until last) {
             val at = first + i * 2

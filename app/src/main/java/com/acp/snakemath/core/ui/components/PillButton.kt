@@ -21,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.acp.snakemath.R
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 
@@ -35,7 +36,9 @@ internal fun Modifier.secondaryFace(focused: Boolean = false): Modifier {
 @Composable
 fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
     icon: (@Composable () -> Unit)? = null, labelStyle: TextStyle = SnakeMathTheme.typography.label,
-    sides: Dp = SnakeMathTheme.dimens.gutter) {
+    sides: Dp = SnakeMathTheme.dimens.gutter,
+    /** Keeps the label on one line by shrinking it, for buttons that share a row. */
+    shrink: Boolean = false) {
     val colors = SnakeMathTheme.colors
     val dims = SnakeMathTheme.dimens
     val interactions = remember { MutableInteractionSource() }
@@ -54,7 +57,8 @@ fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(dims.smallGap)) {
             icon?.invoke()
-            BasicText(text, style = labelStyle.copy(color = colors.cream))
+            if (shrink) FittedLine(text, labelStyle.copy(color = colors.cream), smallest = 8.sp)
+            else BasicText(text, style = labelStyle.copy(color = colors.cream))
         }
     }
 }

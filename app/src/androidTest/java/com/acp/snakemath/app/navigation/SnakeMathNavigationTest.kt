@@ -21,9 +21,9 @@ class SnakeMathNavigationTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
     @Test fun repeatedModesBackRetainsHome() = assertRepeatedBack("PLAY")
-    @Test fun repeatedSettingsBackRetainsHome() = assertRepeatedBack("Settings")
-    @Test fun staleSettingsActionCannotStackAfterModes() = assertMixedActions("PLAY", "Settings")
-    @Test fun stalePlayActionCannotStackAfterSettings() = assertMixedActions("Settings", "PLAY")
+    @Test fun repeatedSettingsBackRetainsHome() = assertRepeatedBack("SETTINGS")
+    @Test fun staleSettingsActionCannotStackAfterModes() = assertMixedActions("PLAY", "SETTINGS")
+    @Test fun stalePlayActionCannotStackAfterSettings() = assertMixedActions("SETTINGS", "PLAY")
 
     private fun controlledHost(): TestNavHostController {
         lateinit var controller: TestNavHostController
@@ -72,7 +72,7 @@ class SnakeMathNavigationTest {
         rule.onNodeWithText("PLAY").performClick()
         val staleBack = clickAction("Back to Home")
         rule.onNode(hasText("Back to Home") or hasContentDescription("Back to Home")).performClick()
-        rule.onNodeWithText("Settings").performClick()
+        rule.onNodeWithText("SETTINGS").performClick()
         rule.runOnIdle { staleBack() }
         rule.runOnIdle { assertTrue(controller.currentDestination?.hasRoute<Settings>() == true) }
     }
@@ -87,7 +87,7 @@ class SnakeMathNavigationTest {
             SnakeMathTheme { SnakeMathNavHost(controller, coins = FakeCoinRepository()) }
         }
         rule.runOnIdle { assertTrue(controller.currentDestination!!.hasRoute<Home>()) }
-        for (label in listOf("PLAY", "Settings")) {
+        for (label in listOf("PLAY", "SETTINGS")) {
             rule.onNodeWithText(label)
             val click = rule.onNodeWithText(label).fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
             rule.runOnIdle { repeat(3) { click() } }
@@ -111,7 +111,7 @@ class SnakeMathNavigationTest {
     }
 
     @Test fun settingsOpensSettingsAndSystemBackReturnsHome() {
-        rule.onNodeWithText("Settings").performClick()
+        rule.onNodeWithText("SETTINGS").performClick()
         rule.onNodeWithContentDescription("Sound, Bites, wins and taps").assertIsDisplayed()
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
         rule.onNodeWithText("PLAY").assertIsDisplayed()

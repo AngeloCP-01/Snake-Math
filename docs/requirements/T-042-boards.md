@@ -1,7 +1,7 @@
 # T-042 Five more boards
 
 **Owner:** Dev with Claude · **Created:** 2026-12-24 · **Source:** [P-032](P-032-coins-snakes-boards.md), [DD-062](../decisions/DD-062-coins-snakes-boards.md)
-**Status:** Design and rules approved by Dev on 2026-12-24. Starts after T-041. The grass trial was somewhat slower than the old board; Dev played it on 2026-12-25 and said to proceed.
+**Status:** Design and rules approved by Dev on 2026-12-24. In progress since 2026-12-25. The grass trial was somewhat slower than the old board; Dev played it on 2026-12-25 and said to proceed.
 **Implementation:** Sonnet, high effort. Complex: drawing in every frame.
 
 ## Requirement

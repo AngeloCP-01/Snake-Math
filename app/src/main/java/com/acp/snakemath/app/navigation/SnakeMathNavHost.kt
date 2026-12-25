@@ -28,6 +28,16 @@ import com.acp.snakemath.feature.game.PauseAudio
 import com.acp.snakemath.feature.game.RoundFeedbackViewModel
 import com.acp.snakemath.feature.game.SoundsViewModel
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
+import com.acp.snakemath.core.model.SnakeSkin
+import com.acp.snakemath.core.ui.drawing.SkinHeads
+import com.acp.snakemath.data.repository.snake
+import com.acp.snakemath.feature.shop.ShopScreen
+import com.acp.snakemath.feature.shop.ShopViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import com.acp.snakemath.feature.mdas.MdasGameRoute
 import com.acp.snakemath.feature.difficulty.DifficultyScreen
 import com.acp.snakemath.feature.difficulty.DifficultyUiState
@@ -60,6 +70,13 @@ fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modi
         withFrameNanos {}
         sounds?.load()
     }
+    // The head of a bought snake takes a moment to colour, so it is made before a round asks for it.
+    val resources = LocalResources.current
+    LaunchedEffect(coins, resources) {
+        coins.state.map { it.snake }.distinctUntilChanged().collect { skin ->
+            if (skin != SnakeSkin.LEAFY) withContext(Dispatchers.Default) { SkinHeads.of(resources, skin) }
+        }
+    }
     val tap: () -> Unit = remember(sounds) { { sounds?.play(GameFeedback.TAP) } }
     CompositionLocalProvider(LocalTapSound provides tap) {
         NavHost(navController, startDestination = Home, modifier = modifier) {
@@ -74,11 +91,27 @@ fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modi
                             navController.navigate(Modes) { launchSingleTop = true }
                         }
                     },
+                    onShop = {
+                        if (isCurrent()) {
+                            navController.navigate(Shop) { launchSingleTop = true }
+                        }
+                    },
                     onSettings = {
                         if (isCurrent()) {
                             navController.navigate(Settings) { launchSingleTop = true }
                         }
                     })
+            }
+            composable<Shop> { entry ->
+                val isCurrent = currentEntryGuard(navController, entry)
+                val owner: ShopViewModel = viewModel(viewModelStoreOwner = entry,
+                    factory = viewModelFactory { initializer { ShopViewModel(coins, entry.savedStateHandle) } })
+                val state by owner.uiState.collectAsStateWithLifecycle()
+                ShopScreen(state,
+                    onShow = { if (isCurrent()) owner.show(it) },
+                    onBuy = { if (isCurrent()) owner.buy(it) },
+                    onUse = { if (isCurrent()) owner.use(it) },
+                    onBackHome = { if (isCurrent()) navController.popBackStack<Home>(inclusive = false) })
             }
             composable<Modes> { entry ->
                 val isCurrent = currentEntryGuard(navController, entry)

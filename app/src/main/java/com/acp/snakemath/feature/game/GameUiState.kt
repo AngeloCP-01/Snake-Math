@@ -3,6 +3,7 @@ package com.acp.snakemath.feature.game
 import com.acp.snakemath.core.model.ClassicState
 import com.acp.snakemath.core.model.MdasState
 import com.acp.snakemath.core.model.RoundState
+import com.acp.snakemath.core.model.SnakeSkin
 import com.acp.snakemath.core.ui.drawing.RenderCoin
 import com.acp.snakemath.core.ui.drawing.RenderHistory
 
@@ -23,6 +24,8 @@ data class GameUiState(
     internal val activeMillisAtSegmentStart: Long = 0L,
     /** All the coins the player has, or null if that is not known. */
     val coinTotal: Int? = null,
+    /** The snake of this round, taken from the wallet when the round opened. */
+    val skin: SnakeSkin = SnakeSkin.LEAFY,
 ) {
     /**
      * The time the round has been played at [fraction] of the current interval, which is what the board

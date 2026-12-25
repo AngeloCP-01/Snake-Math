@@ -8,9 +8,13 @@ import android.graphics.Path
 import android.graphics.PathMeasure
 import android.os.Build
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
@@ -28,6 +32,7 @@ import com.acp.snakemath.core.model.BoardSize
 import com.acp.snakemath.core.model.Direction
 import com.acp.snakemath.core.model.GridPoint
 import com.acp.snakemath.core.model.PlannedMove
+import com.acp.snakemath.core.model.SnakeSkin
 import com.acp.snakemath.core.ui.theme.GameDrawingTokens
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 import com.acp.snakemath.feature.classic.ClassicRendererReplayCourse
@@ -56,12 +61,143 @@ class ClassicMeshBoardTest {
         compareWithReference(wrapPose(96, firstRow = 12), GridPoint(6, 8), 18, "wrap96", longSnake = true)
     }
 
+    @Test fun berryMatchesReference() = skinMatchesReference(SnakeSkin.BERRY)
+    @Test fun tigerMatchesReference() = skinMatchesReference(SnakeSkin.TIGER)
+    @Test fun lollyMatchesReference() = skinMatchesReference(SnakeSkin.LOLLY)
+    @Test fun coralMatchesReference() = skinMatchesReference(SnakeSkin.CORAL)
+    @Test fun galaxyMatchesReference() = skinMatchesReference(SnakeSkin.GALAXY)
+
+    /** The long wrapping snake, whose marks lie on both ends, in turns and across every edge. */
+    private fun skinMatchesReference(skin: SnakeSkin) {
+        SkinHeads.of(rule.activity.resources, skin)
+        compareWithReference(wrapPose(96, firstRow = 12), GridPoint(6, 8), 18, "wrap96-${skin.id}",
+            longSnake = true, skin = skin)
+    }
+
+    /**
+     * Where a patterned snake crosses itself, the marks of the part nearer the head stay on top: along the
+     * upright stretch through the crossing, marks show where they do on a snake too short to lie under it,
+     * and nowhere else. Only marks are compared: the two bodies' shading runs together at a crossing, as
+     * LEAFY's does. The head is tried in three places, which moves the marks of the stretch below.
+     */
+    @Test fun marksNearerTheHeadStayOnTopAtACrossing() {
+        assumeTrue(Build.VERSION.SDK_INT >= 29)
+        val board = BoardSize(12, 16)
+        // Right along row 5, down, back left and up through row 5.
+        val path = listOf(2 to 5, 3 to 5, 4 to 5, 5 to 5, 6 to 5, 6 to 6, 6 to 7, 5 to 7, 4 to 7, 4 to 6,
+            4 to 5, 4 to 4, 4 to 3, 4 to 2).map { GridPoint(it.first, it.second) }
+        val heads = listOf(path, path + GridPoint(4, 1), path + GridPoint(4, 1) + GridPoint(4, 0))
+        fun pose(cells: List<GridPoint>) = SnakeRenderPose(
+            RenderHistoryReducer.reset(1, board, cells.asReversed()), Direction.UP,
+            PlannedMove(Direction.UP, board.neighbor(cells.last(), Direction.UP), false, false), false)
+        val shown = mutableStateOf(SnakeSkin.BERRY to pose(path))
+        var strip = android.graphics.Rect()
+        val modes = mutableSetOf<String>()
+        setOrdinaryContent({ modes.add(it.effectiveMode) }) {
+            val dims = SnakeMathTheme.dimens
+            with(LocalDensity.current) {
+                val layout = checkNotNull(fitBoard(board, 268.dp.roundToPx().toDouble(),
+                    348.dp.roundToPx().toDouble(), dims.boardFrame.toPx().toDouble(),
+                    dims.boardClearance.toPx().toDouble()))
+                fun x(cells: Double) = (layout.playable.left + cells * layout.cellPx).roundToInt()
+                fun y(cells: Double) = (layout.playable.top + cells * layout.cellPx).roundToInt()
+                strip = android.graphics.Rect(x(4.25), y(5.0), x(4.75), y(6.0))
+            }
+            val (skin, pose) = shown.value
+            GameBoard(pose, emptyList(), { 0f }, Modifier.size(268.dp, 348.dp).testTag("meshBoard"),
+                classicRunning = true, skin = skin)
+        }
+        val failures = mutableListOf<String>()
+        for (skin in SnakeSkin.entries - SnakeSkin.LEAFY) {
+            SkinHeads.of(rule.activity.resources, skin)
+            val look = SkinLook.of(skin)
+            val body = look.ribbons + look.base
+            fun marked(color: Int) = body.all { shade ->
+                listOf(0, 8, 16).maxOf { abs((color shr it and 255) - (shade shr it and 255)) } > 30
+            }
+            for ((place, cells) in heads.withIndex()) {
+                rule.runOnIdle { shown.value = skin to pose(cells) }
+                val crossing = capture()
+                rule.runOnIdle { shown.value = skin to pose(cells.drop(5)) }
+                val alone = capture()
+                var different = 0
+                for (y in strip.top until strip.bottom) for (x in strip.left until strip.right) {
+                    if (marked(crossing.getPixel(x, y)) != marked(alone.getPixel(x, y))) different++
+                }
+                val pixels = strip.width() * strip.height()
+                if (place == 0) save(crossing, File(folder(), "crossing-${skin.id}.png"))
+                android.util.Log.i("SM.crossing", "$skin head $place: $different of $pixels")
+                if (different > pixels / 200) failures.add("$skin head $place: $different of $pixels pixels differ")
+            }
+        }
+        rule.runOnIdle { assertEquals("ordinary play's renderer", setOf("canvas_mesh"), modes) }
+        assertEquals(emptyList<String>(), failures)
+    }
+
+    /**
+     * A board as a launch without renderer extras draws it, which on API 29 and newer is the mesh. Content
+     * set without this gets the reference renderer, in a test only.
+     */
+    private fun setOrdinaryContent(observer: (ClassicMeshWork) -> Unit, content: @Composable () -> Unit) {
+        rule.activity.setContent {
+            WithClassicRendererExperiment(Intent().putExtra(MESH_WORK_EXTRA, true)) {
+                CompositionLocalProvider(LocalClassicMeshObserver provides observer) {
+                    SnakeMathTheme(content = content)
+                }
+            }
+        }
+    }
+
+    private fun folder() = File(rule.activity.filesDir, "t041").apply { mkdirs() }
+
+    /** Every snake in two turns, the five bought ones across an edge, and two of them across themselves. */
+    @Test fun screenshotsOfTheSnakes() {
+        val small = BoardSize(6, 5)
+        fun pose(board: BoardSize, vararg cells: Pair<Int, Int>): SnakeRenderPose {
+            val body = cells.map { GridPoint(it.first, it.second) }
+            val heading = Direction.entries.single { board.neighbor(body[1], it) == body[0] }
+            return SnakeRenderPose(RenderHistoryReducer.reset(1, board, body), heading,
+                PlannedMove(heading, board.neighbor(body[0], heading), false, false), false)
+        }
+        val turns = pose(small, 4 to 1, 3 to 1, 2 to 1, 2 to 2, 2 to 3, 1 to 3, 0 to 3)
+        val edge = pose(small, 1 to 2, 0 to 2, 5 to 2, 4 to 2, 4 to 3, 3 to 3, 2 to 3)
+        val cross = pose(small, 2 to 0, 2 to 1, 2 to 2, 2 to 3, 3 to 3, 4 to 3, 4 to 2, 3 to 2, 2 to 2, 1 to 2,
+            0 to 2)
+        val shown = mutableStateOf(SnakeSkin.entries.map { it to turns })
+        SnakeSkin.entries.forEach { SkinHeads.of(rule.activity.resources, it) }
+        val modes = mutableSetOf<String>()
+        setOrdinaryContent({ modes.add(it.effectiveMode) }) {
+            Column(Modifier.testTag("snakes")) {
+                for (row in shown.value.chunked(2)) Row {
+                    for ((skin, pose) in row) {
+                        key(skin) {
+                            GameBoard(pose, emptyList(), { .4f }, Modifier.size(190.dp, 165.dp),
+                                classicRunning = true, skin = skin)
+                        }
+                    }
+                }
+            }
+        }
+        fun keep(name: String) = save(rule.captureWindow(rule.onNodeWithTag("snakes")), File(folder(), "$name.png"))
+        keep("snakes-turns")
+        rule.runOnIdle { shown.value = (SnakeSkin.entries - SnakeSkin.LEAFY).map { it to edge } }
+        keep("snakes-edge")
+        rule.runOnIdle { shown.value = SnakeSkin.entries.map { it to cross } }
+        keep("snakes-crossing")
+        rule.runOnIdle { assertEquals("ordinary play's renderer", setOf("canvas_mesh"), modes) }
+    }
+
     /**
      * The long snake's differences are along its edges, so its limit follows the length of edge on the
      * board (ISS-029). It also checks ordinary play, which draws culled copies with a soft edge.
+     *
+     * A patterned [skin] keeps that limit but judges a pixel differently. The same half-covered edge row is
+     * a much bigger step for a red or purple body on green grass than for LEAFY's green one, so there a
+     * pixel counts only if it is also unlike everything the reference has within one pixel of it: a blend of
+     * its neighbours is an edge drawn a little differently, anything else is something missing or moved.
      */
     private fun compareWithReference(pose: SnakeRenderPose, apple: GridPoint, copies: Int, name: String,
-        longSnake: Boolean = false) {
+        longSnake: Boolean = false, skin: SnakeSkin = SnakeSkin.LEAFY) {
         assumeTrue(Build.VERSION.SDK_INT >= 29)
         // Null is a launch without extras, which is ordinary play.
         val selected = mutableStateOf<String?>("reference")
@@ -81,7 +217,7 @@ class ClassicMeshBoardTest {
                                 dims.boardClearance.toPx().toDouble())).cellPx.toDouble()
                         }
                         GameBoard(pose, listOf(RenderApple(apple)), { 0f },
-                            Modifier.size(268.dp, 348.dp).testTag("meshBoard"), classicRunning = true)
+                            Modifier.size(268.dp, 348.dp).testTag("meshBoard"), classicRunning = true, skin = skin)
                     }
                 }
             }
@@ -108,7 +244,8 @@ class ClassicMeshBoardTest {
         }
         val limit = if (longSnake) visibleEdgePixels(pose, cellPx) * LARGE_PER_EDGE_PIXEL
             else reference.width * reference.height / 1000.0
-        assertClose(reference, candidate, limit, name, "mesh")
+        val edges = skin != SnakeSkin.LEAFY
+        assertClose(reference, candidate, limit, name, "mesh", edges)
         if (!longSnake) return
         rule.runOnIdle { selected.value = null }
         val ordinary = capture()
@@ -118,30 +255,50 @@ class ClassicMeshBoardTest {
             assertEquals(control.copies, mesh.copies)
             assertTrue(mesh.culled > 0)
         }
-        assertClose(reference, ordinary, limit, name, "ordinary")
+        assertClose(reference, ordinary, limit, name, "ordinary", edges)
     }
 
-    private fun assertClose(reference: Bitmap, candidate: Bitmap, limit: Double, name: String, kind: String) {
+    private fun assertClose(reference: Bitmap, candidate: Bitmap, limit: Double, name: String, kind: String,
+        betweenNeighbours: Boolean = false) {
         val folder = File(rule.activity.filesDir, "t020/visual").apply { mkdirs() }
         save(reference, File(folder, "$name-reference.png"))
         save(candidate, File(folder, "$name-$kind.png"))
         val difference = Bitmap.createBitmap(reference.width, reference.height, Bitmap.Config.ARGB_8888)
         var large = 0
+        var unlike = 0
         val histogram = IntArray(256)
         for (y in 0 until reference.height) for (x in 0 until reference.width) {
             val a = reference.getPixel(x, y)
             val b = candidate.getPixel(x, y)
             val delta = listOf(0, 8, 16).maxOf { abs((a shr it and 255) - (b shr it and 255)) }
             histogram[delta]++
-            if (delta > 20) large++
+            if (delta > 20) {
+                large++
+                if (betweenNeighbours && !isBlendOfNeighbours(reference, x, y, b)) unlike++
+            }
             val level = (delta * 8).coerceAtMost(255)
             difference.setPixel(x, y, 0xff000000.toInt() or (level shl 16) or (level shl 8) or level)
         }
         save(difference, File(folder, "$name-$kind-difference-x8.png"))
-        File(folder, "$name-$kind-count.txt").writeText("$name $kind large=$large limit=${limit.toInt()}" +
+        val counted = if (betweenNeighbours) unlike else large
+        val told = if (betweenNeighbours) " unlikeNeighbours=$unlike" else ""
+        File(folder, "$name-$kind-count.txt").writeText("$name $kind large=$large$told limit=${limit.toInt()}" +
             listOf(4, 8, 12, 16, 30).joinToString("") { at -> " over$at=${histogram.drop(at + 1).sum()}" } +
             " max=${histogram.indexOfLast { it > 0 }}\n")
-        assertTrue("$name $kind: large differences at $large pixels, limit $limit", large < limit)
+        assertTrue("$name $kind: large differences at $counted pixels, limit $limit", counted < limit)
+    }
+
+    /** True if each channel of [color] lies, give or take 20, in the range [picture] has around the pixel. */
+    private fun isBlendOfNeighbours(picture: Bitmap, x: Int, y: Int, color: Int): Boolean {
+        val around = buildList {
+            for (j in maxOf(y - 1, 0)..minOf(y + 1, picture.height - 1)) {
+                for (i in maxOf(x - 1, 0)..minOf(x + 1, picture.width - 1)) add(picture.getPixel(i, j))
+            }
+        }
+        return listOf(0, 8, 16).all { shift ->
+            val values = around.map { it shr shift and 255 }
+            (color shr shift and 255) in values.min() - 20..values.max() + 20
+        }
     }
 
     /** Screen pixels of the body's two sides that show on the board, over all copies. */

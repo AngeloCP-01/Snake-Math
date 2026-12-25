@@ -65,12 +65,12 @@ class FeedbackNavigationTest {
     @Test fun buttonsTick() {
         host()
         var taps = 0
-        for (label in listOf("Settings", "Back to Home", "PLAY", "Play Classic Apple", "Pause", "RESUME")) {
+        for (label in listOf("SETTINGS", "Back to Home", "PLAY", "Play Classic Apple", "Pause", "RESUME")) {
             click(label)
             assertTaps(++taps)
         }
         settings.change { it.copy(sound = false) }
-        for (label in listOf("Pause", "HOME", "Settings", "Back to Home")) click(label)
+        for (label in listOf("Pause", "HOME", "SETTINGS", "Back to Home")) click(label)
         assertTaps(taps)
     }
 

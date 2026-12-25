@@ -38,18 +38,7 @@ fun EntryPrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = M
     icon: (@Composable () -> Unit)? = null) {
     val colors = SnakeMathTheme.colors
     val dims = SnakeMathTheme.dimens
-    val interactions = remember { MutableInteractionSource() }
-    val pressed by interactions.collectIsPressedAsState()
-    val focused by interactions.collectIsFocusedAsState()
-    Box(modifier.size(dims.entryPrimaryWidth, dims.entryPrimaryHeight)
-        .background(colors.lip, CircleShape)
-        .clickable(interactions, indication = null, role = Role.Button, onClick = withTapSound(onClick))
-        .then(if (focused) Modifier.border(dims.border, colors.cream, CircleShape) else Modifier),
-        contentAlignment = Alignment.Center) {
-        val face = Modifier.fillMaxSize().padding(top = if (pressed) 4.dp else 0.dp,
-            bottom = if (pressed) 2.dp else 6.dp)
-        Box(face.background(Brush.verticalGradient(listOf(colors.primaryTop, colors.primaryMiddle, colors.primaryBottom)), CircleShape))
-        // The raised face is decoration; the label uses the full stable hit bounds.
+    PrimaryFace(onClick, modifier.size(dims.entryPrimaryWidth, dims.entryPrimaryHeight)) { face ->
         if (playIcon || icon != null) {
             Row(face.padding(horizontal = dims.smallGap), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(dims.smallGap, Alignment.CenterHorizontally)) {
@@ -58,6 +47,31 @@ fun EntryPrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = M
                     autoSize = TextAutoSize.StepBased(12.sp, labelStyle.fontSize, 1.sp))
             }
         } else BasicText(text, style = SnakeMathTheme.typography.entryAction.copy(color = colors.onPrimary))
+    }
+}
+
+/**
+ * The raised lime pill of a main action. [content] gets the modifier of its face, which sinks when pressed.
+ * When not [enabled] it cannot be pressed and TalkBack says so.
+ */
+@Composable
+internal fun PrimaryFace(onClick: () -> Unit, modifier: Modifier, enabled: Boolean = true,
+    content: @Composable BoxScope.(face: Modifier) -> Unit) {
+    val colors = SnakeMathTheme.colors
+    val dims = SnakeMathTheme.dimens
+    val interactions = remember { MutableInteractionSource() }
+    val pressed by interactions.collectIsPressedAsState()
+    val focused by interactions.collectIsFocusedAsState()
+    Box(modifier.background(colors.lip, CircleShape)
+        .clickable(interactions, indication = null, enabled = enabled, role = Role.Button,
+            onClick = withTapSound(onClick))
+        .then(if (focused) Modifier.border(dims.border, colors.cream, CircleShape) else Modifier),
+        contentAlignment = Alignment.Center) {
+        val face = Modifier.fillMaxSize().padding(top = if (pressed) 4.dp else 0.dp,
+            bottom = if (pressed) 2.dp else 6.dp)
+        Box(face.background(Brush.verticalGradient(listOf(colors.primaryTop, colors.primaryMiddle, colors.primaryBottom)), CircleShape))
+        // The raised face is decoration; the label uses the full stable hit bounds.
+        content(face)
     }
 }
 
@@ -113,7 +127,7 @@ fun EntryInfoButton(contentDescription: String, onClick: () -> Unit, modifier: M
 /** Back and the screen's title, which shrinks rather than wraps. With [heading] TalkBack calls it one. */
 @Composable
 internal fun ScreenHeader(title: String, backDescription: String, onBack: () -> Unit,
-    heading: Boolean = false) {
+    heading: Boolean = false, trailing: (@Composable () -> Unit)? = null) {
     val dims = SnakeMathTheme.dimens
     val style = SnakeMathTheme.typography.modeName
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
@@ -123,6 +137,7 @@ internal fun ScreenHeader(title: String, backDescription: String, onBack: () -> 
             .then(if (heading) Modifier.semantics { heading() } else Modifier),
             style = style.copy(color = SnakeMathTheme.colors.cream), maxLines = 1, softWrap = false,
             autoSize = TextAutoSize.StepBased(12.sp, style.fontSize, 1.sp))
+        trailing?.invoke()
     }
 }
 
