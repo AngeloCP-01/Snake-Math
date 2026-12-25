@@ -23,7 +23,9 @@ class GameViewModelTest {
     private fun gameTest(body: suspend TestScope.() -> Unit) = runTest {
         try { body() } finally { stores.forEach { it.clear() } }
     }
-    private fun owner(config: ClassicConfig = ClassicConfig.phone(),
+    /** Some board for the rules of time and score; the profiles have tests of their own below. */
+    private val someBoard = ClassicConfig.across(BoardSize(12, 16), headX = 7)
+    private fun owner(config: ClassicConfig = someBoard,
         clock: () -> Long = { main.dispatcher.scheduler.currentTime },
         choose: (Int) -> Int = { 0 },
         enableCrickets: Boolean = false,
@@ -46,7 +48,8 @@ class GameViewModelTest {
             val vm = owner(config)
             val initial = vm.uiState.value
             val headX = if (config.board.columns == 12) 7 else 11
-            assertEquals(listOf(GridPoint(headX, 8), GridPoint(headX - 1, 8), GridPoint(headX - 2, 8)), initial.classic.snake)
+            val row = if (config.board.columns == 12) 10 else 8
+            assertEquals(listOf(GridPoint(headX, row), GridPoint(headX - 1, row), GridPoint(headX - 2, row)), initial.classic.snake)
             assertEquals(GamePhase.READY, initial.phase)
             assertNull(initial.interval.startedAtMillis)
             assertNull(initial.classic.plannedMove)
@@ -57,7 +60,7 @@ class GameViewModelTest {
             advanceTimeBy(239); runCurrent()
             assertEquals(initial.classic.snake, vm.uiState.value.classic.snake)
             advanceTimeBy(1); runCurrent()
-            assertEquals(GridPoint(config.initialSnake.first().x + 1, 8), vm.uiState.value.classic.snake.first())
+            assertEquals(GridPoint(config.initialSnake.first().x + 1, row), vm.uiState.value.classic.snake.first())
             assertEquals(0L, vm.uiState.value.interval.elapsedAt(currentTime))
             vm.leave(vm.uiState.value.sessionId)
         }
@@ -237,7 +240,7 @@ class GameViewModelTest {
         assertEquals(240L, vm.uiState.value.activeMillisAt(currentTime))
     }
     @Test fun legacyOwnerDoesNotSpawn() = gameTest {
-        val vm = GameViewModel(ClassicConfig.phone(), { currentTime }, { 0 }).startTestOwner()
+        val vm = GameViewModel(someBoard, { currentTime }, { 0 }).startTestOwner()
         vm.start()
         advanceTimeBy(30_000); runCurrent()
         assertEquals(GamePhase.RUNNING, vm.uiState.value.phase)
@@ -384,7 +387,7 @@ class GameViewModelTest {
             // default head, independently pinned for each three-cell profile.
             var selections = 0
             val vm = owner(config, choose = { if (selections++ == 0) {
-                if (config.board.columns == 12) 101 else 169
+                if (config.board.columns == 12) 125 else 169
             } else 0 })
             val original = vm.uiState.value
             vm.start(); advanceTimeBy(240); runCurrent()
@@ -416,7 +419,7 @@ class GameViewModelTest {
     }
     @Test fun resultsRetryAfterGrowthRestoresDefaultPoseOnBothProfiles() = gameTest {
         for (config in listOf(ClassicConfig.phone(), ClassicConfig.tablet())) {
-            val choices = if (config.board.columns == 12) listOf(101, 92, 91, 0) else listOf(169, 152, 151, 0)
+            val choices = if (config.board.columns == 12) listOf(125, 116, 115, 0) else listOf(169, 152, 151, 0)
             var selection = 0
             val vm = owner(config, choose = { choices.getOrElse(selection++) { 0 } })
             val original = vm.uiState.value

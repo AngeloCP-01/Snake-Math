@@ -22,12 +22,14 @@ class ClassicConfig(
     }
 
     companion object {
-        fun phone(): ClassicConfig = horizontal(columns = 12, headX = 7)
-        fun tablet(): ClassicConfig = horizontal(columns = 20, headX = 11)
+        /** 12 x 20 on every phone (DD-065). */
+        fun phone(): ClassicConfig = across(BoardSize(12, 20), headX = 7)
+        fun tablet(): ClassicConfig = across(BoardSize(20, 16), headX = 11)
 
-        private fun horizontal(columns: Int, headX: Int): ClassicConfig = ClassicConfig(
-            BoardSize(columns, 16),
-            (headX downTo headX - 2).map { GridPoint(it, 8) },
+        /** Three cells heading right in the vertical middle of [board], the head in column [headX]. */
+        internal fun across(board: BoardSize, headX: Int): ClassicConfig = ClassicConfig(
+            board,
+            (headX downTo headX - 2).map { GridPoint(it, board.rows / 2) },
             Direction.RIGHT,
         )
     }

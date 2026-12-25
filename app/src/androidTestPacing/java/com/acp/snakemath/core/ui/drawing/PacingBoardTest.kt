@@ -71,7 +71,8 @@ class PacingBoardTest {
                     SnakeMathTheme {
                         val dims = SnakeMathTheme.dimens
                         insetPx = with(LocalDensity.current) {
-                            dims.boardFrame.toPx().toDouble() + dims.boardClearance.toPx().toDouble()
+                            val clearance = if (board.rows > board.columns) dims.classicPhoneClearance else dims.boardClearance
+                            dims.boardFrame.toPx().toDouble() + clearance.toPx().toDouble()
                         }
                         ClassicGameScreen(frame.pose.state, { frame.pose.phase }, {}, {}, {}, {}, {})
                     }

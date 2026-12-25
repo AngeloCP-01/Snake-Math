@@ -114,7 +114,9 @@ class ClassicLengthPlaybackTest {
                     ClassicConfig.tablet().board
                 } else ClassicConfig.phone().board
                 val cellAt = courseCells(course, board, cells)
-                require(cells in 3 until board.columns * board.rows / 2 + 1) { "smLengthCells is out of range" }
+                // The interior course is one closed walk of the board, so a longer body still has room ahead.
+                val longest = board.columns * board.rows * (if (course == "interior") 3 else 2) / 4
+                require(cells in 3..longest) { "smLengthCells is out of range" }
                 val snake = List(cells) { cellAt(cells - 1 - it) }
                 check(snake.toSet().size == cells) { "Starting body overlaps itself" }
                 check(snake.zipWithNext().all { (cell, behind) -> isStep(board, behind, cell) }) {
@@ -264,7 +266,9 @@ class ClassicLengthPlaybackTest {
      */
     private fun courseCells(course: String, board: BoardSize, cells: Int): (Int) -> GridPoint {
         if (course == "interior") {
-            val cycle = classicCycle(board)
+            // Up to 96 cells the walk is that of a 16 row board, the same cells as in earlier measurements;
+            // it is just as safe on a taller board. A longer body walks the whole board.
+            val cycle = classicCycle(if (cells <= 96) BoardSize(board.columns, 16) else board)
             return { cycle[it % cycle.size] }
         }
         // Start on the row that puts the first top/bottom crossing near move 45, inside the sample.

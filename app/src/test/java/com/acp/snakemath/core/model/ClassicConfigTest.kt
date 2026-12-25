@@ -5,18 +5,31 @@ import org.junit.Test
 
 class ClassicConfigTest {
     @Test fun profilesHaveExactValidStartingPoses() {
-        assertEquals(listOf(GridPoint(7, 8), GridPoint(6, 8), GridPoint(5, 8)), ClassicConfig.phone().initialSnake)
+        // Classic on phones is 12 x 20 (DD-065); the snake starts in the vertical middle.
+        assertEquals(BoardSize(12, 20), ClassicConfig.phone().board)
+        assertEquals(BoardSize(20, 16), ClassicConfig.tablet().board)
+        assertEquals(listOf(GridPoint(7, 10), GridPoint(6, 10), GridPoint(5, 10)), ClassicConfig.phone().initialSnake)
         assertEquals(listOf(GridPoint(11, 8), GridPoint(10, 8), GridPoint(9, 8)), ClassicConfig.tablet().initialSnake)
-        for ((config, headX) in listOf(ClassicConfig.phone() to 7, ClassicConfig.tablet() to 11)) {
-            assertEquals(if (headX == 7) 12 else 20, config.board.columns)
-            assertEquals(16, config.board.rows)
-            assertEquals((headX downTo headX - 2).map { GridPoint(it, 8) }, config.initialSnake)
+        for (config in listOf(ClassicConfig.phone(), ClassicConfig.tablet())) {
             assertEquals(Direction.RIGHT, config.initialDirection)
             assertEquals(3, config.initialSnake.toSet().size)
             assertTrue(config.initialSnake.all(config.board::contains))
             assertTrue(config.initialSnake.zipWithNext().all { (cell, nextBodyCell) ->
                 Direction.entries.any { direction -> config.board.neighbor(nextBodyCell, direction) == cell }
             })
+        }
+    }
+
+    @Test fun mathFruitsKeepsItsOwnBoards() {
+        for (difficulty in MdasDifficulty.entries) {
+            val phone = MdasConfig.phone(difficulty)
+            val tablet = MdasConfig.tablet(difficulty)
+            assertEquals(BoardSize(12, 16), phone.board)
+            assertEquals(BoardSize(20, 16), tablet.board)
+            assertEquals(listOf(GridPoint(7, 8), GridPoint(6, 8), GridPoint(5, 8)), phone.start.initialSnake)
+            assertEquals(listOf(GridPoint(11, 8), GridPoint(10, 8), GridPoint(9, 8)), tablet.start.initialSnake)
+            assertEquals(Direction.RIGHT, phone.start.initialDirection)
+            assertEquals(Direction.RIGHT, tablet.start.initialDirection)
         }
     }
 

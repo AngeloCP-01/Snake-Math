@@ -1,15 +1,15 @@
 # Snake & Math — Task tracker
 
-**Updated:** 2026-12-25
+**Updated:** 2026-12-26
 **Purpose:** The single place to check development progress. The milestone order and checklist items below come from [PRD Part 6 — Development Roadmap](snake-math-prd.md#part-6--development-roadmap). Keep the PRD focused on product requirements; update progress here.
 
 ## Current position
 
 - **T-044 Done (2026-12-25).** The game screen, the pause card and the results card match the board. Not slower. [Worklog](worklog/T-044-2026-12-25.md) · [T-044](requirements/T-044-board-surroundings.md)
 
-- **In progress: [T-045](requirements/T-045-classic-bigger-board.md) Classic without the texts and with a 12 x 20 board (started 2026-12-25).**
+- **T-045 Done (2026-12-26).** Classic without the texts, with a 12 x 20 board and coins in the top bar. Same speed. [Worklog](worklog/T-045-2026-12-26.md) · [T-045](requirements/T-045-classic-bigger-board.md) · [DD-065](decisions/DD-065-classic-board-12x20.md)
 
-- **Waiting for Dev: [T-046](requirements/T-046-board-food.md) food and critters for each board.** Pictures are drawn.
+- **In progress: [T-046](requirements/T-046-board-food.md) food and critters for each board (started 2026-12-26).** After it: one APK for Dev with both.
 
 - Before a release: a signing key and one full phone suite.
 
@@ -303,8 +303,8 @@ M7.1 to M7.7 are not reviewed yet. Several finished tasks did part of this work.
 - [x] **Shop and six snakes.** [Worklog](worklog/T-041-2026-12-25.md) · [T-041](requirements/T-041-shop-and-snakes.md)
 - [x] **Five more boards.** [Worklog](worklog/T-042-2026-12-25.md) · [T-042](requirements/T-042-boards.md)
 - [x] **Game screen matches the board.** [Worklog](worklog/T-044-2026-12-25.md) · [T-044](requirements/T-044-board-surroundings.md)
-- [ ] **Classic without texts, 12 x 20 board.** **In progress.** [T-045](requirements/T-045-classic-bigger-board.md) · [DD-065](decisions/DD-065-classic-board-12x20.md)
-- [ ] **Food and critters for each board.** Design waiting for Dev. [T-046](requirements/T-046-board-food.md)
+- [x] **Classic without texts, 12 x 20 board.** [Worklog](worklog/T-045-2026-12-26.md) · [T-045](requirements/T-045-classic-bigger-board.md) · [DD-065](decisions/DD-065-classic-board-12x20.md)
+- [ ] **Food and critters for each board.** **In progress.** [T-046](requirements/T-046-board-food.md)
 
 ## Detailed records
 

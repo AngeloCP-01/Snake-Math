@@ -44,8 +44,11 @@ class ClassicGameScreenTest {
         rule.runOnIdle {
             val owner = ViewModelProvider(controller.currentBackStackEntry!!)[GameViewModel::class.java]
             val state = owner.uiState.value
-            val headX = if (state.classic.config.board.columns == 12) 7 else 11
-            assertEquals(listOf(GridPoint(headX, 8), GridPoint(headX-1, 8), GridPoint(headX-2, 8)), state.classic.snake)
+            val phone = state.classic.config.board.columns == 12
+            assertEquals(if (phone) 20 else 16, state.classic.config.board.rows)
+            val headX = if (phone) 7 else 11
+            val row = if (phone) 10 else 8
+            assertEquals(listOf(GridPoint(headX, row), GridPoint(headX-1, row), GridPoint(headX-2, row)), state.classic.snake)
             assertEquals(GamePhase.READY, state.phase)
             assertEquals(Direction.RIGHT, state.classic.direction)
             assertNull(state.interval.startedAtMillis)
@@ -58,18 +61,21 @@ class ClassicGameScreenTest {
                 { actions += "resume" }, { actions += "restart" }, { actions += "home" })
         } }
     }
-    @Test fun readyShowsCurrentScoreUnavailableBestAndClassicInstructions() {
+    @Test fun readyShowsCoinsScoreAndBestWithoutModeNameOrHelp() {
         show()
-        rule.onNodeWithText("CLASSIC APPLE").assertIsDisplayed()
+        rule.onNodeWithText("CLASSIC APPLE").assertDoesNotExist()
+        rule.onNodeWithText("Collect apples.", substring = true).assertDoesNotExist()
+        rule.onNodeWithText("COINS", useUnmergedTree = true).assertIsDisplayed()
+        rule.onNodeWithContentDescription("0 coins this round").assertIsDisplayed()
         rule.onNodeWithText("0").assertIsDisplayed()
         rule.onNodeWithContentDescription("Best, unavailable").assertIsDisplayed()
         rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
-        rule.onNodeWithText("Wrap around the edges. Avoid your own body.").assertIsDisplayed()
+        rule.onNodeWithText("Wrap around", substring = true).assertDoesNotExist()
         rule.onNodeWithText("MATH FRUITS").assertDoesNotExist()
         rule.onNodeWithContentDescription("Pause").performClick()
         rule.runOnIdle { assertEquals(listOf("pause"), actions) }
     }
-    @Test fun theRoundsCoinsStandBesideTheModeName() {
+    @Test fun theRoundsCoinsStandBeforeTheScoreInTheTopBar() {
         val coins = mutableStateOf(0)
         rule.activity.setContent { SnakeMathTheme {
             val state = classicFixture(GamePhase.RUNNING)
@@ -81,10 +87,11 @@ class ClassicGameScreenTest {
         rule.onNodeWithContentDescription("1 coin this round").assertIsDisplayed()
         rule.runOnIdle { coins.value = 11 }
         rule.onNodeWithText("+11", useUnmergedTree = true).assertIsDisplayed()
-        val mode = rule.onNodeWithText("CLASSIC APPLE").getUnclippedBoundsInRoot()
-        val pill = rule.onNodeWithContentDescription("11 coins this round").getUnclippedBoundsInRoot()
-        assertTrue("Side by side: $mode / $pill", mode.right <= pill.left &&
-            pill.top < mode.bottom && mode.top < pill.bottom)
+        val count = rule.onNodeWithContentDescription("11 coins this round").getUnclippedBoundsInRoot()
+        val score = rule.onNodeWithText("SCORE").getUnclippedBoundsInRoot()
+        val best = rule.onNodeWithContentDescription("Best, unavailable").getUnclippedBoundsInRoot()
+        assertTrue("COINS, SCORE, BEST: $count / $score / $best", count.right <= score.left &&
+            score.right <= best.left && count.top < score.bottom && score.top < count.bottom)
     }
     @Test fun pauseForwardsActionsAndBlocksBoardSemantics() {
         show(GamePhase.PAUSED)

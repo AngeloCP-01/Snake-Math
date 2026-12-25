@@ -1,5 +1,6 @@
 package com.acp.snakemath.feature.classic
 
+import com.acp.snakemath.core.model.BoardSize
 import android.content.Intent
 import android.os.SystemClock
 import android.os.Trace
@@ -67,7 +68,8 @@ class ClassicMeshReplayTest {
                 scenario.onActivity { activity ->
                     val tablet = activity.resources.configuration.smallestScreenWidthDp >= 600
                     check(tablet == (profile == "tablet")) { "Selected emulator has the wrong board profile" }
-                    val board = if (tablet) ClassicConfig.tablet().board else ClassicConfig.phone().board
+                    // The matched courses are drawn on 16 rows, on phones too.
+                    val board = BoardSize(if (tablet) 20 else 12, 16)
                     val course = matchedClassicCourse(board, requireNotNull(placement))
                     val owner = GameViewModel(course.config, SystemClock::elapsedRealtime, { course.appleIndex })
                     activity.viewModelStore.put("classic-mesh-replay", owner)

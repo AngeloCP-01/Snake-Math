@@ -32,7 +32,7 @@ class ClassicGameLifecycleTest {
     }
     @Test fun grownDefaultPauseRestartAndResultsRetryRestoreThreeCellsOnBothProfiles() {
         for (config in listOf(ClassicConfig.phone(), ClassicConfig.tablet())) {
-            val choices = if (config.board.columns == 12) listOf(101, 92, 91, 0) else listOf(169, 152, 151, 0)
+            val choices = if (config.board.columns == 12) listOf(125, 116, 115, 0) else listOf(169, 152, 151, 0)
             var selection = 0
             now = 0L
             host(config) { choices.getOrElse(selection++) { 0 } }
@@ -177,8 +177,8 @@ class ClassicGameLifecycleTest {
         Thread.sleep(300)
         rule.mainClock.advanceTimeBy(32)
         val committed = vm.uiState.value
-        assertEquals(GridPoint(7,7),committed.classic.snake.first())
-        assertEquals(com.acp.snakemath.core.ui.drawing.RoutePoint(7.5,7.5),committed.history.visits.last().point)
+        assertEquals(GridPoint(7,9),committed.classic.snake.first())
+        assertEquals(com.acp.snakemath.core.ui.drawing.RoutePoint(7.5,9.5),committed.history.visits.last().point)
         assertEquals(0f,committed.interval.fractionAt(now),0f)
         assertFalse(committed.firstInterval)
         rule.runOnUiThread { vm.pause(committed.sessionId) }
@@ -253,7 +253,7 @@ class ClassicGameLifecycleTest {
         rule.runOnUiThread { now = 264 }
         rule.mainClock.advanceTimeBy(32); rule.waitForIdle()
         val state = vm.uiState.value
-        assertEquals(GridPoint(7,7),state.classic.snake.first())
+        assertEquals(GridPoint(7,9),state.classic.snake.first())
         assertEquals(Direction.LEFT,state.classic.plannedMove!!.direction)
         assertFalse(state.firstInterval)
         assertBoardDrawMatches(state,.1f)

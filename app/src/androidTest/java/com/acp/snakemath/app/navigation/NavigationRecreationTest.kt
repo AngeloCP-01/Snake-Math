@@ -53,8 +53,8 @@ class NavigationRecreationTest {
         when (destination) {
             "Classic" -> {
                 // Paused content is intentionally hidden from accessibility behind the overlay.
-                // The screen's chip, and the pause card's own.
-                rule.onAllNodesWithText("CLASSIC APPLE",useUnmergedTree = true).assertCountEquals(2)
+                // Only the pause card names the mode: the screen itself no longer does (T-045).
+                rule.onAllNodesWithText("CLASSIC APPLE",useUnmergedTree = true).assertCountEquals(1)
                 rule.onNodeWithText("PAUSED").assertIsDisplayed()
                 click("HOME"); click("PLAY"); click("Play Math Fruits")
                 rule.onNodeWithText("Easy").assertIsSelected()

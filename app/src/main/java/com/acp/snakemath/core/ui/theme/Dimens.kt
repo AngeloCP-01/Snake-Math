@@ -82,7 +82,9 @@ data class SnakeMathDimens(
     val coinPillEnd: Dp = 16.dp,
     val coinPillGap: Dp = 8.dp,
     val coinIconHome: Dp = 26.dp,
-    val coinIconGame: Dp = 24.dp,
+    val coinIconGame: Dp = 20.dp,
+    /** Between the coin and its number in Classic's top bar. */
+    val coinScoreGap: Dp = 4.dp,
     val coinIconResult: Dp = 44.dp,
     val coinIconResultTight: Dp = 36.dp,
     val coinLineEnds: Dp = 10.dp,
@@ -100,6 +102,11 @@ data class SnakeMathDimens(
     val boardFieldRadius: Dp = 18.dp,
     val boardFrameRadius: Dp = 24.dp,
     val boardClearance: Dp = 8.dp,
+    /**
+     * Classic on phones: the ring of ground is all but gone, so the cells meet the frame and are larger (T-045).
+     * With none at all, the square corners of the cells would stick out of the frame's rounded corners.
+     */
+    val classicPhoneClearance: Dp = 1.5.dp,
     val boardGridStroke: Dp = 1.dp,
     val mdasRailWidth: Dp = 264.dp,
     val mdasCompactGap: Dp = 3.dp,

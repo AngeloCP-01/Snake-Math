@@ -2,17 +2,12 @@ package com.acp.snakemath.feature.classic
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
@@ -21,11 +16,8 @@ import androidx.compose.ui.unit.dp
 import com.acp.snakemath.R
 import com.acp.snakemath.core.game.ClassicEngine
 import com.acp.snakemath.core.model.ClassicConfig
-import com.acp.snakemath.core.ui.components.CoinPill
 import com.acp.snakemath.core.ui.components.BackdropLayout
 import com.acp.snakemath.core.ui.components.BoardBackground
-import com.acp.snakemath.core.ui.components.lineDp
-import com.acp.snakemath.core.ui.components.sharedStyle
 import com.acp.snakemath.core.ui.drawing.*
 import com.acp.snakemath.core.ui.theme.BoardColorTheme
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
@@ -57,19 +49,17 @@ private fun ClassicGame(state: GameUiState, fraction: () -> Float, onTurn: (Dire
             BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().padding(dims.gutter)
                 .then(if (blocked) Modifier.clearAndSetSemantics {} else Modifier)) {
                 val rail = maxWidth >= dims.gameRailBreakpoint && maxWidth > maxHeight
-                val details = maxHeight > dims.gameDetailsMinHeight && LocalDensity.current.fontScale < 1.5f
                 val showLogo = maxWidth >= dims.gameLogoMinWidth && LocalDensity.current.fontScale < 1.4f
                 if (rail) {
                     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(dims.gap)) {
-                        Column(Modifier.width(dims.gameRailWidth).fillMaxHeight(),
+                        // The rail is too narrow for three values beside Pause, which goes under them.
+                        Column(Modifier.width(dims.gameRailWidth).then(backdrop.railPart),
                             verticalArrangement = Arrangement.spacedBy(dims.gap), horizontalAlignment = Alignment.CenterHorizontally) {
                             BasicText(stringResource(R.string.logo_snake) + "\n" + stringResource(R.string.logo_math),
                                 style = SnakeMathTheme.typography.gameLogo.copy(color = SnakeMathTheme.colors.lime,
                                     textAlign = TextAlign.Center))
-                            GameHeader(state.classic.score, state.best, false, onPause)
-                            Spacer(Modifier.weight(1f))
-                            GameInstructions(true, state.classic.coins, stacked = true, backdrop.railPart)
-                            Spacer(Modifier.weight(1f))
+                            ScorePanel(state.classic.score, state.best, Modifier.fillMaxWidth(), state.classic.coins)
+                            PauseButton(onPause)
                         }
                         Column(Modifier.weight(1f).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
                             ClassicBoard(state, fraction, !blocked, onTurn, Modifier.weight(1f).fillMaxWidth(),
@@ -80,8 +70,7 @@ private fun ClassicGame(state: GameUiState, fraction: () -> Float, onTurn: (Dire
                 } else {
                     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(dims.smallGap)) {
-                        GameHeader(state.classic.score, state.best, showLogo, onPause)
-                        GameInstructions(details, state.classic.coins, stacked = false)
+                        GameHeader(state.classic.score, state.best, showLogo, onPause, state.classic.coins)
                         ClassicBoard(state, fraction, !blocked, onTurn, Modifier.weight(1f).fillMaxWidth(),
                             backdrop.boardPart)
                         ReadyHint(state.phase, backdrop.hintPart)
@@ -112,8 +101,12 @@ private fun ClassicBoard(state: GameUiState, fraction: () -> Float, enabled: Boo
     val ambient = remember(crickets) { ClassicAmbientBoard(crickets.map(::ClassicCricketHop)) }
     val dims = SnakeMathTheme.dimens
     val coin = state.boardCoin.let { remember(it) { it } }
+    // The phone's board, the upright one, has all but no ring of ground between the cells and the frame:
+    // that brings the cells out to the frame, which stands a gutter from the screen's edges.
+    val upright = classic.config.board.rows > classic.config.board.columns
+    val clearance = if (upright) dims.classicPhoneClearance else dims.boardClearance
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
-        val margin = (dims.boardFrame + dims.boardClearance) * 2
+        val margin = (dims.boardFrame + clearance) * 2
         val cell = minOf((maxWidth - margin) / classic.config.board.columns,
             (maxHeight - margin) / classic.config.board.rows).coerceAtLeast(0.dp)
         GameBoard(pose, apples, fraction,
@@ -122,49 +115,7 @@ private fun ClassicBoard(state: GameUiState, fraction: () -> Float, enabled: Boo
                 .testTag("classic_board")
                 .boardSwipeInput(state.sessionId, enabled, dims.gameSwipeThreshold, onTurn),
             classicRunning = state.foregroundEligible && state.phase == GamePhase.RUNNING,
-            ambient = ambient, coin = coin, skin = state.skin, theme = state.boardTheme)
-    }
-}
-
-/** The mode's name with this round's coins, side by side or, in the narrow rail, [stacked]. */
-@Composable
-private fun GameInstructions(details: Boolean, coins: Int, stacked: Boolean, modifier: Modifier = Modifier) {
-    val colors = SnakeMathTheme.colors
-    val dims = SnakeMathTheme.dimens
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally,verticalArrangement = Arrangement.spacedBy(dims.smallGap)) {
-        val label = SnakeMathTheme.typography.label
-        // Both pills are as high as the name alone was, so the board keeps its size.
-        val height = label.lineDp() + dims.smallGap * 2
-        // With large text the name gives up width to the coins and shrinks instead of breaking.
-        val mode: @Composable (Modifier) -> Unit = { modifier ->
-            val name = stringResource(R.string.classic_mode)
-            BoxWithConstraints(modifier) {
-                BasicText(name, Modifier.background(colors.panel,CircleShape)
-                    .border(dims.border,colors.border,CircleShape)
-                    .padding(horizontal = dims.gutter,vertical = dims.smallGap),
-                    style = sharedStyle(listOf(name), label.copy(color = colors.lime,textAlign = TextAlign.Center),
-                        maxWidth - dims.gutter * 2), maxLines = 1, softWrap = false)
-            }
-        }
-        val pill: @Composable () -> Unit = {
-            CoinPill(stringResource(R.string.coins_added, coins),
-                pluralStringResource(R.plurals.coins_this_round_spoken, coins, coins), dims.coinIconGame, height)
-        }
-        if (stacked) {
-            mode(Modifier)
-            pill()
-        } else {
-            Row(horizontalArrangement = Arrangement.spacedBy(dims.smallGap),
-                verticalAlignment = Alignment.CenterVertically) {
-                mode(Modifier.weight(1f, fill = false))
-                pill()
-            }
-        }
-        if (details) {
-            BasicText(stringResource(R.string.game_collect_hint),style = SnakeMathTheme.typography.title.copy(color = colors.cream,textAlign = TextAlign.Center))
-        }
-        val helpStyle = if (details) SnakeMathTheme.typography.body else SnakeMathTheme.typography.gameHelp
-        BasicText(stringResource(R.string.classic_mode_copy),style = helpStyle.copy(color = colors.cream,textAlign = TextAlign.Center))
+            ambient = ambient, coin = coin, skin = state.skin, theme = state.boardTheme, clearance = clearance)
     }
 }
 

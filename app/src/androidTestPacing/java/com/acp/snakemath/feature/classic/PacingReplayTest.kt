@@ -1,5 +1,6 @@
 package com.acp.snakemath.feature.classic
 
+import com.acp.snakemath.core.model.BoardSize
 import android.content.Intent
 import android.os.Bundle
 import android.os.SystemClock
@@ -108,7 +109,8 @@ class PacingReplayTest {
                 scenario.onActivity { activity ->
                     val tablet = activity.resources.configuration.smallestScreenWidthDp >= 600
                     check(tablet == (request.profile == "tablet")) { "Selected emulator has the wrong board profile" }
-                    val board = if (tablet) ClassicConfig.tablet().board else ClassicConfig.phone().board
+                    // The matched courses are drawn on 16 rows, on phones too.
+                    val board = BoardSize(if (tablet) 20 else 12, 16)
                     val course = matchedClassicCourse(board, "wrap_xy")
                     val objects = JSONArray()
                     for (item in objectsFor(request.scene.single(), board)) {

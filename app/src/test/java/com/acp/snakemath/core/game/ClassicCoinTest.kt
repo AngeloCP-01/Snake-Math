@@ -18,7 +18,8 @@ import org.junit.Test
 class ClassicCoinTest {
     private val noDraw: (Int) -> Int = { error("Unexpected draw with bound $it") }
     /** Head at (7, 8) heading right, apple at (0, 0). */
-    private val config = ClassicConfig.phone()
+    // A board of its own: these rules do not depend on the profile.
+    private val config = ClassicConfig.across(BoardSize(12, 16), headX = 7)
     private val ahead = GridPoint(8, 8)
 
     private fun ready(crickets: Boolean = false, coins: Boolean = true): ClassicState =

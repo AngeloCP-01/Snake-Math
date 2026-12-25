@@ -4,6 +4,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.os.Build
 import androidx.activity.compose.setContent
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -176,6 +177,13 @@ class ClassicCricketScreenTest {
         val paused = owner.uiState.value
         assertEquals(.5f, paused.interval.fractionAt(15_240L), 0f)
         assertSame(spawned.classic, paused.classic)
+        // The card's picture is made off the main thread: the frozen screen is the one that shows it.
+        rule.waitUntil(20_000) {
+            rule.mainClock.advanceTimeByFrame()
+            rule.onAllNodesWithTag("pause_picture_leafy_grass", useUnmergedTree = true)
+                .fetchSemanticsNodes().isNotEmpty()
+        }
+        rule.mainClock.advanceTimeBy(32)
         val pauseImage = rule.captureWindow(rule.onRoot())
         saveStill("paused", pauseImage)
         rule.runOnUiThread { now = 50_000L }
