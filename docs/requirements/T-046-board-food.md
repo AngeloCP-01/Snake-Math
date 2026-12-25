@@ -1,8 +1,8 @@
 # T-046 Food and critters for each board
 
 **Owner:** Dev with Claude · **Created:** 2026-12-25 · **Source:** Dev, 2026-12-25: "theres no animation when eating the cricket, lets also enlarge it a bit by 20% like that, or you can design it first i can check the size. im also planning on changing the cricket and fruit depending on the board"
-**Status:** Approved by Dev on 2026-12-25 ("40% and snail"). Starts when T-045 is done.
-**Implementation:** Sonnet, high effort, after T-045.
+**Status:** Approved by Dev on 2026-12-25 ("40% and snail"). Done on 2026-12-26: [worklog](../worklog/T-046-2026-12-26.md).
+**Implementation:** Codex `gpt-6.2-sol`, high effort, by Dev's wish to save Claude tokens. [Report](T-046-report.md)
 
 ## Requirement
 
@@ -32,11 +32,11 @@ In Classic, each board has its own food and its own critter. The critter gets la
 ## Definition of done
 
 - [x] Dev approved the pictures, the size and the critter of STONE
-- [ ] Each board shows its food and critter in Classic, easy to see with every snake
-- [ ] The mouth opens for critters and pulls them in, also across an edge
-- [ ] Rules, points, coins and Math Fruits are unchanged
-- [ ] The game is not slower (one short comparison)
-- [ ] Unit tests, lint and the tests of the changed drawing pass
+- [x] Each board shows its food and critter in Classic, easy to see with every snake
+- [x] The mouth opens for critters and pulls them in, also across an edge
+- [x] Rules, points, coins and Math Fruits are unchanged
+- [x] The game is not slower (one short comparison)
+- [x] Unit tests, lint and the tests of the changed drawing pass
 
 ## Pictures
 

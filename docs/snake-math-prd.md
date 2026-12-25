@@ -104,6 +104,7 @@ Traditional Snake gameplay.
 - Process deadlines on movement boundaries, honoring the current move before expiry. Stop the clock during pause or background. Resume explicitly. Restart or retry resets the clock, crickets and pending growth. No bursts after a delay.
 - Crickets hop in eight directions within the board. Catch one when the wrapped head reaches its logical cell. Use the departure cell during the first flight tick and the target on landing. A miss has no penalty.
 - Each catch awards **20 points and two cells of growth** ([DD-064](decisions/DD-064-cricket-points.md)). Hold the tail for one cell on the catch and one on the next successful move. Accumulate rewards and spend at most one growth unit per move. Retain earned points if the round ends early. Only apple collection replaces the apple. Apple placement takes priority over crickets. Grass is decorative and cannot block movement or spawning.
+- Each board shows its own food and critter in Classic, for example orange and iguana on DESERT ([DD-066](decisions/DD-066-food-and-critter-per-board.md)). Only the look differs. "Apple" and "cricket" in these rules mean the food and critter of the board.
 
 **Features:**
 

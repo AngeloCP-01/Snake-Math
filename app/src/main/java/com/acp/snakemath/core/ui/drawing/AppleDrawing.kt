@@ -9,6 +9,16 @@ import com.acp.snakemath.core.ui.theme.GameDrawingTokens as Tokens
 /** Draws the fruits, in cell units. The paths are made once, so drawing allocates nothing. */
 internal class AppleDrawing(private val classicFood: ClassicFood? = null) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val classicHalfWidth = when (classicFood) {
+        ClassicFood.CANDY -> CANDY_HALF_WIDTH
+        ClassicFood.DRAGON_FRUIT -> .5f
+        else -> 0f
+    }
+    private val classicTop = when (classicFood) {
+        ClassicFood.APPLE, ClassicFood.GREEN_APPLE -> .58f
+        null -> 0f
+        else -> .5f
+    }
     private val classicArt = when (val food = classicFood) {
         ClassicFood.CANDY -> CollectibleArt(CANDY_HALF_WIDTH, -.5f, .44f) { CollectiblePainter(it).food(food) }
         ClassicFood.CARROT, ClassicFood.DRAGON_FRUIT ->
@@ -57,16 +67,15 @@ internal class AppleDrawing(private val classicFood: ClassicFood? = null) {
 
     fun centerX(item: RenderApple, board: BoardSize, width: Float = 1f): Float {
         val cellCenter = item.cell.x + .5f
-        if (classicFood != ClassicFood.CANDY || item.fruit != Fruit.APPLE) return cellCenter
-        val half = CANDY_HALF_WIDTH * width * item.scale
+        if (classicHalfWidth == 0f || item.fruit != Fruit.APPLE) return cellCenter
+        val half = classicHalfWidth * width * item.scale
         return cellCenter.coerceIn(half, board.columns - half)
     }
 
-    fun centerY(item: RenderApple): Float {
-        val cellCenter = item.cell.y + .5f
-        return if (classicFood == ClassicFood.GREEN_APPLE && item.fruit == Fruit.APPLE) {
-            maxOf(cellCenter, GREEN_APPLE_TOP * item.scale)
-        } else cellCenter
+    /** Minimum centre height from the top edge after stretching around the landing point. */
+    fun topReach(item: RenderApple, height: Float): Float {
+        if (classicTop == 0f || item.fruit != Fruit.APPLE) return 0f
+        return (classicTop * item.scale + FRUIT_LANDING_OFFSET) * height - FRUIT_LANDING_OFFSET
     }
 
     /** The fruit fitted into a square of [size] pixels at the origin, leaves and shadow included. */
@@ -147,7 +156,6 @@ internal class AppleDrawing(private val classicFood: ClassicFood? = null) {
 
     private companion object {
         const val CANDY_HALF_WIDTH = .55f
-        const val GREEN_APPLE_TOP = .58f
         // An icon shows the box from 0.56 above the centre of the cell to 0.50 below it.
         const val ICON_HEIGHT = 1.06f
         const val ICON_MIDDLE = -.03f

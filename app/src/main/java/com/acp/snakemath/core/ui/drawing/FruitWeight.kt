@@ -27,8 +27,10 @@ internal class FruitWeight(private val fruits: AppleDrawing, private val coins: 
             val item = apples[i]
             fall.at(if (i < motion.fruitCount) motion.fruitAge(i) else Float.MAX_VALUE)
             val x = fruits.centerX(item, motion.board, fall.wide)
-            val y = fruits.centerY(item)
-            onGround(canvas, x, y, motion) { fruits.draw(it, item, x, y) }
+            val topReach = fruits.topReach(item, fall.tall)
+            val y = maxOf(item.cell.y + .5f, topReach)
+            val up = if (topReach == 0f) fall.up else fall.liftWithin(y - topReach)
+            onGround(canvas, x, y, motion, up) { fruits.draw(it, item, x, y) }
         }
     }
 
@@ -45,23 +47,23 @@ internal class FruitWeight(private val fruits: AppleDrawing, private val coins: 
     }
 
     /** [picture], centred on [x], [y], with its shadow and whatever is left of its fall. */
-    private inline fun onGround(canvas: Canvas, x: Float, y: Float, motion: BoardMotion,
+    private inline fun onGround(canvas: Canvas, x: Float, y: Float, motion: BoardMotion, up: Float = fall.up,
         picture: (Canvas) -> Unit) {
         if (motion.fruitWeight) {
-            val near = 1 - fall.up / 2.2f
+            val near = 1 - up / 2.2f
             shadow.color = Tokens.FRUIT_SHADOW
             shadow.alpha = (shadow.alpha * near).toInt()
             val half = .4f * near * fall.wide
             canvas.drawOval(x + .04f - half, y + .41f - .15f * near, x + .04f + half, y + .41f + .15f * near,
                 shadow)
         }
-        if (fall.up == 0f && fall.wide == 1f) {
+        if (up == 0f && fall.wide == 1f) {
             picture(canvas)
         } else {
             // Stretched and lifted from where it rests.
-            canvas.withTranslation(x, y + .45f - fall.up) {
+            canvas.withTranslation(x, y + FRUIT_LANDING_OFFSET - up) {
                 scale(fall.wide, fall.tall)
-                translate(-x, -y - .45f)
+                translate(-x, -y - FRUIT_LANDING_OFFSET)
                 picture(this)
             }
         }
@@ -78,7 +80,7 @@ internal class FruitWeight(private val fruits: AppleDrawing, private val coins: 
         val x = item.cell.x + .5f
         val y = item.cell.y + .5f
         pulledIn(canvas, x, y, motion, headX, headY,
-            fruits.centerX(item, motion.board) - x, fruits.centerY(item) - y) { fruits.draw(it, item) }
+            fruits.centerX(item, motion.board) - x, maxOf(0f, fruits.topReach(item, 1f) - y)) { fruits.draw(it, item) }
     }
 
     /** The same for the gold coin. */

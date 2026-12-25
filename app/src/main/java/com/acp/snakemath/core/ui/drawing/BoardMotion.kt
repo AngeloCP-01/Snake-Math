@@ -16,6 +16,7 @@ import kotlin.math.sin
 private const val DROP_SECONDS = .26f
 private const val FALL_SECONDS = .62f
 private const val DROP_HEIGHT = 1.5f
+internal const val FRUIT_LANDING_OFFSET = .45f
 
 /** The fruit's picture: how high above its cell it is, and how it is stretched. */
 internal class FruitFall {
@@ -25,6 +26,9 @@ internal class FruitFall {
         private set
     var tall = 1f
         private set
+
+    /** Keep the same fall curve when the space above the fruit is shorter than the full drop. */
+    fun liftWithin(clearance: Float): Float = up * (clearance / DROP_HEIGHT).coerceIn(0f, 1f)
 
     fun at(age: Float): FruitFall {
         up = 0f

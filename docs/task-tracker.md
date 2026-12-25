@@ -9,7 +9,8 @@
 
 - **T-045 Done (2026-12-26).** Classic without the texts, with a 12 x 20 board and coins in the top bar. Same speed. [Worklog](worklog/T-045-2026-12-26.md) · [T-045](requirements/T-045-classic-bigger-board.md) · [DD-065](decisions/DD-065-classic-board-12x20.md)
 
-- **In progress: [T-046](requirements/T-046-board-food.md) food and critters for each board (started 2026-12-26).** After it: one APK for Dev with both.
+- **T-046 Done (2026-12-26).** Each board has its own food and critter in Classic, and the mouth opens for critters. [Worklog](worklog/T-046-2026-12-26.md) · [T-046](requirements/T-046-board-food.md) · [DD-066](decisions/DD-066-food-and-critter-per-board.md)
+- **Waiting for Dev:** try the APK with T-045 and T-046 on the Samsung and the Vivo.
 
 - Before a release: a signing key and one full phone suite.
 
@@ -304,7 +305,7 @@ M7.1 to M7.7 are not reviewed yet. Several finished tasks did part of this work.
 - [x] **Five more boards.** [Worklog](worklog/T-042-2026-12-25.md) · [T-042](requirements/T-042-boards.md)
 - [x] **Game screen matches the board.** [Worklog](worklog/T-044-2026-12-25.md) · [T-044](requirements/T-044-board-surroundings.md)
 - [x] **Classic without texts, 12 x 20 board.** [Worklog](worklog/T-045-2026-12-26.md) · [T-045](requirements/T-045-classic-bigger-board.md) · [DD-065](decisions/DD-065-classic-board-12x20.md)
-- [ ] **Food and critters for each board.** **In progress.** [T-046](requirements/T-046-board-food.md)
+- [x] **Food and critters for each board.** [Worklog](worklog/T-046-2026-12-26.md) · [T-046](requirements/T-046-board-food.md)
 
 ## Detailed records
 

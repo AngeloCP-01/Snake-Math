@@ -43,7 +43,7 @@ internal fun critterGroundY(critter: ClassicCritter, hop: ClassicCricketHop, pha
 
 internal fun critterY(critter: ClassicCritter, hop: ClassicCricketHop, phase: Float, board: BoardSize): Float {
     val rest = critterGroundY(critter, hop, phase, board)
-    return rest - hop.liftAt(phase, rest + critter.top)
+    return (rest - hop.liftAt(phase, rest + critter.top)).coerceAtLeast(-critter.top)
 }
 
 private const val TOP_ROW_HOP = .16f

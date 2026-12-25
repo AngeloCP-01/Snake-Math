@@ -9,7 +9,7 @@ figure{width:480px;background:#16191b;border-radius:22px;padding:10px 10px 8px}f
 .i{display:flex;align-items:center;gap:2px;text-align:center}.i svg{border-radius:12px;background:var(--g)}.i small{font:14px/18px Nun;display:block}
 h2{font:normal 26px/30px Baloo;color:#fff;grid-column:1/-1}
 </style><body></body><script src="../modes-redesign/fruits.js"></script><script src="food.js"></script><script src="../shop/head.js"></script><script src="../shop/scene.js"></script><script>
-const SET={GRASS:['LEAFY','apple','APPLE','cricketnow','CRICKET','#27863A'],DESERT:['BERRY','orange','ORANGE','iguana','IGUANA','#D8A860'],SNOW:['TIGER','carrot','CARROT','frog','FROG','#D5E4F1'],NIGHT:['LEAFY','greenapple','GREEN APPLE','firefly','FIREFLY','#141845'],CANDY:['LOLLY','candy','CANDY','ant','ANT','#4B2A1C'],STONE:['CORAL','dragonfruit','DRAGON FRUIT','beetle','BEETLE','#4C555C']};
+const SET={GRASS:['LEAFY','apple','APPLE','cricketnow','CRICKET','#27863A'],DESERT:['BERRY','orange','ORANGE','iguana','IGUANA','#D8A860'],SNOW:['TIGER','carrot','CARROT','frog','FROG','#D5E4F1'],NIGHT:['LEAFY','greenapple','GREEN APPLE','firefly','FIREFLY','#141845'],CANDY:['LOLLY','candy','CANDY','ant','ANT','#4B2A1C'],STONE:['CORAL','dragonfruit','DRAGON FRUIT','snail','SNAIL','#4C555C']};
 const icon=(n,px,k=1)=>`<svg width="${px}" height="${px}" viewBox="-.56 -.56 1.12 1.12"><g transform="scale(${k})">${FRUIT[n]}</g></svg>`;
 const todo=[],cv=o=>{todo.push(o);return `<canvas width="${o.w*92}" height="${o.h*92}" data-n="${todo.length-1}"></canvas>`};
 // A critter with its shadow, not in a dent: it moves about.
@@ -19,7 +19,7 @@ const big=(b,title,cs,extra={})=>`<figure style="--f:${BOARDS[b].frame}">${cv({w
 const eat=(b,title,gap,mouth,c)=>big(b,title,[],{path:[[-1,2],[9,2]],start:3.6,len:5,mouth,eat:[c,gap]});
 const sizes=()=>'<h2>1. How big should the cricket be?</h2>'+[['TODAY',1],['20% BIGGER',1.2],['40% BIGGER (my pick)',1.4]].map(([t,k])=>big('GRASS',t,[['cricketnow',4.7,1.5,k],['cricketnow',5.6,2.9,k,1]],{fruits:[['apple',.9,1.2]]})).join('')
 +'<h2>2. Eating it: the mouth opens and the cricket is pulled in, as with the apple</h2>'+[['1. CLOSE BY',1.75,.75],['2. MOUTH OPEN',1.1,1],['3. PULLED IN',.7,1]].map(([t,g,m])=>eat('GRASS',t,g,m,'cricketnow')).join('')
-+'<h2>3. Stone: which one?</h2>'+[['BEETLE (my pick)','beetle'],['SNAIL','snail']].map(([t,n])=>big('STONE',t,[[n,4.7,1.4,1.2],[n,5.6,2.9,1.2,1]],{fruits:[['dragonfruit',.9,1.2]]})).join('');
++'<h2>3. Stone: which one?</h2>'+[['BEETLE','beetle'],['SNAIL (chosen by Dev)','snail']].map(([t,n])=>big('STONE',t,[[n,4.7,1.4,1.2],[n,5.6,2.9,1.2,1]],{fruits:[['dragonfruit',.9,1.2]]})).join('');
 (async()=>{document.body.style.gridTemplateColumns='repeat(3,480px)';await loadArt();document.body.innerHTML=location.search.includes('sizes')?sizes():boards();
 document.querySelectorAll('canvas').forEach(c=>{const o=todo[c.dataset.n],s=new Scene(c,o),x=c.getContext('2d');if(o.eat){s.s=o.start;s.blades.forEach(b=>{if(b.x>o.start-.2)b.p=0});s.mouth=o.mouth;const L=s.R.length*.05;if(o.eat[1]<1.35)s.fruits=[{n:o.eat[0],s:o.start+o.eat[1],k:1.4,age:9,x:0,y:0}];else o.critters=[[o.eat[0],s.at(o.start+o.eat[1])[0],2,1.4]]}s.draw();(o.critters||[]).forEach(k=>critter(x,k))});document.title='ready'})();
 </script>

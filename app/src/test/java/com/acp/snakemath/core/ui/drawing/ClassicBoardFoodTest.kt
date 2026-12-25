@@ -56,7 +56,7 @@ class ClassicBoardFoodTest {
                 val rest = critterY(critter, takeoff, 0f, board)
                 val apex = critterY(critter, takeoff, 1f, board)
                 assertTrue("$critter rises above its takeoff", rest - apex >= .14f)
-                assertTrue("$critter fits above the apex", apex + critter.top >= -.0001f)
+                assertTrue("$critter fits above the apex", apex + critter.top >= 0f)
                 assertEquals(apex, critterY(critter, landing, 0f, board), .00001f)
                 assertEquals(rest, critterY(critter, landing, 1f, board), .00001f)
             }
