@@ -150,16 +150,16 @@ private fun cells(vararg at: Int) = List(at.size / 2) { PictureCell(at[it * 2], 
 
 private val cardScene = PictureScene(BoardRect(0.0, -.45, 3.6, 1.35), cells(2, 0, 1, 0, 0, 0), cells(-1, 0, -2, 0), .15f)
 
-/** LEAFY turning on a board towards an apple, for the board cards. */
+/** LEAFY turning on a board towards its food, for the board cards. */
 private val boardScene = PictureScene(BoardRect(0.0, -.3, 5.4, 2.4), cells(3, 0, 2, 0, 2, 1, 1, 1),
-    cells(0, 1, -1, 1), 0f, apple = PictureCell(4, 1))
+    cells(0, 1, -1, 1), 0f, classicFood = PictureCell(4, 1))
 
 private val tallPreview = PictureScene(BoardRect(0.0, -.45, 9.0, 3.35),
     cells(5, 0, 4, 0, 3, 0, 3, 1, 3, 2, 2, 2, 1, 2, 0, 2), cells(-1, 2, -2, 2), coin = PictureCell(7, 1))
 
 private val widePreview = PictureScene(BoardRect(0.0, 0.0, 9.0, 11.5),
     cells(7, 3, 6, 3, 5, 3, 5, 4, 5, 5, 5, 6, 4, 6, 3, 6, 2, 6, 2, 5, 2, 4, 2, 3, 2, 2, 1, 2, 0, 2),
-    cells(-1, 2, -2, 2), apple = PictureCell(3, 9), coin = PictureCell(7, 8))
+    cells(-1, 2, -2, 2), coin = PictureCell(7, 8), classicFood = PictureCell(3, 9))
 
 @Composable
 private fun ShopPreview(skin: SnakeSkin, theme: BoardTheme, scene: PictureScene, modifier: Modifier) {

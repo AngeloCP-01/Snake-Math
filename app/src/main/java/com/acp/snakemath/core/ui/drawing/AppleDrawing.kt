@@ -3,11 +3,18 @@ package com.acp.snakemath.core.ui.drawing
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
+import com.acp.snakemath.core.model.BoardSize
 import com.acp.snakemath.core.ui.theme.GameDrawingTokens as Tokens
 
 /** Draws the fruits, in cell units. The paths are made once, so drawing allocates nothing. */
-internal class AppleDrawing {
+internal class AppleDrawing(private val classicFood: ClassicFood? = null) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val classicArt = when (val food = classicFood) {
+        ClassicFood.CANDY -> CollectibleArt(CANDY_HALF_WIDTH, -.5f, .44f) { CollectiblePainter(it).food(food) }
+        ClassicFood.CARROT, ClassicFood.DRAGON_FRUIT ->
+            CollectibleArt(.5f, -.5f, .44f) { CollectiblePainter(it).food(food) }
+        else -> null
+    }
     private val apple = Path().apply {
         moveTo(0f, -.26f)
         cubicTo(-.5f, -.5f, -.5f, .4f, -.14f, .4f)
@@ -33,12 +40,33 @@ internal class AppleDrawing {
     }
 
     /** The fruit in its board cell. */
-    fun draw(canvas: Canvas, item: RenderApple) {
+    fun draw(canvas: Canvas, item: RenderApple, x: Float = item.cell.x + .5f, y: Float = item.cell.y + .5f) {
         canvas.save()
-        canvas.translate(item.cell.x + .5f, item.cell.y + .5f)
+        canvas.translate(x, y)
         if (item.scale != 1f) canvas.scale(item.scale, item.scale)
-        draw(canvas, item.fruit)
+        if (item.fruit == Fruit.APPLE && classicFood != null) {
+            when (classicFood) {
+                ClassicFood.APPLE -> apple(canvas)
+                ClassicFood.ORANGE -> orange(canvas)
+                ClassicFood.GREEN_APPLE -> apple(canvas, green = true)
+                else -> checkNotNull(classicArt).draw(canvas)
+            }
+        } else draw(canvas, item.fruit)
         canvas.restore()
+    }
+
+    fun centerX(item: RenderApple, board: BoardSize, width: Float = 1f): Float {
+        val cellCenter = item.cell.x + .5f
+        if (classicFood != ClassicFood.CANDY || item.fruit != Fruit.APPLE) return cellCenter
+        val half = CANDY_HALF_WIDTH * width * item.scale
+        return cellCenter.coerceIn(half, board.columns - half)
+    }
+
+    fun centerY(item: RenderApple): Float {
+        val cellCenter = item.cell.y + .5f
+        return if (classicFood == ClassicFood.GREEN_APPLE && item.fruit == Fruit.APPLE) {
+            maxOf(cellCenter, GREEN_APPLE_TOP * item.scale)
+        } else cellCenter
     }
 
     /** The fruit fitted into a square of [size] pixels at the origin, leaves and shadow included. */
@@ -58,17 +86,19 @@ internal class AppleDrawing {
         Fruit.APPLE -> apple(canvas)
     }
 
-    private fun apple(canvas: Canvas) {
-        paint.color = Tokens.APPLE_SHADOW
-        canvas.drawOval(-.32f, .08f, .36f, .40f, paint)
-        paint.color = Tokens.APPLE
+    private fun apple(canvas: Canvas, green: Boolean = false) {
+        if (!green) {
+            paint.color = Tokens.APPLE_SHADOW
+            canvas.drawOval(-.32f, .08f, .36f, .40f, paint)
+        }
+        paint.color = if (green) 0xFF86CC33.toInt() else Tokens.APPLE
         canvas.drawPath(apple, paint)
-        paint.color = Tokens.APPLE_HIGHLIGHT
+        paint.color = if (green) 0xFFDDF59A.toInt() else Tokens.APPLE_HIGHLIGHT
         canvas.save(); canvas.rotate(23f, -.2f, -.08f)
         canvas.drawOval(-.26f, -.2f, -.14f, .04f, paint); canvas.restore()
-        paint.color = Tokens.APPLE_LEAF
+        paint.color = if (green) 0xFF4F8F2C.toInt() else Tokens.APPLE_LEAF
         canvas.drawRect(-.02f, -.46f, .04f, -.26f, paint)
-        canvas.save(); canvas.rotate(-28.65f, .14f, -.46f)
+        canvas.save(); canvas.rotate(if (green) -28f else -28.65f, .14f, -.46f)
         canvas.drawOval(-.02f, -.54f, .3f, -.38f, paint); canvas.restore()
     }
 
@@ -116,6 +146,8 @@ internal class AppleDrawing {
     }
 
     private companion object {
+        const val CANDY_HALF_WIDTH = .55f
+        const val GREEN_APPLE_TOP = .58f
         // An icon shows the box from 0.56 above the centre of the cell to 0.50 below it.
         const val ICON_HEIGHT = 1.06f
         const val ICON_MIDDLE = -.03f

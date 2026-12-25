@@ -300,11 +300,10 @@ class BoardThemesTest {
     private fun cricket(x: Int, y: Int) =
         ClassicAmbientBoard(listOf(ClassicCricketHop(Cricket(1, GridPoint(x, y), hopStep = 3))))
 
-    /** Each board in play: a snake that has turned, its trail, the three fruits, the coin and a cricket. */
+    /** Each board in Classic play with its own food, critter and a coin. */
     @Test fun saveBoardStills() {
         val folder = stillsFolder()
-        val fruits = listOf(RenderApple(GridPoint(2, 2), Fruit.APPLE), RenderApple(GridPoint(9, 3), Fruit.ORANGE),
-            RenderApple(GridPoint(4, 13), Fruit.GUAVA))
+        val fruits = listOf(RenderApple(GridPoint(2, 2)))
         val theme = mutableStateOf(BoardTheme.GRASS)
         rule.activity.setContent {
             key(theme.value) {
@@ -332,14 +331,13 @@ class BoardThemesTest {
         }
     }
 
-    /** Every snake on every board, with an apple, an orange, a guava, a cricket and the coin, on one sheet. */
+    /** Every snake on every board with the board's food and critter and a coin, on one sheet. */
     @Test fun saveAllPairs() {
         val folder = stillsFolder()
         val size = BoardSize(8, 6)
         for (skin in SnakeSkin.entries) if (skin != SnakeSkin.LEAFY) SkinHeads.of(rule.activity.resources, skin)
         val pair = mutableStateOf(SnakeSkin.LEAFY to BoardTheme.GRASS)
-        val fruits = listOf(RenderApple(GridPoint(6, 1), Fruit.APPLE), RenderApple(GridPoint(1, 1), Fruit.ORANGE),
-            RenderApple(GridPoint(6, 4), Fruit.GUAVA))
+        val fruits = listOf(RenderApple(GridPoint(6, 1)))
         rule.activity.setContent {
             key(pair.value) {
                 WithClassicRendererExperiment(rule.activity.intent) {

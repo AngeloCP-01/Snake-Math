@@ -93,7 +93,7 @@ class ClassicGameScreenTest {
         rule.onNodeWithText("RESTART").performClick()
         rule.onNodeWithText("HOME").performClick()
         rule.onNodeWithContentDescription("Pause").assertDoesNotExist()
-        rule.onNodeWithContentDescription("Snake game board").assertDoesNotExist()
+        rule.onNodeWithContentDescription("Snake game board. Food: apple").assertDoesNotExist()
         rule.runOnIdle { assertEquals(listOf("resume", "restart", "home"), actions) }
     }
     @Test fun lossShowsLastScoreAndRetry() {

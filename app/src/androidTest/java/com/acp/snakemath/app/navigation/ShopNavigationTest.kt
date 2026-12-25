@@ -91,7 +91,7 @@ class ShopNavigationTest {
         rule.onNodeWithContentDescription("Back to Home").performClick()
         rule.onNodeWithText("PLAY").performClick()
         rule.onNodeWithContentDescription("Play Classic Apple").performClick()
-        val board = rule.onNodeWithContentDescription("Snake game board")
+        val board = rule.onNodeWithContentDescription("Snake game board. Food: carrot")
         board.assertIsDisplayed()
         // A quiet place near the top left is snow, not grass.
         val picture = rule.captureWindow(board)
@@ -118,7 +118,7 @@ class ShopNavigationTest {
         rule.onNodeWithContentDescription("Back to Home").performClick()
         rule.onNodeWithText("PLAY").performClick()
         rule.onNodeWithContentDescription("Play Classic Apple").performClick()
-        rule.onNodeWithContentDescription("Snake game board").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Snake game board. Food: apple").assertIsDisplayed()
         rule.runOnIdle { assertTrue(controller.currentDestination!!.hasRoute<Game>()) }
     }
 }

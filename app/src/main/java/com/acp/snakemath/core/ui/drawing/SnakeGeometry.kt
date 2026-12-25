@@ -96,13 +96,22 @@ fun buildSnakeGeometry(pose: SnakeRenderPose, fraction: Float): SnakeGeometry {
 }
 
 /** Arc-length lookup shared by silhouette, local normals, spots and head attachment. */
-fun sampleRoute(geometry: SnakeGeometry, distance: Double): RouteSample {
+fun sampleRoute(geometry: SnakeGeometry, distance: Double): RouteSample =
+    withRouteSample(geometry, distance) { x, y, tangent, at, ordinal ->
+        RouteSample(RoutePoint(x, y), tangent, at, ordinal)
+    }
+
+internal inline fun <T> withRouteSample(geometry: SnakeGeometry, distance: Double,
+    sample: (x: Double, y: Double, tangent: Double, at: Double, ordinal: Double) -> T): T {
     val samples = geometry.samples
-    if (samples.size == 1) return samples.first()
+    if (samples.size == 1) {
+        val first = samples.first()
+        return sample(first.point.x, first.point.y, first.tangentRadians, first.distance, first.ordinal)
+    }
     if (distance < 0) {
         val first = samples.first()
-        return first.copy(point = RoutePoint(first.point.x + cos(first.tangentRadians) * distance,
-            first.point.y + sin(first.tangentRadians) * distance), distance = distance)
+        return sample(first.point.x + cos(first.tangentRadians) * distance,
+            first.point.y + sin(first.tangentRadians) * distance, first.tangentRadians, distance, first.ordinal)
     }
     val d = distance.coerceAtMost(geometry.headDistance)
     var low = 0
@@ -114,8 +123,9 @@ fun sampleRoute(geometry: SnakeGeometry, distance: Double): RouteSample {
     val a = samples[low]
     val b = samples[high]
     val t = ((d - a.distance) / (b.distance - a.distance)).coerceIn(0.0, 1.0)
-    return RouteSample(lerp(a.point, b.point, t), atan2(b.point.y - a.point.y, b.point.x - a.point.x),
-        d, a.ordinal + (b.ordinal - a.ordinal) * t)
+    val dx = b.point.x - a.point.x
+    val dy = b.point.y - a.point.y
+    return sample(a.point.x + dx * t, a.point.y + dy * t, atan2(dy, dx), d, a.ordinal + (b.ordinal - a.ordinal) * t)
 }
 
 /** All board-period copies intersecting the rectangular grid, including distant lifted routes. */

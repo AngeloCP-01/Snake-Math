@@ -1,5 +1,6 @@
 ﻿package com.acp.snakemath.core.ui.drawing
 
+import com.acp.snakemath.core.model.ClassicConfig
 import com.acp.snakemath.core.model.Cricket
 import com.acp.snakemath.core.model.CricketFacing
 import com.acp.snakemath.core.model.GridPoint
@@ -49,8 +50,8 @@ class ClassicAmbientBoardTest {
         for (target in listOf(GridPoint(3, 0), source, GridPoint(5, 0))) {
             val flight = ClassicCricketHop(Cricket(1, source, target))
 
-            // At the apex, the sprite's local origin must stay on or below the grid edge.
-            assertTrue(0.355f + flight.yAt(1f) - flight.liftAt(1f) >= 0f)
+            val pose = critterY(ClassicCritter.CRICKET, flight, 1f, ClassicConfig.phone().board)
+            assertTrue(pose + ClassicCritter.CRICKET.top >= 0f)
             assertEquals(0.355f, flight.liftAt(1f), 0.0001f)
             assertEquals(0f, flight.liftAt(0f), 0f)
         }

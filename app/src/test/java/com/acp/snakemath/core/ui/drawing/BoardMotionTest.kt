@@ -2,6 +2,7 @@ package com.acp.snakemath.core.ui.drawing
 
 import com.acp.snakemath.core.game.MdasEngine
 import com.acp.snakemath.core.model.BoardSize
+import com.acp.snakemath.core.model.Cricket
 import com.acp.snakemath.core.model.Direction
 import com.acp.snakemath.core.model.GridPoint
 import com.acp.snakemath.core.model.MdasConfig
@@ -24,8 +25,11 @@ class BoardMotionTest {
         var history = RenderHistoryReducer.reset(session, board, cells)
         var head = cells.first()
 
-        fun pose(planned: Direction? = heading) = SnakeRenderPose(history, heading,
-            planned?.let { PlannedMove(it, board.neighbor(head, it), false, false) }, false)
+        fun pose(planned: Direction? = heading, cricketId: Long? = null) = SnakeRenderPose(history, heading,
+            planned?.let {
+                PlannedMove(it, board.neighbor(head, it), grows = cricketId != null, hitsBody = false,
+                    collectsApple = false, cricketId = cricketId)
+            }, false)
 
         fun move(direction: Direction = heading, grows: Boolean = false) {
             val next = board.neighbor(head, direction)
@@ -176,6 +180,87 @@ class BoardMotionTest {
         motion.update(round.pose(Direction.UP), fruit, .99f)
         assertTrue("${motion.mouth}", motion.mouth < .1f)
     }
+
+    @Test fun aCritterAheadOpensTheMouthAcrossTheEdgeAndOneBesideDoesNot() {
+        val round = Round(straight(11, 8))
+        val motion = BoardMotion(board)
+        motion.update(round.pose(), emptyList(), 0f, ambient = critterAt(GridPoint(11, 7)))
+        assertEquals(0f, motion.mouth, 0f)
+        motion.update(round.pose(cricketId = 1), emptyList(), .4f, ambient = critterAt(GridPoint(0, 8)))
+        assertEquals(1f, motion.mouth, 0f)
+        assertEquals(0, motion.swallowedCritter)
+        assertEquals(.6f, motion.swallowGap, .0001f)
+    }
+
+    @Test fun theMouthClosesSmoothlyWhenACritterHopsAway() {
+        val pose = Round(straight(5, 8)).pose()
+        val motion = BoardMotion(board)
+        val source = GridPoint(7, 8)
+        val target = GridPoint(7, 7)
+        val takeoff = ClassicAmbientBoard(listOf(ClassicCricketHop(Cricket(1, source, target))))
+        val landing = ClassicAmbientBoard(listOf(ClassicCricketHop(Cricket(1, source, target, hopStep = 1))))
+        motion.update(pose, emptyList(), 0f, ambient = takeoff)
+        motion.update(pose, emptyList(), .95f, ambient = takeoff)
+        assertEquals(-1, motion.swallowedCritter)
+        assertEquals(-1f, motion.bump(0), 0f)
+        val open = motion.mouth
+        assertTrue(open > .8f)
+        val round = Round(straight(5, 8))
+        round.move()
+        motion.update(round.pose(), emptyList(), 0f, ambient = landing)
+        assertTrue(motion.mouth in .2f..<open)
+        assertEquals(-1, motion.swallowedCritter)
+        motion.update(round.pose(), emptyList(), .95f, ambient = landing)
+        assertEquals(0f, motion.mouth, .001f)
+        assertEquals(-1, motion.swallowedCritter)
+        round.move()
+        motion.update(round.pose(), emptyList(), 0f, ambient = critterAt(target))
+        assertEquals(-1f, motion.bump(0), 0f)
+    }
+
+    @Test fun aTurnAwayNeverPullsInTheCritterOrRecordsACatch() {
+        val round = Round(straight(5, 8))
+        val motion = BoardMotion(board)
+        val ambient = critterAt(GridPoint(7, 8))
+        motion.update(round.pose(), emptyList(), 0f, ambient = ambient)
+        motion.update(round.pose(), emptyList(), .95f, ambient = ambient)
+        assertTrue(motion.mouth > .8f)
+        assertEquals(-1, motion.swallowedCritter)
+        round.move()
+        motion.update(round.pose(Direction.UP), emptyList(), .95f, ambient = ambient)
+        assertEquals(-1, motion.swallowedCritter)
+        round.move(Direction.UP)
+        motion.update(round.pose(), emptyList(), 0f, ambient = ambient)
+        assertEquals(-1f, motion.bump(0), 0f)
+    }
+
+    @Test fun landingCritterHasTheSameSwallowAndBumpTimingAsFruit() {
+        val round = Round(straight(11, 8))
+        val cell = GridPoint(0, 8)
+        val fruit = BoardMotion(board)
+        val critter = BoardMotion(board)
+        val landing = ClassicAmbientBoard(listOf(ClassicCricketHop(
+            Cricket(1, GridPoint(0, 7), cell, hopStep = 1))))
+        for (phase in listOf(0f, .3f, .6f, .95f)) {
+            fruit.update(round.pose(), listOf(RenderApple(cell)), phase)
+            critter.update(round.pose(cricketId = 1), emptyList(), phase, ambient = landing)
+            assertEquals(fruit.swallowed, critter.swallowedCritter)
+            assertEquals(fruit.swallowGap, critter.swallowGap, 0f)
+            assertEquals(fruit.bump(0), critter.bump(0), 0f)
+        }
+        round.move(grows = true)
+        for (phase in listOf(0f, .4f, .9f)) {
+            fruit.update(round.pose(), emptyList(), phase)
+            critter.update(round.pose(), emptyList(), phase)
+            assertEquals(fruit.bump(0), critter.bump(0), 0f)
+        }
+        assertTrue(critter.bump(0) > 0f)
+        assertTrue(critter.critterBump(0))
+        assertFalse(fruit.critterBump(0))
+    }
+
+    private fun critterAt(cell: GridPoint) =
+        ClassicAmbientBoard(listOf(ClassicCricketHop(Cricket(1, cell, hopStep = 2))))
 
     @Test fun aFruitThereAtTheStartLiesStillAndANewOneFalls() {
         val motion = BoardMotion(board)

@@ -83,15 +83,15 @@ class ClassicRendererExperimentTest {
     @Test fun launchSelectionIsScopedToTheActivityAndClassicBoard() {
         launch("flat_clipped", "test-launch").use {
             openClassic()
-            board().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, "run=test-launch mode=flat_clipped"))
+            classicBoard().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, "run=test-launch mode=flat_clipped"))
         }
         try {
             launch().use {
                 openClassic()
-                board().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, ordinaryIdentity))
+                classicBoard().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, ordinaryIdentity))
                 // The real route continues to request animation frames after the first swipe.
                 rule.mainClock.autoAdvance = false
-                board().performTouchInput { swipeDown() }
+                classicBoard().performTouchInput { swipeDown() }
                 rule.mainClock.advanceTimeBy(32)
                 rule.onNodeWithText("SWIPE TO MOVE").assertDoesNotExist()
             }
@@ -100,7 +100,7 @@ class ClassicRendererExperimentTest {
         }
         launch("missing-mode", "test-fallback").use {
             openClassic()
-            board().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, "run=test-fallback mode=reference"))
+            classicBoard().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, "run=test-fallback mode=reference"))
         }
     }
 
@@ -108,7 +108,7 @@ class ClassicRendererExperimentTest {
         for (runId in listOf(null, "invalid run")) {
             launch("flat_clipped", runId).use {
                 openClassic()
-                board().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, ordinaryIdentity))
+                classicBoard().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, ordinaryIdentity))
             }
         }
     }
@@ -116,12 +116,12 @@ class ClassicRendererExperimentTest {
     @Test fun visibleShadingRequiresAnExplicitValidClassicLaunch() {
         launch("visible_shading", "test-visible").use {
             openClassic()
-            board().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, "run=test-visible mode=visible_shading"))
+            classicBoard().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, "run=test-visible mode=visible_shading"))
         }
         for ((mode, id) in listOf("visible_shading" to null, "visible_shading" to "invalid run", null to null)) {
             launch(mode, id).use {
                 openClassic()
-                board().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, ordinaryIdentity))
+                classicBoard().assert(SemanticsMatcher.expectValue(ClassicRendererIdentityKey, ordinaryIdentity))
             }
         }
     }
@@ -131,10 +131,10 @@ class ClassicRendererExperimentTest {
         launch("canvas_mesh", "T020-ordinary").use { scenario ->
             openClassic()
             val requested = SemanticsMatcher.expectValue(ClassicRendererIdentityKey, "run=T020-ordinary mode=canvas_mesh")
-            board().assert(requested)
+            classicBoard().assert(requested)
             try {
                 rule.mainClock.autoAdvance = false
-                board().performTouchInput { swipeDown() }
+                classicBoard().performTouchInput { swipeDown() }
                 rule.mainClock.advanceTimeBy(32)
                 rule.onNodeWithText("SWIPE TO MOVE").assertDoesNotExist()
                 scenario.moveToState(Lifecycle.State.CREATED)
@@ -143,13 +143,13 @@ class ClassicRendererExperimentTest {
                 rule.onNodeWithText("PAUSED").assertIsDisplayed()
                 rule.onNodeWithText("RESUME").performClick()
                 rule.mainClock.advanceTimeBy(32)
-                board().assert(requested)
+                classicBoard().assert(requested)
                 scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
                 rule.mainClock.advanceTimeBy(32)
                 rule.onNodeWithText("RESTART").performClick()
                 rule.mainClock.advanceTimeBy(32)
                 rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
-                board().assert(requested)
+                classicBoard().assert(requested)
             } finally {
                 rule.mainClock.autoAdvance = true
             }
@@ -764,4 +764,6 @@ class ClassicRendererExperimentTest {
     }
 
     private fun board() = rule.onNodeWithContentDescription("Snake game board")
+
+    private fun classicBoard() = rule.onNodeWithTag("classic_board")
 }

@@ -5,6 +5,12 @@ import android.graphics.Paint
 import androidx.core.graphics.withTranslation
 import com.acp.snakemath.core.ui.theme.GameDrawingTokens as Tokens
 
+internal fun swallowPull(gap: Float) = ((SWALLOW_FROM - gap) / .75f).coerceIn(0f, 1f)
+
+internal fun swallowScale(pull: Float) = 1f - .66f * pull
+
+internal fun swallowAhead(gap: Float, pull: Float) = gap * (1f - pull) + .33f * pull
+
 /**
  * Draws the fruits and the gold coin on the board with their weight: a deeper shadow, and a short fall with
  * a squash when one appears. Their own pictures are [AppleDrawing]'s and [CoinDrawing]'s. Each can be eaten
@@ -20,7 +26,9 @@ internal class FruitWeight(private val fruits: AppleDrawing, private val coins: 
             if (i == motion.swallowed) continue
             val item = apples[i]
             fall.at(if (i < motion.fruitCount) motion.fruitAge(i) else Float.MAX_VALUE)
-            onGround(canvas, item.cell.x + .5f, item.cell.y + .5f, motion) { fruits.draw(it, item) }
+            val x = fruits.centerX(item, motion.board, fall.wide)
+            val y = fruits.centerY(item)
+            onGround(canvas, x, y, motion) { fruits.draw(it, item, x, y) }
         }
     }
 
@@ -67,7 +75,10 @@ internal class FruitWeight(private val fruits: AppleDrawing, private val coins: 
         val i = motion.swallowed
         if (i < 0 || i >= apples.size) return
         val item = apples[i]
-        pulledIn(canvas, item.cell.x + .5f, item.cell.y + .5f, motion, headX, headY) { fruits.draw(it, item) }
+        val x = item.cell.x + .5f
+        val y = item.cell.y + .5f
+        pulledIn(canvas, x, y, motion, headX, headY,
+            fruits.centerX(item, motion.board) - x, fruits.centerY(item) - y) { fruits.draw(it, item) }
     }
 
     /** The same for the gold coin. */
@@ -80,22 +91,21 @@ internal class FruitWeight(private val fruits: AppleDrawing, private val coins: 
 
     /** [picture], drawn around [restX], [restY], moved into the mouth and shrunk. */
     private inline fun pulledIn(canvas: Canvas, restX: Float, restY: Float, motion: BoardMotion, headX: Float,
-        headY: Float, picture: (Canvas) -> Unit) {
+        headY: Float, dx: Float = 0f, dy: Float = 0f, picture: (Canvas) -> Unit) {
         val gap = motion.swallowGap
-        val pulled = ((SWALLOW_FROM - gap) / .75f).coerceIn(0f, 1f)
-        val ahead = gap * (1 - pulled) + MOUTH_AT * pulled
-        val x = headX + motion.direction.dx * ahead
-        val y = headY + motion.direction.dy * ahead
+        val pulled = swallowPull(gap)
+        val ahead = swallowAhead(gap, pulled)
+        val size = swallowScale(pulled)
+        val x = headX + motion.direction.dx * ahead + dx * (1f - pulled)
+        val y = headY + motion.direction.dy * ahead + dy * (1f - pulled)
         canvas.withTranslation(x, y) {
-            scale(1 - .66f * pulled, 1 - .66f * pulled)
+            scale(size, size)
             translate(-restX, -restY)
             picture(this)
         }
     }
 
     private companion object {
-        /** How far ahead of the head the fruit ends up, inside the mouth. */
-        const val MOUTH_AT = .33f
         /** The ring waits until the coin has dropped in. */
         const val RING_AFTER_SECONDS = .5f
     }

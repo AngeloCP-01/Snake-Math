@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapShader
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.Shader
 import android.os.Build
 import com.acp.snakemath.core.ui.theme.GameDrawingTokens as Tokens
@@ -18,10 +19,9 @@ private const val STEP = .1
 
 /**
  * The swelling that travels down the body after a fruit is eaten: a short piece of body, wider in the
- * middle, laid over the snake along its own route with the body's shading. It needs triangles, so it is
- * not drawn by a hardware canvas before API 29.
+ * middle, laid over the snake along its own route with the body's shading.
  */
-internal class SnakeBump(bumps: Int, ribbons: IntArray = Tokens.ribbonColors) : Swell {
+internal class SnakeBump(bumps: Int, ribbons: IntArray = Tokens.ribbonColors, classic: Boolean = false) : Swell {
     private val vertices = FloatArray(bumps * SECTIONS * 4)
     private val shades = FloatArray(bumps * SECTIONS * 4)
     private val dark = FloatArray(bumps * SECTIONS * 4) { .5f }
@@ -35,15 +35,20 @@ internal class SnakeBump(bumps: Int, ribbons: IntArray = Tokens.ribbonColors) : 
     private val bodyPaint = Paint().apply { shader = row(ribbons) }
     // Opaque: the shadows' layer gives them their strength.
     private val shadowPaint = Paint().apply { shader = row(intArrayOf(Tokens.SNAKE_SHADOW or OPAQUE)) }
+    private val legacy = if (classic && Build.VERSION.SDK_INT < 29) LegacyBump(ribbons) else null
     private var count = 0
     /** Each drawn bump's distance behind the head and along the body. */
     private val behinds = FloatArray(bumps)
     private val centres = FloatArray(bumps)
+    private val critters = BooleanArray(bumps)
+    var hasCritters = false
+        private set
     private var head = 0.0
     private var length = 0.0
 
     fun prepare(geometry: SnakeGeometry, motion: BoardMotion) {
         count = 0
+        hasCritters = false
         head = geometry.headDistance
         length = geometry.headDistance - geometry.tailDistance
         for (bump in 0 until motion.bumps) {
@@ -53,18 +58,19 @@ internal class SnakeBump(bumps: Int, ribbons: IntArray = Tokens.ribbonColors) : 
             for (k in 0 until SECTIONS) {
                 val v = (behind + (k - SECTIONS / 2) * STEP).coerceIn(0.0, length)
                 val distance = geometry.headDistance - v
-                val sample = sampleRoute(geometry, distance)
                 val progress = ((distance - geometry.tailDistance + Tokens.BODY_WIDTH * .5) /
                     (Tokens.BODY_WIDTH * Tokens.TAPER_LENGTH)).coerceIn(0.0, 1.0)
                 val body = Tokens.BODY_WIDTH * .5 * sqrt(1 - (1 - progress) * (1 - progress))
                 val away = (v - behind) / .36
                 val radius = body * swell(v, away)
-                val nx = -sin(sample.tangentRadians) * radius
-                val ny = cos(sample.tangentRadians) * radius
-                vertices[at] = (sample.point.x - nx).toFloat()
-                vertices[at + 1] = (sample.point.y - ny).toFloat()
-                vertices[at + 2] = (sample.point.x + nx).toFloat()
-                vertices[at + 3] = (sample.point.y + ny).toFloat()
+                withRouteSample(geometry, distance) { x, y, tangent, _, _ ->
+                    val nx = -sin(tangent) * radius
+                    val ny = cos(tangent) * radius
+                    vertices[at] = (x - nx).toFloat()
+                    vertices[at + 1] = (y - ny).toFloat()
+                    vertices[at + 2] = (x + nx).toFloat()
+                    vertices[at + 3] = (y + ny).toFloat()
+                }
                 shades[at] = 0f
                 shades[at + 1] = .5f
                 shades[at + 2] = Tokens.RIBBONS.toFloat()
@@ -73,14 +79,19 @@ internal class SnakeBump(bumps: Int, ribbons: IntArray = Tokens.ribbonColors) : 
             }
             behinds[count] = behind.toFloat()
             centres[count] = (geometry.headDistance - behind).toFloat()
+            critters[count] = motion.critterBump(bump)
+            hasCritters = hasCritters || critters[count]
             count++
         }
     }
 
     /** How much wider the body is at [distance] along it than without a bump. */
-    override fun at(distance: Float): Float {
+    override fun at(distance: Float): Float = widthAt(distance, includeFood = true)
+
+    fun widthAt(distance: Float, includeFood: Boolean): Float {
         var most = 1f
         for (bump in 0 until count) {
+            if (!includeFood && !critters[bump]) continue
             val v = head - distance
             val away = (v - behinds[bump]) / .36
             if (away * away < 9) most = maxOf(most, swell(v, away).toFloat())
@@ -106,8 +117,35 @@ internal class SnakeBump(bumps: Int, ribbons: IntArray = Tokens.ribbonColors) : 
 
     fun shadow(canvas: Canvas) = draw(canvas, dark, shadowPaint, 0, count)
 
+    fun drawCritters(canvas: Canvas) {
+        for (i in 0 until count) if (critters[i]) draw(canvas, shades, bodyPaint, i, i + 1)
+    }
+
+    fun drawFood(canvas: Canvas) {
+        if (canvas.isHardwareAccelerated && Build.VERSION.SDK_INT < 29) return
+        if (!hasCritters) draw(canvas)
+        else for (i in 0 until count) if (!critters[i]) draw(canvas, shades, bodyPaint, i, i + 1)
+    }
+
+    /** Adds the same footprint to the reference body's existing marks clip. */
+    fun appendCritterOutline(path: Path) {
+        for (i in 0 until count) {
+            if (!critters[i]) continue
+            val start = i * SECTIONS * 4
+            val tail = start + (SECTIONS - 1) * 4
+            path.moveTo(vertices[tail], vertices[tail + 1])
+            for (at in tail - 4 downTo start step 4) path.lineTo(vertices[at], vertices[at + 1])
+            for (at in start + 2..tail + 2 step 4) path.lineTo(vertices[at], vertices[at + 1])
+            path.close()
+        }
+    }
+
     private fun draw(canvas: Canvas, texture: FloatArray, paint: Paint, first: Int, last: Int) {
-        if (first >= last || canvas.isHardwareAccelerated && Build.VERSION.SDK_INT < 29) return
+        if (first >= last) return
+        if (canvas.isHardwareAccelerated && Build.VERSION.SDK_INT < 29) {
+            if (paint === bodyPaint) legacy?.draw(canvas, vertices, first, last)
+            return
+        }
         val offset = first * SECTIONS * 4
         canvas.drawVertices(Canvas.VertexMode.TRIANGLES, (last - first) * SECTIONS * 4, vertices, offset, texture,
             offset, null, 0, triangles, 0, (last - first) * (SECTIONS - 1) * 6, paint)
@@ -116,6 +154,30 @@ internal class SnakeBump(bumps: Int, ribbons: IntArray = Tokens.ribbonColors) : 
     private fun row(colors: IntArray) = BitmapShader(
         Bitmap.createBitmap(colors, colors.size, 1, Bitmap.Config.ARGB_8888),
         Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+
+    /** The hardware canvas on older phones takes a bitmap with vertices in rows. */
+    private class LegacyBump(ribbons: IntArray) {
+        private val paint = Paint(Paint.FILTER_BITMAP_FLAG)
+        private val texture = Bitmap.createBitmap(IntArray(ribbons.size * 2) { ribbons[it / 2] },
+            2, ribbons.size, Bitmap.Config.ARGB_8888)
+        private val points = FloatArray(SECTIONS * 4)
+
+        fun draw(canvas: Canvas, vertices: FloatArray, first: Int, last: Int) {
+            for (bump in first until last) {
+                val start = bump * points.size
+                for (section in 0 until SECTIONS) {
+                    val at = start + section * 4
+                    val top = section * 2
+                    val bottom = SECTIONS * 2 + top
+                    points[top] = vertices[at]
+                    points[top + 1] = vertices[at + 1]
+                    points[bottom] = vertices[at + 2]
+                    points[bottom + 1] = vertices[at + 3]
+                }
+                canvas.drawBitmapMesh(texture, SECTIONS - 1, 1, points, 0, null, 0, paint)
+            }
+        }
+    }
 
     private companion object {
         const val OPAQUE = 0xFF000000.toInt()

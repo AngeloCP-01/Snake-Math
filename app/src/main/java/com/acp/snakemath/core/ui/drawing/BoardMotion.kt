@@ -4,6 +4,7 @@ import com.acp.snakemath.core.model.BoardSize
 import com.acp.snakemath.core.model.BoardTheme
 import com.acp.snakemath.core.model.Direction
 import com.acp.snakemath.core.model.GridPoint
+import com.acp.snakemath.core.model.PlannedMove
 import kotlin.math.PI
 import kotlin.math.floor
 import kotlin.math.max
@@ -56,11 +57,16 @@ internal const val NO_FRUIT = 9f
  * head has already gone. [NO_FRUIT] when the fruit is not just ahead. Edges are crossed.
  */
 internal fun mouthGap(board: BoardSize, head: GridPoint, direction: Direction, travel: Float,
-    fruit: GridPoint): Float {
-    var cell = head
+    fruit: GridPoint): Float = mouthGap(board, head.x, head.y, direction, travel, fruit.x, fruit.y)
+
+private fun mouthGap(board: BoardSize, column: Int, row: Int, direction: Direction, travel: Float,
+    targetColumn: Int, targetRow: Int): Float {
+    var x = column
+    var y = row
     for (ahead in 1..3) {
-        cell = board.neighbor(cell, direction)
-        if (cell == fruit) return ahead - travel
+        x = (x + direction.dx + board.columns) % board.columns
+        y = (y + direction.dy + board.rows) % board.rows
+        if (x == targetColumn && y == targetRow) return ahead - travel
     }
     return NO_FRUIT
 }
@@ -97,6 +103,8 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7,
     /** The fruit being pulled into the mouth, or -1. */
     var swallowed = -1
         private set
+    var swallowedCritter = -1
+        private set
     var swallowGap = NO_FRUIT
         private set
     var direction = Direction.RIGHT
@@ -106,6 +114,8 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7,
         private set
     /** How far the head is on its way into the next cell. */
     var ahead = 0f
+        private set
+    var ambientPhase = 0f
         private set
     /** Off when the drawing presses only what it shows moving, with [pressGround]. */
     var pressEachFrame = true
@@ -117,6 +127,7 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7,
     var coinIndex = -1
         private set
     private var seenCoin: GridPoint? = null
+    private var seenPlan: PlannedMove? = null
     private val fruitColumn = IntArray(MAX_FRUITS)
     private val fruitRow = IntArray(MAX_FRUITS)
     private val fruitKind = IntArray(MAX_FRUITS)
@@ -127,6 +138,7 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7,
     private val wasSince = FloatArray(MAX_FRUITS)
 
     private val eatenAt = FloatArray(MAX_BUMPS) { LONG_AGO }
+    private val eatenCritter = BooleanArray(MAX_BUMPS)
     private var eaten = 0
 
     // The stretches behind the tail, oldest first, in a ring.
@@ -179,11 +191,14 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7,
     }
 
     val bumps get() = MAX_BUMPS
+    fun critterBump(index: Int) = eatenCritter[index]
 
-    fun update(pose: SnakeRenderPose, fruits: List<RenderApple>, fraction: Float, coin: GridPoint? = null) {
+    fun update(pose: SnakeRenderPose, fruits: List<RenderApple>, fraction: Float, coin: GridPoint? = null,
+        ambient: ClassicAmbientBoard? = null) {
         val history = pose.history
         val plan = pose.plannedMove?.takeUnless { it.hitsBody }
-        val travel = if (plan == null || fraction.isNaN()) 0f else fraction.coerceIn(0f, 1f)
+        ambientPhase = if (fraction.isNaN()) 0f else fraction.coerceIn(0f, 1f)
+        val travel = if (plan == null) 0f else ambientPhase
         val heading = plan?.direction ?: pose.committedHeading
         val visits = history.visits
         val head = visits[visits.size - 1]
@@ -203,8 +218,13 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7,
                 if (i != coinIndex) ateFruit = true
             }
         }
-        if (ate) {
-            eatenAt[eaten % MAX_BUMPS] = history.headOrdinal.toFloat()
+        val previous = seenPlan
+        val ateCritter = moved && history.headOrdinal == headOrdinal + 1 && previous?.cricketId != null &&
+            previous.destination.x == column && previous.destination.y == row
+        if (ate || ateCritter) {
+            val slot = eaten % MAX_BUMPS
+            eatenAt[slot] = history.headOrdinal.toFloat()
+            eatenCritter[slot] = ateCritter
             eaten++
         }
         if (fresh || history !== seen || heading != seenDirection) {
@@ -223,28 +243,46 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7,
         if (pressEachFrame) pressGround()
         var near = NO_FRUIT
         var nearest = -1
-        val headCell = GridPoint(column, row)
         for (i in 0 until fruitCount) {
-            val gap = mouthGap(board, headCell, heading, travel,
-                GridPoint(fruitColumn[i], fruitRow[i]))
+            val gap = mouthGap(board, column, row, heading, travel, fruitColumn[i], fruitRow[i])
             if (gap < near) {
                 near = gap
                 nearest = i
             }
         }
-        val wanted = mouthWanted(near)
+        var wantedGap = near
+        var pullGap = near
+        var critter = -1
+        val hops = ambient?.hops
+        if (hops != null) for (i in hops.indices) {
+            val hop = hops[i]
+            val visible = hop.cellAt(ambientPhase)
+            val gap = mouthGap(board, column, row, heading, travel, visible.x, visible.y)
+            wantedGap = min(wantedGap, gap)
+            if (plan != null && plan.cricketId == hop.id && plan.destination == hop.catchCell) {
+                val catchGap = 1f - travel
+                if (catchGap < pullGap) {
+                    pullGap = catchGap
+                    critter = i
+                }
+                wantedGap = min(wantedGap, catchGap)
+            }
+        }
+        val wanted = mouthWanted(wantedGap)
         if (fresh) {
             mouth = wanted
         } else {
             val seconds = (time - lastTime) * MOVE_SECONDS
             if (seconds > 0f) mouth += (wanted - mouth) * min(1f, seconds * if (wanted > mouth) 22f else 16f)
         }
-        swallowed = if (near < SWALLOW_FROM) nearest else -1
-        swallowGap = near
+        swallowed = if (critter < 0 && near < SWALLOW_FROM) nearest else -1
+        swallowedCritter = critter
+        swallowGap = pullGap
 
         seen = history
         seenFruits = fruits
         seenCoin = coin
+        seenPlan = if (ambient == null) null else plan
         seenDirection = heading
         headOrdinal = history.headOrdinal
         headX = head.point.x
@@ -294,6 +332,7 @@ internal class BoardMotion(val board: BoardSize, seed: Int = 7,
         fruitCount = 0
         coinIndex = -1
         eatenAt.fill(LONG_AGO)
+        eatenCritter.fill(false)
         eaten = 0
         trailFirst = 0
         trailCount = 0

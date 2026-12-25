@@ -46,7 +46,7 @@ internal data class PictureCell(val column: Int, val row: Int)
  */
 internal class PictureScene(val view: BoardRect, val snake: List<PictureCell>, val trail: List<PictureCell>,
     val phase: Float = .1f, val apple: PictureCell? = null, val coin: PictureCell? = null,
-    val heading: Direction = Direction.RIGHT, val grows: Boolean = false)
+    val heading: Direction = Direction.RIGHT, val grows: Boolean = false, val classicFood: PictureCell? = null)
 
 /** How much of the ring around the picture's coin is left. */
 private const val RING_LEFT = .75f
@@ -64,7 +64,8 @@ internal fun renderPicture(resources: Resources, skin: SnakeSkin, scene: Picture
     val left = (width - (view.left + view.right) * cell) / 2
     val top = (height - (view.top + view.bottom) * cell) / 2
     // The board holds the whole picture, the trail and a clear cell on each side, so that nothing wraps.
-    val all = scene.snake + scene.trail + listOfNotNull(scene.apple, scene.coin)
+    val foodCell = scene.classicFood ?: scene.apple
+    val all = scene.snake + scene.trail + listOfNotNull(foodCell, scene.coin)
     val shiftColumn = 2 + maxOf(ceil(left / cell).toInt(), -all.minOf { it.column })
     val shiftRow = 2 + maxOf(ceil(top / cell).toInt(), -all.minOf { it.row })
     val board = BoardSize(
@@ -85,7 +86,7 @@ internal fun renderPicture(resources: Resources, skin: SnakeSkin, scene: Picture
     var history = RenderHistoryReducer.reset(0, board, path.takeLast(length))
     fun pose(next: Direction, target: GridPoint, grows: Boolean = false) =
         SnakeRenderPose(history, next, PlannedMove(next, target, grows, hitsBody = false), false)
-    val apples = listOfNotNull(scene.apple?.let { RenderApple(it.onBoard()) })
+    val apples = listOfNotNull(foodCell?.let { RenderApple(it.onBoard()) })
     val coin = scene.coin?.onBoard()
     for (step in scene.trail.size - 1 downTo 0) {
         val head = path[step + 1]
@@ -107,7 +108,7 @@ internal fun renderPicture(resources: Resources, skin: SnakeSkin, scene: Picture
     val geometry = buildSnakeGeometry(last, scene.phase).also(snake::prepare)
     snake.shadow(canvas)
     snake.body(canvas, geometry, options, RoutePoint(0.0, 0.0), board, cell)
-    val fruits = AppleDrawing()
+    val fruits = AppleDrawing(if (scene.classicFood == null) null else motion.look.food)
     val coins = CoinDrawing()
     for (apple in apples) fruits.draw(canvas, apple)
     if (coin != null) canvas.withTranslation(coin.x + .5f, coin.y + .5f) {

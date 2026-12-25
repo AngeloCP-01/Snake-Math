@@ -29,7 +29,7 @@ class ModesScreenTest {
         for (name in listOf("Play Classic Apple", "Play Math Fruits")) {
             rule.onNodeWithContentDescription(name).assertHasClickAction().assertTextEquals("PLAY")
         }
-        for (text in listOf("CHOOSE A MODE", "Eat apples. Avoid your own body.", "Solve it. Eat the right fruit.",
+        for (text in listOf("CHOOSE A MODE", "Eat food. Avoid your own body.", "Solve it. Eat the right fruit.",
             "120", "340")) rule.onNodeWithText(text).assertIsDisplayed()
     }
 

@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.Dp
 
 /**
  * Stateless board. The owner supplies committed history, collectibles, any gold [coin] and visual phase.
- * [classicRunning]: Not null for a live round in either mode. [skin] changes only how the snake looks, and
+ * [classicRunning]: Not null during gameplay in either mode. [skin] changes only how the snake looks, and
  * [theme] only how the board does.
  */
 @Composable
@@ -41,18 +41,26 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
     coin: RenderCoin? = null, skin: SnakeSkin = SnakeSkin.LEAFY, theme: BoardTheme = BoardTheme.GRASS) {
     val head = rememberSkinHead(skin)
     val look = BoardLook.of(theme)
-    val ambientDrawing = if (ambient != null) remember { ClassicAmbientDrawing() } else null
-    val appleDrawing = remember { AppleDrawing() }
+    val isClassic = classicRunning != null
+    // Both modes use the session renderer. Only Classic supplies an ambient board, even when empty.
+    val classicRound = ambient != null
+    val board = pose.history.board
+    val ambientDrawing = if (classicRound) {
+        remember(look, board) { ClassicAmbientDrawing(look.critter, board) }
+    } else null
+    val food = if (classicRound) look.food else null
+    val appleDrawing = remember(food) { AppleDrawing(food) }
     val fruitWeight = remember(appleDrawing) { FruitWeight(appleDrawing, CoinDrawing()) }
     val dims = SnakeMathTheme.dimens
-    val spoken = description ?: stringResource(R.string.game_board_description)
-    val isClassic = classicRunning != null
+    val spoken = description ?: if (food == null) stringResource(R.string.game_board_description)
+        else stringResource(R.string.classic_board_description, stringResource(food.label))
     val session = classicRendererSession(isClassic)
-    val board = pose.history.board
     // What the ground, the fruits and the mouth remember between frames. It only draws.
     val motion = remember(board, look) { BoardMotion(board, look = look) }
     val ground = remember(motion) { GroundDrawing(motion.grass, motion.look) }
-    val bump = remember(motion, skin) { SnakeBump(motion.bumps, SkinLook.of(skin).ribbons) }
+    val bump = remember(motion, skin, classicRound) {
+        SnakeBump(motion.bumps, SkinLook.of(skin).ribbons, classicRound)
+    }
     val mouth = remember(skin) { MouthDrawing(SkinLook.of(skin).line) }
     val effects = LocalBoardEffects.current
     val animate = effects.animate ?: rememberAnimationsOn()
@@ -119,7 +127,7 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
                     // Where the ground is a layer of its own, it is drawn again only when it changes.
                     val layered = ground.layers(canvas)
                     motion.pressEachFrame = !layered
-                    motion.update(pose, apples, phase, coin?.cell)
+                    motion.update(pose, apples, phase, coin?.cell, ambient)
                     if (drawing != null) {
                         recordClassicStaticBoard(isClassic) { drawing.draw(canvas, still = !layered) }
                         observer?.invoke()
@@ -136,7 +144,7 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
                     mesh?.tongue = open <= MOUTH_SHUT
                     snake.takeIf { mesh == null }?.tongue = open <= MOUTH_SHUT
                     ground.draw(canvas, motion, layered)
-                    if (ambient != null) ambientDrawing?.draw(canvas, ambient, phase)
+                    if (ambient != null) ambientDrawing?.draw(canvas, ambient, motion.ambientPhase, motion)
                     val geometry = ClassicTrace.prepare(tracing) {
                         mesh?.prepare(phase, meshWork) ?: buildSnakeGeometry(pose, phase).also(snake::prepare)
                     }
@@ -144,9 +152,8 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
                     ClassicTrace.pose(tracing, pose, classicRunning == true, translations.size)
                     bump.prepare(geometry, motion)
                     mesh?.bump = bump
-                    // Where the bump is not drawn, the marks must not widen for it.
-                    if (mesh == null && (!canvas.isHardwareAccelerated || Build.VERSION.SDK_INT >= 29)) {
-                        snake.bump = bump
+                    if (mesh == null) {
+                        snake.prepareBump(bump, includeFoodWidth = !canvas.isHardwareAccelerated || Build.VERSION.SDK_INT >= 29)
                     }
                     fun copies(draw: (RoutePoint) -> Unit) {
                         for (translation in translations) {
@@ -171,8 +178,8 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
                         }
                     }
                     work?.layersRecorded(bodyStart)
-                    // The reference renderer has no place for it inside the body.
-                    if (mesh == null) copies { bump.draw(canvas) }
+                    // Keep the reference renderer's food and coin layer where it was.
+                    if (mesh == null) copies { bump.drawFood(canvas) }
                     if (countShading) {
                         ClassicTrace.shading(tracing && !session.measureMeshWork, options, translations.size, fixed, moving)
                         shadingObserver?.invoke(translations.size, fixed, moving)
@@ -192,6 +199,9 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
                         }
                         fruitWeight.drawSwallowed(canvas, apples, motion, headX, headY)
                         if (coin != null) fruitWeight.drawSwallowedCoin(canvas, coin, motion, headX, headY)
+                    }
+                    if (ambient != null) {
+                        ambientDrawing?.drawSwallowed(canvas, ambient, motion.ambientPhase, motion, headX, headY)
                     }
                     val headStart = if (work == null) 0L else System.nanoTime()
                     copies { translation ->

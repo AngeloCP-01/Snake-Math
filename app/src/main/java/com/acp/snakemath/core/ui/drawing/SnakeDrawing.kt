@@ -29,8 +29,10 @@ internal class SnakeDrawing(head: Bitmap, private val pose: SnakeRenderPose, opt
     private val above = mutableListOf<Path>()
     private var cuts = FloatArray(0)
     private var frame: BodySectionsFrame? = null
-    /** The swelling after a bite, when it is drawn; the marks widen with it. */
-    var bump: Swell? = null
+    private var bump: SnakeBump? = null
+    private var includeFoodWidth = true
+    private val markSwell = Swell { bump?.widthAt(it, includeFoodWidth) ?: 1f }
+    private val swollenOutline = Path()
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val silhouette = Path()
     private val ribbons = Array(Tokens.RIBBONS) { Path() }
@@ -94,6 +96,15 @@ internal class SnakeDrawing(head: Bitmap, private val pose: SnakeRenderPose, opt
         canvas.restore()
     }
 
+    fun prepareBump(bump: SnakeBump, includeFoodWidth: Boolean) {
+        this.bump = bump
+        this.includeFoodWidth = includeFoodWidth
+        if (bump.hasCritters) {
+            swollenOutline.set(silhouette)
+            bump.appendCritterOutline(swollenOutline)
+        }
+    }
+
     fun body(canvas: Canvas, geometry: SnakeGeometry, options: ClassicRendererOptions,
         translation: RoutePoint, board: BoardSize, cellPx: Double, work: WrapDrawWork? = null,
         meshWork: ClassicMeshWork? = null): Int {
@@ -104,7 +115,7 @@ internal class SnakeDrawing(head: Bitmap, private val pose: SnakeRenderPose, opt
         work?.baseDrawn()
         if (options.clipBody) {
             canvas.save()
-            canvas.clipPath(silhouette)
+            canvas.clipPath(if (bump?.hasCritters == true) swollenOutline else silhouette)
         }
         if (options.shadeBody) {
             for (k in ribbons.indices) {
@@ -121,6 +132,7 @@ internal class SnakeDrawing(head: Bitmap, private val pose: SnakeRenderPose, opt
                 }
             }
         }
+        if (bump?.hasCritters == true) bump?.drawCritters(canvas)
         if (marks != null) drawMarks(canvas, geometry, cellPx)
         var distance = end - width * .75
         var index = 0
@@ -145,7 +157,7 @@ internal class SnakeDrawing(head: Bitmap, private val pose: SnakeRenderPose, opt
             atlas = it
             atlasCellPx = cellPx
         }
-        marks.prepare(geometry, art.boxes, bump)
+        marks.prepare(geometry, art.boxes, markSwell)
         prepareCuts(geometry)
         var next = 0
         for (part in 0..cuts.size) {

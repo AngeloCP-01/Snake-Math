@@ -134,7 +134,7 @@ class ModesLayoutTest {
             val mdas = mode == "mdas"
             val card = assertFullyContained(rule.onNodeWithTag("mode_card_$mode"), viewport)
             val name = if (mdas) "MATH FRUITS" else "CLASSIC APPLE"
-            val copy = if (mdas) "Solve it. Eat the right fruit." else "Eat apples. Avoid your own body."
+            val copy = if (mdas) "Solve it. Eat the right fruit." else "Eat food. Avoid your own body."
             val pictureTag = if (mdas && exists("mode_picture_mdas_answers")) "mode_picture_mdas_answers"
                 else "mode_picture_$mode"
             val about = rule.onAllNodesWithText(copy).fetchSemanticsNodes().isNotEmpty()

@@ -3,7 +3,7 @@
     <string name="game_best">BEST</string>
     <string name="game_best_label">Best</string>
     <string name="result_best_label">Best score</string>
-    <string name="game_collect_hint">Collect apples.\nKeep growing.</string>
+    <string name="game_collect_hint">Collect food.\nKeep growing.</string>
     <string name="game_ready_hint">SWIPE TO MOVE</string>
     <string name="game_pause">Pause</string>
     <string name="game_paused">PAUSED</string>
@@ -47,7 +47,7 @@
     <string name="mdas_mode">MATH FRUITS</string>
     <string name="classic_mode_copy">Wrap around the edges. Avoid your own body.</string>
     <string name="mdas_mode_copy">Solve the question. Find its fruit. Five lives to keep learning. Practises the order of operations.</string>
-    <string name="classic_mode_about">Eat apples. Avoid your own body.</string>
+    <string name="classic_mode_about">Eat food. Avoid your own body.</string>
     <string name="mdas_mode_about">Solve it. Eat the right fruit.</string>
     <string name="play_classic">Play Classic Apple</string>
     <string name="play_mdas">Play Math Fruits</string>
@@ -95,6 +95,11 @@
     <string name="score_description">%1$s, %2$d</string>
     <string name="unavailable_value">—</string>
     <string name="game_board_description">Snake game board</string>
+    <string name="classic_board_description">Snake game board. Food: %1$s</string>
+    <string name="food_carrot">carrot</string>
+    <string name="food_green_apple">green apple</string>
+    <string name="food_candy">candy</string>
+    <string name="food_dragon_fruit">dragon fruit</string>
     <string name="mdas_find_answer">FIND THE ANSWER</string>
     <string name="mdas_board_description">Snake game board. Answer fruits: orange, guava and apple</string>
     <string name="mdas_question_spoken">Question %1$d. What is %2$s?</string>
