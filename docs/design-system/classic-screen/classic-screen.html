@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><title>Classic game screen without the texts</title>
+<!-- Mockup only (T-045), made from ../surroundings/surroundings.html. ?compare, ?boards. A phone of 411 x 891 dp. The board and snake come from ../shop/scene.js, the layout from the app. -->
+<style>
+@font-face{font-family:Baloo;src:url(../../../app/src/main/res/font/baloo2_extra_bold.ttf)}
+@font-face{font-family:Nun;src:url(../../../app/src/main/res/font/nunito_bold.ttf)}
+*{box-sizing:border-box;margin:0}html{background:#0d0f10}body{display:grid;gap:34px 18px;padding:14px;font-family:Baloo;color:#F7F2BB;width:max-content}
+figure{position:relative}figcaption{font-size:22px;line-height:32px;text-align:center;color:#fff}
+.phone{position:relative;width:411px;height:891px;overflow:hidden;border-radius:26px;background:var(--deep)}
+.bg{position:absolute;inset:0;width:100%;height:100%}
+main{position:absolute;inset:0;padding:57px 16px 0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.top{display:flex;align-items:center;gap:8px;width:100%}.logo{font-size:19px;line-height:17px;color:var(--accent);white-space:nowrap}
+.score{flex:1;height:74px;border-radius:16px;background:var(--panel);border:2px solid var(--border);display:flex;justify-content:space-evenly;align-items:center;text-align:center;font-size:12px;line-height:16px}.score b{display:block;font:normal 24px/28px Baloo;color:#F7D548}
+.pause{width:46px;height:46px;border-radius:50%;background:linear-gradient(var(--sTop),var(--sBot));border:2px solid var(--ring);display:flex;gap:4px;align-items:center;justify-content:center}.pause i{width:4px;height:16px;background:#F7F2BB}
+.chips{display:flex;gap:8px;justify-content:center;align-items:center}.chip{height:38px;padding:0 15px;border-radius:99px;background:var(--panel);border:2px solid var(--border);display:flex;align-items:center;gap:6px;font-size:17px}.chip.in{background:var(--inner);color:#F7D548}
+.ac{color:var(--accent)}
+.say{font-size:20px;line-height:23px;text-align:center;margin-top:4px}.help{font:16px/22px Nun;white-space:nowrap;margin:6px 0 8px}
+.q{width:100%;border-radius:20px;background:var(--inner);border:2px solid var(--border);text-align:center;padding:6px 8px 8px}.q small{font-size:18px;line-height:24px}.q p{font-size:44px;line-height:48px;color:#FDF0B7}.q div{display:flex;justify-content:space-evenly;font-size:22px;line-height:30px}.q span{display:flex;align-items:center;gap:8px}
+.board{border:6px solid var(--frame);border-radius:24px;overflow:hidden}.board canvas{display:block;width:100%;height:100%}
+.foot{position:absolute;top:826px;left:0;right:0;text-align:center;font-size:17px;line-height:22px}.score.three i{display:flex;align-items:center;justify-content:center;gap:4px;font:normal 24px/28px Baloo;color:#F7D548}
+.dim{position:absolute;inset:0;background:var(--dim);display:flex;align-items:center;justify-content:center;padding:24px 20px}
+.card{width:100%;background:var(--panel);border:2px solid var(--border);border-radius:24px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+h1{font:normal 32px/36px Baloo}.card .chip{height:32px;font-size:16px;background:var(--inner)}
+.box{width:100%;background:var(--inner);border:2px solid var(--border);border-radius:16px}
+.nums{display:flex;padding:10px 0}.nums>div{flex:1;text-align:center;font-size:15px;line-height:18px}.nums>div+div{border-left:2px solid var(--border)}.nums i{font:normal 46px/50px Baloo;color:#F7D548;display:block}.nums .b{font-size:32px}
+.pic{height:124px;overflow:hidden}.pic canvas{display:block;width:100%;height:100%;object-fit:cover}
+.go{width:100%;height:60px;border-radius:99px;background:var(--lip);position:relative}.go span{position:absolute;inset:0 0 6px;border-radius:99px;background:linear-gradient(var(--gTop),var(--gBot));color:var(--gInk);font-size:26px;display:flex;align-items:center;justify-content:center}
+.two{display:flex;gap:10px;width:100%}.sec{flex:1;height:50px;border-radius:99px;background:linear-gradient(var(--sTop),var(--sBot));border:2px solid var(--ring);box-shadow:0 4px 0 var(--sLip);font-size:18px;display:grid;place-items:center;margin-bottom:4px}
+.tog{flex:1;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:16px}
+.coins{display:flex;align-items:center;gap:12px;padding:8px 16px;border-color:#DCA41E;color:#F7D548;font-size:25px;line-height:27px}.coins small{display:block;font:15px/19px Nun;color:#F7F2BB}
+</style><body></body><script src="../modes-redesign/fruits.js"></script><script src="../shop/head.js"></script><script src="../shop/scene.js"></script><script src="../surroundings/backdrops.js"></script><script>
+// map: the backdrop picture from its darkest to its lightest parts, as [brightness, colour].
+const LOOK={
+GRASS:{map:null,deep:'#023E21',panel:'#053F1C',inner:'#023814',border:'#195C20',accent:'#A6DA24',sTop:'#1D7A2A',sBot:'#197126',ring:'#50A037',sLip:'#0C4A16',gTop:'#C1EB43',gBot:'#95DC18',lip:'#3C851B',gInk:'#03481A',dim:'rgba(1,20,10,.72)'},
+SNOW:{map:[[.12,'#0C2A44'],[.22,'#123A5C'],[.33,'#1D5480'],[.45,'#5F9CC6'],[.68,'#E9F6FF']],deep:'#123A5C',panel:'#11365A',inner:'#0B2743',border:'#3B77A6',accent:'#A9E1FF',sTop:'#2F75A8',sBot:'#28669A',ring:'#7DBDE6',sLip:'#174263',gTop:'#E3F5FF',gBot:'#A5DBF8',lip:'#4C8DB5',gInk:'#0C3352',dim:'rgba(5,18,32,.7)'},
+DESERT:{map:[[.12,'#3A1D0C'],[.22,'#4F2A12'],[.33,'#7A4419'],[.45,'#B87526'],[.68,'#F7CB6B']],deep:'#4F2A12',panel:'#4A260F',inner:'#351A09',border:'#8A5423',accent:'#FFC65C',sTop:'#96592A',sBot:'#864C20',ring:'#CF8C45',sLip:'#4F2A10',gTop:'#FFDE8A',gBot:'#F7B23C',lip:'#A8661A',gInk:'#4A2507',dim:'rgba(24,11,3,.7)'},
+NIGHT:{map:[[.12,'#090B26'],[.22,'#101440'],[.33,'#1F2566'],[.45,'#3D47A6'],[.68,'#98A2FF']],deep:'#101440',panel:'#151A4C',inner:'#0C0F33',border:'#3B4296',accent:'#B0B8FF',sTop:'#3D459F',sBot:'#343B8E',ring:'#7C84E0',sLip:'#1B1F5A',gTop:'#CDD2FF',gBot:'#99A3FF',lip:'#4B53B0',gInk:'#141845',dim:'rgba(4,5,20,.7)'},
+CANDY:{map:[[.12,'#2C120F'],[.22,'#42201A'],[.33,'#68332B'],[.45,'#C2527F'],[.68,'#FFB3D3']],deep:'#42201A',panel:'#43201B',inner:'#2F1411',border:'#8C4A5A',accent:'#FF9CC8',sTop:'#A63F6B',sBot:'#94345E',ring:'#E07BA6',sLip:'#5A1C38',gTop:'#FFC4DD',gBot:'#FA8DBB',lip:'#B04676',gInk:'#5A1236',dim:'rgba(22,7,6,.7)'},
+STONE:{map:[[.12,'#14191C'],[.22,'#20272C'],[.33,'#353F46'],[.45,'#56675A'],[.68,'#9DB98A']],deep:'#20272C',panel:'#2A3238',inner:'#1C2327',border:'#5A6870',accent:'#C3D8A8',sTop:'#56656E',sBot:'#4A5861',ring:'#8D9DA6',sLip:'#2A343A',gTop:'#DDE9D0',gBot:'#AEC893',lip:'#647A50',gInk:'#25301E',dim:'rgba(8,11,13,.7)'}};
+const SKIN={GRASS:'LEAFY',SNOW:'TIGER',DESERT:'BERRY',NIGHT:'LEAFY',CANDY:'LOLLY',STONE:'CORAL'};
+const todo=[],cv=(w,h,k,o)=>{todo.push({w,h,...o});return '<canvas width="'+Math.round(w*k)+'" height="'+Math.round(h*k)+'" data-n="'+(todo.length-1)+'"></canvas>'};
+const coin=z=>'<svg width="'+z+'" height="'+z+'" viewBox="-.38 -.42 .76 .8" style="flex:none">'+COINS.slice(COINS.indexOf('<circle'))+'</svg>';
+const phone=(b,body,cap)=>{const L=LOOK[b];return '<figure><section class="phone" style="'+Object.entries(L).filter(e=>e[0]!='map').map(e=>'--'+e[0]+':'+e[1]).join(';')+';--frame:'+BOARDS[b].frame+'">'+(BACK[b]?BACK[b]():'<canvas class="bg" data-b="'+b+'"></canvas>')+body+'</section><figcaption>'+cap+'</figcaption></figure>'};
+const bar=three=>'<div class="top"><div class="logo">SNAKE<br>&amp; MATH</div><div class="score'+(three?' three':'')+'">'+(three?'<div>COINS<i>'+coin(20)+'+6</i></div>':'')+'<div>SCORE<b>60</b></div><div>BEST<b>120</b></div></div><div class="pause"><i></i><i></i></div></div>';
+const foot='<div class="foot">SWIPE TO MOVE</div>';
+// gap: from the screen's edge to the frame. The frame is 6 wide, then the cells.
+const board=(b,rows,gap,top)=>{const w=411-gap*2,cell=(w-12)/12,dy=rows>16?4:0;return '<div class="board" style="position:absolute;left:'+gap+'px;top:'+top+'px;width:'+w+'px;height:'+(cell*rows+12)+'px">'+cv(12,rows,60,{board:b,skin:SKIN[b],len:7,path:[[-1,13.5+dy],[3.5,13.5+dy],[3.5,9.5+dy],[7.5,9.5+dy],[7.5,6.5+dy],[8.4,6.5+dy]],fruits:[['apple',3.5,4.5],['coin',10.5,11.5+dy]]})+'</div>'};
+const now=b=>'<main>'+bar(0)+'<div class="chips"><div class="chip ac">CLASSIC APPLE</div><div class="chip in">'+coin(22)+'+6</div></div><div class="say">Collect apples.<br>Keep growing.</div><div class="help">Wrap around the edges. Avoid your own body.</div></main>'+board(b,16,24,317)+foot;
+const B=b=>'<main>'+bar(1)+'</main>'+board(b,20,16,158)+foot;
+const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+function backdrop(img,c){const L=LOOK[c.dataset.b];c.width=616;c.height=1336;const x=c.getContext('2d'),s=Math.max(616/img.width,1336/img.height);x.drawImage(img,(616-img.width*s)/2,(1336-img.height*s)/2,img.width*s,img.height*s);if(!L.map)return;
+ const lut=[...Array(256)].map((_,i)=>{const v=i/255,m=L.map;if(v<=m[0][0])return hex(m[0][1]);for(let j=1;j<m.length;j++)if(v<=m[j][0]){const t=(v-m[j-1][0])/(m[j][0]-m[j-1][0]),a=hex(m[j-1][1]),b=hex(m[j][1]);return a.map((q,k)=>q+(b[k]-q)*t)}return hex(m[m.length-1][1])});
+ const d=x.getImageData(0,0,616,1336),p=d.data;for(let i=0;i<p.length;i+=4){const q=lut[Math.round(.299*p[i]+.587*p[i+1]+.114*p[i+2])];p[i]=q[0];p[i+1]=q[1];p[i+2]=q[2]}x.putImageData(d,0,0)}
+(async()=>{const img=await loadImg('../../../app/src/main/res/drawable-nodpi/forest_background_v1.png');await loadArt();const Q=location.search;document.body.style.gridTemplateColumns='repeat('+(Q.includes('boards')?5:2)+',411px)';
+document.body.innerHTML=Q.includes('boards')?['SNOW','DESERT','NIGHT','CANDY','STONE'].map(b=>phone(b,B(b),b)).join(''):phone('GRASS',now('GRASS'),'NOW: 12 x 16 squares')+phone('GRASS',B('GRASS'),'NEW: 12 x 20 squares');
+document.querySelectorAll('canvas.bg').forEach(c=>backdrop(img,c));document.querySelectorAll('canvas[data-n]').forEach(c=>new Scene(c,todo[c.dataset.n]).draw());document.title='ready'})();
+</script>

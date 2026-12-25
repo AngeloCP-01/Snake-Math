@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>Food and critters for each board</title>
+<!-- Mockup only (T-046). ?boards, ?sizes. Boards and snakes come from ../shop/scene.js. -->
+<style>
+@font-face{font-family:Baloo;src:url(../../../app/src/main/res/font/baloo2_extra_bold.ttf)}
+@font-face{font-family:Nun;src:url(../../../app/src/main/res/font/nunito_bold.ttf)}
+*{box-sizing:border-box;margin:0}html{background:#0d0f10}body{padding:16px;font-family:Baloo;color:#F7F2BB;width:max-content;display:grid;gap:20px 18px}
+figure{width:480px;background:#16191b;border-radius:22px;padding:10px 10px 8px}figure canvas{display:block;border-radius:16px;border:5px solid var(--f);width:460px}
+.cap{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 0;font-size:19px;line-height:23px}.cap b{font:normal 25px/28px Baloo;color:#fff}
+.i{display:flex;align-items:center;gap:2px;text-align:center}.i svg{border-radius:12px;background:var(--g)}.i small{font:14px/18px Nun;display:block}
+h2{font:normal 26px/30px Baloo;color:#fff;grid-column:1/-1}
+</style><body></body><script src="../modes-redesign/fruits.js"></script><script src="food.js"></script><script src="../shop/head.js"></script><script src="../shop/scene.js"></script><script>
+const SET={GRASS:['LEAFY','apple','APPLE','cricketnow','CRICKET','#27863A'],DESERT:['BERRY','orange','ORANGE','iguana','IGUANA','#D8A860'],SNOW:['TIGER','carrot','CARROT','frog','FROG','#D5E4F1'],NIGHT:['LEAFY','greenapple','GREEN APPLE','firefly','FIREFLY','#141845'],CANDY:['LOLLY','candy','CANDY','ant','ANT','#4B2A1C'],STONE:['CORAL','dragonfruit','DRAGON FRUIT','beetle','BEETLE','#4C555C']};
+const icon=(n,px,k=1)=>`<svg width="${px}" height="${px}" viewBox="-.56 -.56 1.12 1.12"><g transform="scale(${k})">${FRUIT[n]}</g></svg>`;
+const todo=[],cv=o=>{todo.push(o);return `<canvas width="${o.w*92}" height="${o.h*92}" data-n="${todo.length-1}"></canvas>`};
+// A critter with its shadow, not in a dent: it moves about.
+const critter=(x,c)=>{const[n,X,Y,k,turn]=c;x.fillStyle='rgba(6,14,16,.4)';x.beginPath();x.ellipse(X,Y+.34*k,.36*k,.08*k,0,0,7);x.fill();x.save();x.translate(X,Y);if(turn)x.scale(-1,1);const s=1.2*k;x.drawImage(ART[n],-s/2,-s/2,s,s);x.restore()};
+const boards=()=>Object.entries(SET).map(([b,[sk,f,fn,c,cn,g]])=>`<figure style="--f:${BOARDS[b].frame};--g:${g}">${cv({w:7,h:5,board:b,skin:sk,len:5.2,path:[[-1,3.9],[3.2,3.9],[3.2,2.2],[3.9,2.2]],fruits:[[f,1.4,1.3]],critters:[[c,5.6,1.5,b==='GRASS'?1.4:1.2],[c,5.3,3.9,b==='GRASS'?1.4:1.2,1]]})}<div class="cap"><b>${b}</b><div class="i">${icon(f,78)}${icon(c,78,b==='GRASS'?1.3:1.12)}</div><div class="i"><span>${fn}<br>${cn}</span></div></div></figure>`).join('');
+const big=(b,title,cs,extra={})=>`<figure style="--f:${BOARDS[b].frame}">${cv({w:7,h:4,board:b,skin:SET[b][0],len:5,path:[[-1,2.9],[2.4,2.9],[2.4,1.5],[2.9,1.5]],critters:cs,...extra})}<div class="cap"><b>${title}</b></div></figure>`;
+const eat=(b,title,gap,mouth,c)=>big(b,title,[],{path:[[-1,2],[9,2]],start:3.6,len:5,mouth,eat:[c,gap]});
+const sizes=()=>'<h2>1. How big should the cricket be?</h2>'+[['TODAY',1],['20% BIGGER',1.2],['40% BIGGER (my pick)',1.4]].map(([t,k])=>big('GRASS',t,[['cricketnow',4.7,1.5,k],['cricketnow',5.6,2.9,k,1]],{fruits:[['apple',.9,1.2]]})).join('')
++'<h2>2. Eating it: the mouth opens and the cricket is pulled in, as with the apple</h2>'+[['1. CLOSE BY',1.75,.75],['2. MOUTH OPEN',1.1,1],['3. PULLED IN',.7,1]].map(([t,g,m])=>eat('GRASS',t,g,m,'cricketnow')).join('')
++'<h2>3. Stone: which one?</h2>'+[['BEETLE (my pick)','beetle'],['SNAIL','snail']].map(([t,n])=>big('STONE',t,[[n,4.7,1.4,1.2],[n,5.6,2.9,1.2,1]],{fruits:[['dragonfruit',.9,1.2]]})).join('');
+(async()=>{document.body.style.gridTemplateColumns='repeat(3,480px)';await loadArt();document.body.innerHTML=location.search.includes('sizes')?sizes():boards();
+document.querySelectorAll('canvas').forEach(c=>{const o=todo[c.dataset.n],s=new Scene(c,o),x=c.getContext('2d');if(o.eat){s.s=o.start;s.blades.forEach(b=>{if(b.x>o.start-.2)b.p=0});s.mouth=o.mouth;const L=s.R.length*.05;if(o.eat[1]<1.35)s.fruits=[{n:o.eat[0],s:o.start+o.eat[1],k:1.4,age:9,x:0,y:0}];else o.critters=[[o.eat[0],s.at(o.start+o.eat[1])[0],2,1.4]]}s.draw();(o.critters||[]).forEach(k=>critter(x,k))});document.title='ready'})();
+</script>
