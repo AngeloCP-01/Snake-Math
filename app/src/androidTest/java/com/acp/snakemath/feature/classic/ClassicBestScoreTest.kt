@@ -47,7 +47,7 @@ class ClassicBestScoreTest {
             lateinit var owner: GameViewModel
             rule.mainClock.autoAdvance = false
             rule.runOnUiThread {
-                owner = GameViewModel(ClassicConfig.phone(), { now }, { if (selection++ == 0) 101 else 0 },
+                owner = GameViewModel(ClassicConfig.phone(), { now }, { if (selection++ == 0) 125 else 0 },
                     enableCrickets = false, chooseCricket = { 0 }, chooseHop = { 0 },
                     bestScores = repository)
                 rule.activity.viewModelStore.put("best-score-game", owner)

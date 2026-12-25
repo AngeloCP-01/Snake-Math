@@ -17,7 +17,7 @@ class MdasCoinTest {
     private fun round(underTest: Int = 11, at: GridPoint = ahead, difficulty: MdasDifficulty = MdasDifficulty.HARD,
         lives: Int = 5): MdasState {
         val random = Random(25)
-        val config = MdasConfig(ClassicConfig.phone(), difficulty, startingLives = lives)
+        val config = MdasConfig(MdasConfig.phone(difficulty).start, difficulty, startingLives = lives)
         val others = (question.options - underTest).zip(away) { value, cell -> AnswerApple(value, cell) }
         return MdasEngine.create(config, random::nextInt, random::nextInt, enableGoldCoins = true)
             .copy(question = question, answers = listOf(AnswerApple(underTest, at)) + others)

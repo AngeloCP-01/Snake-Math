@@ -25,8 +25,6 @@ data class SnakeMathTypography(
     val gameLogo: TextStyle = displayStyle(20, 18),
     val gameScore: TextStyle = displayStyle(26, 28),
     val gameLabel: TextStyle = displayStyle(13, 16),
-    val gameHelp: TextStyle = TextStyle(fontFamily = bodyFamily, fontWeight = FontWeight.Bold,
-        fontSize = 14.sp, lineHeight = 18.sp),
     val entryAction: TextStyle = displayStyle(20, 24),
     val modeName: TextStyle = displayStyle(22, 28),
     val modeNameWide: TextStyle = displayStyle(28, 34),

@@ -256,11 +256,11 @@ class ClassicRendererExperimentTest {
         assumeTrue(InstrumentationRegistry.getArguments().getString("t024Stills") == "true")
         val config = ClassicConfig.phone()
         val board = config.board
-        // The wrap course of the playback fixture, from row 12, so that it crosses every edge.
+        // The wrap course of the playback fixture, from four rows above the bottom, so that it crosses every edge.
         fun wrapCell(index: Int): GridPoint {
             val block = index / board.columns
             val start = (board.columns - block % board.columns) % board.columns
-            return GridPoint((start + index % board.columns) % board.columns, (12 + block) % board.rows)
+            return GridPoint((start + index % board.columns) % board.columns, (board.rows - 4 + block) % board.rows)
         }
         fun still(cells: List<GridPoint>, heading: Direction, next: Direction): GameUiState {
             val move = PlannedMove(next, board.neighbor(cells.first(), next), false, false)

@@ -28,12 +28,14 @@ class GameFeedbackTest {
     }
     private fun GameViewModel.start(direction: Direction = Direction.RIGHT) = turn(direction, uiState.value.sessionId)
 
-    private fun classic(config: ClassicConfig = ClassicConfig.phone(), choose: (Int) -> Int = { 0 }) =
+    private val someBoard = ClassicConfig.across(BoardSize(12, 16), headX = 7)
+
+    private fun classic(config: ClassicConfig = someBoard, choose: (Int) -> Int = { 0 }) =
         GameViewModel(config, clock, choose).startTestOwner()
 
-    /** One cricket one move ahead of the phone snake, and an apple far from it. */
+    /** One cricket one move ahead of the snake, and an apple far from it. */
     private fun cricketAhead(): GameViewModel {
-        val config = ClassicConfig.phone()
+        val config = someBoard
         val round = ClassicEngine.create(config, enableCrickets = true) { 0 }
             .copy(cricketGroup = CricketGroup(listOf(Cricket(1, GridPoint(8, 8), hopStep = 2))))
         val rules = object : RoundRules by ClassicRules(config, { 0 }, enableCrickets = true) {
@@ -70,7 +72,7 @@ class GameFeedbackTest {
 
     @Test fun appleAndCricketDiffer() = gameTest {
         var selection = 0
-        // Free-cell choice 101 puts the first apple directly ahead of the phone snake.
+        // Free-cell choice 101 puts the first apple directly ahead of the snake.
         val apple = classic(choose = { if (selection++ == 0) 101 else 0 })
         val appleHeard = collect(apple)
         apple.start(); move()
@@ -90,13 +92,13 @@ class GameFeedbackTest {
 
     /** A round whose gold coin lies one move ahead. */
     private fun coinAhead(rules: (ClassicConfig) -> RoundRules, round: RoundState) =
-        GameViewModel(object : RoundRules by rules(ClassicConfig.phone()) {
+        GameViewModel(object : RoundRules by rules(someBoard) {
             override fun create(): RoundState = round
         }, clock).startTestOwner()
 
     @Test fun theGoldCoinSoundsLikeACricketInBothModes() = gameTest {
         val coin = CoinField(GoldCoin(GridPoint(8, 8), 60_000), 80_000)
-        val config = ClassicConfig.phone()
+        val config = someBoard
         val classic = coinAhead({ ClassicRules(it, { 0 }, chooseCoin = { 0 }) },
             ClassicEngine.create(config) { 0 }.copy(coinField = coin))
         val apart = listOf(GridPoint(0, 0), GridPoint(0, 1), GridPoint(0, 2))

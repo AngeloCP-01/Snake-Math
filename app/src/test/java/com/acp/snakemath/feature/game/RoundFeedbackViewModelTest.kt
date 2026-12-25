@@ -34,7 +34,7 @@ class RoundFeedbackViewModelTest {
     }
 
     /** Free-cell choice 101 puts every apple directly ahead of the phone snake. */
-    private fun game(): GameViewModel = GameViewModel(ClassicConfig.phone(),
+    private fun game(): GameViewModel = GameViewModel(ClassicConfig.across(BoardSize(12, 16), headX = 7),
         { main.dispatcher.scheduler.currentTime }, { 101 }).keep().also { it.setForegroundEligible(true) }
 
     private fun feedback(game: GameViewModel, settings: FakeSettingsRepository, vibration: FakeVibration) =

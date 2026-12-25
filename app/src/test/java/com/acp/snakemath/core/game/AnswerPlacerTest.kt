@@ -8,11 +8,14 @@ import kotlin.random.Random
 
 class AnswerPlacerTest {
     private val values = listOf(16, 11, 13)
+    // Answers are placed on Math Fruits' boards.
+    private val phone = MdasConfig.phone(MdasDifficulty.EASY).start
+    private val tablet = MdasConfig.tablet(MdasDifficulty.EASY).start
 
     @Test fun freshBoardsUseOnlyDistantCells() {
         for ((config, expected) in listOf(
-            ClassicConfig.phone() to listOf(167, 166, 165),
-            ClassicConfig.tablet() to listOf(295, 294, 293),
+            phone to listOf(167, 166, 165),
+            tablet to listOf(295, 294, 293),
         )) {
             val bounds = mutableListOf<Int>()
             val next = config.board.neighbor(config.initialSnake.first(), Direction.RIGHT)
@@ -26,7 +29,7 @@ class AnswerPlacerTest {
     }
 
     @Test fun distanceCountsAcrossEdges() {
-        val board = ClassicConfig.phone().board
+        val board = phone.board
         val snake = listOf(GridPoint(0, 0), GridPoint(1, 0), GridPoint(2, 0))
         for (first in 0 until 167) {
             var draw = 0
@@ -44,7 +47,7 @@ class AnswerPlacerTest {
     }
 
     @Test fun clearCellsAreUsedFirst() {
-        val board = ClassicConfig.phone().board
+        val board = phone.board
         val head = GridPoint(7, 8)
         val next = GridPoint(8, 8)
 
@@ -61,12 +64,12 @@ class AnswerPlacerTest {
     }
 
     @Test fun fullBoardStillGetsThreeApples() {
-        val board = ClassicConfig.phone().board
+        val board = phone.board
         assertCoveredBoard(board, crowded(board, GridPoint(7, 8), emptyList()))
     }
 
     @Test fun clearNextCellIsNeverUsed() {
-        val board = ClassicConfig.phone().board
+        val board = phone.board
         val head = GridPoint(7, 8)
         val next = GridPoint(8, 8)
         val snake = crowded(board, head, listOf(next))
@@ -82,7 +85,7 @@ class AnswerPlacerTest {
     }
 
     @Test fun bodyLongerThanTheBoardWorks() {
-        val board = ClassicConfig.phone().board
+        val board = phone.board
         val once = crowded(board, GridPoint(7, 8), emptyList())
         assertCoveredBoard(board, once + once)
     }
@@ -100,7 +103,7 @@ class AnswerPlacerTest {
     }
 
     @Test fun badChoiceIsRejected() {
-        val config = ClassicConfig.phone()
+        val config = phone
         assertThrows(IllegalArgumentException::class.java) {
             AnswerPlacer.place(config.board, config.initialSnake, GridPoint(8, 8), values) { it }
         }

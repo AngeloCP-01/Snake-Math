@@ -12,7 +12,7 @@ class ClassicEngineTest {
             var calls = 0
             val state = ClassicEngine.create(config) { count ->
                 calls++
-                assertEquals(config.board.columns * 16 - 3, count)
+                assertEquals(config.board.columns * config.board.rows - 3, count)
                 0
             }
             assertSame(config, state.config)
@@ -48,8 +48,8 @@ class ClassicEngineTest {
     }
 
     @Test fun firstValidInputPlansWithoutCommitting() {
-        for ((direction, destination) in listOf(Direction.RIGHT to GridPoint(8, 8),
-            Direction.UP to GridPoint(7, 7), Direction.DOWN to GridPoint(7, 9))) {
+        for ((direction, destination) in listOf(Direction.RIGHT to GridPoint(8, 10),
+            Direction.UP to GridPoint(7, 9), Direction.DOWN to GridPoint(7, 11))) {
             val ready = ClassicEngine.create(ClassicConfig.phone()) { 0 }
             val running = ClassicEngine.turn(ready, direction)
             assertEquals(ClassicStatus.RUNNING, running.status)
@@ -69,7 +69,7 @@ class ClassicEngineTest {
         assertEquals(running.plannedMove, queued.plannedMove)
         assertEquals(ready.snake, queued.snake)
         val moved = ClassicEngine.tick(queued, noAppleNeeded)
-        assertEquals(GridPoint(8, 8), moved.snake.first())
+        assertEquals(GridPoint(8, 10), moved.snake.first())
         assertEquals(Direction.RIGHT, moved.direction)
         assertEquals(Direction.UP, moved.plannedMove?.direction)
         assertTrue(moved.pendingTurns.isEmpty())
@@ -103,7 +103,7 @@ class ClassicEngineTest {
             assertEquals(ready.snake, queued.snake)
 
             val moved = ClassicEngine.tick(queued, noAppleNeeded)
-            assertEquals(GridPoint(config.initialSnake.first().x, 7), moved.snake.first())
+            assertEquals(GridPoint(config.initialSnake.first().x, config.initialSnake.first().y - 1), moved.snake.first())
             assertEquals(Direction.UP, moved.direction)
             assertEquals(Direction.LEFT, moved.plannedMove?.direction)
             assertTrue(moved.pendingTurns.isEmpty())
@@ -115,17 +115,17 @@ class ClassicEngineTest {
         val running = ClassicEngine.turn(ready, Direction.RIGHT)
         val queued = ClassicEngine.turn(ClassicEngine.turn(running, Direction.UP), Direction.LEFT)
         val first = ClassicEngine.tick(queued, noAppleNeeded)
-        assertEquals(GridPoint(8, 8), first.snake.first())
+        assertEquals(GridPoint(8, 10), first.snake.first())
         assertEquals(Direction.UP, first.plannedMove?.direction)
         assertEquals(listOf(Direction.LEFT), first.pendingTurns)
         val second = ClassicEngine.tick(first, noAppleNeeded)
-        assertEquals(GridPoint(8, 7), second.snake.first())
+        assertEquals(GridPoint(8, 9), second.snake.first())
         assertEquals(Direction.LEFT, second.plannedMove?.direction)
         assertTrue(second.pendingTurns.isEmpty())
         val third = ClassicEngine.tick(second, noAppleNeeded)
-        assertEquals(GridPoint(7, 7), third.snake.first())
+        assertEquals(GridPoint(7, 9), third.snake.first())
         assertEquals(Direction.LEFT, third.plannedMove?.direction)
-        assertEquals(listOf(GridPoint(7, 8), GridPoint(6, 8), GridPoint(5, 8)), ready.snake)
+        assertEquals(listOf(GridPoint(7, 10), GridPoint(6, 10), GridPoint(5, 10)), ready.snake)
         assertTrue(running.pendingTurns.isEmpty())
         assertEquals(listOf(Direction.UP, Direction.LEFT), queued.pendingTurns)
         assertEquals(3, third.snake.size)
@@ -134,9 +134,8 @@ class ClassicEngineTest {
     }
 
     @Test fun ordinaryMovesWrapAllFourBordersOnBothProfiles() {
-        for (columns in listOf(12, 20)) {
-            val board = BoardSize(columns, 16)
-            for ((snake, heading, destination) in wrappedMoveFixtures(columns)) {
+        for (board in listOf(ClassicConfig.phone().board, ClassicConfig.tablet().board)) {
+            for ((snake, heading, destination) in wrappedMoveFixtures(board)) {
                 val config = ClassicConfig(board, snake, heading)
                 val running = ClassicEngine.turn(ClassicEngine.create(config) { 0 }, heading)
                 assertEquals(destination, running.plannedMove?.destination)
@@ -149,17 +148,17 @@ class ClassicEngineTest {
     }
 
     @Test fun cornerAdjacentTurnsUseWrappedHeadOnBothProfiles() {
-        for (columns in listOf(12, 20)) {
-            val board = BoardSize(columns, 16)
+        for (board in listOf(ClassicConfig.phone().board, ClassicConfig.tablet().board)) {
+            val (columns, rows) = board
             val fixtures = listOf(
                 listOf(GridPoint(columns - 1, 0), GridPoint(columns - 2, 0)) to
                     Triple(Direction.RIGHT, Direction.DOWN, GridPoint(0, 1)),
-                listOf(GridPoint(0, 15), GridPoint(0, 14)) to
+                listOf(GridPoint(0, rows - 1), GridPoint(0, rows - 2)) to
                     Triple(Direction.DOWN, Direction.RIGHT, GridPoint(1, 0)),
-                listOf(GridPoint(0, 15), GridPoint(1, 15)) to
-                    Triple(Direction.LEFT, Direction.UP, GridPoint(columns - 1, 14)),
+                listOf(GridPoint(0, rows - 1), GridPoint(1, rows - 1)) to
+                    Triple(Direction.LEFT, Direction.UP, GridPoint(columns - 1, rows - 2)),
                 listOf(GridPoint(columns - 1, 0), GridPoint(columns - 1, 1)) to
-                    Triple(Direction.UP, Direction.LEFT, GridPoint(columns - 2, 15)),
+                    Triple(Direction.UP, Direction.LEFT, GridPoint(columns - 2, rows - 1)),
             )
             for ((snake, turns) in fixtures) {
                 val (initialDirection, queuedDirection, expectedHead) = turns
@@ -177,7 +176,7 @@ class ClassicEngineTest {
     @Test fun collectionKeepsGrowthAndPlansOneQueuedTurn() {
         for (config in listOf(ClassicConfig.phone(), ClassicConfig.tablet())) {
             val head = config.initialSnake.first()
-            val apple = GridPoint(head.x + 1, 8)
+            val apple = GridPoint(head.x + 1, head.y)
             val ready = createWithApple(config, apple)
             val running = ClassicEngine.turn(ready, Direction.RIGHT)
             assertEquals(PlannedMove(Direction.RIGHT, apple, true, false), running.plannedMove)
@@ -185,7 +184,7 @@ class ClassicEngineTest {
             var calls = 0
             val grown = ClassicEngine.tick(queued) { count ->
                 calls++
-                assertEquals(config.board.columns * 16 - 4, count)
+                assertEquals(config.board.columns * config.board.rows - 4, count)
                 count - 1
             }
             assertEquals(listOf(apple) + ready.snake, grown.snake)
@@ -193,7 +192,7 @@ class ClassicEngineTest {
             assertEquals(Direction.RIGHT, grown.direction)
             assertEquals(Direction.UP, grown.plannedMove?.direction)
             assertEquals(listOf(Direction.LEFT), grown.pendingTurns)
-            assertEquals(GridPoint(config.board.columns - 1, 15), grown.apple)
+            assertEquals(GridPoint(config.board.columns - 1, config.board.rows - 1), grown.apple)
             assertEquals(1, calls)
             val next = ClassicEngine.tick(grown, noAppleNeeded)
             assertEquals(4, next.snake.size)
@@ -206,16 +205,15 @@ class ClassicEngineTest {
     }
 
     @Test fun wrappedAppleCollectionGrowsOnEveryBorderOnBothProfiles() {
-        for (columns in listOf(12, 20)) {
-            val board = BoardSize(columns, 16)
-            for ((snake, heading, apple) in wrappedMoveFixtures(columns)) {
+        for (board in listOf(ClassicConfig.phone().board, ClassicConfig.tablet().board)) {
+            for ((snake, heading, apple) in wrappedMoveFixtures(board)) {
                 val ready = createWithApple(ClassicConfig(board, snake, heading), apple)
                 val running = ClassicEngine.turn(ready, heading)
                 assertEquals(PlannedMove(heading, apple, true, false), running.plannedMove)
                 var calls = 0
                 val grown = ClassicEngine.tick(running) { count ->
                     calls++
-                    assertEquals(columns * 16 - 3, count)
+                    assertEquals(board.columns * board.rows - 3, count)
                     0
                 }
                 assertEquals(listOf(apple) + snake, grown.snake)
@@ -244,9 +242,10 @@ class ClassicEngineTest {
     }
 
     @Test fun wrappedBodyCollisionOnBothProfiles() {
-        for (columns in listOf(12, 20)) {
+        for (board in listOf(ClassicConfig.phone().board, ClassicConfig.tablet().board)) {
+            val columns = board.columns
             val snake = points(0 to 1, 0 to 2, columns - 1 to 2, columns - 1 to 1, columns - 2 to 1)
-            val ready = ClassicEngine.create(ClassicConfig(BoardSize(columns, 16), snake, Direction.UP)) { 0 }
+            val ready = ClassicEngine.create(ClassicConfig(board, snake, Direction.UP)) { 0 }
             val running = ClassicEngine.turn(ready, Direction.LEFT)
             assertEquals(PlannedMove(Direction.LEFT, GridPoint(columns - 1, 1), false, true), running.plannedMove)
             val lost = ClassicEngine.tick(running, noAppleNeeded)
@@ -271,7 +270,7 @@ class ClassicEngineTest {
     }
 
     @Test fun wrappedTailEntryIsLegalOnSyntheticAndBothProductionBoards() {
-        for ((columns, rows) in listOf(4 to 4, 12 to 16, 20 to 16)) {
+        for ((columns, rows) in listOf(4 to 4, 12 to 20, 20 to 16)) {
             val snake = points(0 to 1, 0 to 2, columns - 1 to 2, columns - 1 to 1)
             val ready = ClassicEngine.create(ClassicConfig(BoardSize(columns, rows), snake, Direction.UP)) { 0 }
             val running = ClassicEngine.turn(ready, Direction.LEFT)
@@ -366,12 +365,15 @@ class ClassicEngineTest {
         val destination: GridPoint,
     )
 
-    private fun wrappedMoveFixtures(columns: Int): List<WrappedMoveFixture> = listOf(
+    private fun wrappedMoveFixtures(board: BoardSize): List<WrappedMoveFixture> {
+        val (columns, rows) = board
+        return listOf(
         WrappedMoveFixture(points(0 to 2, 1 to 2), Direction.LEFT, GridPoint(columns - 1, 2)),
         WrappedMoveFixture(points(columns - 1 to 2, columns - 2 to 2), Direction.RIGHT, GridPoint(0, 2)),
-        WrappedMoveFixture(points(2 to 0, 2 to 1), Direction.UP, GridPoint(2, 15)),
-        WrappedMoveFixture(points(2 to 15, 2 to 14), Direction.DOWN, GridPoint(2, 0)),
-    )
+        WrappedMoveFixture(points(2 to 0, 2 to 1), Direction.UP, GridPoint(2, rows - 1)),
+        WrappedMoveFixture(points(2 to rows - 1, 2 to rows - 2), Direction.DOWN, GridPoint(2, 0)),
+        )
+    }
 
     private fun assertTerminalIgnoresCommands(state: ClassicState) {
         assertNull(state.plannedMove)

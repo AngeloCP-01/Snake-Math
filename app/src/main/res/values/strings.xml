@@ -1,9 +1,9 @@
 <resources>
     <string name="current_score">SCORE</string>
+    <string name="game_coins">COINS</string>
     <string name="game_best">BEST</string>
     <string name="game_best_label">Best</string>
     <string name="result_best_label">Best score</string>
-    <string name="game_collect_hint">Collect apples.\nKeep growing.</string>
     <string name="game_ready_hint">SWIPE TO MOVE</string>
     <string name="game_pause">Pause</string>
     <string name="game_paused">PAUSED</string>

@@ -2,6 +2,7 @@ package com.acp.snakemath.core.ui.drawing
 
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.RectF
 import android.os.Build
 import androidx.compose.runtime.Composable
@@ -38,7 +39,9 @@ fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> 
 @Composable
 internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fraction: () -> Float,
     modifier: Modifier, classicRunning: Boolean?, ambient: ClassicAmbientBoard?, description: String? = null,
-    coin: RenderCoin? = null, skin: SnakeSkin = SnakeSkin.LEAFY, theme: BoardTheme = BoardTheme.GRASS) {
+    coin: RenderCoin? = null, skin: SnakeSkin = SnakeSkin.LEAFY, theme: BoardTheme = BoardTheme.GRASS,
+    /** The ring of ground between the cells and the frame. */
+    clearance: Dp = SnakeMathTheme.dimens.boardClearance) {
     val head = rememberSkinHead(skin)
     val look = BoardLook.of(theme)
     val ambientDrawing = if (ambient != null) remember { ClassicAmbientDrawing() } else null
@@ -67,8 +70,8 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
     val workCompletion = wrapDrawCompletion()
     val meshObserver = classicMeshObserver()
     val probe = boardProbe()
-    val style = remember(dims) {
-        StaticBoardStyle(dims.boardFrame, dims.boardClearance, dims.boardFrameRadius,
+    val style = remember(dims, clearance) {
+        StaticBoardStyle(dims.boardFrame, clearance, dims.boardFrameRadius,
             dims.boardFieldRadius, dims.boardGridStroke)
     }
     fun CacheDrawScope.staticBoard(layout: BoardLayout): StaticBoardDrawing {
@@ -98,6 +101,7 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
         if (HAS_BOARD_VARIANT && layout != null) variant?.prepare(candidate, layout.cellPx)
         val snake by lazy(LazyThreadSafetyMode.NONE) { SnakeDrawing(head, pose, session.options, probe, skin) }
         val drawing = layout?.takeUnless { session.options.retainBoard }?.let { staticBoard(it) }
+        val corners = layout?.let { FrameCorners(it, style.fieldRadius.toPx(), look) }
         // The retained experiment draws the ground on its own layer, which must be ready here as well.
         if (layout != null && drawing == null) {
             ground.prepare(layout, style.fieldRadius.toPx(), effects.onBake)
@@ -201,6 +205,7 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
                     work?.layersRecorded(headStart)
                     ground.drawFront(canvas, motion, layered)
                     canvas.restore()
+                    corners?.draw(canvas)
                     if (work != null) {
                         if (tracing) work.record()
                         workObserver?.invoke(work)
@@ -256,6 +261,32 @@ private class StaticBoardDrawing(
         canvas.drawRoundRect(frame, frameRadius, frameRadius, paint)
         canvas.restore()
         if (still) ground.drawGround(canvas)
+    }
+}
+
+/**
+ * The corners of the cells that reach outside the rounded field, painted as frame again. Only where the ring of
+ * ground is narrow do they reach out; elsewhere there is nothing to paint. Each corner is a path of its
+ * own, so that what is drawn is as small as the corner and not as large as the board.
+ */
+private class FrameCorners(layout: BoardLayout, fieldRadius: Float, look: BoardLook) {
+    private val corners: List<Path> = run {
+        val cells = layout.playable.asRectF()
+        val field = Path().apply {
+            addRoundRect(layout.field.asRectF(), fieldRadius, fieldRadius, Path.Direction.CW)
+        }
+        val right = cells.right - fieldRadius
+        val bottom = cells.bottom - fieldRadius
+        listOf(cells.left to cells.top, right to cells.top, cells.left to bottom, right to bottom)
+            .mapNotNull { (x, y) ->
+                val corner = Path().apply { addRect(x, y, x + fieldRadius, y + fieldRadius, Path.Direction.CW) }
+                corner.takeIf { it.op(field, Path.Op.DIFFERENCE) && !it.isEmpty }
+            }
+    }
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = look.frame }
+
+    fun draw(canvas: Canvas) {
+        for (index in corners.indices) canvas.drawPath(corners[index], paint)
     }
 }
 

@@ -1,6 +1,6 @@
 package com.acp.snakemath.core.model
 
-/** Fixed MDAS round configuration, on the same board and starting snake as Classic. */
+/** Fixed MDAS round configuration: its board, the starting snake, the level and the lives. */
 class MdasConfig(val start: ClassicConfig, val difficulty: MdasDifficulty, val startingLives: Int = 5) {
     val board: BoardSize get() = start.board
 
@@ -10,7 +10,10 @@ class MdasConfig(val start: ClassicConfig, val difficulty: MdasDifficulty, val s
     }
 
     companion object {
-        fun phone(difficulty: MdasDifficulty): MdasConfig = MdasConfig(ClassicConfig.phone(), difficulty)
-        fun tablet(difficulty: MdasDifficulty): MdasConfig = MdasConfig(ClassicConfig.tablet(), difficulty)
+        // Math Fruits has board sizes of its own: a change to Classic's does not reach them (DD-065).
+        fun phone(difficulty: MdasDifficulty): MdasConfig =
+            MdasConfig(ClassicConfig.across(BoardSize(12, 16), headX = 7), difficulty)
+        fun tablet(difficulty: MdasDifficulty): MdasConfig =
+            MdasConfig(ClassicConfig.across(BoardSize(20, 16), headX = 11), difficulty)
     }
 }
