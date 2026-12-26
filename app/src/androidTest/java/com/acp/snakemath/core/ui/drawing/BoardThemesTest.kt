@@ -319,6 +319,7 @@ class BoardThemesTest {
             }
         }
         for (each in BoardTheme.entries) {
+            CritterAtlas.prepare(BoardLook.of(each).critter)
             rule.runOnIdle {
                 pose.value = null
                 theme.value = each
@@ -354,6 +355,7 @@ class BoardThemesTest {
         var sheet: Bitmap? = null
         var session = 200L
         for ((across, theme) in BoardTheme.entries.withIndex()) {
+            CritterAtlas.prepare(BoardLook.of(theme).critter)
             for ((down, skin) in SnakeSkin.entries.withIndex()) {
                 rule.runOnIdle {
                     pose.value = null

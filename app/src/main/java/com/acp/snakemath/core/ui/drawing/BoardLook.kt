@@ -10,20 +10,24 @@ internal enum class ClassicFood(val label: Int) {
     GREEN_APPLE(R.string.food_green_apple), CANDY(R.string.food_candy), DRAGON_FRUIT(R.string.food_dragon_fruit),
 }
 
-internal enum class ClassicCritter(val halfWidth: Float, val top: Float, val bottom: Float,
-    val scale: Float = 1.2f) {
-    CRICKET(.45f, -.21f, .38f, 1.4f),
-    IGUANA(.62f, -.33f, .44f),
-    FROG(.53f, -.39f, .43f),
-    FIREFLY(.73f, -.52f, .62f),
-    ANT(.57f, -.42f, .44f),
-    SNAIL(.55f, -.36f, .42f);
+internal enum class ClassicCritter(val motion: CritterMotion, val scale: Float = 1.2f) {
+    CRICKET(CritterMotion(12, CritterBox(-.585f, -.21f, .46f, .38f),
+        starts = intArrayOf(0, 20, 48, 78, 119, 181, 235, 285, 320),
+        idle = intArrayOf(0, 9, 10, 11, 10, 9, 0)), scale = 1.4f),
+    IGUANA(CritterMotion(11, CritterBox(-.62f, -.35f, .62f, .44f),
+        gait = 8, strides = 2, idle = intArrayOf(0, 8, 9, 10, 9, 8, 0))),
+    FROG(CritterMotion(12, CritterBox(-.82f, -.39f, .54f, .45f),
+        starts = intArrayOf(0, 19, 47, 76, 119, 181, 232, 282, 319),
+        idle = intArrayOf(0, 9, 10, 9, 0),
+        // The farthest kick reaches behind the frog, below its head.
+        clearance = arrayOf(CritterBox(-.54f, -.39f, .54f, .45f), CritterBox(-.82f, .13f, -.54f, .45f)))),
+    FIREFLY(CritterMotion(6, CritterBox(-.73f, -.52f, .60f, .62f), wingMs = 114)),
+    ANT(CritterMotion(11, CritterBox(-.57f, -.43f, .65f, .44f),
+        gait = 8, strides = 2, idle = intArrayOf(0, 8, 9, 10, 9, 8, 0))),
+    SNAIL(CritterMotion(10, CritterBox(-.55f, -.38f, .715f, .42f),
+        gait = 7, strides = 1, idle = intArrayOf(0, 7, 8, 9, 8, 7, 0)));
 
-    val shadowWidth = .36f * scale
-    val shadowHeight = .08f * scale
     val shadowOffset = .34f * scale
-    val boardHalfWidth = maxOf(halfWidth, shadowWidth)
-    val boardBottom = maxOf(bottom, shadowOffset + shadowHeight)
 }
 
 /** One ribbon along the route, [width] cells wide, moved by [dx], [dy] cells as if lit from one side. */

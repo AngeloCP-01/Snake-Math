@@ -2,26 +2,26 @@ package com.acp.snakemath.core.ui.drawing
 
 import android.graphics.Canvas
 import android.graphics.Paint
-import androidx.core.graphics.withTranslation
 import com.acp.snakemath.core.model.BoardSize
 
 /** Draws only the critter assigned to this board. */
-internal class ClassicAmbientDrawing(private val critter: ClassicCritter, private val board: BoardSize) {
-    private val art = CollectibleArt(critter.halfWidth, critter.top, critter.bottom) {
-        CollectiblePainter(it).critter(critter)
-    }
-    private val shadow = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x66060E10 }
+internal class ClassicAmbientDrawing(private val critter: ClassicCritter, private val board: BoardSize,
+    private val atlas: CritterAtlas) {
+    private val frame = CritterFrame(critter, board)
+    private val shadow = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF060E10.toInt() }
 
     fun draw(canvas: Canvas, ambient: ClassicAmbientBoard, fraction: Float, motion: BoardMotion) {
         for (i in ambient.hops.indices) {
             val hop = ambient.hops[i]
-            val x = critterX(critter, hop, fraction, board)
-            val y = critterGroundY(critter, hop, fraction, board) + critter.shadowOffset
+            frame.set(hop, fraction)
+            val x = frame.x
+            val y = frame.shadowY
             val swallowed = i == motion.swallowedCritter
-            shadow.alpha = if (swallowed) (0x66 * (1f - swallowPull(motion.swallowGap))).toInt() else 0x66
-            canvas.drawOval(x - critter.shadowWidth, y - critter.shadowHeight,
-                x + critter.shadowWidth, y + critter.shadowHeight, shadow)
-            if (!swallowed) sprite(canvas, hop, x, critterY(critter, hop, fraction, board), 1f)
+            val fade = if (swallowed) 1f - swallowPull(motion.swallowGap) else 1f
+            shadow.alpha = (255 * frame.shadowAlpha * fade).toInt()
+            canvas.drawOval(x - frame.shadowWidth, y - frame.shadowHeight,
+                x + frame.shadowWidth, y + frame.shadowHeight, shadow)
+            if (!swallowed) sprite(canvas, hop, x, frame.y, 1f)
         }
     }
 
@@ -31,21 +31,22 @@ internal class ClassicAmbientDrawing(private val critter: ClassicCritter, privat
         val index = motion.swallowedCritter
         if (index < 0) return
         val hop = ambient.hops[index]
+        frame.set(hop, fraction)
         val pull = swallowPull(motion.swallowGap)
         val ahead = swallowAhead(motion.swallowGap, pull)
         val scale = swallowScale(pull)
-        val dx = critterX(critter, hop, fraction, board) - (hop.catchCell.x + .5f)
-        val dy = critterY(critter, hop, fraction, board) - (hop.catchCell.y + .5f)
+        val dx = frame.x - (hop.catchCell.x + .5f)
+        val dy = frame.y - (hop.catchCell.y + .5f)
         val x = wrap(headX + motion.direction.dx * ahead + dx * (1f - pull), board.columns)
         val y = wrap(headY + motion.direction.dy * ahead + dy * (1f - pull), board.rows)
         val extraX = when {
-            x - critter.halfWidth * scale < 0f -> board.columns
-            x + critter.halfWidth * scale > board.columns -> -board.columns
+            x + frame.left * scale < 0f -> board.columns
+            x + frame.right * scale > board.columns -> -board.columns
             else -> 0
         }
         val extraY = when {
-            y + critter.top * scale < 0f -> board.rows
-            y + critter.bottom * scale > board.rows -> -board.rows
+            y + frame.top * scale < 0f -> board.rows
+            y + frame.bottom * scale > board.rows -> -board.rows
             else -> 0
         }
         sprite(canvas, hop, x, y, scale)
@@ -55,10 +56,16 @@ internal class ClassicAmbientDrawing(private val critter: ClassicCritter, privat
     }
 
     private fun sprite(canvas: Canvas, hop: ClassicCricketHop, x: Float, y: Float, size: Float) {
-        canvas.withTranslation(x, y) {
-            scale(if (hop.facingRight) size else -size, size)
-            art.draw(this)
-        }
+        val pivot = critter.shadowOffset
+        val scale = size * frame.spriteScale
+        canvas.save()
+        canvas.translate(x, y + pivot * scale)
+        canvas.scale(if (hop.facingRight) scale else -scale, scale)
+        canvas.rotate(frame.tilt)
+        canvas.scale(frame.wide, frame.tall)
+        canvas.translate(0f, -pivot)
+        atlas.draw(canvas, frame.pose)
+        canvas.restore()
     }
 
     private fun wrap(point: Float, size: Int): Float {

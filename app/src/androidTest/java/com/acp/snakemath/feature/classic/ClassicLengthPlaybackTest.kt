@@ -17,6 +17,9 @@ import com.acp.snakemath.core.model.ClassicConfig
 import com.acp.snakemath.core.model.ClassicState
 import com.acp.snakemath.core.model.ClassicStatus
 import com.acp.snakemath.core.model.CoinField
+import com.acp.snakemath.core.model.Cricket
+import com.acp.snakemath.core.model.CricketFacing
+import com.acp.snakemath.core.model.CricketGroup
 import com.acp.snakemath.core.model.Direction
 import com.acp.snakemath.core.model.GameSettings
 import com.acp.snakemath.core.model.GoldCoin
@@ -69,9 +72,33 @@ import org.junit.Test
  * real effects and music with the round. Without it the round is silent. smLengthCoin=true leaves a gold coin
  * and its ring on the board for the whole play. smLengthSkin=leafy | berry | tiger | lolly | coral |
  * galaxy plays in that snake, from a wallet in memory, and smLengthBoard=grass | snow | desert | night |
- * candy | stone on that board.
+ * candy | stone on that board. smLengthCritters=2 adds two moving critters outside the snake's path.
  */
 class ClassicLengthPlaybackTest {
+    @Test fun wrappedFixtureKeepsReplacementFoodOffBothCritterRoutes() {
+        val board = ClassicConfig.phone().board
+        val cells = 48
+        val cellAt = courseCells("wrap", board, cells)
+        val snake = List(cells) { cellAt(cells - 1 - it) }
+        val config = ClassicConfig(board, snake, directionBetween(board, snake[1], snake[0]))
+        val apples = Random(9)
+        val rules = ClassicRules(config, { apples.nextInt(it) }).withCritters(2, cellAt, cells - 1)
+        var state = rules.turn(rules.create(), directionBetween(board, snake[0], cellAt(cells))) as ClassicState
+        var replacements = 0
+        repeat(100) { move ->
+            val head = cellAt(cells + move)
+            val queued = rules.turn(state, directionBetween(board, head, cellAt(cells + move + 1)))
+            val next = rules.tick(queued, (move + 1) * 240L) as ClassicState
+            assertEquals(head, next.snake.first())
+            val group = checkNotNull(next.cricketGroup)
+            assertEquals(2, group.crickets.size)
+            if (next.apple != state.apple) replacements++
+            assertTrue(group.crickets.none { cricket -> cricket.reservedCells.any { it == next.apple } })
+            state = next
+        }
+        assertTrue("The fixture needs at least one replacement apple", replacements > 0)
+    }
+
     @Test fun playAtFixedLength() {
         val arguments = InstrumentationRegistry.getArguments()
         val requestedCells = arguments.getString("smLengthCells")
@@ -85,6 +112,8 @@ class ClassicLengthPlaybackTest {
         val countAllFrames = arguments.getString("smLengthCopies") == "true"
         val audio = arguments.getString("smLengthAudio") == "true"
         val coin = arguments.getString("smLengthCoin") == "true"
+        val critters = arguments.getString("smLengthCritters")?.toInt() ?: 0
+        require(critters in 0..2) { "smLengthCritters must be between 0 and 2" }
         val skin = arguments.getString("smLengthSkin")?.let { id -> SnakeSkin.entries.single { it.id == id } }
         val theme = arguments.getString("smLengthBoard")?.let { id -> BoardTheme.entries.single { it.id == id } }
         // As a round would find it, made already.
@@ -128,7 +157,9 @@ class ClassicLengthPlaybackTest {
                 val rules = ClassicRules(config, { apples.nextInt(it) },
                     enableCrickets = true, chooseCricket = { 99 }, chooseHop = { 0 })
                 // The head would first reach this cell after the play has ended.
-                recorder = PaceRecorder(if (coin) rules.withCoin(cellAt(COIN_AT)) else rules)
+                val withCoin = if (coin) rules.withCoin(cellAt(COIN_AT)) else rules
+                val playback = if (critters == 0) withCoin else withCoin.withCritters(critters, cellAt, cells - 1)
+                recorder = PaceRecorder(playback)
                 owner = GameViewModel(recorder, recorder::now, coins = wallet)
                 recorder.owner = owner
                 activity.viewModelStore.put("classic-length", owner)
@@ -233,10 +264,13 @@ class ClassicLengthPlaybackTest {
             Log.i(TAG, JSONObject().put("cells", cells).put("finalCells", finalState.classic.snake.size)
                 .put("mode", mode).put("course", course).put("elapsedMs", endedAt - startedAt)
                 .put("moves", finalState.history.headOrdinal - startHead)
-                .put("wrapsX", finalWrapsX).put("wrapsY", finalWrapsY).toString())
+                .put("wrapsX", finalWrapsX).put("wrapsY", finalWrapsY)
+                .apply { if (critters > 0) put("critters", finalState.classic.cricketGroup?.crickets?.size) }
+                .toString())
             assertNull(violation)
             if (audio) assertTrue("The music was not playing", musicPlaying)
             if (coin) assertTrue("The coin left the board", finalState.round.goldCoin != null)
+            if (critters > 0) assertEquals(critters, finalState.classic.cricketGroup?.crickets?.size)
             assertEquals("Round stopped before the end", GamePhase.RUNNING, finalState.phase)
             assertEquals(ClassicStatus.RUNNING, finalState.classic.status)
             assertTrue(finalState.classic.snake.size >= cells)
@@ -259,6 +293,88 @@ class ClassicLengthPlaybackTest {
         override fun create(): RoundState = (this@withCoin.create() as ClassicState).copy(
             coinField = CoinField(GoldCoin(cell, Long.MAX_VALUE / 2), nextCheckMillis = Long.MAX_VALUE))
     }
+
+    /** Scripted routes keep the snake and scoring the same on either renderer revision. */
+    private fun RoundRules.withCritters(count: Int, cellAt: (Int) -> GridPoint, firstHead: Int): RoundRules =
+        object : RoundRules by this {
+            private var head = firstHead
+
+            override fun create(): ClassicState {
+                head = firstHead
+                val start = this@withCritters.create() as ClassicState
+                return start.withGroup(routes(start, emptyList()))
+            }
+
+            override fun tick(round: RoundState, activeMillis: Long): ClassicState {
+                val before = round as ClassicState
+                val move = checkNotNull(before.plannedMove)
+                val previous = checkNotNull(before.cricketGroup).crickets
+                check(move.cricketId == null && previous.none { move.destination in it.reservedCells })
+                val next = this@withCritters.tick(before.copy(cricketGroup = null), activeMillis) as ClassicState
+                if (next.status != ClassicStatus.RUNNING) return next
+                head++
+                val step = (previous.first().hopStep + 1) % 4
+                val advanced = previous.map { cricket ->
+                    cricket.copy(source = if (step == 2) cricket.target else cricket.source, hopStep = step)
+                }
+                val apple = next.apple
+                val current = when {
+                    step == 0 -> routes(next, advanced)
+                    apple != null && apple != before.apple && advanced.any { apple in it.reservedCells } ->
+                        routes(next, advanced, keepClear = true)
+                    else -> advanced
+                }
+                check(current.none { cricket ->
+                    cricket.reservedCells.any { it == next.apple || it in next.snake || it == next.plannedMove?.destination }
+                })
+                return next.withGroup(current)
+            }
+
+            private fun ClassicState.withGroup(actors: List<Cricket>) =
+                copy(cricketGroup = CricketGroup(actors, nextCheckMillis = Long.MAX_VALUE))
+
+            private fun routes(state: ClassicState, previous: List<Cricket>, keepClear: Boolean = false): List<Cricket> {
+                val board = state.config.board
+                val taken = state.snake.toMutableSet()
+                val apple = state.apple
+                apple?.let(taken::add)
+                state.goldCoin?.cell?.let(taken::add)
+                // Leave time for this move, both rests and the next takeoff.
+                for (ahead in 1..8) taken.add(cellAt(head + ahead))
+                if (keepClear) previous.filter { apple == null || apple !in it.reservedCells }.forEach {
+                    taken.addAll(it.reservedCells)
+                }
+                val held = previous.map { it.source }.toMutableSet()
+                return List(count) { i ->
+                    val old = previous.getOrNull(i)
+                    if (old != null) {
+                        if (keepClear && (apple == null || apple !in old.reservedCells)) return@List old
+                        held.remove(old.source)
+                    }
+                    val step = old?.hopStep ?: 0
+                    val cells = sequence {
+                        if (old != null) yield(old.source)
+                        for (y in board.rows - 1 downTo 0) for (x in 0 until board.columns) yield(GridPoint(x, y))
+                    }
+                    val (source, target) = cells.firstNotNullOf { source ->
+                        if (source in taken || source in held) return@firstNotNullOf null
+                        val target = if (step >= 2) source else Direction.entries.firstNotNullOfOrNull { direction ->
+                            val cell = GridPoint(source.x + direction.dx, source.y + direction.dy)
+                            cell.takeIf { board.contains(it) && it !in taken && it !in held }
+                        }
+                        target?.let { source to it }
+                    }
+                    taken.add(source)
+                    taken.add(target)
+                    val facing = when {
+                        target.x < source.x -> CricketFacing.LEFT
+                        target.x > source.x -> CricketFacing.RIGHT
+                        else -> old?.facing ?: CricketFacing.RIGHT
+                    }
+                    Cricket(i.toLong(), source, target, step, facing)
+                }
+            }
+        }
 
     /**
      * Head path by index, the starting body being indices 0 until cells. "interior" repeats the safe

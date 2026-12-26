@@ -3,6 +3,7 @@ package com.acp.snakemath.core.ui.drawing
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Paint
 import android.graphics.Rect
 import android.os.Build
 import androidx.activity.compose.setContent
@@ -16,6 +17,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.dp
@@ -35,6 +37,7 @@ import java.io.File
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor
+import kotlin.math.hypot
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
@@ -83,7 +86,7 @@ class ClassicBoardFoodPixelsTest {
             Cricket(3, right, hopStep = 2), Cricket(4, bottom, hopStep = 2),
             Cricket(5, apex, hopStep = 1),
         )
-        val ambient = ClassicAmbientBoard(critters.map(::ClassicCricketHop))
+        val ambient = ClassicAmbientBoard(critters.map { ClassicCricketHop(it) })
         val foodEdges = listOf(GridPoint(5, 0), GridPoint(0, 4), GridPoint(board.columns - 1, 4),
             GridPoint(5, board.rows - 1))
         val food = (listOf(foodCell) + foodEdges).map { RenderApple(it) }
@@ -110,6 +113,134 @@ class ClassicBoardFoodPixelsTest {
             listOf(RenderApple(foodCell)), ClassicAmbientBoard(emptyList())))
         rule.onNodeWithContentDescription("Snake game board. Food: carrot").assertIsDisplayed()
         assertTrue("Classic food before any critters spawn", count(snow, foodCell, 0xF5862A) >= 12)
+    }
+
+    @Test fun referenceDrawsMovingCrittersAndGroundedCrawlers() = movingCritters("reference")
+
+    @Test fun meshDrawsMovingCrittersAndGroundedCrawlers() {
+        assumeTrue(Build.VERSION.SDK_INT >= 29)
+        movingCritters("canvas_mesh")
+    }
+
+    private fun movingCritters(mode: String) {
+        setBoard(mode)
+        val ambient = stillHop(center, center, step = 0)
+        val feet = mapOf(BoardTheme.DESERT to 0x4B8C2B, BoardTheme.CANDY to 0xFF9A76,
+            BoardTheme.STONE to 0xF3DDA6)
+        for ((theme, expected) in colors) {
+            val snake = pose(4, 11, theme.ordinal.toLong()).copy(plannedMove = null)
+            val start = Frame(theme, snake, 0f, emptyList(), ambient)
+            val before = show(start)
+            val halfway = start.copy(phase = .55f)
+            val moved = show(halfway)
+            assertRenderer(mode)
+            assertTrue("$theme first pose", count(before, center, expected.critter) >= 3)
+            assertTrue("$theme moving pose", count(moved, center, expected.critter) >= 3)
+            val pixels = critterRegion(moved)
+            val first = critterRegion(before)
+            assertTrue("$theme picture changes", !first.sameAs(pixels))
+            assertTrue("$theme draws the intervening pose", first.sameAs(critterRegion(show(start))))
+            assertTrue("$theme same step and fraction", pixels.sameAs(critterRegion(show(halfway))))
+            feet[theme]?.let { color ->
+                val planted = count(moved, center.x - .15, center.y + .83, center.x + 1.15, center.y + .93, color)
+                assertTrue("$theme feet touch the ground mid-move: $planted", planted >= 3)
+            }
+        }
+    }
+
+    @Test fun referenceKeepsTheRenderedFrogInTheCornerCell() = cornerAnchors("reference")
+
+    @Test fun meshKeepsTheRenderedFrogInTheCornerCell() {
+        assumeTrue(Build.VERSION.SDK_INT >= 29)
+        cornerAnchors("canvas_mesh")
+    }
+
+    private fun cornerAnchors(mode: String) {
+        setBoard(mode, cellDp = 20)
+        val right = board.columns - 1
+        val bottom = board.rows - 1
+        val corners = listOf(GridPoint(0, 0), GridPoint(right, 0), GridPoint(0, bottom), GridPoint(right, bottom))
+        for (corner in corners) {
+            val facing = if (corner.x == 0) CricketFacing.RIGHT else CricketFacing.LEFT
+            val ambient = ClassicAmbientBoard(listOf(ClassicCricketHop(Cricket(0, corner, hopStep = 2, facing = facing))))
+            val image = show(Frame(BoardTheme.SNOW, pose(4, 11, 1), 0f, emptyList(), ambient))
+            assertRenderer(mode)
+            assertTrue("Small-phone cell", layout.cellPx <= 20 * rule.activity.resources.displayMetrics.density + .5)
+            val (cheekX, cheekY) = frogCheek(image, corner)
+            val anchorX = cheekX - if (facing == CricketFacing.RIGHT) .252 else -.252
+            val anchorY = cheekY + .06
+            val shift = hypot(anchorX - corner.x - .5, anchorY - corner.y - .5)
+            assertTrue("$corner renders its anchor at $anchorX, $anchorY", shift <= .3 + 1.0 / layout.cellPx)
+            assertTrue(anchorX in corner.x.toDouble()..corner.x + 1.0 && anchorY in corner.y.toDouble()..corner.y + 1.0)
+        }
+    }
+
+    private fun frogCheek(image: Bitmap, corner: GridPoint): Pair<Double, Double> {
+        val cell = layout.cellPx
+        val left = layout.playable.left
+        val top = layout.playable.top
+        var count = 0
+        var sumX = 0.0
+        var sumY = 0.0
+        for (y in 0 until image.height) for (x in 0 until image.width) {
+            val column = (x + .5 - left) / cell
+            val row = (y + .5 - top) / cell
+            if (abs(column - corner.x - .5) > 1.25 || abs(row - corner.y - .5) > 1.25) continue
+            val pixel = image.getPixel(x, y)
+            val r = pixel shr 16 and 255
+            val g = pixel shr 8 and 255
+            val b = pixel and 255
+            if (r >= 200 && r - g >= 40 && abs(g - b) <= 36) {
+                count++
+                sumX += column
+                sumY += row
+            }
+        }
+        assertTrue("$corner shows the frog's cheek", count > 0)
+        return sumX / count to sumY / count
+    }
+
+    private fun critterRegion(image: Bitmap): Bitmap {
+        val cell = layout.cellPx
+        val left = (layout.playable.left + (center.x - 1) * cell).toInt()
+        val top = (layout.playable.top + (center.y - 1) * cell).toInt()
+        return Bitmap.createBitmap(image, left, top, ceil(3 * cell).toInt(), ceil(3 * cell).toInt())
+    }
+
+    @Test fun preparedPosesChangeTheirLegsWingsOrFoot() {
+        for (critter in ClassicCritter.entries) {
+            val atlas = CritterAtlas(critter)
+            val changedPose = if (critter == ClassicCritter.FIREFLY || critter == ClassicCritter.FROG) 3 else 4
+            val color = when (critter) {
+                ClassicCritter.CRICKET -> 0x64402A
+                ClassicCritter.FROG -> 0x3F9A34
+                ClassicCritter.FIREFLY -> null
+                ClassicCritter.IGUANA -> 0x4B8C2B
+                ClassicCritter.ANT -> 0xFF9A76
+                ClassicCritter.SNAIL -> 0xF3DDA6
+            }
+            val region = if (critter == ClassicCritter.FIREFLY) 96 until 162 else 240 until 288
+            fun poseBitmap(index: Int): Bitmap = Bitmap.createBitmap(400, 400, Bitmap.Config.ARGB_8888).also {
+                val canvas = Canvas(it)
+                canvas.translate(200f, 200f)
+                canvas.scale(200f, 200f)
+                atlas.draw(canvas, index)
+            }
+            fun part(pixel: Int): Boolean = if (color == null) {
+                val red = pixel shr 16 and 255
+                val blue = pixel and 255
+                pixel ushr 24 > 70 && blue > red + 15
+            } else pixel ushr 24 > 200 && (pixel and 0xFFFFFF) == color
+
+            val first = poseBitmap(0)
+            val changed = poseBitmap(changedPose)
+            var different = 0
+            for (y in region) for (x in 30 until 360) {
+                if (part(first.getPixel(x, y)) != part(changed.getPixel(x, y))) different++
+            }
+            assertTrue("$critter has changing pixels in its moving part: $different", different >= 8)
+            assertTrue("$critter draws the same pose again", first.sameAs(poseBitmap(0)))
+        }
     }
 
     @Test fun newFoodAppearsInsideTheTopEdgeFromItsFirstFrame() {
@@ -196,19 +327,25 @@ class ClassicBoardFoodPixelsTest {
 
     @Test fun preparedArtworkFitsInsideItsBoxBeforeBaking() {
         for (critter in ClassicCritter.entries) {
-            val bounds = assertArtFits(critter.name, critter.halfWidth, critter.top, critter.bottom) {
-                CollectiblePainter(it).critter(critter)
-            }
             if (critter == ClassicCritter.CRICKET) {
+                val bounds = assertArtFits(critter.name, -.45f, -.21f, .38f, .45f) {
+                    CollectiblePainter(it).critter(critter, 0)
+                }
                 // The old cricket measured .564 by .365 cells, including its antennae and legs.
                 assertTrue("Scaled width: ${bounds.width()}", abs(bounds.width() / 200f - .564f * 1.4f) < .02f)
                 assertTrue("Scaled height: ${bounds.height()}", abs(bounds.height() / 200f - .365f * 1.4f) < .02f)
+            }
+            val box = critter.motion.box
+            for (pose in 0 until critter.motion.poseCount) {
+                assertArtFits("$critter pose ${pose + 1}", box.left, box.top, box.bottom, box.right, critter.motion.clearance) {
+                    CollectiblePainter(it).critter(critter, pose)
+                }
             }
         }
         for (food in ClassicFood.entries) {
             val top = if (food == ClassicFood.APPLE || food == ClassicFood.GREEN_APPLE) -.58f else -.5f
             val half = if (food == ClassicFood.CANDY) .55f else .5f
-            assertArtFits(food.name, half, top, .44f) { canvas ->
+            assertArtFits(food.name, -half, top, .44f, half) { canvas ->
                 if (food == ClassicFood.APPLE || food == ClassicFood.ORANGE || food == ClassicFood.GREEN_APPLE) {
                     canvas.translate(-.5f, -.5f)
                     AppleDrawing(food).draw(canvas, RenderApple(GridPoint(0, 0)))
@@ -217,7 +354,9 @@ class ClassicBoardFoodPixelsTest {
         }
     }
 
-    private fun assertArtFits(name: String, half: Float, top: Float, bottom: Float, draw: (Canvas) -> Unit): Rect {
+    private fun assertArtFits(name: String, left: Float, top: Float, bottom: Float, right: Float,
+        clearance: Array<CritterBox>? = null,
+        draw: (Canvas) -> Unit): Rect {
         val pixelsPerCell = 200f
         val origin = 200f
         val image = Bitmap.createBitmap(400, 400, Bitmap.Config.ARGB_8888)
@@ -227,18 +366,88 @@ class ClassicBoardFoodPixelsTest {
         })
         var pixels = 0
         var outside = 0
+        var outsideClearance = 0
+        val checks = clearance?.map {
+            Rect(floor(origin + it.left * pixelsPerCell).toInt(), floor(origin + it.top * pixelsPerCell).toInt(),
+                ceil(origin + it.right * pixelsPerCell).toInt(), ceil(origin + it.bottom * pixelsPerCell).toInt())
+        }
         val bounds = Rect()
         for (y in 0 until image.height) for (x in 0 until image.width) {
             if (image.getPixel(x, y) ushr 24 == 0) continue
             pixels++
             bounds.union(x, y, x + 1, y + 1)
-            if (x < floor(origin - half * pixelsPerCell) || x >= ceil(origin + half * pixelsPerCell) ||
+            if (x < floor(origin + left * pixelsPerCell) || x >= ceil(origin + right * pixelsPerCell) ||
                 y < floor(origin + top * pixelsPerCell) || y >= ceil(origin + bottom * pixelsPerCell)) outside++
+            if (checks != null && checks.none { it.contains(x, y) }) outsideClearance++
         }
         assertTrue("$name artwork is visible", pixels > 100)
         assertEquals("$name outside its art box", 0, outside)
+        assertEquals("$name outside its clearance bounds", 0, outsideClearance)
         return bounds
     }
+
+    @Test fun saveCritterMotionStills() {
+        assumeTrue(InstrumentationRegistry.getArguments().getString("t047Stills") == "true")
+        val folder = File(rule.activity.filesDir, "t047").apply { mkdirs() }
+        val times = intArrayOf(0, 45, 88, 171, 250, 310, 451, 559)
+        val tileWidth = 176
+        val tileHeight = 142
+        val captionTop = tileHeight - 23f
+        val pixelsPerCell = 64f
+        val groundLine = 79f
+        val sheet = Bitmap.createBitmap(tileWidth * times.size, tileHeight * colors.size, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(sheet)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 14f }
+        val mode = if (Build.VERSION.SDK_INT >= 29) "canvas_mesh" else "reference"
+        val skins = listOf(SnakeSkin.LEAFY, SnakeSkin.BERRY, SnakeSkin.TIGER, SnakeSkin.LEAFY,
+            SnakeSkin.LOLLY, SnakeSkin.CORAL)
+        for (skin in skins.toSet()) SkinHeads.of(rule.activity.resources, skin)
+        setBoard(mode, animate = true)
+        for ((row, theme) in colors.keys.withIndex()) {
+            val look = BoardLook.of(theme)
+            val critter = look.critter
+            val drawing = ClassicAmbientDrawing(critter, board, CritterAtlas(critter))
+            val motion = BoardMotion(board, look = look)
+            val sample = CritterFrame(critter, board)
+            for ((column, millis) in times.withIndex()) {
+                val step = millis / 171
+                val phase = (millis % 171) / 171f
+                val source = if (step < 2) GridPoint(2, 4) else GridPoint(3, 4)
+                val ambient = stillHop(source, GridPoint(3, 4), step, id = if (critter == ClassicCritter.FROG) 3 else 0)
+                sample.set(ambient.hops.single(), phase)
+                val shadowBottom = groundLine + (sample.shadowY + sample.shadowHeight - 4.5f) * pixelsPerCell
+                assertTrue("$critter shadow fits above the caption at $millis ms", shadowBottom <= captionTop - 1f)
+                canvas.save()
+                canvas.translate(column * tileWidth.toFloat(), row * tileHeight.toFloat())
+                paint.color = look.ground
+                canvas.drawRect(0f, 0f, tileWidth.toFloat(), captionTop, paint)
+                canvas.save()
+                canvas.translate(tileWidth / 2f - 3f * pixelsPerCell, groundLine - 4.5f * pixelsPerCell)
+                canvas.scale(pixelsPerCell, pixelsPerCell)
+                drawing.draw(canvas, ambient, phase, motion)
+                canvas.restore()
+                paint.color = 0xFF202523.toInt()
+                canvas.drawRect(0f, captionTop, tileWidth.toFloat(), tileHeight.toFloat(), paint)
+                paint.color = 0xFFF7F2BB.toInt()
+                val label = "${critter.name.lowercase()} $millis ms · ${sample.pose + 1}"
+                canvas.drawText(label, (tileWidth - paint.measureText(label)) / 2f, tileHeight - 6f, paint)
+                canvas.restore()
+            }
+            val live = ClassicAmbientBoard(listOf(
+                ClassicCricketHop(Cricket(1, GridPoint(8, 5), GridPoint(9, 4))),
+                ClassicCricketHop(Cricket(2, GridPoint(1, 14), GridPoint(0, 14), 1, CricketFacing.LEFT)),
+            ))
+            save(folder, "board-${theme.id}", show(Frame(theme, pose(8, 11, 1000L + row, length = 7),
+                88f / 171f, listOf(RenderApple(foodCell)), live, skins[row])))
+            assertRenderer(mode)
+        }
+        File(folder, "poses.png").outputStream().use {
+            assertTrue(sheet.compress(Bitmap.CompressFormat.PNG, 100, it))
+        }
+    }
+
+    private fun stillHop(source: GridPoint, target: GridPoint, step: Int, id: Long = 0) =
+        ClassicAmbientBoard(listOf(ClassicCricketHop(Cricket(id, source, target, step))))
 
     @Test fun saveBoardFoodAndEatingStills() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("t046Stills") == "true")
@@ -286,7 +495,7 @@ class ClassicBoardFoodPixelsTest {
         }
     }
 
-    private fun setBoard(mode: String, animate: Boolean = false) {
+    private fun setBoard(mode: String, animate: Boolean = false, cellDp: Int? = null) {
         val intent = Intent().putExtra(MESH_WORK_EXTRA, true).apply {
             if (mode == "reference") {
                 putExtra(RENDERER_MODE_EXTRA, mode)
@@ -303,7 +512,13 @@ class ClassicBoardFoodPixelsTest {
                         val frame = phase.value ?: return@SnakeMathTheme
                         val dims = SnakeMathTheme.dimens
                         val clearance = if (frame.ambient == null) dims.boardClearance else dims.classicPhoneClearance
-                        BoxWithConstraints(Modifier.size((board.columns * 20 + 28).dp, (board.rows * 20 + 28).dp)) {
+                        val boardSize = if (cellDp == null) {
+                            Modifier.size((board.columns * 20 + 28).dp, (board.rows * 20 + 28).dp)
+                        } else {
+                            val border = (dims.boardFrame + clearance) * 2
+                            Modifier.size((board.columns * cellDp).dp + border, (board.rows * cellDp).dp + border)
+                        }
+                        BoxWithConstraints(boardSize) {
                             with(LocalDensity.current) {
                                 layout = checkNotNull(fitBoard(board, constraints.maxWidth.toDouble(),
                                     constraints.maxHeight.toDouble(), dims.boardFrame.toPx().toDouble(),
@@ -323,7 +538,9 @@ class ClassicBoardFoodPixelsTest {
     }
 
     private fun show(frame: Frame): Bitmap {
+        if (frame.ambient?.hops?.isNotEmpty() == true) CritterAtlas.prepare(BoardLook.of(frame.theme).critter)
         rule.runOnIdle { phase.value = frame }
+        rule.waitUntil(10_000) { rule.onAllNodesWithTag("food_board").fetchSemanticsNodes().isNotEmpty() }
         return rule.captureWindow(rule.onNodeWithTag("food_board"))
     }
 

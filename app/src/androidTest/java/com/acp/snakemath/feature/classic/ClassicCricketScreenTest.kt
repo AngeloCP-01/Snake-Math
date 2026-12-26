@@ -36,8 +36,10 @@ import com.acp.snakemath.app.navigation.SnakeMathNavHost
 import com.acp.snakemath.core.model.ClassicConfig
 import com.acp.snakemath.core.model.Direction
 import com.acp.snakemath.core.model.GridPoint
+import com.acp.snakemath.core.ui.drawing.ClassicCritter
 import com.acp.snakemath.core.ui.drawing.ClassicMeshWork
 import com.acp.snakemath.core.ui.drawing.ClassicRendererIdentityKey
+import com.acp.snakemath.core.ui.drawing.CritterAtlas
 import com.acp.snakemath.core.ui.drawing.LocalClassicMeshObserver
 import com.acp.snakemath.core.ui.drawing.MESH_WORK_EXTRA
 import com.acp.snakemath.core.ui.drawing.RENDERER_RUN_EXTRA
@@ -131,6 +133,7 @@ class ClassicCricketScreenTest {
     }
 
     private fun pairFlow(ordinary: Boolean) {
+        CritterAtlas.prepare(ClassicCritter.CRICKET)
         var drawn: ClassicMeshWork? = null
         val defaultConfig = if (rule.activity.resources.configuration.smallestScreenWidthDp >= 600) {
             ClassicConfig.tablet()

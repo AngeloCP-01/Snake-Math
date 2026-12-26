@@ -98,7 +98,8 @@ private fun ClassicBoard(state: GameUiState, fraction: () -> Float, enabled: Boo
     }
     val apples = remember(classic.apple) { classic.apple?.let { listOf(RenderApple(it)) } ?: emptyList() }
     val crickets = classic.cricketGroup?.crickets.orEmpty()
-    val ambient = remember(crickets) { ClassicAmbientBoard(crickets.map(::ClassicCricketHop)) }
+    val ordinal = if (crickets.isEmpty()) 0L else state.history.headOrdinal
+    val ambient = remember(crickets, ordinal) { ClassicAmbientBoard(crickets.map { ClassicCricketHop(it, ordinal) }) }
     val dims = SnakeMathTheme.dimens
     val coin = state.boardCoin.let { remember(it) { it } }
     // The phone's board, the upright one, has all but no ring of ground between the cells and the frame:

@@ -11,6 +11,7 @@
 # T-040 ignores it.
 # SKIN=<id> plays in that snake (T-041) and marks the dump "# skin=<id>". A test APK from before T-041 ignores it.
 # BOARD=<id> plays on that board (T-042) and marks the dump "# board=<id>". A test APK from before T-042 ignores it.
+# CRITTERS=2 adds two moving critters and marks the dump "# critters=2". The default is 0.
 # Uses emulator-5554 only. Run one measurement at a time, with no build running.
 set -u
 export MSYS_NO_PATHCONV=1
@@ -103,8 +104,10 @@ skin=
 [ -n "${SKIN:-}" ] && skin="-e smLengthSkin $SKIN"
 board=
 [ -n "${BOARD:-}" ] && board="-e smLengthBoard $BOARD"
-# $audio, $coin, $skin and $board are left unquoted so that each splits into its three words, or into none.
-timeout 150 "$adb" -s emulator-5554 shell am instrument -w -e smLengthCells "$cells" -e smLengthMode "$mode" -e smLengthCourse "$course" $audio $coin $skin $board \
+critters=
+[ -n "${CRITTERS:-}" ] && critters="-e smLengthCritters $CRITTERS"
+# The optional arguments each split into three words, or into none.
+timeout 150 "$adb" -s emulator-5554 shell am instrument -w -e smLengthCells "$cells" -e smLengthMode "$mode" -e smLengthCourse "$course" $audio $coin $skin $board $critters \
     -e class "$fixture" "$runner" > "$instr" 2>&1 &
 instrumentation=$!
 
@@ -136,6 +139,9 @@ result=$(fixture_log | grep '^{' | tail -1)
 # A renderer too slow to reach an edge must still be recorded: when the crossing check is the only
 # failure, keep the figures and let the result say which crossing is missing.
 [ $code -eq 0 ] && [ -n "$result" ] || die "fixture failed: $(grep -m1 -E 'Error|Exception|shortMsg' "$instr")"
+if [ -n "$critters" ] && [ "$CRITTERS" != 0 ]; then
+    echo "$result" | grep -Fq "\"critters\":$CRITTERS" || die "fixture did not report $CRITTERS critters"
+fi
 if ! grep -q "^OK (1 test)" "$instr" || grep -q "FAILURES" "$instr"; then
     grep -q "java.lang.AssertionError: No crossing of" "$instr" ||
         die "fixture failed: $(grep -m1 -E 'Error:|Exception|shortMsg' "$instr")"
@@ -163,6 +169,7 @@ fi
     [ -z "$coin" ] || echo "# coin=on"
     [ -z "$skin" ] || echo "# skin=$SKIN"
     [ -z "$board" ] || echo "# board=$BOARD"
+    [ -z "$critters" ] || echo "# critters=$CRITTERS"
     fixture_log | grep '^pace ' | sed 's/^/# /'
     a shell cat /data/local/tmp/t024-ts.txt | tr -d '\r'
 } > "$dump"

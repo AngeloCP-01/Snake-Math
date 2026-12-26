@@ -48,8 +48,9 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
     // Both modes use the session renderer. Only Classic supplies an ambient board, even when empty.
     val classicRound = ambient != null
     val board = pose.history.board
-    val ambientDrawing = if (classicRound) {
-        remember(look, board) { ClassicAmbientDrawing(look.critter, board) }
+    val ambientDrawing = if (ambient != null) {
+        val atlas = rememberCritterAtlas(look.critter)
+        if (atlas == null) null else remember(look, board, atlas) { ClassicAmbientDrawing(look.critter, board, atlas) }
     } else null
     val food = if (classicRound) look.food else null
     val appleDrawing = remember(food) { AppleDrawing(food) }

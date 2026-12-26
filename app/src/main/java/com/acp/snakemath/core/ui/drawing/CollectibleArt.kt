@@ -10,7 +10,10 @@ import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withTranslation
+import kotlin.math.PI
 import kotlin.math.ceil
+import kotlin.math.cos
+import kotlin.math.sin
 
 /** Artwork is baked in cell coordinates. All frames reuse the same texture and destination. */
 internal class CollectibleArt(halfWidth: Float, top: Float, bottom: Float, draw: (Canvas) -> Unit) {
@@ -45,19 +48,19 @@ internal class CollectiblePainter(private val canvas: Canvas) {
         }
     }
 
-    fun critter(critter: ClassicCritter) {
+    fun critter(critter: ClassicCritter, pose: Int) {
         if (critter == ClassicCritter.CRICKET) {
-            cricket()
+            cricket(pose)
             return
         }
         canvas.save()
         canvas.scale(critter.scale, critter.scale)
         when (critter) {
-            ClassicCritter.IGUANA -> iguana()
-            ClassicCritter.FROG -> frog()
-            ClassicCritter.FIREFLY -> firefly()
-            ClassicCritter.ANT -> ant()
-            ClassicCritter.SNAIL -> snail()
+            ClassicCritter.IGUANA -> iguana(pose)
+            ClassicCritter.FROG -> frog(pose)
+            ClassicCritter.FIREFLY -> firefly(pose)
+            ClassicCritter.ANT -> ant(pose)
+            ClassicCritter.SNAIL -> snail(pose)
             ClassicCritter.CRICKET -> Unit
         }
         canvas.restore()
@@ -106,22 +109,36 @@ internal class CollectiblePainter(private val canvas: Canvas) {
         stroke("M-.24-.08Q-.19-.2-.09-.24", 0xFF9CC8, .035f)
     }
 
-    private fun cricket() {
+    private fun cricket(pose: Int) {
         canvas.withTranslation(-.31f * ClassicCritter.CRICKET.scale, -.145f * ClassicCritter.CRICKET.scale) {
             scale(CRICKET_WIDTH_SCALE, CRICKET_HEIGHT_SCALE)
-            stroke("M.66 .41L.48 .065M.75 .44L.94 .095", 0xE3BD59, .04f, rounded = false)
+            val feel = CRICKET_FEEL[pose]
+            if (pose == 0) stroke("M.66 .41L.48 .065M.75 .44L.94 .095", 0xE3BD59, .04f, rounded = false)
+            else stroke("M.66 .41Q.55 .21 ${.48f + feel} ${.065f - feel * .35f}" +
+                "M.75 .44Q.84 .24 ${.94f + feel} ${.095f + feel * .35f}", 0xE3BD59, .04f)
             oval(.43f, .59f, .31f, .20f, 0xE3BD59)
             oval(.73f, .47f, .19f, .19f, 0xE3BD59)
             oval(.79f, .42f, .061f, .061f, 0x64402A)
             oval(.375f, .54f, .205f, .10f, 0x64402A)
-            stroke("M.47 .69L.24 .33L.075 .9M.61 .69L.79 .905", 0x64402A, .058f, rounded = false)
+            val leg = CRICKET_LEGS.getOrElse(pose) { CRICKET_LEGS[0] }
+            stroke("M.47 .69L${leg[0]} ${leg[1]}L${leg[2]} ${leg[3]} M.61 .69L${leg[4]} ${leg[5]}",
+                0x64402A, .058f, rounded = pose != 0)
         }
     }
 
-    private fun iguana() {
+    private fun iguana(pose: Int) {
+        val beat = if (pose < 8) sin(pose / 8.0 * 2 * PI).toFloat() else 0f
+        val sway = .012f * beat
+        canvas.save()
+        canvas.rotate(IGUANA_TAIL[pose], -.20f, .08f)
         stroke("M-.1 .02C-.26 .06-.4 .12-.44 0C-.47-.1-.37-.16-.33-.09", 0x5DA636, .075f)
         fill("M-.2 .03L-.3 .07L-.18 .15Z", 0x5DA636)
-        stroke("M-.08 .14L-.17 .22L-.12 .31H-.04M.15 .14L.11 .23L.17 .31H.25", 0x4B8C2B, .07f)
+        canvas.restore()
+        iguanaLeg(pose, sway, -.08f, .13f, -.17f, -.14f, .5f, far = true)
+        iguanaLeg(pose, sway, .15f, .13f, .11f, .14f, 0f, far = true)
+        canvas.save()
+        canvas.translate(0f, sway)
+        canvas.rotate(beat * 1.7f, 0f, .08f)
         val spines = "M-.17-.06L-.14-.17L-.08-.09L-.04-.21L.02-.1L.07-.22L.12-.12L.18-.25L.22-.14Z"
         fill(spines, 0xF7C62B)
         stroke(spines, 0xF7C62B, .02f)
@@ -134,27 +151,51 @@ internal class CollectiblePainter(private val canvas: Canvas) {
         oval(.13f, .03f, .032f, .026f, 0x4B8C2B)
         stroke("M.38-.05Q.43-.05 .46-.08", 0x3D7523, .02f)
         eye(.34f, -.12f, .052f)
+        canvas.restore()
+        iguanaLeg(pose, sway, -.11f, .145f, -.21f, -.16f, 0f, far = false)
+        iguanaLeg(pose, sway, .12f, .145f, .065f, .13f, .5f, far = false)
     }
 
-    private fun frog() {
-        stroke("M-.3 .3H-.08", 0x3F9A34, .075f)
+    private fun iguanaLeg(pose: Int, sway: Float, x: Float, y: Float, knee: Float, tip: Float,
+        offset: Float, far: Boolean) {
+        val (dx, fy) = foot(pose, offset, .082f, if (far) .27f else .31f)
+        stroke("M$x ${y + sway}L${knee + dx * .55f} ${mix(.17f, fy, .53f)}L${tip + dx} ${fy}h.074",
+            0x4B8C2B, if (far) .055f else .07f)
+    }
+
+    private fun frog(pose: Int) {
+        val leg = FROG_LEGS.getOrElse(pose) { FROG_LEGS[0] }
+        val resting = pose == 0 || pose >= 9
+        val (hx, hy, tx, ty) = leg
+        val hind = if (resting) "M-.3 .3H-.08" else "M-.16 .16Q${hx + .11f} ${hy + .03f} $hx $hy L$tx ${ty}l.075 .006"
+        stroke(hind, 0x3F9A34, .075f)
         fill("M-.31 .22C-.34-.02-.1-.16 .08-.2C.26-.24 .42-.14 .41-.01C.4 .12 .24 .14 .2 .25" +
             "C.1 .31-.2 .31-.31 .22Z", 0x5CC24A)
-        fill("M.41-.02C.38 .12 .24 .14 .2 .25C.12 .29 .02 .29-.04 .28C.1 .2 .08 .06 .22 .03" +
+        val throat = when (pose) {
+            9 -> ".08 .19 .062 .052"
+            10 -> ".055 .185 .04 .046"
+            else -> ".1 .2 .08 .06"
+        }
+        fill("M.41-.02C.38 .12 .24 .14 .2 .25C.12 .29 .02 .29-.04 .28C$throat .22 .03" +
             "C.32 .02 .38 .01 .41-.02Z", 0xDDF3AE)
-        oval(-.17f, .17f, .17f, .12f, 0x4AAE3B, -18f)
-        stroke("M.12 .14L.14 .3H.25", 0x4AAE3B, .07f)
+        if (pose in 2..6) oval(mix(-.17f, hx, .32f), mix(.16f, hy, .25f), .17f, .105f, 0x4AAE3B, -9f)
+        else oval(-.17f, .17f, .17f, .12f, 0x4AAE3B, -18f)
+        val fore = if (resting) "M.12 .14L.14 .3H.25" else "M.12 .14L${leg[4]} ${leg[5]}H${leg[6]}"
+        stroke(fore, 0x4AAE3B, .07f)
         oval(.14f, -.2f, .105f, .1f, 0x5CC24A)
         oval(.31f, -.19f, .07f, .075f, 0x5CC24A)
-        eye(.15f, -.22f, .072f)
-        eye(.32f, -.21f, .05f)
+        if (pose == 11) stroke("M.086-.218q.06 .034 .129 0M.278-.209q.044 .025 .085 0", 0x2F7A27, .021f)
+        else {
+            eye(.15f, -.22f, .072f)
+            eye(.32f, -.21f, .05f)
+        }
         stroke("M.2 .0Q.32 .04 .4-.04", 0x2F7A27, .025f)
         oval(.21f, -.05f, .035f, .025f, 0xFF9C9C)
         oval(-.08f, -.04f, .045f, .03f, 0x3F9A34, -25f)
         oval(-.2f, .02f, .032f, .025f, 0x3F9A34, -35f)
     }
 
-    private fun firefly() {
+    private fun firefly(pose: Int) {
         paint.shader = RadialGradient(-.17f, .08f, .42f,
             intArrayOf(0xF2FFF08A.toInt(), 0x66FFE45C, 0x00FFE45C),
             floatArrayOf(0f, .45f, 1f), Shader.TileMode.CLAMP)
@@ -165,39 +206,87 @@ internal class CollectiblePainter(private val canvas: Canvas) {
         stroke("M-.2-.02Q-.24 .08-.19 .19M-.1-.03Q-.13 .07-.09 .18", 0xF0B928, .028f)
         oval(-.2f, .03f, .06f, .03f, 0xFFFBD0, -10f)
         oval(.07f, .03f, .12f, .1f, 0xC24F3C)
-        oval(-.07f, -.19f, .09f, .2f, 0xCCCFEBFF.toInt(), -38f)
-        oval(.08f, -.21f, .085f, .19f, 0xDDE9F7FF.toInt(), -8f)
+        val (far, near) = FIREFLY_ANGLES[pose]
+        wing(.012f, -.035f, far, .20f, .087f, 0xCCCFEBFF.toInt())
+        wing(.103f, -.046f, near, .19f, .077f, 0xDDE9F7FF.toInt())
         oval(.24f, 0f, .115f, .105f, 0xE8694A)
         stroke("M.27-.09Q.3-.2 .37-.23M.32-.06Q.39-.14 .46-.13", 0xF2A36B, .028f)
         eye(.27f, -.01f, .055f)
     }
 
-    private fun ant() {
-        stroke("M-.02 .1L-.12 .18L-.15 .31M.02 .11L.02 .31M.06 .1L.15 .18L.19 .31", 0xFF9A76, .045f)
+    private fun wing(rootX: Float, rootY: Float, angle: Float, span: Float, width: Float, color: Int) {
+        val radians = angle * PI / 180
+        oval(rootX + cos(radians).toFloat() * span * .72f, rootY + sin(radians).toFloat() * span * .72f,
+            width, span, color, angle - 90f)
+    }
+
+    private fun ant(pose: Int) {
+        val layer = canvas.saveLayerAlpha(RectF(-.4f, .06f, .4f, .35f), 199)
+        antLeg(pose, -.01f, -.10f, -.12f, .5f, far = true)
+        antLeg(pose, .025f, .042f, .06f, 0f, far = true)
+        antLeg(pose, .066f, .14f, .16f, .5f, far = true)
+        canvas.restoreToCount(layer)
+        antLeg(pose, -.02f, -.12f, -.15f, 0f, far = false)
+        antLeg(pose, .02f, .023f, .02f, .5f, far = false)
+        antLeg(pose, .06f, .15f, .19f, 0f, far = false)
         oval(-.24f, .03f, .19f, .15f, 0xE8402F, -10f)
         stroke("M-.24-.11Q-.18 .03-.24 .17M-.33-.08Q-.29 .04-.33 .14", 0xB52A1E, .028f)
         oval(-.27f, -.05f, .06f, .03f, 0xFF9A85, -20f)
         oval(.01f, .07f, .1f, .08f, 0xD93A2A)
         oval(.2f, -.02f, .15f, .135f, 0xF04D3A)
-        stroke("M.22-.14Q.22-.26 .31-.3M.29-.11Q.35-.2 .43-.2", 0xFF9A76, .035f)
-        oval(.31f, -.3f, .028f, .028f, 0xFF9A76)
-        oval(.43f, -.2f, .028f, .028f, 0xFF9A76)
+        val reach = ANT_REACH[pose]
+        val x1 = .31f + reach
+        val y1 = -.30f + reach * .55f
+        val x2 = .43f + reach
+        val y2 = -.20f - reach * .40f
+        stroke("M.22-.14Q.22-.26 $x1 $y1 M.29-.11Q.35-.2 $x2 $y2", 0xFF9A76, .035f)
+        oval(x1, y1, .028f, .028f, 0xFF9A76)
+        oval(x2, y2, .028f, .028f, 0xFF9A76)
         eye(.24f, -.04f, .058f)
         stroke("M.24 .06Q.29 .08 .33 .04", 0x8F1D13, .022f)
     }
 
-    private fun snail() {
-        fill("M-.4 .3C-.3 .18-.1 .2 .1 .2C.2 .2 .2 .05 .24-.04C.28-.12 .42-.1 .42 .02" +
-            "C.42 .16 .38 .3 .22 .31Q-.1 .33-.4 .3Z", 0xF3DDA6)
-        stroke("M.3-.06L.27-.2M.38-.05L.42-.18", 0xF3DDA6, .035f)
-        oval(.27f, -.21f, .032f, .032f, 0x4A3420)
-        oval(.42f, -.19f, .032f, .032f, 0x4A3420)
+    private fun antLeg(pose: Int, x: Float, knee: Float, tip: Float, offset: Float, far: Boolean) {
+        val (dx, fy) = foot(pose, offset, .105f, if (far) .263f else .31f)
+        stroke("M$x .104L${knee + dx * .53f} ${mix(.096f, fy, .48f)}L${tip + dx} $fy",
+            0xFF9A76, if (far) .032f else .045f)
+    }
+
+    private fun foot(pose: Int, offset: Float, lift: Float, stance: Float): Pair<Float, Float> {
+        if (pose >= 8) return 0f to stance
+        val q = (pose / 8f + offset) % 1f
+        if (q < .5f) return .21f * (.5f - 2f * q) to stance
+        val swing = (q - .5f) * 2f
+        return .21f * (critterEase(swing) - .5f) to stance - sin(PI * swing).toFloat() * lift
+    }
+
+    private fun snail(pose: Int) {
+        val stretch = SNAIL_STRETCH[pose]
+        val retract = SNAIL_RETRACT[pose]
+        val sway = SNAIL_SWAY[pose]
+        val heel = -.4f + retract
+        val front = .42f + stretch
+        fill("M$heel .3C${-.3f + retract} .18-.1 .2 .1 .2C.2 .2 ${.2f + stretch} .05 ${.24f + stretch}-.04" +
+            "C${.28f + stretch}-.12 $front-.1 $front .02 C$front .16 ${.38f + stretch} .3 .22 .31Q-.1 .33$heel .3Z",
+            0xF3DDA6)
+        canvas.withTranslation(stretch, 0f) {
+            val stalks = "M.3-.06Q.282-.14 ${.27f + sway}-.2M.38-.05Q.402-.12 ${.42f + sway * .8f}-.18"
+            stroke(stalks, 0xF3DDA6, .035f)
+            oval(.27f + sway, -.21f, .032f, .032f, 0x4A3420)
+            oval(.42f + sway * .8f, -.19f, .032f, .032f, 0x4A3420)
+            stroke("M.32 .08Q.36 .1 .39 .07", 0xA97B45, .02f)
+        }
+        canvas.save()
+        canvas.translate(SNAIL_LAG[pose], 0f)
+        canvas.rotate(SNAIL_ROCK[pose], -.08f, .19f)
         oval(-.08f, -.02f, .27f, .26f, 0xE8743B)
         stroke("M-.08 .0A.07 .07 0 1 1-.02-.07A.14 .14 0 1 1-.2 .03A.18 .18 0 0 0 .1 .08",
             0xA94518, .045f)
         stroke("M-.27-.12Q-.22-.21-.12-.23", 0xFFC29B, .035f)
-        stroke("M.32 .08Q.36 .1 .39 .07", 0xA97B45, .02f)
+        canvas.restore()
     }
+
+    private fun mix(a: Float, b: Float, t: Float) = a + (b - a) * t
 
     private fun eye(x: Float, y: Float, r: Float) {
         oval(x, y, r, r, 0xFFFFFF)
@@ -230,5 +319,39 @@ internal class CollectiblePainter(private val canvas: Canvas) {
 
     private companion object {
         const val OPAQUE = 0xFF000000.toInt()
+
+        val CRICKET_LEGS = arrayOf(
+            floatArrayOf(.24f, .33f, .075f, .90f, .79f, .905f),
+            floatArrayOf(.26f, .37f, .13f, .90f, .75f, .905f),
+            floatArrayOf(.17f, .59f, .01f, .84f, .81f, .86f),
+            floatArrayOf(.12f, .74f, -.10f, .90f, .85f, .77f),
+            floatArrayOf(.13f, .76f, -.13f, .89f, .85f, .71f),
+            floatArrayOf(.22f, .62f, -.02f, .85f, .89f, .76f),
+            floatArrayOf(.24f, .42f, .06f, .86f, .89f, .88f),
+            floatArrayOf(.28f, .37f, .11f, .90f, .81f, .905f),
+            floatArrayOf(.25f, .34f, .085f, .90f, .79f, .905f),
+        )
+        val CRICKET_FEEL = floatArrayOf(0f, 0f, .02f, .04f, .05f, .04f, -.02f, -.035f, -.01f, -.04f, .025f, .055f)
+        val FROG_LEGS = arrayOf(
+            floatArrayOf(-.31f, .21f, -.30f, .30f, .14f, .30f, .25f),
+            floatArrayOf(-.28f, .24f, -.33f, .30f, .15f, .30f, .27f),
+            floatArrayOf(-.35f, .22f, -.49f, .32f, .22f, .25f, .32f),
+            floatArrayOf(-.41f, .17f, -.56f, .24f, .24f, .19f, .35f),
+            floatArrayOf(-.45f, .17f, -.63f, .19f, .23f, .18f, .34f),
+            floatArrayOf(-.40f, .21f, -.55f, .23f, .26f, .23f, .38f),
+            floatArrayOf(-.34f, .24f, -.43f, .27f, .26f, .29f, .41f),
+            floatArrayOf(-.28f, .26f, -.33f, .30f, .21f, .30f, .33f),
+            floatArrayOf(-.30f, .22f, -.31f, .30f, .16f, .30f, .27f),
+        )
+        val FIREFLY_ANGLES = arrayOf(floatArrayOf(-143f, -103f), floatArrayOf(-158f, -123f),
+            floatArrayOf(-179f, -150f), floatArrayOf(-194f, -169f), floatArrayOf(-165f, -136f),
+            floatArrayOf(-149f, -110f))
+        val IGUANA_TAIL = floatArrayOf(-3f, -7f, -9f, -5f, 2f, 8f, 10f, 5f, 1f, 4f, 1f)
+        val ANT_REACH = floatArrayOf(0f, .019f, .038f, .048f, .055f, .039f, .029f, .013f, -.032f, .045f, .068f)
+        val SNAIL_STRETCH = floatArrayOf(0f, .03f, .085f, .11f, .078f, .04f, .012f, 0f, 0f, 0f)
+        val SNAIL_RETRACT = floatArrayOf(0f, -.028f, -.012f, .028f, .091f, .127f, .075f, 0f, 0f, 0f)
+        val SNAIL_ROCK = floatArrayOf(0f, -3f, -5f, -4f, 0f, 4f, 2f, -1f, 1f, 0f)
+        val SNAIL_LAG = floatArrayOf(0f, -.022f, -.046f, -.054f, -.023f, .035f, .031f, 0f, 0f, 0f)
+        val SNAIL_SWAY = floatArrayOf(0f, .02f, .04f, .028f, -.02f, -.04f, -.022f, -.045f, .028f, .054f)
     }
 }
