@@ -102,6 +102,59 @@ class PreferencesSettingsRepositoryTest {
         assertEquals(1, failures.size)
         assertEquals(0, preferences.updates)
         assertFalse(preferences.settings.sound)
+
+        advanceTimeBy(1_000)
+        runCurrent()
+        assertEquals(SettingsState(GameSettings(sound = false), loaded = true), repository.state.value)
+        assertEquals(0, preferences.updates)
+    }
+
+    @Test fun choiceAfterFailedReadMergesWithSavedChoices() = runTest {
+        val saved = GameSettings(music = false)
+        val preferences = FakePreferences(saved)
+        preferences.failReads = 1
+        val repository = repository(preferences)
+        runCurrent()
+
+        repository.change { it.copy(vibration = true) }
+        assertEquals(SettingsState(GameSettings(vibration = true), loaded = true, saveFailed = true),
+            repository.state.value)
+        assertEquals(saved, preferences.settings)
+        assertEquals(0, preferences.updates)
+
+        runCurrent()
+        val expected = saved.copy(vibration = true)
+        assertEquals(SettingsState(expected, loaded = true), repository.state.value)
+        assertEquals(expected, preferences.settings)
+        assertEquals(1, preferences.updates)
+    }
+
+    @Test fun repeatedlyUnreadableFileIsNeverWritten() = runTest {
+        val saved = GameSettings(music = false)
+        val preferences = FakePreferences(saved)
+        preferences.failReads = 100
+        val repository = repository(preferences)
+        runCurrent()
+        for ((index, delay) in listOf(1_000L, 5_000L, 30_000L).withIndex()) {
+            advanceTimeBy(delay - 1)
+            assertEquals(index + 1, failures.size)
+            advanceTimeBy(1)
+            runCurrent()
+            assertEquals(index + 2, failures.size)
+        }
+        advanceTimeBy(60_000)
+        assertEquals(4, failures.size)
+
+        repository.change { it.copy(vibration = true) }
+        runCurrent()
+        assertEquals(5, failures.size)
+        advanceTimeBy(36_000)
+        runCurrent()
+        assertEquals(8, failures.size)
+        assertEquals(SettingsState(GameSettings(vibration = true), loaded = true, saveFailed = true),
+            repository.state.value)
+        assertEquals(saved, preferences.settings)
+        assertEquals(0, preferences.updates)
     }
 
     private class FakePreferences(initial: GameSettings = GameSettings()) : DataStore<Preferences> {

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Seen only while the app starts, before the first screen is drawn: the design's forest green. -->
+    <color name="forest">#FF023E21</color>
+    <style name="Theme.SnakeMath" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/forest</item>
+    </style>
+</resources>

@@ -48,28 +48,31 @@ class PauseOverlayTest {
     private val isSwitch = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch)
 
     /** The system's own large text, which from Android 14 grows small text more than large text. */
-    private fun systemDensity(scale: Float): Density = Density(rule.activity.createConfigurationContext(
-        Configuration(rule.activity.resources.configuration).apply { fontScale = scale; densityDpi = 160 }))
+    private fun systemDensity(scale: Float, dpi: Int = 160): Density = Density(rule.activity.createConfigurationContext(
+        Configuration(rule.activity.resources.configuration).apply { fontScale = scale; densityDpi = dpi }))
 
     /** A screen of [width] × [height] dp at one pixel per dp. */
     private fun host(width: Int = 390, height: Int = 780, scale: Float = 1f,
         density: Density = Density(1f, scale)) {
         shown.value = null
-        rule.activity.setContent {
-            CompositionLocalProvider(LocalDensity provides density,
-                LocalStillBoardObserver provides { pictureDraws++ },
-                LocalTapSound provides { events += "tick"; Unit }) {
-                Box(Modifier.requiredSize(width.dp, height.dp).testTag("viewport")
-                    .consumeWindowInsets(WindowInsets.safeDrawing)) {
-                    SnakeMathTheme {
-                        val audio = PauseAudio(sound.value, music.value,
-                            { events += "sound $it"; sound.value = it },
-                            { events += "music $it"; music.value = it })
-                        shown.value?.let {
-                            if (it.round is ClassicState) ClassicGameScreen(it, { 0f }, {}, {},
-                                { events += "resume" }, { events += "restart" }, { events += "home" }, audio = audio)
-                            else MdasGameScreen(it, { 0f }, {}, {},
-                                { events += "resume" }, { events += "restart" }, { events += "home" }, audio = audio)
+        // On the main thread, as in the app. From the test's own thread it can meet a frame being drawn.
+        rule.runOnUiThread {
+            rule.activity.setContent {
+                CompositionLocalProvider(LocalDensity provides density,
+                    LocalStillBoardObserver provides { pictureDraws++ },
+                    LocalTapSound provides { events += "tick"; Unit }) {
+                    Box(Modifier.requiredSize(width.dp, height.dp).testTag("viewport")
+                        .consumeWindowInsets(WindowInsets.safeDrawing)) {
+                        SnakeMathTheme {
+                            val audio = PauseAudio(sound.value, music.value,
+                                { events += "sound $it"; sound.value = it },
+                                { events += "music $it"; music.value = it })
+                            shown.value?.let {
+                                if (it.round is ClassicState) ClassicGameScreen(it, { 0f }, {}, {},
+                                    { events += "resume" }, { events += "restart" }, { events += "home" }, audio = audio)
+                                else MdasGameScreen(it, { 0f }, {}, {},
+                                    { events += "resume" }, { events += "restart" }, { events += "home" }, audio = audio)
+                            }
                         }
                     }
                 }
@@ -197,8 +200,9 @@ class PauseOverlayTest {
 
     @Test fun systemLargeTextKeepsEveryWordOnOneLine() {
         val failures = mutableListOf<String>()
-        for (scale in listOf(1.3f, 1.5f, 1.8f, 2f)) for (width in listOf(320, 360, 390, 411)) {
-            host(width, 780, density = systemDensity(scale))
+        // At 420 dpi a dp is not a whole number of pixels, so that every size is rounded.
+        for (dpi in listOf(160, 420)) for (scale in listOf(1.3f, 1.5f, 1.8f, 2f)) for (width in listOf(320, 360, 390, 411)) {
+            host(width, 780, density = systemDensity(scale, dpi))
             for (on in listOf(true, false)) {
                 rule.runOnIdle { sound.value = on; music.value = !on }
                 show(math())
@@ -206,9 +210,9 @@ class PauseOverlayTest {
                     val layouts = mutableListOf<TextLayoutResult>()
                     onCard(word).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
                     val lines = layouts.single().lineCount
-                    if (lines != 1) failures += "${width}dp text=$scale $word: $lines lines"
+                    if (lines != 1) failures += "${width}dp dpi=$dpi text=$scale $word: $lines lines"
                     try { assertTextFits(onCard(word)) }
-                    catch (failure: AssertionError) { failures += "${width}dp text=$scale: ${failure.message}" }
+                    catch (failure: AssertionError) { failures += "${width}dp dpi=$dpi text=$scale: ${failure.message}" }
                 }
             }
         }

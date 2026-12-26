@@ -35,13 +35,14 @@ fun Modifier.boardSwipeInput(sessionId: Long, enabled: Boolean, thresholdDp: Dp,
                 while (true) {
                     val event = awaitPointerEvent()
                     val primary = event.changes.firstOrNull { it.id == down.id } ?: break
-                    if (!primary.pressed || primary.isConsumed) break
+                    if (primary.isConsumed) break
                     // A resize/recenter changes local coordinates without moving the finger.
                     val position = coordinates?.takeIf { it.isAttached }?.localToRoot(primary.position) ?: break
                     tracker.move(position.x, position.y)?.let { direction ->
                         ClassicTrace.swipe(traceRunId, sessionId, direction) { latestTurn(direction) }
                     }
                     primary.consume()
+                    if (!primary.pressed) break
                 }
             } finally { tracker.cancel() }
         }

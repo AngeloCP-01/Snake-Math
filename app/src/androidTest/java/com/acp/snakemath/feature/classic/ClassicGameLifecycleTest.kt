@@ -1,8 +1,14 @@
 package com.acp.snakemath.feature.classic
 
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -21,6 +27,7 @@ class ClassicGameLifecycleTest {
     private lateinit var vm: GameViewModel
     private var now = 0L
     private var exits = 0
+    private val window = FakeWindow()
     private fun host(config: ClassicConfig = ClassicConfig.phone(), choose: (Int) -> Int = { 0 }) {
         rule.mainClock.autoAdvance = false
         rule.runOnUiThread {
@@ -91,7 +98,11 @@ class ClassicGameLifecycleTest {
         rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
     }
     private fun install(activity: MainActivity) {
-        activity.setContent { SnakeMathTheme { ClassicGameRoute(vm,{ exits++ },{ true }) } }
+        activity.setContent {
+            CompositionLocalProvider(LocalWindowInfo provides window) {
+                SnakeMathTheme { ClassicGameRoute(vm,{ exits++ },{ true }) }
+            }
+        }
     }
     private fun startAtNinety() {
         rule.runOnUiThread { vm.turn(Direction.UP,vm.uiState.value.sessionId); now = 90 }
@@ -112,6 +123,31 @@ class ClassicGameLifecycleTest {
         rule.onNodeWithText("RESUME").performClick()
         assertEquals(150L,240L - vm.uiState.value.interval.elapsedAt(now))
         rule.runOnUiThread { vm.pause(vm.uiState.value.sessionId) }
+    }
+    /** The notification shade takes the window's focus, but the activity stays resumed. */
+    private class FakeWindow : WindowInfo { override var isWindowFocused by mutableStateOf(true) }
+
+    @Test fun aRoundBehindTheNotificationShadeIsPausedUntilExplicitResume() {
+        host()
+        fun focus(focused: Boolean) {
+            rule.runOnUiThread { window.isWindowFocused = focused }
+            rule.mainClock.advanceTimeBy(64); rule.waitForIdle()
+        }
+        // Nothing moves before the first swipe, so there is nothing to pause.
+        focus(false); focus(true)
+        assertEquals(GamePhase.READY, vm.uiState.value.phase)
+
+        startAtNinety()
+        focus(false)
+        val covered = vm.uiState.value
+        assertEquals(GamePhase.PAUSED, covered.phase)
+        rule.runOnUiThread { now += 5_000 }
+        focus(true)
+        assertEquals(GamePhase.PAUSED, vm.uiState.value.phase)
+        assertEquals(covered.classic.snake, vm.uiState.value.classic.snake)
+        rule.onNodeWithText("RESUME").performClick()
+        rule.mainClock.advanceTimeBy(32); rule.waitForIdle()
+        assertEquals(GamePhase.RUNNING, vm.uiState.value.phase)
     }
     @Test fun actualRecreationRetainsOwnerPlanProfileAndFrozenPhase() {
         host(); startAtNinety()

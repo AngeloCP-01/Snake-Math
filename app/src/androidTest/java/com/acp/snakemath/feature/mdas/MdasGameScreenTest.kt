@@ -160,10 +160,12 @@ class MdasGameScreenTest {
     }
 
     @Test fun wrongFeedbackShowsTheRightAnswer() {
-        show(mdasFixture(GamePhase.RUNNING, lives = 4, answered = answered(MIXED, 16)))
-        rule.onNodeWithText("Not quite. 5 + 3 × 2 = 11").assertIsDisplayed().assert(polite())
-            .assertContentDescriptionEquals("Not quite. 5 plus 3 times 2 equals 11")
-        rule.onNodeWithContentDescription("4 of 5 lives left").assertIsDisplayed()
+        for ((lives, spoken) in listOf(1 to "1 life left", 3 to "3 lives left")) {
+            show(mdasFixture(GamePhase.RUNNING, lives = lives, answered = answered(MIXED, 16)))
+            rule.onNodeWithText("Not quite. 5 + 3 × 2 = 11").assertIsDisplayed().assert(polite())
+                .assertContentDescriptionEquals("Not quite. 5 plus 3 times 2 equals 11. $spoken")
+            rule.onNodeWithContentDescription("$lives of 5 lives left").assertIsDisplayed()
+        }
         rule.onNodeWithContentDescription("Pause").assertExists()
         rule.onNodeWithText("GAME OVER").assertDoesNotExist()
         rule.onNodeWithText("PAUSED").assertDoesNotExist()

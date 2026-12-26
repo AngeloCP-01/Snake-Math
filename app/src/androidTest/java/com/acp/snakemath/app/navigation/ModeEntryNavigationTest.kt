@@ -54,7 +54,7 @@ class ModeEntryNavigationTest {
             assertTrue("Classic foreground owner: ${owner.uiState.value}",owner.uiState.value.foregroundEligible)
             val tablet = rule.activity.resources.configuration.smallestScreenWidthDp >= 600
             assertEquals(if (tablet) 20 else 12,owner.uiState.value.classic.config.board.columns)
-            assertEquals(16,owner.uiState.value.classic.config.board.rows)
+            assertEquals(if (tablet) 16 else 20,owner.uiState.value.classic.config.board.rows)
             assertEquals(if (tablet) android.content.res.Configuration.ORIENTATION_LANDSCAPE
                 else android.content.res.Configuration.ORIENTATION_PORTRAIT,rule.activity.resources.configuration.orientation)
         }

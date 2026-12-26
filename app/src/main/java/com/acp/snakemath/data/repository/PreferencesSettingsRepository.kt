@@ -10,6 +10,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+
+private val RETRY_DELAYS_MILLIS = longArrayOf(1_000, 5_000, 30_000)
 
 class PreferencesSettingsRepository(
     private val store: SettingsStore,
@@ -37,24 +40,42 @@ class PreferencesSettingsRepository(
     override fun change(edit: (GameSettings) -> GameSettings) {
         synchronized(lock) {
             earlyEdits?.add(edit)
-            current.update { it.copy(settings = edit(it.settings)) }
+            current.update {
+                it.copy(settings = edit(it.settings), saveFailed = it.saveFailed || (it.loaded && earlyEdits != null))
+            }
+            saves.trySend(Unit)
         }
-        saves.trySend(Unit)
     }
 
     private suspend fun load() {
-        val saved = try {
-            store.read()
-        } catch (failure: IOException) {
-            onFailure(failure)
-            GameSettings()
-        }
-        synchronized(lock) {
-            val edits = checkNotNull(earlyEdits)
-            earlyEdits = null
-            current.update { state ->
-                state.copy(settings = edits.fold(saved) { settings, edit -> edit(settings) }, loaded = true)
+        var retries = 0
+        while (true) {
+            val saved = try {
+                store.read()
+            } catch (failure: IOException) {
+                onFailure(failure)
+                synchronized(lock) {
+                    current.update { it.copy(loaded = true, saveFailed = !earlyEdits.isNullOrEmpty()) }
+                }
+                val wait = RETRY_DELAYS_MILLIS.getOrNull(retries++)
+                if (wait == null) {
+                    saves.receive()
+                    retries = 0
+                } else {
+                    withTimeoutOrNull(wait) { saves.receive() }
+                }
+                continue
             }
+            synchronized(lock) {
+                val edits = checkNotNull(earlyEdits)
+                earlyEdits = null
+                current.update { state ->
+                    state.copy(settings = edits.fold(saved) { settings, edit -> edit(settings) }, loaded = true)
+                }
+                // A choice may have woken a read retry and used its signal.
+                if (edits.isNotEmpty()) saves.trySend(Unit)
+            }
+            return
         }
     }
 

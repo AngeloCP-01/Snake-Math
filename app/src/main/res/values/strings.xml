@@ -110,7 +110,12 @@
     <string name="mdas_correct">Correct! %1$s</string>
     <string name="mdas_correct_spoken">Correct. %1$s</string>
     <string name="mdas_wrong">Not quite. %1$s</string>
+    <string name="mdas_wrong_spoken">Not quite. %1$s. %2$s</string>
     <string name="mdas_lives">%1$d of %2$d lives left</string>
+    <plurals name="mdas_lives_left_spoken">
+        <item quantity="one">%d life left</item>
+        <item quantity="other">%d lives left</item>
+    </plurals>
     <string name="mdas_mode_level">%1$s · %2$s</string>
     <string name="math_prompt">%1$s = ?</string>
     <string name="math_solved">%1$s = %2$d</string>

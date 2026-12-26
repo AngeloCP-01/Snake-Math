@@ -25,13 +25,13 @@ fun HomeScreen(state: HomeUiState, onPlay: () -> Unit, onShop: () -> Unit, onSet
     val baseDimens = SnakeMathTheme.dimens
     val baseType = SnakeMathTheme.typography
     ForestBackground {
-        BoxWithConstraints(modifier.fillMaxSize().safeDrawingPadding().padding(baseDimens.gutter)) {
+        ShortScreenLayout(modifier.fillMaxSize(), baseDimens.gutter) { systemFontScale ->
             val wide = maxWidth >= 600.dp && maxWidth > maxHeight
             val fontScale = LocalDensity.current.fontScale
-            val compact = maxHeight < 640.dp || fontScale > 1.2f
-            val tight = maxHeight < 560.dp && fontScale > 1.2f
-            // Only the decorative title counter-scales with accessibility text size.
-            // Labels and actions still use the user's font scale.
+            val compact = maxHeight < 640.dp || systemFontScale > 1.2f
+            val tight = maxHeight < 560.dp && systemFontScale > 1.2f
+            val showSubtitle = maxHeight + baseDimens.gutter * 2 > 420.dp || systemFontScale <= 1.2f
+            // Counter-scale the decorative title to leave room for the actions.
             val logoSize = minOf(64f, maxHeight.value * (if (compact) .14f else .18f) / 2 / fontScale,
                 maxWidth.value / (4.6f * fontScale))
             val type = baseType.copy(
@@ -55,7 +55,7 @@ fun HomeScreen(state: HomeUiState, onPlay: () -> Unit, onShop: () -> Unit, onSet
                             horizontalArrangement = Arrangement.spacedBy(baseDimens.gap)) {
                             Column(Modifier.weight(1f).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(dims.gap, Alignment.CenterVertically)) {
-                                HomeHeading()
+                                HomeHeading(showSubtitle)
                                 HomeMascot(Modifier.weight(1f, fill = false))
                             }
                             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally,
@@ -66,7 +66,7 @@ fun HomeScreen(state: HomeUiState, onPlay: () -> Unit, onShop: () -> Unit, onSet
                     } else {
                         Column(Modifier.weight(1f).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(dims.gap, Alignment.CenterVertically)) {
-                            HomeHeading()
+                            HomeHeading(showSubtitle)
                             // Controls measure first. Artwork uses only the remaining height.
                             HomeMascot(Modifier.weight(1f, fill = false))
                             HomeActions(state, onPlay, onShop, onSettings)
@@ -79,9 +79,9 @@ fun HomeScreen(state: HomeUiState, onPlay: () -> Unit, onShop: () -> Unit, onSet
 }
 
 @Composable
-private fun HomeHeading() {
+private fun HomeHeading(showSubtitle: Boolean) {
     HomeLogo()
-    BasicText(stringResource(R.string.home_subtitle), style = SnakeMathTheme.typography.body.copy(
+    if (showSubtitle) BasicText(stringResource(R.string.home_subtitle), style = SnakeMathTheme.typography.body.copy(
         color = SnakeMathTheme.colors.cream, textAlign = TextAlign.Center))
 }
 

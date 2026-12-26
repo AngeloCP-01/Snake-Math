@@ -12,10 +12,12 @@
 - **T-046 Done (2026-12-26).** Each board has its own food and critter in Classic, and the mouth opens for critters. [Worklog](worklog/T-046-2026-12-26.md) · [T-046](requirements/T-046-board-food.md) · [DD-066](decisions/DD-066-food-and-critter-per-board.md)
 - **Dev tested T-045 and T-046 on real phones (2026-12-26):** every board smooth, no lag.
 - **T-047 Done (2026-12-26).** Critters jump, fly and crawl. Same speed. [Worklog](worklog/T-047-2026-12-26.md) · [T-047](requirements/T-047-critter-motion.md)
-- **Waiting for Dev:** try the APK with the moving critters. Then the final checks.
-- **Pushed:** `main` is on GitHub since 2026-12-26, with everything up to T-046. The app name is final ([DD-067](decisions/DD-067-final-app-name.md)).
+- **Dev tested T-047 on both phones (2026-12-26):** no lag.
+- **T-048 Done (2026-12-26).** The final checks. Seven review findings and a few small bugs fixed, new app icon, new README. A little faster than before. [Worklog](worklog/T-048-2026-12-26.md) · [T-048](requirements/T-048-final-checks.md) · [DD-068](decisions/DD-068-app-icon.md)
+- **Waiting for Dev:** try the APK of the final checks. Then the signing key and the release.
+- **Pushed:** `main` is on GitHub since 2026-12-26, and again after each finished task. The app name is final ([DD-067](decisions/DD-067-final-app-name.md)).
 
-- Before a release: a signing key and one full phone suite.
+- Before a release: a signing key. The full phone suite ran in T-048.
 
 - **Dev tested** `SnakeMath-test-2026-12-25-surroundings.apk` on both phones: no lag in either mode. Samsung: Classic 890, Math Fruits 750. Vivo: Classic 770, Math Fruits 550. The full phone suite runs again only after a large gameplay change or before a release (Dev, 2026-12-24).
 
@@ -281,15 +283,15 @@ This is a roadmap tracker, not a detailed implementation plan or approval to sta
 
 ## Milestone 7 — Polish and Quality Assurance
 
-M7.1 to M7.7 are not reviewed yet. Several finished tasks did part of this work. They get a check of their own before the release.
+Checked in [T-048](worklog/T-048-2026-12-26.md), which has the result of each item.
 
-- [ ] **M7.1** Test lifecycle behavior.
-- [ ] **M7.2** Improve animations.
-- [ ] **M7.3** Improve swipe responsiveness.
-- [ ] **M7.4** Verify different screen sizes.
-- [ ] **M7.5** Improve accessibility.
-- [ ] **M7.6** Optimize rendering if necessary.
-- [ ] **M7.7** Finalize portfolio documentation.
+- [x] **M7.1** Test lifecycle behavior.
+- [x] **M7.2** Improve animations.
+- [x] **M7.3** Improve swipe responsiveness.
+- [x] **M7.4** Verify different screen sizes.
+- [x] **M7.5** Improve accessibility. A round can't be steered with TalkBack ([ISS-035](issues/ISS-035-talkback-cannot-steer.md)).
+- [x] **M7.6** Optimize rendering if necessary.
+- [x] **M7.7** Finalize portfolio documentation.
 - [x] **Settings screen.** Switches for sound effects, music and vibration, and a Credits screen. **Done (2026-12-24).** [Worklog](worklog/T-029-2026-12-24.md) · [P-029](requirements/P-029-settings.md) · [T-029](requirements/T-029-settings.md) · [DD-050](decisions/DD-050-settings-first-version.md) · [DD-051](decisions/DD-051-sound-music-vibration-beside-the-game.md)
 - [ ] **Edge crossings of a long snake.** **Partial (2026-12-24):** Classic now holds 30 fps. MDAS draws 28 fps at 96 cells, up from 11. [Worklog](worklog/T-031-2026-12-24.md) [ISS-031](issues/ISS-031-long-wrap-frame-rate.md) · [P-031](requirements/P-031-long-snake-edge-crossings.md) · [T-031](requirements/T-031-long-snake-edge-crossings.md) · [DD-054](decisions/DD-054-draw-the-snake-without-outlines.md)
 - [ ] **Move timing.** **Partial (2026-12-24):** the snake makes 93% of its moves, up from 84%. The target is 95%. [Worklog](worklog/T-028-2026-12-24.md) · [P-028](requirements/P-028-move-timing.md) · [T-028](requirements/T-028-move-timing.md) · [DD-049](decisions/DD-049-absorb-short-move-delays.md) [T-024 worklog](worklog/T-024-2026-12-23.md#unresolved)

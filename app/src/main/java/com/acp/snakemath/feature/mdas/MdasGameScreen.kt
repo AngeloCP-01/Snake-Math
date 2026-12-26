@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
@@ -12,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -31,6 +33,7 @@ import com.acp.snakemath.core.ui.components.BackdropLayout
 import com.acp.snakemath.core.ui.components.BoardBackground
 import com.acp.snakemath.core.ui.components.LivesPill
 import com.acp.snakemath.core.ui.components.QuestionCard
+import com.acp.snakemath.core.ui.components.ShortScreenLayout
 import com.acp.snakemath.core.ui.components.fruitOf
 import com.acp.snakemath.core.ui.components.lineBox
 import com.acp.snakemath.core.ui.components.spoken
@@ -66,6 +69,7 @@ private fun MdasGame(state: GameUiState, fraction: () -> Float, onTurn: (Directi
     modifier: Modifier, audio: PauseAudio) {
     val mdas = state.mdas
     val blocked = state.phase == GamePhase.PAUSED || state.phase == GamePhase.GAME_OVER
+    val acceptsSwipes = state.phase == GamePhase.READY || state.phase == GamePhase.RUNNING
     val dims = SnakeMathTheme.dimens
     val backdrop = remember { BackdropLayout() }
     // The widest lines of each kind that can stand under the board.
@@ -74,8 +78,8 @@ private fun MdasGame(state: GameUiState, fraction: () -> Float, onTurn: (Directi
         stringResource(R.string.mdas_wrong, longest))
     BoardBackground(state.boardTheme, backdrop, hints) {
         Box(modifier.fillMaxSize()) {
-            BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().padding(dims.gutter)
-                .then(if (blocked) Modifier.clearAndSetSemantics {} else Modifier)) {
+            ShortScreenLayout(Modifier.fillMaxSize()
+                .then(if (blocked) Modifier.clearAndSetSemantics {} else Modifier), dims.gutter) {
                 val fontScale = LocalDensity.current.fontScale
                 val rail = maxWidth >= dims.gameRailBreakpoint && maxWidth > maxHeight
                 val compact = !rail && !(maxHeight > dims.gameDetailsMinHeight && fontScale < 1.3f)
@@ -91,7 +95,7 @@ private fun MdasGame(state: GameUiState, fraction: () -> Float, onTurn: (Directi
                     }
                 }
                 val play: @Composable ColumnScope.() -> Unit = {
-                    MdasBoard(state, fraction, !blocked, onTurn, Modifier.weight(1f).fillMaxWidth(),
+                    MdasBoard(state, fraction, acceptsSwipes, onTurn, Modifier.weight(1f).fillMaxWidth(),
                         backdrop.boardPart)
                 }
                 if (rail) {
@@ -109,7 +113,7 @@ private fun MdasGame(state: GameUiState, fraction: () -> Float, onTurn: (Directi
                         }
                         Column(Modifier.weight(1f).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
                             play()
-                            MessageLine(mdas.lastAnswer, state.phase, backdrop.hintPart)
+                            MessageLine(mdas.lastAnswer, mdas.lives, state.phase, backdrop.hintPart)
                         }
                     }
                 } else if (compact) {
@@ -120,7 +124,7 @@ private fun MdasGame(state: GameUiState, fraction: () -> Float, onTurn: (Directi
                         question(Modifier)
                         Spacer(Modifier.height(dims.mdasCompactGap))
                         play()
-                        MessageLine(mdas.lastAnswer, state.phase, backdrop.hintPart)
+                        MessageLine(mdas.lastAnswer, mdas.lives, state.phase, backdrop.hintPart)
                     }
                 } else {
                     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally,
@@ -133,7 +137,7 @@ private fun MdasGame(state: GameUiState, fraction: () -> Float, onTurn: (Directi
                         }
                         question(Modifier)
                         play()
-                        MessageLine(mdas.lastAnswer, state.phase, backdrop.hintPart)
+                        MessageLine(mdas.lastAnswer, mdas.lives, state.phase, backdrop.hintPart)
                     }
                 }
             }
@@ -171,6 +175,7 @@ private fun MdasBoard(state: GameUiState, fraction: () -> Float, enabled: Boolea
             Modifier.size(cell * board.columns + margin, cell * board.rows + margin)
                 .then(boardPart)
                 .testTag("mdas_board")
+                .then(if (enabled) Modifier.systemGestureExclusion() else Modifier)
                 .boardSwipeInput(state.sessionId, enabled, dims.gameSwipeThreshold, onTurn),
             classicRunning = state.foregroundEligible && state.phase == GamePhase.RUNNING,
             description = description, coin = coin, skin = state.skin, theme = state.boardTheme)
@@ -207,7 +212,7 @@ private fun FindTheAnswer() {
 
 /** The last solved question, else the swipe hint. It keeps its height in every state. */
 @Composable
-private fun MessageLine(last: AnsweredQuestion?, phase: GamePhase, modifier: Modifier) {
+private fun MessageLine(last: AnsweredQuestion?, lives: Int, phase: GamePhase, modifier: Modifier) {
     val colors = SnakeMathTheme.colors
     var color = colors.cream
     var spoken: String? = null
@@ -220,7 +225,8 @@ private fun MessageLine(last: AnsweredQuestion?, phase: GamePhase, modifier: Mod
             spoken = stringResource(R.string.mdas_correct_spoken, solvedSpoken)
             stringResource(R.string.mdas_correct, solved)
         } else {
-            spoken = stringResource(R.string.mdas_wrong, solvedSpoken)
+            val livesLeft = pluralStringResource(R.plurals.mdas_lives_left_spoken, lives, lives)
+            spoken = stringResource(R.string.mdas_wrong_spoken, solvedSpoken, livesLeft)
             stringResource(R.string.mdas_wrong, solved)
         }
     } else if (phase == GamePhase.READY) stringResource(R.string.game_ready_hint) else ""

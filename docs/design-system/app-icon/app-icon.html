@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>App icon options</title>
+<style>
+@font-face{font-family:Baloo;src:url(../../../app/src/main/res/font/baloo2_extra_bold.ttf)}
+*{box-sizing:border-box}body{margin:0;width:1320px;background:#012a17;color:#F7F2BB;font:700 18px Baloo,sans-serif;padding:24px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:#053F1C;border:2px solid #1c6b33;border-radius:24px;padding:18px;text-align:center}
+h2{margin:0 0 12px;font-size:26px;color:#C6F135}.i{position:relative;overflow:hidden;display:inline-block;width:var(--s);height:var(--s);vertical-align:middle}
+.sq{border-radius:24%}.ci{border-radius:50%}.i img{position:absolute}
+/* Sizes are parts of the visible icon. */
+.A{background:radial-gradient(circle at 50% 42%,#0c7a3c,#023E21 75%)}.A img{width:80%;left:10%;top:8.5%}
+.B{background:radial-gradient(circle at 50% 45%,#0f8a45,#023E21 80%)}.B img{width:134%;left:-10%;top:7%}
+.C{background:radial-gradient(circle at 50% 45%,#0f8a45,#023E21 80%)}.C img{width:106%;left:-1%;top:24%}
+.C b{position:absolute;color:#F7D548;font:800 calc(var(--s)*.27)/1 Baloo;text-shadow:0 calc(var(--s)*.012) 0 #01301a}
+.C b:nth-of-type(1){left:21%;top:7%}.C b:nth-of-type(2){right:21%;top:7%}.C b:nth-of-type(3){left:43%;top:1%}
+.home{display:flex;justify-content:space-around;border-radius:16px;padding:14px 6px 8px;margin-top:14px;font:600 13px system-ui}
+.l{background:#dfe7f2;color:#222}.d{background:#1b1f2a;color:#eee}.home div div{margin-top:5px}
+.f{display:inline-block;width:62px;height:62px;border-radius:50%}p{margin:10px 0 0;font:600 16px system-ui;color:#d9e8c4}
+</style><div class="row" id="r"></div><script>
+const m='../../../app/src/main/res/drawable-nodpi/snake_mascot_v1.png';
+const icon=(k,s,c)=>`<span class="i ${k} ${c}" style="--s:${s}px"><img src="${m}">${k=='C'?'<b>+</b><b>×</b>':''}</span>`;
+const home=(k,t)=>`<div class="home ${t}"><div><span class="f" style="background:#3f7de0"></span><div>Mail</div></div><div>${icon(k,62,'ci')}<div>Snake &amp; Math</div></div><div>${icon(k,62,'sq')}<div>Snake &amp; Math</div></div><div><span class="f" style="background:#e0633f"></span><div>Music</div></div></div>`;
+r.innerHTML=[['A','A · Whole snake','The snake from Home.'],['B','B · Face close up','Easiest to see when small.'],['C','C · Face with + and ×','Shows that it is also math.']].map(([k,t,p])=>`<div class="card"><h2>${t}</h2>${icon(k,190,'sq')} &nbsp; ${icon(k,150,'ci')}${home(k,'l')}${home(k,'d')}<p>${p}</p></div>`).join('')
+</script>

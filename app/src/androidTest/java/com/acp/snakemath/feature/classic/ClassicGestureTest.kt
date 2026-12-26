@@ -59,6 +59,31 @@ class ClassicGestureTest {
         rule.onNodeWithTag("input").performTouchInput { down(center); moveBy(Offset(-gestureStep,0f)); up() }
         rule.runOnIdle { assertEquals(GamePhase.READY,vm.uiState.value.phase) }
     }
+    @Test fun releaseBeyondThresholdTurnsOnce() {
+        host()
+        val observed = mutableListOf<ClassicTraceFacts.SwipeOutcome>()
+        rule.runOnIdle { ClassicTrace.swipeOutcomeObserver = { observed.add(it) } }
+        rule.onNodeWithTag("input").performTouchInput {
+            down(center)
+            moveBy(Offset(0f, -gestureStep / 2))
+            updatePointerTo(0, center + Offset(0f, -gestureStep))
+            up()
+        }
+        rule.runOnIdle {
+            assertEquals(Direction.UP, vm.uiState.value.classic.plannedMove!!.direction)
+            assertEquals(listOf("ready"), observed.map { it.outcome })
+        }
+    }
+    @Test fun cancellationBeyondThresholdDoesNotTurn() {
+        host()
+        rule.onNodeWithTag("input").performTouchInput {
+            down(center)
+            moveBy(Offset(0f, -gestureStep / 2))
+            updatePointerTo(0, center + Offset(0f, -gestureStep))
+            cancel()
+        }
+        rule.runOnIdle { assertEquals(GamePhase.READY, vm.uiState.value.phase) }
+    }
     @Test fun verticalTieAndQueueLimitUseEngineRules() {
         host()
         val observed = mutableListOf<ClassicTraceFacts.SwipeOutcome>()

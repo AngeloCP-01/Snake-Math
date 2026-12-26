@@ -31,6 +31,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -250,11 +251,17 @@ internal fun CardPicture(skin: SnakeSkin, theme: BoardTheme, scene: PictureScene
 @Composable
 internal fun sharedStyle(texts: List<String>, style: TextStyle, width: Dp): TextStyle {
     val measurer = rememberTextMeasurer()
-    val room = with(LocalDensity.current) { width.roundToPx() }
+    val room = with(LocalDensity.current) { roomFor(width) }
     return style.scaled(fittingScale(room) { scale ->
         texts.maxOf { measurer.measure(it, style.scaled(scale)).size.width }
     })
 }
+
+/**
+ * [width] in pixels for text, less two. The paddings and icons beside a text are each rounded to whole pixels,
+ * which together can take a pixel or two from it.
+ */
+internal fun Density.roomFor(width: Dp): Int = width.roundToPx() - 2
 
 /** The same style at [scale] of its size. */
 internal fun TextStyle.scaled(scale: Float): TextStyle = if (scale == 1f) this else copy(fontSize = fontSize * scale)

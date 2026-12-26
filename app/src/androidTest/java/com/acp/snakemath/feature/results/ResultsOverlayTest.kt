@@ -49,15 +49,18 @@ class ResultsOverlayTest {
     /** A screen of [width] × [height] dp at one pixel per dp. */
     private fun host(width: Int = 390, height: Int = 780, scale: Float = 1f) {
         shown.value = null
-        rule.activity.setContent {
-            CompositionLocalProvider(LocalDensity provides Density(1f, scale),
-                LocalStillBoardObserver provides { pictureDraws++ }) {
-                Box(Modifier.requiredSize(width.dp, height.dp).testTag("viewport")
-                    .consumeWindowInsets(WindowInsets.safeDrawing)) {
-                    SnakeMathTheme {
-                        shown.value?.let {
-                            if (it.round is ClassicState) ClassicGameScreen(it, { 0f }, {}, {}, {}, {}, {})
-                            else MdasGameScreen(it, { 0f }, {}, {}, {}, {}, {})
+        // On the main thread, as in the app. From the test's own thread it can meet a frame being drawn.
+        rule.runOnUiThread {
+            rule.activity.setContent {
+                CompositionLocalProvider(LocalDensity provides Density(1f, scale),
+                    LocalStillBoardObserver provides { pictureDraws++ }) {
+                    Box(Modifier.requiredSize(width.dp, height.dp).testTag("viewport")
+                        .consumeWindowInsets(WindowInsets.safeDrawing)) {
+                        SnakeMathTheme {
+                            shown.value?.let {
+                                if (it.round is ClassicState) ClassicGameScreen(it, { 0f }, {}, {}, {}, {}, {})
+                                else MdasGameScreen(it, { 0f }, {}, {}, {}, {}, {})
+                            }
                         }
                     }
                 }
@@ -329,7 +332,9 @@ class ResultsOverlayTest {
             show(state.paying(0, 1))
             spoken("You have 1 coin").assertIsDisplayed()
             onCard("You have 1").assertIsDisplayed()
-            rule.onNodeWithText("COIN", substring = true, useUnmergedTree = true).assertDoesNotExist()
+            // Classic has COINS in its bar behind the card.
+            rule.onNode(hasText("COIN", substring = true) and hasAnyAncestor(hasTestTag("round_card")),
+                useUnmergedTree = true).assertDoesNotExist()
 
             show(state.paying(0, null))
             assertFalse(placed("result_coins"))

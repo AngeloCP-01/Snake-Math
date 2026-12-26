@@ -2,11 +2,13 @@ package com.acp.snakemath.feature.game
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.*
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.acp.snakemath.core.model.Direction
+import kotlinx.coroutines.flow.drop
 
 /** What a game screen may ask of its round. The route has already guarded each one. */
 internal class GameActions(val onTurn: (Direction) -> Unit, val onPause: () -> Unit, val onResume: () -> Unit,
@@ -27,6 +29,15 @@ internal fun GameRoute(viewModel: GameViewModel, onHome: () -> Unit, isCurrent: 
         lifecycle.addObserver(observer)
         update()
         onDispose { lifecycle.removeObserver(observer); eligibility(false) }
+    }
+
+    // The notification shade covers the board without stopping the activity. A running round waits behind it.
+    val window = LocalWindowInfo.current
+    LaunchedEffect(viewModel, window) {
+        snapshotFlow { window.isWindowFocused }.drop(1).collect { focused ->
+            val current = viewModel.uiState.value
+            if (!focused && currentGuard() && current.phase == GamePhase.RUNNING) viewModel.pause(current.sessionId)
+        }
     }
 
     // Each pose draws against its own interval, including on the boundary frame.

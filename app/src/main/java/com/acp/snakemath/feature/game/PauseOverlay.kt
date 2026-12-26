@@ -135,7 +135,7 @@ private fun SoundAndMusic(audio: PauseAudio, look: RoundCardLook) {
 
         // One size for all four words, whichever is shown, so that switching moves nothing.
         val measurer = rememberTextMeasurer()
-        val space = with(LocalDensity.current) { room.roundToPx() }
+        val space = with(LocalDensity.current) { roomFor(room) }
         val scale = fittingScale(space) { scale ->
             listOf(sound, music).maxOf { measurer.measure(it, name.scaled(scale)).size.width } +
                 listOf(on, off).maxOf { measurer.measure(it, state.scaled(scale)).size.width }

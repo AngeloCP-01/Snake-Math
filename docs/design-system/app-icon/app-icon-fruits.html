@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>App icon with fruits</title>
+<style>
+@font-face{font-family:Baloo;src:url(../../../app/src/main/res/font/baloo2_extra_bold.ttf)}
+*{box-sizing:border-box}body{margin:0;width:1500px;background:#012a17;color:#F7F2BB;font:700 18px Baloo,sans-serif;padding:20px}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:#0b5a2b;border:2px solid #1c6b33;border-radius:24px;padding:14px;text-align:center}
+h2{margin:0 0 8px;font-size:23px;color:#C6F135;white-space:nowrap}svg.i{vertical-align:middle;overflow:hidden}.sq{border-radius:24%}.ci{border-radius:50%}
+.home{display:flex;justify-content:space-around;align-items:flex-start;border-radius:16px;padding:12px 4px 6px;margin-top:12px;font:600 13px system-ui}
+.l{background:#dfe7f2;color:#222}.d{background:#1b1f2a;color:#eee}.home div div{margin-top:5px}
+.f{display:inline-block;width:62px;height:62px;border-radius:50%}p{margin:10px 0 0;font:600 15px system-ui;color:#e3efd2}
+</style><div class="row" id="r"></div><script src="../modes-redesign/fruits.js"></script><script>
+const m='../../../app/src/main/res/drawable-nodpi/snake_mascot_v1.png';
+const word=(t,x,y,s,c='#FFFBE0')=>`<text x="${x}" y="${y}" font-family="Baloo" font-weight="800" font-size="${s}" text-anchor="middle" dominant-baseline="central" fill="${c}" stroke="#01301a" stroke-width="${s*.2}" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
+const fruit=(n,x,y,s,t)=>`<g transform="translate(${x} ${y}) scale(${s})">${FRUIT[n].replace(SHADOW,'')}</g>`+(t?word(t,x,y+s*.1,s*.62):'');
+const snake=(w,x,y)=>`<image href="${m}" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
+const K={
+C1:snake(92,3,35)+fruit('orange',21,33,29,'+')+fruit('guava',50,20,29,'−')+fruit('apple',79,33,29,'×'),
+C2:snake(92,3,35)+fruit('orange',21,33,29,'1')+fruit('guava',50,20,29,'2')+fruit('apple',79,33,29,'3'),
+C3:snake(92,3,37)+fruit('orange',28,25,38,'+')+fruit('apple',72,25,38,'×'),
+C4:snake(92,3,37)+fruit('orange',26,26,35,'2')+word('+',50,21,25,'#F7D548')+fruit('apple',74,26,35,'3')};
+let id=0;const icon=(k,s,c)=>`<svg class="i ${c}" width="${s}" height="${s}" viewBox="0 0 100 100"><defs><radialGradient id="g${++id}" cx=".5" cy=".45" r=".7"><stop stop-color="#0f8a45"/><stop offset="1" stop-color="#023E21"/></radialGradient></defs><rect width="100" height="100" fill="url(#g${id})"/>${K[k]}</svg>`;
+const home=(k,t)=>`<div class="home ${t}"><div><span class="f" style="background:#3f7de0"></span><div>Mail</div></div><div>${icon(k,62,'ci')}<div>Snake &amp; Math</div></div><div>${icon(k,62,'sq')}<div>Snake &amp; Math</div></div></div>`;
+r.innerHTML=[['C1','C1 · Three fruits, signs','Shows all three fruits.'],['C2','C2 · Three fruits, numbers','Looks more like counting.'],['C3','C3 · Two big fruits, signs','Easiest to read when small.'],['C4','C4 · A small sum','2 + 3, as in the game.']].map(([k,t,p])=>`<div class="card"><h2>${t}</h2>${icon(k,180,'sq')} &nbsp;${icon(k,136,'ci')}${home(k,'l')}${home(k,'d')}<p>${p}</p></div>`).join('')
+</script>

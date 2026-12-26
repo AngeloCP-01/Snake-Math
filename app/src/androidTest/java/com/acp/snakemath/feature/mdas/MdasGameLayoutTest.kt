@@ -101,6 +101,16 @@ class MdasGameLayoutTest {
         assertTrue(failures.joinToString("\n"), failures.isEmpty())
     }
 
+    @Test fun boardHasRoomOnShortPhonesAtMaximumTextSize() {
+        val shortPhones = listOf(Viewport(320, 480, false, 11f), Viewport(320, 400, false, 7f),
+            Viewport(360, 480, false, 11f))
+        for (view in shortPhones) {
+            host(view.width, view.height, 2f)
+            show(widestState(view.tablet))
+            assertEverythingFits(view, 2f, "${view.width}x${view.height} text=2")
+        }
+    }
+
     private fun assertEverythingFits(view: Viewport, scale: Float, where: String) {
         val viewport = bounds(rule.onNodeWithTag("viewport"))
         val pieces = mutableListOf<Pair<String, DpRect>>()

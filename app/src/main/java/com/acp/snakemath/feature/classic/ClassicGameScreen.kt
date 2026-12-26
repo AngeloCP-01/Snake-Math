@@ -3,6 +3,7 @@ package com.acp.snakemath.feature.classic
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.alpha
@@ -114,6 +115,7 @@ private fun ClassicBoard(state: GameUiState, fraction: () -> Float, enabled: Boo
             Modifier.size(cell * classic.config.board.columns + margin, cell * classic.config.board.rows + margin)
                 .then(boardPart)
                 .testTag("classic_board")
+                .then(if (enabled) Modifier.systemGestureExclusion() else Modifier)
                 .boardSwipeInput(state.sessionId, enabled, dims.gameSwipeThreshold, onTurn),
             classicRunning = state.foregroundEligible && state.phase == GamePhase.RUNNING,
             ambient = ambient, coin = coin, skin = state.skin, theme = state.boardTheme, clearance = clearance)

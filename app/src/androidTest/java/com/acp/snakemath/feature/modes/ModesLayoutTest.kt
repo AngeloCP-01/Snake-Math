@@ -176,25 +176,62 @@ class ModesLayoutTest {
 
     private data class CardFixture(val title: String, val label: String, val action: String,
         val info: String, val score: Int?)
-    @Test fun informationContentFitsEveryProfileWithoutScrolling() {
-        for ((width, height) in listOf(320 to 568, 390 to 844, 1024 to 768)) {
-            for (scale in listOf(1f, 1.5f, 2f)) for (mdas in listOf(false, true)) {
-                rule.activity.setContent {
-                    CompositionLocalProvider(LocalDensity provides Density(1f, scale)) {
-                        Box(Modifier.requiredSize(width.dp, (height - 64).dp).testTag("dialog_viewport")
-                            .consumeWindowInsets(WindowInsets.safeDrawing).padding(16.dp)) {
-                            SnakeMathTheme { ModeInformationContent(mdas, {}, Modifier.widthIn(max = 480.dp).fillMaxWidth()) }
-                        }
-                    }
+
+    private fun showInformation(width: Int, height: Int, scale: Float, mdas: Boolean, onClose: () -> Unit = {}) {
+        rule.activity.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(1f, scale)) {
+                Box(Modifier.requiredSize(width.dp, height.dp).testTag("dialog_viewport")
+                    .consumeWindowInsets(WindowInsets.safeDrawing).padding(16.dp)) {
+                    SnakeMathTheme { ModeInformationContent(mdas, onClose, Modifier.widthIn(max = 480.dp).fillMaxWidth()) }
                 }
+            }
+        }
+    }
+
+    private fun informationScroll() = rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange))
+
+    @Test fun informationContentFitsEveryProfileWithoutScrolling() {
+        for ((width, height) in listOf(320 to 504, 390 to 780, 1024 to 704)) {
+            for (scale in listOf(1f, 1.5f, 2f)) for (mdas in listOf(false, true)) {
+                showInformation(width, height, scale, mdas)
                 val viewport = rule.onNodeWithTag("dialog_viewport").getUnclippedBoundsInRoot()
-                rule.onAllNodes(SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsActions.ScrollBy)).assertCountEquals(0)
+                val range = informationScroll().fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
+                assertEquals(0f, range.maxValue(), 0f)
                 rule.onNodeWithText("CLOSE").assertWidthIsEqualTo(224.dp).assertHeightIsEqualTo(56.dp)
                 val texts = rule.onAllNodes(SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
                 repeat(texts.fetchSemanticsNodes().size) {
                     assertFullyContained(texts[it], viewport); assertTextFits(texts[it])
                 }
             }
+        }
+    }
+
+    @Test fun shortInformationKeepsTitleAndCloseVisibleWhileCopyScrolls() {
+        for (height in listOf(400, 280)) {
+            var closed = false
+            showInformation(320, height, 2f, mdas = true) { closed = true }
+            val viewport = rule.onNodeWithTag("dialog_viewport").getUnclippedBoundsInRoot()
+            val title = rule.onNodeWithText("MATH FRUITS")
+            val close = rule.onNodeWithText("CLOSE")
+            val scroll = informationScroll()
+            val titleBounds = assertFullyContained(title.assertIsDisplayed(), viewport)
+            val closeBounds = assertFullyContained(close.assertIsDisplayed().assertHeightIsAtLeast(48.dp), viewport)
+            val copyBounds = assertFullyContained(scroll, viewport)
+            assertSeparatedAbove(titleBounds, copyBounds)
+            assertSeparatedAbove(copyBounds, closeBounds)
+            assertTextFits(title)
+            assertTextFits(rule.onNodeWithText("CLOSE", useUnmergedTree = true))
+
+            val range = scroll.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
+            if (height == 280) assertTrue("Expected copy to overflow at 280 dp", range.maxValue() > 0f)
+            if (range.maxValue() > 0f) {
+                scroll.performTouchInput { swipeUp() }
+                rule.runOnIdle { assertTrue("Copy did not scroll", range.value() > 0f) }
+                assertEquals(titleBounds, assertFullyContained(title.assertIsDisplayed(), viewport))
+                assertEquals(closeBounds, assertFullyContained(close.assertIsDisplayed(), viewport))
+            }
+            close.performClick()
+            rule.runOnIdle { assertTrue(closed) }
         }
     }
 }

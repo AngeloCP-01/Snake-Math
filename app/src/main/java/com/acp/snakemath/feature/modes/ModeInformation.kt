@@ -3,8 +3,10 @@ package com.acp.snakemath.feature.modes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,8 +40,10 @@ internal fun ModeInformationContent(mdas: Boolean, onClose: () -> Unit, modifier
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         BasicText(title, style = SnakeMathTheme.typography.title.copy(color = colors.cream))
-        BasicText(stringResource(if (mdas) R.string.mdas_mode_copy else R.string.classic_mode_copy),
-            style = SnakeMathTheme.typography.body.copy(color = colors.cream))
+        Box(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+            BasicText(stringResource(if (mdas) R.string.mdas_mode_copy else R.string.classic_mode_copy),
+                style = SnakeMathTheme.typography.body.copy(color = colors.cream))
+        }
         EntryPrimaryButton(stringResource(R.string.close), onClose)
     }
 }

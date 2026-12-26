@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>App icon layers</title>
+<!-- The files in app/src/main/res come from here, 864 x 864 with a transparent page, scaled down.
+     ?front = the front layer of the adaptive icon: 108 units wide in Android, of which the middle 72 are seen.
+     ?old   = the whole icon for Android 7 and older, with its own round corners. -->
+<style>@font-face{font-family:Baloo;src:url(../../../app/src/main/res/font/baloo2_extra_bold.ttf)}html,body{margin:0;background:transparent}svg{display:block}</style>
+<body><script src="../modes-redesign/fruits.js"></script><script>
+const m='../../../app/src/main/res/drawable-nodpi/snake_mascot_v1.png',front=location.search=='?front';
+const word=(t,x,y,s,c='#FFFBE0')=>`<text x="${x}" y="${y}" font-family="Baloo" font-weight="800" font-size="${s}" text-anchor="middle" dominant-baseline="central" fill="${c}" stroke="#01301a" stroke-width="${s*.2}" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
+const fruit=(n,x,y,s,t)=>`<g transform="translate(${x} ${y}) scale(${s})">${FRUIT[n].replace(SHADOW,'')}</g>`+word(t,x,y+s*.1,s*.62);
+const art=`<image href="${m}" x="3" y="37" width="92" height="92"/>`+fruit('orange',26,26,35,'2')+word('+',50,21,25,'#F7D548')+fruit('apple',74,26,35,'3');
+const back=`<defs><radialGradient id="g" cx=".5" cy=".45" r=".7"><stop stop-color="#0f8a45"/><stop offset="1" stop-color="#023E21"/></radialGradient><clipPath id="c"><rect x="4" y="4" width="92" height="92" rx="21"/></clipPath></defs>`;
+document.body.innerHTML=front?`<svg width="864" height="864" viewBox="-25 -25 150 150">${art}</svg>`
+ :`<svg width="864" height="864" viewBox="0 0 100 100">${back}<g clip-path="url(#c)"><rect width="100" height="100" fill="url(#g)"/><g transform="translate(4 4) scale(.92)">${art}</g></g></svg>`;
+document.fonts.load('800 20px Baloo')
+</script>

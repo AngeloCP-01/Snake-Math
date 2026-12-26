@@ -146,8 +146,8 @@ internal fun GameBoard(pose: SnakeRenderPose, apples: List<RenderApple>, fractio
                     canvas.scale(cell, cell)
                     if (HAS_BOARD_VARIANT) variant?.draw(canvas, mesh)
                     val open = motion.mouth
-                    mesh?.tongue = open <= MOUTH_SHUT
-                    snake.takeIf { mesh == null }?.tongue = open <= MOUTH_SHUT
+                    if (mesh != null) mesh.tongue = open <= MOUTH_SHUT
+                    else snake.tongue = open <= MOUTH_SHUT
                     ground.draw(canvas, motion, layered)
                     if (ambient != null) ambientDrawing?.draw(canvas, ambient, motion.ambientPhase, motion)
                     val geometry = ClassicTrace.prepare(tracing) {

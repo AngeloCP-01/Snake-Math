@@ -31,6 +31,11 @@ class HomeScreenTest {
     @Test fun homeFitsTabletWithLargeTextWithoutScrolling() = assertFits(1024, 704, 1.5f)
     @Test fun homeFitsSmallPhoneWithLargeTextWithoutScrolling() = assertFits(320, 504, 1.5f)
     @Test fun homeFitsReferencePhoneWithLargeTextWithoutScrolling() = assertFits(390, 780, 1.5f)
+    @Test fun homeFitsShortPhonesAtMaximumTextSize() {
+        assertFits(320, 480, 2f)
+        assertFits(320, 400, 2f)
+        assertFits(360, 480, 2f)
+    }
 
     private fun assertFits(width: Int, height: Int, fontScale: Float) {
         assertFits(width, height, fontScale, 120, 340)
@@ -62,7 +67,11 @@ class HomeScreenTest {
         }
         rule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy)).assertCountEquals(0)
         val title = assertFullyContained(rule.onNodeWithContentDescription("Snake & Math"), viewport)
-        val subtitle = assertFullyContained(rule.onNodeWithText("A little game of growth"), viewport)
+        val subtitleNode = rule.onNodeWithText("A little game of growth")
+        val subtitle = if (height == 400 && fontScale == 2f) {
+            subtitleNode.assertDoesNotExist()
+            null
+        } else assertFullyContained(subtitleNode, viewport)
         val mascot = assertFullyContained(rule.onNodeWithTag("home_mascot", useUnmergedTree = true), viewport)
         val play = assertFullyContained(rule.onNodeWithText("PLAY"), viewport)
         val panel = assertFullyContained(rule.onNodeWithTag("best_scores_panel"), viewport)
@@ -74,21 +83,21 @@ class HomeScreenTest {
         }
         val coins = assertFullyContained(rule.onNodeWithTag("home_coins"), viewport)
         assertSeparatedAbove(coins, title)
-        assertSeparatedAbove(title, subtitle)
-        assertSeparatedAbove(subtitle, mascot)
+        if (subtitle != null) assertSeparatedAbove(title, subtitle)
+        assertSeparatedAbove(subtitle ?: title, mascot)
         assertSeparatedAbove(play, panel)
         assertSeparatedAbove(panel, settings)
         val shop = assertFullyContained(rule.onNodeWithText("SHOP"), viewport)
         assertEquals("SHOP and SETTINGS share a row", settings.top, shop.top)
         assertTrue("SHOP is left of SETTINGS", shop.right < settings.left)
         if (width > height) {
-            assertTrue("Tablet columns overlap", maxOf(title.right, subtitle.right, mascot.right) <=
+            assertTrue("Tablet columns overlap", maxOf(title.right, subtitle?.right ?: title.right, mascot.right) <=
                 minOf(play.left, panel.left, shop.left))
         } else {
             assertSeparatedAbove(mascot, play)
         }
         for (text in listOf("PLAY", "SHOP", "SETTINGS")) {
-            rule.onNodeWithText(text).assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+            rule.onNodeWithText(text).assertHasClickAction().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
         }
     }
 
