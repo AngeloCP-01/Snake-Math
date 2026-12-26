@@ -173,7 +173,7 @@ private fun Choices(state: SettingsUiState, onSound: (Boolean) -> Unit, onMusic:
     onVibration: (Boolean) -> Unit, onCredits: () -> Unit, look: SettingCardLook, gap: Dp) {
     val colors = SnakeMathTheme.colors
     val dims = SnakeMathTheme.dimens
-    val note = SnakeMathTheme.typography.modeAbout.copy(color = colors.cream, textAlign = TextAlign.Center)
+    val note = SnakeMathTheme.typography.settingsNote.copy(color = colors.cream, textAlign = TextAlign.Center)
     val noteWidth = Modifier.fillMaxWidth().padding(horizontal = dims.smallGap)
     // With height to spare, the tip and the button move down to the picture's foot.
     Column(verticalArrangement = Arrangement.SpaceBetween) {

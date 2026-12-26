@@ -166,7 +166,7 @@ internal fun PlayIcon(modifier: Modifier) {
 @Composable
 internal fun Trophy(modifier: Modifier) {
     val colors = SnakeMathTheme.colors
-    Canvas(modifier.testTag("best_scores_trophy")) {
+    Canvas(modifier) {
         val w = size.width
         val h = size.height
         val gold = Brush.verticalGradient(listOf(colors.trophyHighlight, colors.trophyGold, colors.trophyShade))

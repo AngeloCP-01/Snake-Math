@@ -248,19 +248,20 @@ class ClassicCricketScreenTest {
     private fun navigateToClassic(selection: Intent = Intent(),
         observer: ((ClassicMeshWork) -> Unit)? = null): GameViewModel {
         lateinit var controller: TestNavHostController
-        rule.activity.setContent {
-            val context = LocalContext.current
-            controller = remember {
-                TestNavHostController(context).apply { navigatorProvider.addNavigator(ComposeNavigator()) }
-            }
-            WithClassicRendererExperiment(selection) {
-                CompositionLocalProvider(LocalClassicMeshObserver provides observer) {
-                    SnakeMathTheme { SnakeMathNavHost(controller, coins = FakeCoinRepository(), bestScores = FakeBestScoreRepository()) }
+        rule.runOnUiThread {
+            rule.activity.setContent {
+                val context = LocalContext.current
+                controller = remember {
+                    TestNavHostController(context).apply { navigatorProvider.addNavigator(ComposeNavigator()) }
+                }
+                WithClassicRendererExperiment(selection) {
+                    CompositionLocalProvider(LocalClassicMeshObserver provides observer) {
+                        SnakeMathTheme { SnakeMathNavHost(controller, coins = FakeCoinRepository(), bestScores = FakeBestScoreRepository()) }
+                    }
                 }
             }
         }
-        rule.onNodeWithText("PLAY").performClick()
-        rule.onNodeWithContentDescription("Play Classic Apple").performClick()
+        rule.onNodeWithTag("mode_card_classic").performClick()
         rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
         return rule.runOnIdle {
             ViewModelProvider(checkNotNull(controller.currentBackStackEntry))[GameViewModel::class.java]

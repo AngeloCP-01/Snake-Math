@@ -1,0 +1,70 @@
+<!doctype html><meta charset="utf-8"><title>Home redesign</title>
+<!-- Mockup only. Without a query: today's Home and the options. ?sizes: the chosen option C at three sizes. -->
+<style>
+@font-face{font-family:Baloo;src:url(../../../app/src/main/res/font/baloo2_extra_bold.ttf)}
+@font-face{font-family:Nun;src:url(../../../app/src/main/res/font/nunito_bold.ttf)}
+*{box-sizing:border-box;margin:0}
+body{background:#0b1a12;color:#F7F2BB;font-family:Baloo;display:flex;gap:28px;padding:20px 24px;width:1692px}
+figure{width:390px}figcaption{font-size:26px;line-height:44px;text-align:center}
+.phone{position:relative;width:390px;height:844px;border-radius:28px;overflow:hidden;background:#023E21 url(../../../app/src/main/res/drawable-nodpi/forest_background_v1.png) center/cover}
+main{position:absolute;inset:40px 0 24px;padding:16px;display:flex;flex-direction:column;align-items:center}
+.wallet{align-self:flex-end;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 10px;border-radius:99px;background:#053F1C;border:2px solid #195C20;color:#F7D548;font-size:20px}
+.top{align-self:stretch;display:flex;justify-content:space-between;align-items:center}
+.round{width:48px;height:48px;border-radius:50%;background:linear-gradient(#1D7A2A,#197126);border:2px solid #50A037;display:grid;place-items:center}
+.logo{position:relative;font-size:var(--s,62px);line-height:.8;text-align:center;padding:10px 26px 6px;white-space:nowrap}
+.logo div{-webkit-text-stroke:12px #03301A;paint-order:stroke fill;text-shadow:0 4px 0 #03301A;color:#FBF3C6}.logo div+div{color:#A9DF2B}
+.logo svg{position:absolute}
+.sub{font:17px/22px Nun}
+.mascot{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;width:100%}
+.mascot img{max-height:100%;max-width:300px;height:var(--m,170px);position:relative}
+.w{width:320px}
+.play{height:80px;border-radius:99px;background:#3C851B;position:relative;flex:none}
+.play span{position:absolute;inset:0 0 6px;border-radius:99px;background:linear-gradient(#C1EB43,#B1E630 45%,#9EDE1E 80%,#95DC18);color:#03481A;font-size:38px;display:flex;align-items:center;justify-content:center;gap:12px}
+.pills{display:flex;gap:10px;flex:none}.pill{flex:1;height:50px;border-radius:99px;background:linear-gradient(#1D7A2A,#197126);border:2px solid #50A037;display:flex;align-items:center;justify-content:center;gap:9px;font-size:18px}
+.panel{background:#053F1C;border:2px solid #195C20;box-shadow:0 6px 14px rgba(0,0,0,.3);flex:none}
+.gold{color:#F7D548}.lime{color:#A6DA24}
+.old{width:276px;border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:8px}.old>div{flex:1;text-align:center;font-size:18px}.old p{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin-top:14px}.old b{font-size:30px;color:#F7D548;font-weight:400}
+.tiles{display:flex;gap:10px;flex:none}.tile{flex:1;border-radius:20px;padding:10px 8px 8px;text-align:center}
+.tile .n{font-size:15px;line-height:20px}.tile .v{display:flex;align-items:center;justify-content:center;gap:8px;font-size:36px;line-height:42px;color:#F7D548}.tile .k{font-size:12px;line-height:16px;opacity:.85}
+.head{display:flex;align-items:center;justify-content:center;height:34px;margin-bottom:2px}
+.bar{border-radius:99px;height:60px;display:flex;align-items:center;padding:0 20px 0 14px}.bar .c{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-size:28px;color:#F7D548}.bar i{width:2px;height:30px;background:#195C20}
+.mode{align-self:stretch;border-radius:24px;padding:12px;display:flex;align-items:center;gap:14px;height:124px}
+.pic{width:96px;height:96px;border-radius:16px;border:3px solid #58B437;background:radial-gradient(#2c8a3c,#14642b);display:grid;place-items:center;position:relative;flex:none}
+.mode .t{flex:1;font-size:21px;line-height:24px}.mode .b{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:28px;line-height:30px;color:#F7D548}.mode small{font-size:14px;color:#F7F2BB}
+.go{width:68px;height:68px;border-radius:50%;background:#3C851B;position:relative;flex:none}.go span{position:absolute;inset:0 0 6px;border-radius:50%/50%;background:linear-gradient(#C1EB43,#B1E630 45%,#9EDE1E 80%,#95DC18);display:grid;place-items:center;padding-left:5px}
+/* The build: ?final, ?final-small, ?final-tablet */
+.i{width:48px;height:48px;display:grid;place-items:center;margin:0 -8px 0 -4px;flex:none}
+.final .mode{gap:10px;padding:10px 12px;height:116px}.final .pic{width:88px;height:88px}.final .mode .t{min-width:0;white-space:nowrap}
+.final-small{width:320px;height:568px}.final-small main{inset:24px 0 0;padding:8px 12px 12px}.final-small .mode{height:88px;padding:8px 10px;gap:8px;border-radius:20px}.final-small .pic{width:68px;height:68px;border-radius:14px}.final-small .pic>*{zoom:.74}.final-small .mode .t{font-size:17px;line-height:19px}.final-small .mode .b{font-size:22px;line-height:24px;margin-top:4px}.final-small .go{width:56px;height:56px}.final-small .pill{height:48px;font-size:16px}
+.final-tablet{width:1024px;height:768px}.final-tablet main{inset:24px 0 0}.final-tablet .two{flex:1;min-height:0;align-self:stretch;display:flex;gap:24px}.final-tablet .two>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}.final-tablet .mode{height:148px;padding:14px 16px;gap:14px}.final-tablet .pic{width:116px;height:116px}.final-tablet .mode .t{font-size:28px;line-height:32px}.final-tablet .go{width:80px;height:80px}
+</style><body></body>
+<script src="../modes-redesign/fruits.js"></script><script>
+const art='../../../app/src/main/res/drawable-nodpi/snake_mascot_v1.png';
+const coin=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E8A416"/><circle cx="12" cy="12" r="8.4" fill="#FCCD20"/><path d="M7.5 15.5C7 10 11 7.5 16.5 7.5 17 13 13 16.500 7.500 15.500Z" fill="#D98F0C"/></svg>`;
+const gear=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="#F7F2BB"><g>${[0,45,90,135].map(a=>`<rect x="9.600" y="1" width="4.800" height="22" rx="1.500" transform="rotate(${a} 12 12)"/>`).join('')}</g><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.500" fill="#1A7227"/></svg>`;
+const cup=s=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100" style="flex:none"><g fill="none" stroke="#F5B10A" stroke-width="7"><ellipse cx="27" cy="35" rx="20" ry="18"/><ellipse cx="73" cy="35" rx="20" ry="18"/></g><path d="M44 50h12v30H44zM28 80h44v12H28z" fill="#F5B10A"/><path d="M25 10h50C77 65 23 65 25 10Z" fill="#FCCD20"/></svg>`;
+const tri=s=>`<svg width="${s}" height="${s*1.1}" viewBox="0 0 17 19"><path d="M2 2l13 7.500L2 17z" fill="#03481A" stroke="#03481A" stroke-width="2.500" stroke-linejoin="round"/></svg>`;
+const leaf=(st,r)=>`<svg width="26" height="26" viewBox="0 0 24 24" style="${st};transform:rotate(${r}deg)"><path d="M2 12C7 3 17 3 22 12 17 21 7 21 2 12Z" fill="#7CC142" stroke="#03301A" stroke-width="2"/><path d="M4 12H18" stroke="#3C851B" stroke-width="1.500"/></svg>`;
+const logo=(s=62)=>`<div class="logo" style="--s:${s}px">${leaf('left:-6px;top:4px',40)}${leaf('right:-4px;top:12px',-50)}${leaf('left:-10px;bottom:2px',35)}<div>SNAKE</div><div>&amp; MATH</div></div>`;
+const wallet=n=>`<div class="wallet">${coin(24)}${n}</div>`,gap=h=>`<div style="height:${h}px;flex:none"></div>`;
+const mascot=(m,x='')=>`<div class="mascot" style="--m:${m}px">${x}<img src="${art}"></div>`;
+const play=`<div class="play w"><span>${tri(22)}PLAY</span></div>`;
+const pills=`<div class="pills w"><div class="pill">${coin(22)}SHOP</div><div class="pill">${gear(24)}SETTINGS</div></div>`;
+const three=s=>['orange','guava','apple'].map(n=>fruitIcon(n,s)).join('');
+const C=890,M=750,coins=240;
+const views={
+now:['TODAY',wallet(coins)+gap(14)+logo()+gap(18)+'<div class="sub">A little game of growth</div>'+mascot(170)+gap(12)+`<div class="play" style="width:280px;height:74px"><span>${tri(20)}PLAY</span></div>`+gap(14)+`<div class="old panel">${cup(46)}<div>BEST SCORES<p>Classic best<b>${C}</b></p><p>Math best<b>${M}</b></p></div></div>`+gap(12)+pills],
+a:['A · Two score cards',wallet(coins)+gap(14)+logo(66)+mascot(220)+gap(14)+play+gap(16)+`<div class="tiles w">${[[fruitIcon('apple',32),'CLASSIC',C],[three(27),'MATH',M]].map(([i,n,v])=>`<div class="tile panel"><div class="head">${i}</div><div class="n">${n}</div><div class="v">${cup(26)}${v}</div></div>`).join('')}</div>`+gap(14)+pills],
+b:['B · One slim score bar',wallet(coins)+gap(14)+logo(70)+mascot(290)+gap(18)+play+gap(16)+`<div class="bar panel w">${cup(36)}<div class="c">${fruitIcon('apple',28)}${C}</div><i></i><div class="c"><span style="display:flex;margin-right:-2px">${three(21)}</span>${M}</div></div>`+gap(14)+pills],
+c:['C · Pick the mode on Home',wallet(coins)+gap(6)+logo(62)+mascot(190)+gap(14)+[['CLASSIC','APPLE',fruitIcon('apple',60),C],['MATH','FRUITS',`<div style="line-height:0;text-align:center">${fruitIcon('orange',38)}<br>${fruitIcon('guava',36)}${fruitIcon('apple',38)}</div>`,M]].map(([x,y,i,v])=>`<div class="mode panel"><div class="pic">${i}</div><div class="t">${x}<br><span class="lime">${y}</span><div class="b">${cup(26)}${v}</div></div><div class="go"><span>${tri(24)}</span></div></div>`).join(gap(12))+gap(16)+pills.replace("pills w","pills").replace("class=\"pills\"","class=\"pills\" style=\"align-self:stretch\"")]};
+const info='<div class="i"><svg width="24" height="24" fill="none" stroke="#F7F2BB" stroke-width="2"><circle cx="12" cy="12" r="11"/><path d="M12 11v7"/><circle cx="12" cy="7" r=".8" fill="#F7F2BB"/></svg></div>';
+const cardsOf=g=>views.c[1].slice(views.c[1].indexOf('<div class="mode')).replaceAll('<div class="go">',info+'<div class="go">').replaceAll('height:12px','height:'+g+'px');
+const finals={'final':['PHONE',wallet(coins)+gap(6)+logo(62)+mascot(215)+gap(12)+cardsOf(12)],
+'final-small':['SMALL PHONE',wallet(coins).replace('height:40px','')+logo(42)+mascot(96)+gap(8)+cardsOf(8)],
+'final-tablet':['TABLET',wallet(coins)+'<div class="two"><div>'+logo(84)+gap(24)+'<div style="height:300px;display:flex">'+mascot(290)+'</div></div><div>'+cardsOf(16)+'</div></div>']};
+if(location.search.includes('final')||location.search==='?sizes')for(const k in views)delete views[k];
+if(location.search.includes('final')||location.search==='?sizes')Object.assign(views,finals);
+const one=Object.keys(views).find(k=>location.search==='?'+k);
+if(one)document.body.style.cssText='padding:0;width:390px';
+document.body.innerHTML=Object.entries(views).filter(([k])=>!one||k===one).map(([k,[t,h]])=>`<figure style="width:auto">${one?'':`<figcaption>${t}</figcaption>`}<div class="phone ${k.startsWith('final')?'final '+k:''}" ${one?'style="border-radius:0"':''}><main>${h}</main></div></figure>`).join('');
+</script>

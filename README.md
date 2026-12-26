@@ -2,7 +2,7 @@
 
 A native Android Snake game with two modes, written in Kotlin and Jetpack Compose.
 
-![Home, Classic, Math Fruits and the shop](docs/verification/T-048/screens.jpg)
+![Home, Classic on the candy board and the levels of Math Fruits](docs/verification/T-049/screens.jpg)
 
 - **Classic Apple:** eat, grow and don't bite yourself. The snake may leave the board on one side and comes back on the other.
 - **Math Fruits:** solve the question and eat the fruit with the right number. Easy, Medium and Hard are for about ages 6 to 7, 8 to 9 and 10 to 12. A wrong answer costs one of five lives.

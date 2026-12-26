@@ -36,18 +36,20 @@ class PauseSoundNavigationTest {
     private val isSwitch = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch)
 
     private fun host() {
-        rule.activity.setContent {
-            SnakeMathTheme {
-                val navigation = rememberNavController()
-                controller = navigation
-                SnakeMathNavHost(navigation, coins = FakeCoinRepository(), bestScores = FakeBestScoreRepository(), settings = settings,
-                    devices = devices)
+        rule.runOnUiThread {
+            rule.activity.setContent {
+                SnakeMathTheme {
+                    val navigation = rememberNavController()
+                    controller = navigation
+                    SnakeMathNavHost(navigation, coins = FakeCoinRepository(), bestScores = FakeBestScoreRepository(), settings = settings,
+                        devices = devices)
+                }
             }
         }
     }
 
     private fun click(label: String) {
-        val node = rule.onNode(hasText(label) or hasContentDescription(label))
+        val node = rule.onNode(hasText(label) or hasContentDescription(label) or hasTestTag(label))
         if (!node.isDisplayed()) node.performScrollTo()
         node.performClick()
     }
@@ -101,7 +103,7 @@ class PauseSoundNavigationTest {
         click("SETTINGS")
         click("Music, A tune while you play")
         click("Back to Home")
-        click("PLAY"); click("Play Classic Apple")
+        click("mode_card_classic")
         startAndPause("classic_board")
         cardSwitch("Sound").assertIsOn()
         cardSwitch("Music").assertIsOff()
@@ -118,7 +120,7 @@ class PauseSoundNavigationTest {
         rule.onNode(isSwitch and hasContentDescription("Music, A tune while you play")).assertIsOn()
         click("Sound, Bites, wins and taps")
         click("Back to Home")
-        click("PLAY"); click("Play Classic Apple")
+        click("mode_card_classic")
         startAndPause("classic_board")
         cardSwitch("Sound").assertIsOn()
         cardSwitch("Music").assertIsOn()
@@ -126,7 +128,7 @@ class PauseSoundNavigationTest {
 
     @Test fun musicStaysSilentWhilePausedAndFollowsTheChoiceAfterResume() {
         host()
-        click("PLAY"); click("Play Classic Apple")
+        click("mode_card_classic")
         startAndPause("classic_board")
         assertMusic("play", "pause")
         for (change in 1..3) toggle("Music")
@@ -150,8 +152,7 @@ class PauseSoundNavigationTest {
     @Test fun switchingLeavesTheRoundAlone() {
         for (math in listOf(false, true)) {
             host()
-            click("PLAY")
-            if (math) { click("Play Math Fruits"); click("PLAY") } else click("Play Classic Apple")
+            if (math) { click("mode_card_mdas"); click("PLAY") } else click("mode_card_classic")
             startAndPause(if (math) "mdas_board" else "classic_board")
             val before = round()
             assertEquals(GamePhase.PAUSED, before.phase)

@@ -8,6 +8,8 @@ data class SnakeMathColors(
     val resultScrim: Color = Color(0xFF01140A).copy(alpha = .72f),
     val forest: Color = Color(0xFF023E21),
     val glow: Color = Color(0xFF08502B),
+    val homeFruitCenter: Color = Color(0xFF2C8A3C),
+    val homeFruitEdge: Color = Color(0xFF14642B),
     val panel: Color = Color(0xFF053F1C),
     val border: Color = Color(0xFF195C20),
     val cream: Color = Color(0xFFF7F2BB),

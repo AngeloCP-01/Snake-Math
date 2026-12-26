@@ -73,7 +73,7 @@ class SettingsNavigationTest {
         systemBack()
         assertOnSettings()
         systemBack()
-        rule.onNodeWithText("PLAY").assertIsDisplayed()
+        rule.onNodeWithTag("mode_card_classic").assertIsDisplayed()
     }
 
     @Test fun creditsSurviveRecreation() {
@@ -101,7 +101,7 @@ class SettingsNavigationTest {
     }
 
     private fun click(label: String) {
-        val node = rule.onNode(hasText(label) or hasContentDescription(label))
+        val node = rule.onNode(hasText(label) or hasContentDescription(label) or hasTestTag(label))
         if (!node.isDisplayed()) node.performScrollTo()
         node.performClick()
     }

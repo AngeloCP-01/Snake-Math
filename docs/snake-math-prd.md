@@ -245,15 +245,17 @@ Proposed visual treatment: a snake in the home mascot's design slithers after a 
 
 - Snake & Math title.
 - Cartoon snake mascot.
-- Primary PLAY button opening a separate mode-selection screen.
-- Best scores.
+- One card for each mode with its fruit, name, best score and play button ([DD-069](decisions/DD-069-modes-on-home.md)). Classic starts at once, Math Fruits opens the levels.
+- An "i" on each card that explains the mode.
 - Settings.
 
-Show separate **Classic** and **MDAS** best scores with explicit labels in the established panel. Show the saved values. If they cannot be read, show a dash with an accessible description, never a made-up zero. The coin count stands in the top right corner. A SHOP button stands beside Settings ([DD-062](decisions/DD-062-coins-snakes-boards.md)).
+Show the saved best score on each card. If they cannot be read, show a dash with an accessible description, never a made-up zero. The coin count stands in the top right corner. A SHOP button stands beside Settings ([DD-062](decisions/DD-062-coins-snakes-boards.md)).
 
-Home must fit its title, subtitle, mascot, PLAY, both labeled scores and Settings within the safe drawing area **without scrolling**. Preserve native text, 16dp gutters and at least 48dp controls; adapt spacing/type and allocate remaining height to the mascot. Keep the tighter two-line title with matched outline/fill metrics and `0.8.em` line height, trimmed font padding and one accessible app-name label. These confirmed T-004 corrections supersede older mockup spacing and scrolling fallbacks: [DD-008](decisions/DD-008-home-fits-without-scrolling.md), [title correction evidence](verification/T-004/README.md#automated-checks). Finite tested layouts do not establish universal fit at arbitrary font/window sizes.
+Home must fit its title, mascot, both mode cards, Shop and Settings within the safe drawing area **without scrolling**. Preserve native text, 16dp gutters and at least 48dp controls; adapt spacing/type and allocate remaining height to the mascot. Keep the tighter two-line title with matched outline/fill metrics and `0.8.em` line height, trimmed font padding and one accessible app-name label. These confirmed T-004 corrections supersede older mockup spacing and scrolling fallbacks: [DD-008](decisions/DD-008-home-fits-without-scrolling.md), [title correction evidence](verification/T-004/README.md#automated-checks). Finite tested layouts do not establish universal fit at arbitrary font/window sizes.
 
 ### Mode Selection Screen
+
+**Gone since T-049 (2026-12-26):** the modes are on Home ([DD-069](decisions/DD-069-modes-on-home.md)). The level is still chosen on its own screen. The rest of this part is history.
 
 - Classic Apple and Math Fruits choices.
 - Choose Easy, Medium or Hard before starting MDAS; reconcile this control with the prepared mode-selection layout during design review.
@@ -376,7 +378,6 @@ app/src/main/java/com/acp/snakemath/
 │
 ├── feature/
 │   ├── home/
-│   ├── modes/
 │   ├── game/                     # Shared game owner/host and pause presentation
 │   ├── classic/
 │   ├── mdas/

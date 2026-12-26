@@ -17,7 +17,8 @@ import androidx.compose.ui.unit.sp
 internal fun FittedLine(text: String, style: TextStyle, smallest: TextUnit) {
     val measurer = rememberTextMeasurer()
     BoxWithConstraints {
-        val fits = measurer.measure(text, style, softWrap = false, maxLines = 1).size.width <= constraints.maxWidth
+        val size = measurer.measure(text, style, softWrap = false, maxLines = 1).size
+        val fits = size.width <= constraints.maxWidth && size.height <= constraints.maxHeight
         BasicText(text, style = style, maxLines = 1, softWrap = false,
             autoSize = if (fits) null else TextAutoSize.StepBased(smallest, style.fontSize, .5.sp))
     }

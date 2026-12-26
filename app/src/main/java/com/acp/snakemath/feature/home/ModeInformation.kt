@@ -1,4 +1,4 @@
-package com.acp.snakemath.feature.modes
+package com.acp.snakemath.feature.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border

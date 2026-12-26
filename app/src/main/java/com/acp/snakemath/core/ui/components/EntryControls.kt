@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.sp
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
 
 /**
- * [playIcon] gives the larger label with the play triangle, as on the mode cards, and [icon] the same
+ * [playIcon] gives the larger label with the play triangle, and [icon] the same
  * label with another mark. [labelStyle] is that label's style.
  */
 @Composable
@@ -60,17 +60,24 @@ internal fun PrimaryFace(onClick: () -> Unit, modifier: Modifier, enabled: Boole
     val colors = SnakeMathTheme.colors
     val dims = SnakeMathTheme.dimens
     val interactions = remember { MutableInteractionSource() }
-    val pressed by interactions.collectIsPressedAsState()
     val focused by interactions.collectIsFocusedAsState()
-    Box(modifier.background(colors.lip, CircleShape)
+    RaisedPrimaryFace(modifier
         .clickable(interactions, indication = null, enabled = enabled, role = Role.Button,
             onClick = withTapSound(onClick))
         .then(if (focused) Modifier.border(dims.border, colors.cream, CircleShape) else Modifier),
-        contentAlignment = Alignment.Center) {
+        interactions, content)
+}
+
+/** A lime face that sinks with the press of its owning control. */
+@Composable
+internal fun RaisedPrimaryFace(modifier: Modifier, interactions: MutableInteractionSource,
+    content: @Composable BoxScope.(face: Modifier) -> Unit) {
+    val colors = SnakeMathTheme.colors
+    val pressed by interactions.collectIsPressedAsState()
+    Box(modifier.background(colors.lip, CircleShape), contentAlignment = Alignment.Center) {
         val face = Modifier.fillMaxSize().padding(top = if (pressed) 4.dp else 0.dp,
             bottom = if (pressed) 2.dp else 6.dp)
         Box(face.background(Brush.verticalGradient(listOf(colors.primaryTop, colors.primaryMiddle, colors.primaryBottom)), CircleShape))
-        // The raised face is decoration; the label uses the full stable hit bounds.
         content(face)
     }
 }

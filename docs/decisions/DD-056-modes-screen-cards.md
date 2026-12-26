@@ -1,6 +1,6 @@
 # DD-056 Mode cards that show the game
 
-**Decided by:** Dev approved the design by Claude · **Date:** 2026-12-24 · **Status:** accepted
+**Decided by:** Dev approved the design by Claude · **Date:** 2026-12-24 · **Status:** replaced by [DD-069](DD-069-modes-on-home.md) on 2026-12-26
 **Satisfies:** [T-033](../requirements/T-033-modes-screen-redesign.md) · **Replaces:** the mode card layout from [P-005](../requirements/P-005-play-mode-gameplay-flow.md)
 
 ## Question

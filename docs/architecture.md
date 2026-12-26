@@ -81,7 +81,6 @@ app/src/main/java/com/acp/snakemath/
 │   └── preferences/             # DataStore construction, keys and storage mapping
 ├── feature/                     # Home exists; other features planned
 │   ├── home/                    # Existing: stateless Home and immutable UI state
-│   ├── modes/                   # Mode selection presentation
 │   ├── game/                    # Shared game owner/host and pause presentation
 │   ├── classic/                 # Classic HUD/content
 │   ├── mdas/                    # Question/lives HUD/content
@@ -102,6 +101,8 @@ Detailed construction remains proposed: an application container, if needed, cou
 
 **Playable since T-027 (2026-12-24):** both modes run in one shared `GameViewModel`. `GameRoute` shows the Classic or MDAS screen, and pause and results are overlays on it ([DD-046](decisions/DD-046-one-owner-for-both-modes.md), [DD-047](decisions/DD-047-mdas-round-lifecycle.md)). There is no non-playable destination any more. The next two paragraphs describe the entry flow; where they say Game is non-playable, they are history.
 
+**Since T-049 (2026-12-26):** Home starts the modes itself ([DD-069](decisions/DD-069-modes-on-home.md)). The Modes route, `ModesViewModel` and `feature/modes/` are gone. Classic opens from Home, Math Fruits over Difficulty, and the Home entry keeps the chosen level. The next paragraph and the navigation figure show the older way.
+
 **Entry implementation (T-006 API 34 automation verified; broader acceptance partial):** One Activity and Navigation Compose 2.9.7 with serializable Home, Modes, Difficulty, Game and Settings routes. Home PLAY opens bounded Modes. CLASSIC opens its non-playable Game destination; MDAS opens bounded Difficulty, whose PLAY passes the exact selected level to Game. The Modes entry's `SavedStateHandle` owns one `mdas_entry_difficulty` enum flow, initially Easy; Difficulty collects it with lifecycle awareness and PLAY reads its current value directly. Returning Home discards the visit. There is no game session/engine or persisted difficulty preference. [T-006 evidence](verification/T-006/README.md).
 
 **Accepted entry contracts:** [DD-009](decisions/DD-009-m17-navigation-foundation.md) preserves the non-playable boundary. [DD-010](decisions/DD-010-mdas-entry-difficulty.md) retains Easy/default/visit retention; [DD-012](decisions/DD-012-bounded-entry-screen-direction.md) supersedes its inline placement/scrolling permission. [DD-013](decisions/DD-013-mdas-difficulty-back-path.md) made MDAS system Back return to Difficulty. In a round, [DD-047](decisions/DD-047-mdas-round-lifecycle.md) replaces that: Back pauses, as in Classic. Back from Difficulty still goes to Modes, then Home. Explicit Game Back to modes skips Difficulty; Home pops to the original Home. Current-entry/disposal guards reject departed callbacks. Orphan Difficulty and invalid Game recover one Modes entry; valid injected Game follows its actual history. [DD-014](decisions/DD-014-mode-information-dialogs.md) moves unchanged mode explanations into information dialogs after compact native text overflow. [DD-011](decisions/DD-011-shell-process-restoration.md)'s fresh-process Home gate is unchanged. Test results and remaining acceptance gaps belong to the tracker/worklogs.
@@ -114,8 +115,7 @@ The gameplay, pause and results rows are implemented. Settings is implemented si
 
 | Visual screen | State owner | Data and behavior |
 |---|---|---|
-| Home | `HomeViewModel` | Both repository best scores in the existing best-score panel, clearly labeled Classic and MDAS; PLAY and Settings navigation. Both values also appear in Modes |
-| Mode selection | `ModesViewModel` | Both persisted bests; selected MDAS difficulty; starting a mode creates a fresh round |
+| Home | `HomeViewModel` | One card for each mode with its saved best; starts a fresh round or opens the levels; coins, Shop and Settings |
 | Classic gameplay | Shared `GameViewModel` | Classic engine state, score/best, one apple, pause and swipe commands |
 | MDAS gameplay | Same shared owner, selected MDAS mode | Five-life state, persistent expression, three choices beside it, each a fruit and its number, and the same fruits on the board ([DD-055](decisions/DD-055-fruits-for-mdas-answers.md)) and feedback |
 | Pause | Existing game owner | Frozen board; Resume, Restart and Home. No second loop or navigation entry |

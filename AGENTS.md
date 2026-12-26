@@ -17,7 +17,7 @@
 - Architecture is documented in `docs/architecture.md`, with embedded PNG diagrams and editable sources in `docs/diagrams/architecture-figures/`. The interactive component map is optional. Read the architecture before task planning; the tracker and worklogs establish current implementation and approval status.
 - The Session Protocol below governs proposal agreement, separate task approval and later implementation. Dev agreed M1.7 proposal P-005 on 2026-11-24; DD-009–DD-011 record its non-playable destination boundary, inline difficulty/default/retention and fresh-process Home policy. Dev separately approved T-005 on 2026-11-24 and selected `sol-medium` for this task, overriding its earlier `sol-high` recommendation without changing scope/verification. Implementation belongs in a new Session B; the general routing table is unchanged. T-004's scoped planning waiver does not carry forward.
 - Both modes are playable since T-027 (2026-12-24). DD-009's non-playable destinations are history.
-- Home shows both Classic and MDAS best scores with explicit mode labels (user confirmed 2026-11-20); retain the prepared panel styling.
+- Home has one card for each mode with its fruit, name, best score and play button ([DD-069](docs/decisions/DD-069-modes-on-home.md)). There is no PLAY button and no mode screen any more.
 - Preserve T-004's bounded no-scroll Home and tighter multiline title (`0.8.em` line height), native controls and current styling. DD-008 and the T-004 worklog supersede older fixed-spacing/scrolling Home references. Best scores are saved on the device since T-026; a dash means the file could not be read.
 - MDAS difficulty is selectable: Easy guides ages 6–7, Medium 8–9, Hard 10–12. Read PRD Section 2.2 for skills/operator limits; use the number ranges in [DD-040](docs/decisions/DD-040-mdas-number-ranges.md). Automatic progression remains deferred.
 - Native movement supersedes the browser's collision rules: both modes wrap across borders; Classic ends on self-collision only; MDAS passes through its body and loses lives only on incorrect answers.
@@ -34,7 +34,7 @@
 3. **UI:** `feature/` contains screens and ViewModels. `core/ui/` contains theme, reusable components and drawing. Composables forward events and render state; they do not decide gameplay outcomes.
 4. **Data:** `data/preferences/` owns Preferences DataStore. Put repository contracts used by ViewModels in `data/repository/` alongside implementations initially; those contracts expose plain Kotlin values/Flow, not DataStore types. Engines never depend on this layer.
 5. **State:** ViewModels expose immutable `StateFlow<UiState>`; screens collect with `collectAsStateWithLifecycle()`. Keep mutable state private and inject randomness/time where deterministic tests require them.
-6. **Navigation:** Single Activity and Compose navigation; Home → PLAY → mode selection → Classic/MDAS. Pause, retry and results preserve the selected mode. Reuse the established routing approach once initialized.
+6. **Navigation:** Single Activity and Compose navigation; Home → Classic, or Home → level → Math Fruits. Pause, retry and results preserve the selected mode. Reuse the established routing approach once initialized.
 7. **Loop:** One coroutine-driven logical loop per session. Pause on backgrounding, require explicit resume, cancel on ViewModel clearance and avoid catch-up ticks or duplicate restart loops. Frame interpolation is visual only.
 8. **Input:** Swipes only. Queue up to two valid turns, reject reversals against the last queued direction and apply turns at cell boundaries. First swipe starts a ready round. Calibrate browser pixel thresholds for native density.
 9. **Board:** Phones use 12 columns × 20 rows in Classic ([DD-065](docs/decisions/DD-065-classic-board-12x20.md)) and 12 × 16 in Math Fruits, in portrait; tablets use 20 × 16 in landscape across all screens. Fit square cells, select a profile at session creation and keep it fixed during the round. Verify native device classification and orientation behavior.
@@ -66,7 +66,6 @@ app/src/main/java/<package>/
 │   └── repository/
 ├── feature/
 │   ├── home/
-│   ├── modes/
 │   ├── game/                     # Shared game owner/host and pause overlay
 │   ├── classic/
 │   ├── mdas/

@@ -29,7 +29,7 @@ import com.acp.snakemath.core.ui.theme.SnakeMathTheme
  */
 @Composable
 fun DifficultyScreen(state: DifficultyUiState, onDifficultySelected: (MdasDifficulty) -> Unit,
-    onPlay: () -> Unit, onBackToModes: () -> Unit, modifier: Modifier = Modifier) {
+    onPlay: () -> Unit, onBackHome: () -> Unit, modifier: Modifier = Modifier) {
     val dims = SnakeMathTheme.dimens
     // Prepared once for all three snakes.
     val head = rememberPreparedSnakeHead()
@@ -40,7 +40,7 @@ fun DifficultyScreen(state: DifficultyUiState, onDifficultySelected: (MdasDiffic
             Column(Modifier.fillMaxSize().padding(horizontal = dims.gutter, vertical = if (tight) 12.dp else dims.gutter),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(if (tight) 8.dp else 12.dp)) {
-                ScreenHeader(stringResource(R.string.choose_level), stringResource(R.string.back_modes), onBackToModes)
+                ScreenHeader(stringResource(R.string.choose_level), stringResource(R.string.back_home), onBackHome)
                 val cardGap = if (wide) dims.gap else if (tight) 8.dp else 12.dp
                 BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
                     val count = Level.entries.size
@@ -103,7 +103,7 @@ private fun levelFit(wide: Boolean, tight: Boolean, width: Dp, height: Dp): Leve
         val snake = example && if (wide) room >= dims.levelSnakeMinWide else {
             // The longest snake must end before the question starts.
             val cell = minOf(boxWidth / LEVEL_VIEW_WIDTH, (room - dims.border * 2) / LEVEL_VIEW_HEIGHT)
-            room >= dims.modePictureMin &&
+            room >= dims.levelPictureMin &&
                 cell * LEVEL_LONGEST_SNAKE <= boxWidth - dims.gutter - questionWidth
         }
         // Without the example, large text may still need more than one line for the short text.

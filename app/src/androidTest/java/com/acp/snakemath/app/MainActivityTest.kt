@@ -1,8 +1,9 @@
 package com.acp.snakemath.app
 
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
 import org.junit.Test
@@ -15,8 +16,8 @@ class MainActivityTest {
 
     @Test
     fun launcherDisplaysHome() {
-        composeRule.onNodeWithText("PLAY").assertIsDisplayed()
-        composeRule.onNodeWithText("Classic best").assertIsDisplayed()
-        composeRule.onNodeWithText("Math best").assertIsDisplayed()
+        composeRule.onNodeWithTag("mode_card_classic").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Play Classic Apple, Classic best,", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Play Math Fruits, Math best,", substring = true).assertIsDisplayed()
     }
 }

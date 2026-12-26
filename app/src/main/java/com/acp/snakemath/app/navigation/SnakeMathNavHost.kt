@@ -15,8 +15,6 @@ import com.acp.snakemath.feature.settings.SettingsViewModel
 import com.acp.snakemath.core.ui.drawing.classicRendererSession
 import com.acp.snakemath.feature.home.HomeScreen
 import com.acp.snakemath.feature.home.HomeViewModel
-import com.acp.snakemath.feature.modes.ModesScreen
-import com.acp.snakemath.feature.modes.ModesViewModel
 import com.acp.snakemath.MainApplication
 import com.acp.snakemath.data.repository.BestScoreRepository
 import com.acp.snakemath.data.repository.CoinRepository
@@ -86,10 +84,11 @@ fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modi
                     factory = viewModelFactory { initializer { HomeViewModel(bestScores, coins) } })
                 val state by owner.uiState.collectAsStateWithLifecycle()
                 HomeScreen(state,
-                    onPlay = {
-                        if (isCurrent()) {
-                            navController.navigate(Modes) { launchSingleTop = true }
-                        }
+                    onClassic = {
+                        if (isCurrent()) navController.navigate(Game("CLASSIC")) { launchSingleTop = true }
+                    },
+                    onMdas = {
+                        if (isCurrent()) navController.navigate(Difficulty) { launchSingleTop = true }
                     },
                     onShop = {
                         if (isCurrent()) {
@@ -114,37 +113,26 @@ fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modi
                     onUse = { if (isCurrent()) owner.use(it) },
                     onBackHome = { if (isCurrent()) navController.popBackStack<Home>(inclusive = false) })
             }
-            composable<Modes> { entry ->
-                val isCurrent = currentEntryGuard(navController, entry)
-                remember(entry) { entry.entryDifficulty() }
-                val owner: ModesViewModel = viewModel(viewModelStoreOwner = entry,
-                    factory = viewModelFactory { initializer { ModesViewModel(bestScores) } })
-                val state by owner.uiState.collectAsStateWithLifecycle()
-                ModesScreen(state,
-                    onClassic = { if (isCurrent()) navController.navigate(Game("CLASSIC")) },
-                    onMdas = { if (isCurrent()) navController.navigate(Difficulty) },
-                    onBackHome = {
-                        if (isCurrent()) {
-                            navController.popBackStack<Home>(inclusive = false)
-                        }
-                    })
-            }
             composable<Difficulty> { entry ->
                 val isCurrent = currentEntryGuard(navController, entry)
                 val parent = remember(entry) {
-                    try { navController.getBackStackEntry<Modes>() }
+                    try { navController.getBackStackEntry<Home>() }
                     catch (_: IllegalArgumentException) { null }
                 }
                 if (parent == null) {
-                    LaunchedEffect(entry) { if (isCurrent()) navController.returnToModes() }
+                    LaunchedEffect(entry) { if (isCurrent()) navController.returnToHome() }
                 } else {
                     val difficulty = remember(parent) { parent.entryDifficulty() }
                     val selected by difficulty.collectAsStateWithLifecycle()
                     DifficultyScreen(DifficultyUiState(selected),
                         onDifficultySelected = { if (isCurrent()) parent.savedStateHandle[MDAS_ENTRY_DIFFICULTY] = it },
                         // Read the authoritative flow now, including selection in this same UI turn.
-                        onPlay = { if (isCurrent()) navController.navigate(Game("MDAS", difficulty.value.name)) },
-                        onBackToModes = { if (isCurrent()) navController.returnToModes() })
+                        onPlay = {
+                            if (isCurrent()) navController.navigate(Game("MDAS", difficulty.value.name)) {
+                                launchSingleTop = true
+                            }
+                        },
+                        onBackHome = { if (isCurrent()) navController.returnToHome() })
                 }
             }
             composable<Game> { entry ->
@@ -154,7 +142,7 @@ fun SnakeMathNavHost(navController: NavHostController, modifier: Modifier = Modi
                 if (config == null) {
                     LaunchedEffect(entry) {
                         if (isCurrent()) {
-                            navController.returnToModes()
+                            navController.returnToHome()
                         }
                     }
                 } else if (config.mode == GameMode.CLASSIC) {
@@ -277,9 +265,12 @@ private const val MDAS_ENTRY_DIFFICULTY = "mdas_entry_difficulty"
 private fun NavBackStackEntry.entryDifficulty() =
     savedStateHandle.getStateFlow(MDAS_ENTRY_DIFFICULTY, MdasDifficulty.EASY)
 
-private fun NavHostController.returnToModes() {
-    if (!popBackStack<Modes>(inclusive = false)) {
-        navigate(Modes) { popUpTo<Home> { inclusive = false }; launchSingleTop = true }
+private fun NavHostController.returnToHome() {
+    if (!popBackStack<Home>(inclusive = false)) {
+        navigate(Home) {
+            popUpTo(graph.id)
+            launchSingleTop = true
+        }
     }
 }
 

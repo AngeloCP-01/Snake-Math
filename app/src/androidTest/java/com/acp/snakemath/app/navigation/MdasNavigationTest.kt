@@ -35,20 +35,22 @@ class MdasNavigationTest {
     private lateinit var controller: TestNavHostController
 
     private fun host(intent: Intent = Intent()) {
-        rule.activity.setContent {
-            val context = LocalContext.current
-            controller = remember { TestNavHostController(context).apply {
-                navigatorProvider.addNavigator(ComposeNavigator())
-            } }
-            WithClassicRendererExperiment(intent) {
-                SnakeMathTheme { SnakeMathNavHost(controller, coins = FakeCoinRepository(), bestScores = scores) }
+        rule.runOnUiThread {
+            rule.activity.setContent {
+                val context = LocalContext.current
+                controller = remember { TestNavHostController(context).apply {
+                    navigatorProvider.addNavigator(ComposeNavigator())
+                } }
+                WithClassicRendererExperiment(intent) {
+                    SnakeMathTheme { SnakeMathNavHost(controller, coins = FakeCoinRepository(), bestScores = scores) }
+                }
             }
         }
         rule.waitForIdle()
     }
 
     private fun click(label: String) {
-        val node = rule.onNode(hasText(label) or hasContentDescription(label))
+        val node = rule.onNode(hasText(label) or hasContentDescription(label) or hasTestTag(label))
         if (!node.isDisplayed()) node.performScrollTo()
         node.performClick()
     }
@@ -67,7 +69,7 @@ class MdasNavigationTest {
         host()
         for ((label, level) in listOf("Easy" to MdasDifficulty.EASY, "Medium" to MdasDifficulty.MEDIUM,
             "Hard" to MdasDifficulty.HARD)) {
-            click("PLAY"); click("Play Math Fruits"); click(label); click("PLAY")
+            click("mode_card_mdas"); click(label); click("PLAY")
             rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
             val state = owner().uiState.value
             assertEquals(GamePhase.READY, state.phase)
@@ -80,7 +82,7 @@ class MdasNavigationTest {
 
     @Test fun backPausesThenHomeLeaves() {
         host()
-        click("PLAY"); click("Play Math Fruits"); click("Hard"); click("PLAY")
+        click("mode_card_mdas"); click("Hard"); click("PLAY")
         back()
         rule.onNodeWithText("PAUSED").assertIsDisplayed()
         back()
@@ -91,24 +93,24 @@ class MdasNavigationTest {
             assertEquals(1, controller.currentBackStack.value.count { it.destination.hasRoute<Home>() })
             assertEquals(0, controller.currentBackStack.value.count { it.destination.hasRoute<Game>() })
         }
-        click("PLAY"); click("Play Math Fruits")
-        rule.onNodeWithText("Easy").assertIsSelected()
+        click("mode_card_mdas")
+        rule.onNodeWithText("Hard").assertIsSelected()
     }
 
     @Test fun mdasBestReachesHeaderAndHome() {
         host()
-        click("PLAY"); click("Play Math Fruits"); click("PLAY")
+        click("mode_card_mdas"); click("PLAY")
         rule.onNodeWithContentDescription("Best, 30").assertIsDisplayed()
         rule.runOnIdle { scores.submit(GameMode.MDAS, 40) }
         rule.onNodeWithContentDescription("Best, 40").assertIsDisplayed()
         back(); click("HOME")
-        rule.onNodeWithContentDescription("Math best, 40").assertIsDisplayed()
-        rule.onNodeWithContentDescription("Classic best, 20").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Play Math Fruits, Math best, 40").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Play Classic Apple, Classic best, 20").assertIsDisplayed()
     }
 
     @Test fun experimentLaunchDoesNotSaveMdas() {
         host(Intent().putExtra(RENDERER_RUN_EXTRA, "T027-navigation"))
-        click("PLAY"); click("Play Math Fruits"); click("PLAY")
+        click("mode_card_mdas"); click("PLAY")
         rule.onNodeWithContentDescription("Best, unavailable").assertIsDisplayed()
         assertEquals(null, owner().uiState.value.best)
     }

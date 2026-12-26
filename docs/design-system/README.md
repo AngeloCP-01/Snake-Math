@@ -126,7 +126,11 @@ Each entry gives the anatomy, the size, then the tokens.
 - As wide as the card on cards, or two sharing a row. Keyboard focus shows a 2dp cream ring.
 - Native Home has Settings, and since [T-040](../requirements/T-040-coins.md) a coin count in the top right corner. A SHOP button stands beside Settings since [T-041](../requirements/T-041-shop-and-snakes.md); do not add a THEMES action.
 
-### Home stat panel: BEST SCORES
+### Home mode card
+- Since [T-049](../requirements/T-049-home-with-modes.md): one card for each mode, 116dp high on phones, 88dp on small phones, 148dp on tablets. Left the fruit in a lime-framed tile, then the name in two lines and the trophy with the gold score, then the "i" and a round play face. The whole card is the button. [Picture](home-redesign/chosen.png), [DD-069](../decisions/DD-069-modes-on-home.md).
+- Sizes live in `HomeDimens`. All cards and buttons on Home share one width.
+
+### Home stat panel: BEST SCORES (gone since T-049)
 - Rounded `panel-800` surface, radius 16, border/shadow/inner darkening from the native component. Adapt height to content rather than forcing the historical single-score 78dp frame.
 - Preserve the 48dp trophy and separate **Classic** / **MDAS** labels with their own gold values. The app shows the saved scores, 0 on first launch, and a dash with an accessible description if they cannot be read.
 
@@ -247,19 +251,16 @@ The [historical browser behavior notes](../assets/game/grid-gameplay-prototype.m
 **Native Home**, top to bottom, within the safe drawing area without scrolling:
 - status bar
 - tighter responsive two-line logo (`0.8em` line height)
-- subtitle
 - mascot hero using the height left after controls/text are measured
 - responsive spacing on the 4dp grid
-- PLAY → separate mode selection screen (Classic Apple / Math Fruits)
+- the Classic Apple card and the Math Fruits card
 - responsive spacing
-- BEST SCORES, explicitly labeled Classic and MDAS
-- responsive spacing
-- SETTINGS
+- SHOP and SETTINGS
 - bottom inset
 
 Preserve 16dp gutters and at least 48dp controls. Compact native spacing/type on constrained layouts supersedes the old fixed gaps and fixed mascot dimensions; tablet Home keeps its implemented two-column composition, with broader visual acceptance still pending. The Modes-only scrolling permission does not apply to Home.
 
-**Modes screen (since T-033):** two cards, stacked on phones and side by side from 840dp. Each has a still board picture, the name in cream and lime, one line of description, an info button, the trophy with the best score, and PLAY. When space is short the description goes first, then the answers in the picture, then the picture. Buttons keep their touch size. The MDAS level is chosen on its own screen. See the [designs](modes-redesign/phone.png) and [DD-056](../decisions/DD-056-modes-screen-cards.md).
+**Modes screen (from T-033 to T-048, gone since T-049):** two cards, stacked on phones and side by side from 840dp. Each has a still board picture, the name in cream and lime, one line of description, an info button, the trophy with the best score, and PLAY. When space is short the description goes first, then the answers in the picture, then the picture. Buttons keep their touch size. The MDAS level is chosen on its own screen. See the [designs](modes-redesign/phone.png) and [DD-056](../decisions/DD-056-modes-screen-cards.md).
 
 **Level screen (since T-034):** three cards, stacked on phones and side by side from 840dp. Each has a radio mark, the name, the ages, a still board with a snake and an example question, a short text and the four signs, faded when unused. The chosen card has a lime border. When space is short the snakes go first, then the examples. See the [design](level-redesign/phone.png) and [DD-057](../decisions/DD-057-level-cards.md).
 

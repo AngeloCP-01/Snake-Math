@@ -37,7 +37,6 @@ import com.acp.snakemath.core.model.MdasDifficulty
 import com.acp.snakemath.core.ui.components.*
 import com.acp.snakemath.core.ui.drawing.*
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
-import com.acp.snakemath.feature.modes.labelResource
 
 /** What one card says about its level. The examples are fixed and must stay possible questions (DD-057). */
 internal enum class Level(val difficulty: MdasDifficulty, val ages: Int, val summary: Int, val guidance: Int,
@@ -254,4 +253,10 @@ private fun Sign(operator: MathOperator, used: Boolean, look: LevelLook) {
         BasicText(glyph, silent.textLine(style), style = style.copy(color = if (used) colors.cream else colors.signOff),
             maxLines = 1, softWrap = false)
     }
+}
+
+internal fun MdasDifficulty.labelResource(): Int = when (this) {
+    MdasDifficulty.EASY -> R.string.easy
+    MdasDifficulty.MEDIUM -> R.string.medium
+    MdasDifficulty.HARD -> R.string.hard
 }

@@ -62,12 +62,12 @@ class ShopNavigationTest {
         rule.runOnIdle { repeat(3) { tap() } }
         assertShops(1)
         rule.onNodeWithContentDescription("Back to Home").performClick()
-        rule.onNodeWithText("PLAY").assertIsDisplayed()
+        rule.onNodeWithTag("mode_card_classic").assertIsDisplayed()
         assertShops(0)
         rule.onNodeWithText("SHOP").performClick()
         assertShops(1)
         rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
-        rule.onNodeWithText("PLAY").assertIsDisplayed()
+        rule.onNodeWithTag("mode_card_classic").assertIsDisplayed()
         assertShops(0)
     }
 
@@ -89,8 +89,7 @@ class ShopNavigationTest {
         rule.onNodeWithTag("shop_tab_snake").performClick()
         card(SnakeSkin.BERRY).assertIsSelected()
         rule.onNodeWithContentDescription("Back to Home").performClick()
-        rule.onNodeWithText("PLAY").performClick()
-        rule.onNodeWithContentDescription("Play Classic Apple").performClick()
+        rule.onNodeWithTag("mode_card_classic").performClick()
         val board = rule.onNodeWithContentDescription("Snake game board. Food: carrot")
         board.assertIsDisplayed()
         // A quiet place near the top left is snow, not grass.
@@ -116,8 +115,7 @@ class ShopNavigationTest {
         rule.onNodeWithText("SHOP").performClick()
         card(SnakeSkin.TIGER).assertIsSelected()
         rule.onNodeWithContentDescription("Back to Home").performClick()
-        rule.onNodeWithText("PLAY").performClick()
-        rule.onNodeWithContentDescription("Play Classic Apple").performClick()
+        rule.onNodeWithTag("mode_card_classic").performClick()
         rule.onNodeWithContentDescription("Snake game board. Food: apple").assertIsDisplayed()
         rule.runOnIdle { assertTrue(controller.currentDestination!!.hasRoute<Game>()) }
     }

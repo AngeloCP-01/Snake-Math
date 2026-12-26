@@ -15,7 +15,9 @@
 - **Dev tested T-047 on both phones (2026-12-26):** no lag.
 - **T-048 Done (2026-12-26).** The final checks. Seven review findings and a few small bugs fixed, new app icon, new README. A little faster than before. [Worklog](worklog/T-048-2026-12-26.md) · [T-048](requirements/T-048-final-checks.md) · [DD-068](decisions/DD-068-app-icon.md)
 - **Dev tested T-048 (2026-12-26):** done, the icon is okay.
-- **Next, with Dev:** the signing key, then the release.
+- **T-049 Done (2026-12-26).** Home has a card for each mode, and CHOOSE A MODE is gone. [Worklog](worklog/T-049-2026-12-26.md) · [T-049](requirements/T-049-home-with-modes.md) · [DD-069](decisions/DD-069-modes-on-home.md)
+- **Asked by Dev on 2026-12-26, not planned yet:** coins should be harder to earn (none for the fruits in Classic, gold coins in both modes), and achievements that give coins, for a score, for critters and for solved questions, so that players keep playing.
+- **Later, with Dev:** the signing key, then the release.
 - **Pushed:** `main` is on GitHub since 2026-12-26, and again after each finished task. The app name is final ([DD-067](decisions/DD-067-final-app-name.md)).
 
 - Before a release: a signing key. The full phone suite ran in T-048.

@@ -26,7 +26,7 @@ import com.acp.snakemath.core.model.MdasDifficulty
 import com.acp.snakemath.core.ui.components.*
 import com.acp.snakemath.core.ui.drawing.Fruit
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
-import com.acp.snakemath.feature.modes.labelResource
+import com.acp.snakemath.feature.difficulty.labelResource
 
 /** The end of a Math Fruits round, with the question that cost the last life. */
 @Composable

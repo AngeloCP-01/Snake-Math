@@ -31,15 +31,16 @@ class ClassicGameScreenTest {
     private val actions = mutableListOf<String>()
     @Test fun freshHomePlayClassicCreatesThreeCellReadyOwner() {
         lateinit var controller: TestNavHostController
-        rule.activity.setContent {
-            val context = LocalContext.current
-            controller = remember { TestNavHostController(context).apply {
-                navigatorProvider.addNavigator(ComposeNavigator())
-            } }
-            SnakeMathTheme { SnakeMathNavHost(controller, coins = FakeCoinRepository()) }
+        rule.runOnUiThread {
+            rule.activity.setContent {
+                val context = LocalContext.current
+                controller = remember { TestNavHostController(context).apply {
+                    navigatorProvider.addNavigator(ComposeNavigator())
+                } }
+                SnakeMathTheme { SnakeMathNavHost(controller, coins = FakeCoinRepository()) }
+            }
         }
-        rule.onNodeWithText("PLAY").performClick()
-        rule.onNodeWithContentDescription("Play Classic Apple").performClick()
+        rule.onNodeWithTag("mode_card_classic").performClick()
         rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
         rule.runOnIdle {
             val owner = ViewModelProvider(controller.currentBackStackEntry!!)[GameViewModel::class.java]

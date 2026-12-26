@@ -26,9 +26,11 @@ class DifficultyScreenTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
     private fun selectable(onSelect: (MdasDifficulty) -> Unit = {}, onPlay: () -> Unit = {}, onBack: () -> Unit = {}) {
-        rule.activity.setContent {
-            var level by remember { mutableStateOf(MdasDifficulty.EASY) }
-            SnakeMathTheme { DifficultyScreen(DifficultyUiState(level), { level = it; onSelect(it) }, onPlay, onBack) }
+        rule.runOnUiThread {
+            rule.activity.setContent {
+                var level by remember { mutableStateOf(MdasDifficulty.EASY) }
+                SnakeMathTheme { DifficultyScreen(DifficultyUiState(level), { level = it; onSelect(it) }, onPlay, onBack) }
+            }
         }
     }
 
@@ -49,7 +51,7 @@ class DifficultyScreenTest {
         assertOnlySelected("Hard")
         rule.runOnIdle { assertEquals(listOf(MdasDifficulty.HARD), levels); assertEquals(0, starts) }
         rule.onNodeWithText("PLAY").performClick()
-        rule.onNodeWithContentDescription("Back to modes").performClick()
+        rule.onNodeWithContentDescription("Back to Home").performClick()
         rule.runOnIdle { assertEquals(1, starts); assertEquals(1, backs) }
     }
 
@@ -94,9 +96,11 @@ class DifficultyScreenTest {
     @Test fun snakesDrawOnceAndThenRest() {
         var draws = 0
         var level by mutableStateOf(MdasDifficulty.EASY)
-        rule.activity.setContent {
-            CompositionLocalProvider(LocalStillBoardObserver provides { draws++ }) {
-                SnakeMathTheme { DifficultyScreen(DifficultyUiState(level), { level = it }, {}, {}) }
+        rule.runOnUiThread {
+            rule.activity.setContent {
+                CompositionLocalProvider(LocalStillBoardObserver provides { draws++ }) {
+                    SnakeMathTheme { DifficultyScreen(DifficultyUiState(level), { level = it }, {}, {}) }
+                }
             }
         }
         rule.onRoot().captureToImage()

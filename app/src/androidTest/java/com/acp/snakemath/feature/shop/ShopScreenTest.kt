@@ -8,7 +8,6 @@ import android.util.Log
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -405,10 +404,12 @@ class ShopScreenTest {
     }
 
     @Test fun screenshotOfHome() {
-        rule.activity.setContent {
-            Box(Modifier.requiredSize(392.dp, 820.dp).testTag("viewport")
-                .consumeWindowInsets(WindowInsets.safeDrawing)) {
-                SnakeMathTheme { HomeScreen(HomeUiState(120, 340, coins = 240), {}, {}, {}) }
+        rule.runOnUiThread {
+            rule.activity.setContent {
+                Box(Modifier.requiredSize(392.dp, 820.dp).testTag("viewport")
+                    .consumeWindowInsets(WindowInsets.safeDrawing)) {
+                    SnakeMathTheme { HomeScreen(HomeUiState(120, 340, coins = 240), {}, {}, {}, {}) }
+                }
             }
         }
         rule.waitForIdle()

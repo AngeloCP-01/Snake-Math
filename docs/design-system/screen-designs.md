@@ -16,8 +16,8 @@ The approved phone home image is displayed unchanged, cropped in CSS to its scre
 
 | Screen | Phone, 390 × 844 | Tablet, 1024 × 768 landscape |
 | --- | --- | --- |
-| Home | Approved image preserved | Mascot/title left; PLAY and score/actions right |
-| Mode selection | Two stacked cards, each with a still picture of its game, best score and PLAY ([DD-056](../decisions/DD-056-modes-screen-cards.md)) | The same cards side by side, with larger pictures |
+| Home | Title, mascot, one card for each mode, Shop and Settings ([DD-069](../decisions/DD-069-modes-on-home.md)) | Title and mascot left; cards and buttons right |
+| Mode selection (gone since T-049) | Two stacked cards, each with a still picture of its game, best score and PLAY ([DD-056](../decisions/DD-056-modes-screen-cards.md)) | The same cards side by side, with larger pictures |
 | Classic gameplay | Compact header, score/best, board and swipe hint | Mode/instructions left; board right |
 | MDAS gameplay | Header, five hearts, persistent question, three answer apples | Compact lives/question rail left; wider 20 × 16 board right |
 | Pause | Frozen gameplay under a scrim; Resume, Restart, Home | Same actions in a centered, bounded card |

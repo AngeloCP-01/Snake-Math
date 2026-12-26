@@ -758,8 +758,7 @@ class ClassicRendererExperimentTest {
     }
 
     private fun openClassic() {
-        rule.onNodeWithText("PLAY").performClick()
-        rule.onNodeWithContentDescription("Play Classic Apple").performClick()
+        rule.onNodeWithTag("mode_card_classic").performClick()
         rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
     }
 

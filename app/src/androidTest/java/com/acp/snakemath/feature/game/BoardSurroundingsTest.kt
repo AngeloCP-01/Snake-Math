@@ -309,13 +309,15 @@ class BoardSurroundingsTest {
         val coins = FakeCoinRepository(CoinsState.Ready(0, bought = setOf(BoardTheme.NIGHT),
             chosen = mapOf(ShopKind.BOARD to BoardTheme.NIGHT)))
         val devices = GameDevices(FakeVibration(), { FakeSounds() }, { FakeMusic() })
-        rule.activity.setContent {
-            CompositionLocalProvider(LocalBackdropObserver provides
-                BackdropObserver({ picture, room -> baked += picture to room })) {
-                SnakeMathTheme {
-                    SnakeMathNavHost(rememberNavController(), coins = coins,
-                        bestScores = FakeBestScoreRepository(), settings = FakeSettingsRepository(),
-                        devices = devices)
+        rule.runOnUiThread {
+            rule.activity.setContent {
+                CompositionLocalProvider(LocalBackdropObserver provides
+                    BackdropObserver({ picture, room -> baked += picture to room })) {
+                    SnakeMathTheme {
+                        SnakeMathNavHost(rememberNavController(), coins = coins,
+                            bestScores = FakeBestScoreRepository(), settings = FakeSettingsRepository(),
+                            devices = devices)
+                    }
                 }
             }
         }
@@ -326,8 +328,7 @@ class BoardSurroundingsTest {
         val bar = rule.activity.window.navigationBarColor
         assertTrue("Home ${hex(home)}", isOf(BoardTheme.GRASS, home))
 
-        rule.onNodeWithText("PLAY").performClick()
-        rule.onNodeWithContentDescription("Play Classic Apple").performClick()
+        rule.onNodeWithTag("mode_card_classic").performClick()
         rule.waitUntil(20_000) { baked.isNotEmpty() }
         rule.waitForIdle()
         val game = behind()

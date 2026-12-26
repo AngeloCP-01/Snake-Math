@@ -49,7 +49,7 @@ class FeedbackNavigationTest {
     }
 
     private fun click(label: String) {
-        val node = rule.onNode(hasText(label) or hasContentDescription(label))
+        val node = rule.onNode(hasText(label) or hasContentDescription(label) or hasTestTag(label))
         if (!node.isDisplayed()) node.performScrollTo()
         node.performClick()
     }
@@ -65,7 +65,7 @@ class FeedbackNavigationTest {
     @Test fun buttonsTick() {
         host()
         var taps = 0
-        for (label in listOf("SETTINGS", "Back to Home", "PLAY", "Play Classic Apple", "Pause", "RESUME")) {
+        for (label in listOf("SETTINGS", "Back to Home", "mode_card_classic", "Pause", "RESUME")) {
             click(label)
             assertTaps(++taps)
         }
@@ -76,21 +76,21 @@ class FeedbackNavigationTest {
 
     @Test fun recreationKeepsOneOwner() {
         val content = host()
-        click("PLAY"); click("Play Classic Apple")
+        click("mode_card_classic")
         rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
         rule.waitUntil(5_000) { sounds.loads == 1 }
-        assertTaps(2)
+        assertTaps(1)
         rule.activityRule.scenario.recreateWith(content)
         rule.waitForIdle()
         rule.onNodeWithText("PAUSED").assertIsDisplayed()
-        assertTaps(2)
+        assertTaps(1)
         assertEquals(1, sounds.loads)
         assertEquals(0, sounds.releases)
     }
 
     @Test fun experimentLaunchIsSilent() {
         host(Intent().putExtra(RENDERER_RUN_EXTRA, "T029-feedback"))
-        click("PLAY"); click("Play Classic Apple"); click("Pause")
+        click("mode_card_classic"); click("Pause")
         rule.waitForIdle()
         Thread.sleep(300)
         assertEquals(0, sounds.loads)

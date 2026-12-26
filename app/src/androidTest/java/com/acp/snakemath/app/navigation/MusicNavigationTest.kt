@@ -37,7 +37,7 @@ class MusicNavigationTest {
     }
 
     private fun click(label: String) {
-        val node = rule.onNode(hasText(label) or hasContentDescription(label))
+        val node = rule.onNode(hasText(label) or hasContentDescription(label) or hasTestTag(label))
         if (!node.isDisplayed()) node.performScrollTo()
         node.performClick()
     }
@@ -50,7 +50,7 @@ class MusicNavigationTest {
     /** A running round asks for a frame all the time, so the test clock stops waiting for it. */
     private fun startRound() {
         rule.runOnUiThread { rule.activity.content() }
-        click("PLAY"); click("Play Classic Apple")
+        click("mode_card_classic")
         rule.onNodeWithText("SWIPE TO MOVE").assertIsDisplayed()
         assertEquals(0, opened)
         rule.mainClock.autoAdvance = false

@@ -43,11 +43,13 @@ class DifficultyLayoutTest {
         val failures = mutableListOf<String>()
         for ((width, height) in listOf(320 to 568, 390 to 844, 1024 to 768)) {
             for (scale in listOf(1f, 1.5f, 2f)) for (level in MdasDifficulty.entries) {
-                rule.activity.setContent {
-                    CompositionLocalProvider(LocalDensity provides Density(1f, scale)) {
-                        Box(Modifier.requiredSize(width.dp, (height - 64).dp).testTag("viewport")
-                            .consumeWindowInsets(WindowInsets.safeDrawing)) {
-                            SnakeMathTheme { DifficultyScreen(DifficultyUiState(level), {}, {}, {}) }
+                rule.runOnUiThread {
+                    rule.activity.setContent {
+                        CompositionLocalProvider(LocalDensity provides Density(1f, scale)) {
+                            Box(Modifier.requiredSize(width.dp, (height - 64).dp).testTag("viewport")
+                                .consumeWindowInsets(WindowInsets.safeDrawing)) {
+                                SnakeMathTheme { DifficultyScreen(DifficultyUiState(level), {}, {}, {}) }
+                            }
                         }
                     }
                 }
@@ -56,7 +58,7 @@ class DifficultyLayoutTest {
                 rule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy)).assertCountEquals(0)
 
                 val cards = CARDS.map { assertCard(it, width, scale, viewport, where) }
-                val back = rule.onNodeWithContentDescription("Back to modes")
+                val back = rule.onNodeWithContentDescription("Back to Home")
                 back.assertWidthIsEqualTo(48.dp).assertHeightIsEqualTo(48.dp)
                 val backBounds = assertFullyContained(back, viewport)
                 val play = rule.onNodeWithText("PLAY")

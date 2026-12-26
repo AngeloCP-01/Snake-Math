@@ -15,7 +15,7 @@ import org.junit.Test
 
 class NavigationRecreationTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
-    private fun node(label: String) = rule.onNode(hasText(label) or hasContentDescription(label))
+    private fun node(label: String) = rule.onNode(hasText(label) or hasContentDescription(label) or hasTestTag(label))
     private fun click(label: String) { val n = node(label); if (!n.isDisplayed()) n.performScrollTo(); n.performClick() }
     private fun action(label: String) = node(label).fetchSemanticsNode().config[SemanticsActions.OnClick].action!!
     /**
@@ -32,15 +32,15 @@ class NavigationRecreationTest {
     }
 
     private fun recreateFrom(destination: String) {
-        click("PLAY")
-        val staleModesBack = action("Back to Home")
-        click("Play Math Fruits"); click("Hard")
+        val staleClassic = action("mode_card_classic")
+        val staleMath = action("mode_card_mdas")
+        click("mode_card_mdas"); click("Hard")
         val staleHard = action("Easy")
         val stalePlay = action("PLAY")
-        val staleDiffBack = action("Back to modes")
+        val staleDiffBack = action("Back to Home")
         when (destination) {
-            "Modes" -> click("Back to modes")
-            "Classic" -> { click("Back to modes"); click("Play Classic Apple") }
+            "Home" -> click("Back to Home")
+            "Classic" -> { click("Back to Home"); click("mode_card_classic") }
             "MDAS" -> click("PLAY")
         }
         // Establish the rendered destination/owner before recreating its Activity.
@@ -49,15 +49,15 @@ class NavigationRecreationTest {
         val round = if (destination == "MDAS") gameOwner() else null
         rule.activityRule.scenario.recreate()
         rule.waitForIdle()
-        rule.runOnIdle { staleModesBack(); staleHard(); stalePlay(); staleDiffBack() }
+        rule.runOnIdle { staleClassic(); staleMath(); staleHard(); stalePlay(); staleDiffBack() }
         when (destination) {
             "Classic" -> {
                 // Paused content is intentionally hidden from accessibility behind the overlay.
                 // Only the pause card names the mode: the screen itself no longer does (T-045).
                 rule.onAllNodesWithText("CLASSIC APPLE",useUnmergedTree = true).assertCountEquals(1)
                 rule.onNodeWithText("PAUSED").assertIsDisplayed()
-                click("HOME"); click("PLAY"); click("Play Math Fruits")
-                rule.onNodeWithText("Easy").assertIsSelected()
+                click("HOME"); click("mode_card_mdas")
+                rule.onNodeWithText("Hard").assertIsSelected()
                 return
             }
             "MDAS" -> {
@@ -66,15 +66,15 @@ class NavigationRecreationTest {
                 val state = gameOwner().uiState.value
                 assertEquals(GamePhase.PAUSED, state.phase)
                 assertEquals(MdasDifficulty.HARD, state.mdas.config.difficulty)
-                click("HOME"); click("PLAY"); click("Play Math Fruits")
-                rule.onNodeWithText("Easy").assertIsSelected()
+                click("HOME"); click("mode_card_mdas")
+                rule.onNodeWithText("Hard").assertIsSelected()
                 return
             }
-            "Modes" -> { rule.onNodeWithText("CHOOSE A MODE").assertIsDisplayed(); click("Play Math Fruits") }
+            "Home" -> { rule.onNodeWithTag("mode_card_classic").assertIsDisplayed(); click("mode_card_mdas") }
         }
         rule.onNodeWithText("Hard").assertIsSelected()
     }
-    @Test fun modesHardSurvivesRecreation() = recreateFrom("Modes")
+    @Test fun homeHardSurvivesRecreation() = recreateFrom("Home")
     @Test fun difficultyHardSurvivesRecreation() = recreateFrom("Difficulty")
     @Test fun classicAndUnderlyingHardSurviveRecreation() = recreateFrom("Classic")
     @Test fun mdasHardAndUnderlyingSelectionSurviveRecreation() = recreateFrom("MDAS")
@@ -83,6 +83,14 @@ class NavigationRecreationTest {
         rule.activityRule.scenario.recreate()
         rule.onNodeWithContentDescription("Sound, Bites, wins and taps").assertIsDisplayed()
         click("Back to Home")
-        rule.onNodeWithText("PLAY").assertIsDisplayed()
+        rule.onNodeWithTag("mode_card_classic").assertIsDisplayed()
+    }
+
+    @Test fun homeInformationSurvivesRecreation() {
+        click("About Math Fruits")
+        rule.activityRule.scenario.recreate()
+        rule.onNodeWithText("Practises the order of operations.", substring = true).assertIsDisplayed()
+        click("CLOSE")
+        rule.onNodeWithTag("mode_card_mdas").assertIsDisplayed()
     }
 }

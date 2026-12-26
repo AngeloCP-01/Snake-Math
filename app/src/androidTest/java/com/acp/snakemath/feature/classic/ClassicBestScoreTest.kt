@@ -79,20 +79,21 @@ class ClassicBestScoreTest {
 
     @Test fun homeShowsTheNewBestAfterLeaving() {
         val scores = FakeBestScoreRepository(BestScoresState.Ready(BestScores(classic = 20)))
-        rule.activity.setContent {
-            val context = LocalContext.current
-            val controller = remember { TestNavHostController(context).apply {
-                navigatorProvider.addNavigator(ComposeNavigator())
-            } }
-            SnakeMathTheme { SnakeMathNavHost(controller, coins = FakeCoinRepository(), bestScores = scores) }
+        rule.runOnUiThread {
+            rule.activity.setContent {
+                val context = LocalContext.current
+                val controller = remember { TestNavHostController(context).apply {
+                    navigatorProvider.addNavigator(ComposeNavigator())
+                } }
+                SnakeMathTheme { SnakeMathNavHost(controller, coins = FakeCoinRepository(), bestScores = scores) }
+            }
         }
-        rule.onNodeWithText("PLAY").performClick()
-        rule.onNodeWithContentDescription("Play Classic Apple").performClick()
+        rule.onNodeWithTag("mode_card_classic").performClick()
         rule.onNodeWithContentDescription("Best, 20").assertIsDisplayed()
         rule.runOnIdle { scores.submit(GameMode.CLASSIC, 30) }
         rule.onNodeWithContentDescription("Best, 30").assertIsDisplayed()
         rule.onNodeWithContentDescription("Pause").performClick()
         rule.onNodeWithText("HOME").performClick()
-        rule.onNodeWithContentDescription("Classic best, 30").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Play Classic Apple, Classic best, 30").assertIsDisplayed()
     }
 }

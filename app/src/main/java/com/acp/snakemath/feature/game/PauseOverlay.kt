@@ -31,7 +31,7 @@ import com.acp.snakemath.core.ui.drawing.BoardRect
 import com.acp.snakemath.core.ui.drawing.PictureCell
 import com.acp.snakemath.core.ui.drawing.PictureScene
 import com.acp.snakemath.core.ui.theme.SnakeMathTheme
-import com.acp.snakemath.feature.modes.labelResource
+import com.acp.snakemath.feature.difficulty.labelResource
 
 /** The two saved choices that a paused player may change. */
 class PauseAudio(val sound: Boolean = true, val music: Boolean = true,
