@@ -11,7 +11,7 @@
 
 - **T-046 Done (2026-12-26).** Each board has its own food and critter in Classic, and the mouth opens for critters. [Worklog](worklog/T-046-2026-12-26.md) · [T-046](requirements/T-046-board-food.md) · [DD-066](decisions/DD-066-food-and-critter-per-board.md)
 - **Dev tested T-045 and T-046 on real phones (2026-12-26):** every board smooth, no lag.
-- **In progress: [T-047](requirements/T-047-critter-motion.md) moving critters.** The moving preview is ready and waits for Dev.
+- **In progress: [T-047](requirements/T-047-critter-motion.md) moving critters.** Approved by Dev; being built.
 - **Pushed:** `main` is on GitHub since 2026-12-26, with everything up to T-046. The app name is final ([DD-067](decisions/DD-067-final-app-name.md)).
 
 - Before a release: a signing key and one full phone suite.
@@ -308,7 +308,7 @@ M7.1 to M7.7 are not reviewed yet. Several finished tasks did part of this work.
 - [x] **Game screen matches the board.** [Worklog](worklog/T-044-2026-12-25.md) · [T-044](requirements/T-044-board-surroundings.md)
 - [x] **Classic without texts, 12 x 20 board.** [Worklog](worklog/T-045-2026-12-26.md) · [T-045](requirements/T-045-classic-bigger-board.md) · [DD-065](decisions/DD-065-classic-board-12x20.md)
 - [x] **Food and critters for each board.** [Worklog](worklog/T-046-2026-12-26.md) · [T-046](requirements/T-046-board-food.md)
-- [ ] **Moving critters.** **Design.** [T-047](requirements/T-047-critter-motion.md)
+- [ ] **Moving critters.** **In progress.** [T-047](requirements/T-047-critter-motion.md)
 
 ## Detailed records
 
