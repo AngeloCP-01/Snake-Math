@@ -53,8 +53,7 @@ object ClassicEngine {
             move.cricketId != null -> SCORE_PER_CRICKET
             else -> 0
         }
-        val coins = state.coins + (if (move.collectsApple) CoinValues.APPLE else 0) +
-            (if (collectsCoin) CoinValues.GOLD_COIN else 0)
+        val coins = state.coins + if (collectsCoin) CoinValues.GOLD_COIN else 0
         var coinField = if (collectsCoin) state.coinField?.copy(coin = null) else state.coinField
         // Completion precedes replacement selection and all other draws.
         if (snake.size == state.config.board.columns * state.config.board.rows) return state.copy(

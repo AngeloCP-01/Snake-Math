@@ -93,7 +93,6 @@ object MdasEngine {
             score = state.score + if (answered.isCorrect) SCORE_PER_ANSWER else 0,
             lives = state.lives - if (answered.isCorrect) 0 else 1,
             lastAnswer = answered,
-            coins = state.coins + if (answered.isCorrect) CoinValues.rightAnswer(state.config.difficulty) else 0,
         )
         if (scored.lives == 0) return scored.copy(
             pendingTurns = emptyList(),

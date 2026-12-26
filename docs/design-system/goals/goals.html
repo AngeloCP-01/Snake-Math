@@ -1,0 +1,69 @@
+<!doctype html><meta charset="utf-8"><title>Goals</title>
+<!-- Mockup only. Home with the GOALS button, the goals screen, and the results card after a goal was reached. -->
+<style>
+@font-face{font-family:Baloo;src:url(../../../app/src/main/res/font/baloo2_extra_bold.ttf)}
+@font-face{font-family:Nun;src:url(../../../app/src/main/res/font/nunito_bold.ttf)}
+*{box-sizing:border-box;margin:0}
+body{background:#0b1a12;color:#F7F2BB;font-family:Baloo;display:flex;gap:28px;padding:20px 24px;width:1274px}
+figcaption{font-size:26px;line-height:44px;text-align:center}
+.phone{position:relative;width:390px;height:844px;border-radius:28px;overflow:hidden;background:#023E21 url(../../../app/src/main/res/drawable-nodpi/forest_background_v1.png) center/cover}
+main{position:absolute;inset:40px 0 24px;padding:12px 16px;display:flex;flex-direction:column;align-items:center}
+.top{align-self:stretch;display:flex;justify-content:space-between;align-items:center}
+.pillt{position:relative;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 10px;border-radius:99px;background:#053F1C;border:2px solid #195C20;color:#F7D548;font-size:20px}
+.goalbtn{height:48px;padding:0 18px 0 12px;background:linear-gradient(#1D7A2A,#197126);border-color:#50A037;color:#F7F2BB;font-size:18px}
+.dot{position:absolute;right:-6px;top:-8px;min-width:24px;height:24px;border-radius:99px;background:#F7D548;color:#03481A;font-size:15px;line-height:25px;text-align:center;border:2px solid #03301A;line-height:20px}
+.logo{position:relative;font-size:62px;line-height:.8;text-align:center;padding:16px 26px 6px;white-space:nowrap}
+.logo div{-webkit-text-stroke:12px #03301A;paint-order:stroke fill;text-shadow:0 4px 0 #03301A;color:#FBF3C6}.logo div+div{color:#A9DF2B}
+.mascot{flex:1;min-height:0;display:flex;align-items:center}.mascot img{height:200px}
+.panel{background:#053F1C;border:2px solid #195C20;box-shadow:0 6px 14px rgba(0,0,0,.3);flex:none}
+.mode{align-self:stretch;border-radius:24px;padding:10px 12px;display:flex;align-items:center;gap:10px;height:116px;margin-bottom:12px}
+.pic{width:88px;height:88px;border-radius:16px;border:3px solid #58B437;background:radial-gradient(#2c8a3c,#14642b);display:grid;place-items:center;flex:none}
+.mode .t{flex:1;font-size:21px;line-height:24px}.mode .b{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:28px;line-height:30px;color:#F7D548}
+.go{width:68px;height:68px;border-radius:50%;background:#3C851B;position:relative;flex:none}.go span,.big span{position:absolute;inset:0 0 6px;border-radius:99px;background:linear-gradient(#C1EB43,#B1E630 45%,#9EDE1E 80%,#95DC18);color:#03481A;display:flex;align-items:center;justify-content:center;gap:8px}
+.pills{align-self:stretch;display:flex;gap:10px;margin-top:4px}.pill{flex:1;height:50px;border-radius:99px;background:linear-gradient(#1D7A2A,#197126);border:2px solid #50A037;display:flex;align-items:center;justify-content:center;gap:9px;font-size:18px}
+.lime{color:#A6DA24}.gold{color:#F7D548}
+.back{width:48px;height:48px;border-radius:50%;background:linear-gradient(#1D7A2A,#197126);border:2px solid #50A037;display:grid;place-items:center}
+h2{font:normal 22px/28px Baloo;flex:1;margin-left:12px}
+h3{align-self:stretch;font:normal 17px/22px Baloo;display:flex;justify-content:space-between;margin:12px 4px 6px}h3 small{font:14px/22px Nun;opacity:.9}
+.today{align-self:stretch;border-radius:20px;padding:4px 10px 4px 12px;border-color:#F7D548}
+.row{display:flex;align-items:center;gap:10px;height:54px}.row+.row{border-top:2px solid #195C20}
+.ach{align-self:stretch;border-radius:16px;display:flex;align-items:center;gap:10px;height:66px;padding:0 10px 0 9px;margin-bottom:6px}
+.ico{width:46px;height:46px;border-radius:12px;background:radial-gradient(#2c8a3c,#14642b);border:2px solid #58B437;display:grid;place-items:center;flex:none}
+.row .ico{width:40px;height:40px;border-radius:10px}
+.w{flex:1;min-width:0}.n{font-size:16px;line-height:20px;white-space:nowrap}
+.bar{height:16px;border-radius:99px;background:#022D13;position:relative;margin-top:5px;overflow:hidden}.bar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(#C1EB43,#95DC18)}.bar b{position:absolute;inset:0;font:12px/16px Nun;text-align:center;color:#F7F2BB;text-shadow:0 0 3px #03301A,0 0 3px #03301A,0 0 2px #03301A}
+.stars{display:flex;gap:1px;margin-left:auto}.nl{display:flex;align-items:center;gap:6px}.nl .bar{flex:1;margin-top:3px}
+.r{width:86px;display:flex;justify-content:center;align-items:center;gap:6px;color:#F7D548;font-size:20px;flex:none}
+.big{position:relative;background:#3C851B;border-radius:99px;flex:none}
+.col{width:86px;height:48px}.col span{font-size:17px;inset:0 0 5px;gap:5px}
+.done{font:14px/18px Nun;color:#A6DA24}
+.board{position:absolute;left:16px;right:16px;top:150px;height:610px;border:5px solid #8BD450;border-radius:20px;background:#2c8a3c}
+.dim{position:absolute;inset:0;background:rgba(1,20,10,.72);display:flex;align-items:center;padding:0 20px}
+.card{width:100%;border-radius:24px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+h1{font:normal 32px/36px Baloo}.chip{font-size:16px;line-height:20px;padding:5px 16px;border-radius:99px;background:#023814;border:2px solid #195C20}
+.scores{width:100%;display:flex;background:#023814;border:2px solid #195C20;border-radius:16px;padding:10px 0}.scores>div{flex:1;text-align:center;font-size:15px;line-height:18px}.scores>div+div{border-left:2px solid #195C20}.scores p{font-size:44px;line-height:50px;color:#F7D548}
+.hit{width:100%;border:2px solid #F7D548;border-radius:16px;background:#023814;padding:10px 12px;display:flex;align-items:center;gap:12px}
+.wide{width:100%;height:60px}.wide span{font-size:26px}.home{width:100%;height:50px;border-radius:99px;background:linear-gradient(#1D7A2A,#197126);border:2px solid #50A037;font-size:18px;display:flex;align-items:center;justify-content:center}
+</style><body></body>
+<script src="../modes-redesign/fruits.js"></script><script src="../board-food/food.js"></script><script>
+const art='../../../app/src/main/res/drawable-nodpi/snake_mascot_v1.png';
+const coin=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E8A416"/><circle cx="12" cy="12" r="8.4" fill="#FCCD20"/><path d="M7.5 15.5C7 10 11 7.5 16.5 7.5 17 13 13 16.5 7.5 15.5Z" fill="#D98F0C"/></svg>`;
+const gear=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="#F7F2BB">${[0,45,90,135].map(a=>`<rect x="9.6" y="1" width="4.8" height="22" rx="1.5" transform="rotate(${a} 12 12)"/>`).join('')}<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" fill="#1A7227"/></svg>`;
+const cup=s=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100" style="flex:none"><g fill="none" stroke="#F5B10A" stroke-width="7"><ellipse cx="27" cy="35" rx="20" ry="18"/><ellipse cx="73" cy="35" rx="20" ry="18"/></g><path d="M44 50h12v30H44zM28 80h44v12H28z" fill="#F5B10A"/><path d="M25 10h50C77 65 23 65 25 10Z" fill="#FCCD20"/></svg>`;
+const tri=s=>`<svg width="${s}" height="${s*1.1}" viewBox="0 0 17 19"><path d="M2 2l13 7.5L2 17z" fill="#03481A" stroke="#03481A" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+const star=(on,s=17)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.200 4.900 1.400 7.100L12 17.800 5.800 21.400l1.400-7.100L2 9.400l7-.8z" fill="${on?'#F7D548':'#0B5A26'}" stroke="${on?'#D98F0C':'#2B7A3B'}" stroke-width="1.500" stroke-linejoin="round"/></svg>`;
+const cricket=s=>`<svg width="${s}" height="${s}" viewBox="-.36 -.36 .72 .72">${CRICKET_NOW}</svg>`;
+const sum=s=>`<div style="font-size:${s}px;line-height:1;color:#FDF0B7">2+3</div>`,row3=s=>`<div style="font-size:${s}px;line-height:1;color:#A6DA24">✓✓✓</div>`;
+const cal=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="18" rx="4" fill="#F7F2BB"/><path d="M2 8a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v2H2z" fill="#F9453E"/><path d="M7 2v4M17 2v4" stroke="#03301A" stroke-width="2.400" stroke-linecap="round"/><path d="M8 16l3 3 5.500-6" stroke="#1D7A2A" stroke-width="2.600" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const check=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6" stroke="#A6DA24" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const three=s=>`<div style="line-height:0;text-align:center">${fruitIcon('orange',s)}<br>${fruitIcon('guava',s*.95)}${fruitIcon('apple',s)}</div>`;
+const collect=n=>`<div class="big col"><span>${coin(20)}+${n}</span></div>`,reward=n=>`<div class="r">${coin(20)}${n}</div>`;
+const bar=(a,b)=>`<div class="bar"><i style="width:${Math.min(100,a/b*100)}%"></i><b>${a} / ${b}</b></div>`;
+const row=(i,n,a,b,done)=>`<div class="row"><div class="ico">${i}</div><div class="w"><div class="n">${n}</div>${bar(a,b)}</div>${done?`<div class="r done">${check(22)}DONE</div>`:a>=b?collect(10):reward(10)}</div>`;
+const ach=(i,n,a,b,st,c)=>`<div class="ach panel"><div class="ico">${i}</div><div class="w"><div class="n">${n}</div><div class="nl">${bar(a,b)}<div class="stars">${[0,1,2].map(k=>star(k<st)).join('')}</div></div></div>${a>=b?collect(c):reward(c)}</div>`;
+const mode=(x,y,i,v)=>`<div class="mode panel"><div class="pic">${i}</div><div class="t">${x}<br><span class="lime">${y}</span><div class="b">${cup(26)}${v}</div></div><svg width="24" height="24" fill="none" stroke="#F7F2BB" stroke-width="2" style="margin-right:6px"><circle cx="12" cy="12" r="11"/><path d="M12 11v7"/><circle cx="12" cy="7" r=".8" fill="#F7F2BB"/></svg><div class="go"><span>${tri(24)}</span></div></div>`;
+const home=`<main><div class="top"><div class="pillt goalbtn">${cup(26)}GOALS<div class="dot">3</div></div><div class="pillt">${coin(24)}240</div></div><div class="logo"><div>SNAKE</div><div>&amp; MATH</div></div><div class="mascot"><img src="${art}"></div>${mode('CLASSIC','APPLE',fruitIcon('apple',60),890)}${mode('MATH','FRUITS',three(38),750)}<div class="pills"><div class="pill">${coin(22)}SHOP</div><div class="pill">${gear(24)}SETTINGS</div></div></main>`;
+const goals=`<main><div class="top"><div class="back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F7F2BB" stroke-width="3.4"><path d="M20 12H6M12 5l-7 7 7 7"/></svg></div><h2>GOALS</h2><div class="pillt">${coin(24)}240</div></div><h3>TODAY<small>New goals tomorrow</small></h3><div class="today panel">${row(cricket(34),'Eat 5 critters',5,5)}${row(sum(15),'Solve 20 questions',12,20)}${row(coin(26),'Catch 3 gold coins',3,3,1)}</div><h3>ACHIEVEMENTS<small>8 of 18 stars</small></h3>${ach(fruitIcon('apple',34),'Score 1000 in Classic',890,1000,2,100)}${ach(three(18),'Score 1000 in Math Fruits',750,1000,2,100)}${ach(cricket(38),'Eat 200 critters',62,200,2,100)}${ach(sum(17),'Solve 250 questions',250,250,1,50)}${ach(row3(13),'25 right in a row',14,25,1,50)}${ach(cal(30),'Play on 3 days',3,3,0,20)}</main>`;
+const results=`<div class="board"></div><div class="dim"><div class="card panel"><h1>GAME OVER</h1><div class="chip">CLASSIC <span class="lime">APPLE</span></div><div class="scores"><div>SCORE<p>520</p></div><div>BEST<p>890</p></div></div><div class="hit">${star(1,40)}<div style="flex:1"><div class="gold" style="font-size:18px;line-height:22px">GOAL REACHED!</div><div style="font:16px/20px Nun">Eat 50 critters</div></div>${collect(50)}</div><div style="font-size:18px;display:flex;gap:8px;align-items:center" class="gold">${coin(20)}+15 COINS</div><div class="big wide"><span>TRY AGAIN</span></div><div class="home">HOME</div></div></div>`;
+document.body.innerHTML=[['HOME',home],['GOALS',goals],['AFTER A ROUND',results]].map(([t,h])=>`<figure><figcaption>${t}</figcaption><div class="phone">${h}</div></figure>`).join('');
+</script>

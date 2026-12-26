@@ -19,7 +19,7 @@ How do players earn and choose new looks, and how alive may the board be without
 
 The second one, as in the [live preview](../design-system/shop/prototype.html), [boards](../design-system/shop/boards.png), [snakes](../design-system/shop/snakes.png) and [shop](../design-system/shop/shop.png). Dev, 2026-12-24: "its okay to remove the grid lines now", "instead of ocean, lets go with snow", "lets also change the pattern making each skin unique", "the rest looks good and can proceed".
 
-- **Coins:** Classic apple 1. Right answer in Math Fruits: Easy 1, Medium 2, Hard 3. Gold coin on the board 5. Coins are kept when a round is left. They come only from playing.
+- **Coins** (changed by [DD-070](DD-070-only-gold-coins-pay.md) on 2026-12-26: only the gold coin gives coins)**:** Classic apple 1. Right answer in Math Fruits: Easy 1, Medium 2, Hard 3. Gold coin on the board 5. Coins are kept when a round is left. They come only from playing.
 - **Gold coin:** one check every 20 seconds of play, a chance of one in two, and it stays 8 seconds (Claude's choice, told to Dev). It shows its time left. It gives no points and no growth, and is not an answer in Math Fruits.
 - **Snakes:** Leafy free, Berry 100, Tiger 150, Lolly 200, Coral 300, Galaxy 400.
 - **Boards:** Grass free, Snow 100, Desert 150, Night 200, Candy 250, Stone 300.

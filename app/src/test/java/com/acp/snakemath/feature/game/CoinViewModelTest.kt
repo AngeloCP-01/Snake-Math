@@ -35,26 +35,31 @@ class CoinViewModelTest {
 
     private fun GameViewModel.start() = turn(Direction.RIGHT, uiState.value.sessionId)
 
-    /** The free cell right in front of the starting head, counted row by row past the three snake cells. */
-    private val appleAhead = 8 * 12 + 8 - 3
+    /**
+     * Two cells in front of the head at the first check after 20 seconds, when it is back on its starting cell.
+     * Counted row by row past the apple, the three snake cells and the next cell, which are not free.
+     */
+    private val coinAhead = 8 * 12 + 9 - 5
 
     @Test fun coinsAreReportedAsTheyAreEarnedAndOnlyOnce() = gameTest {
         val coins = FakeCoinRepository(CoinsState.Ready(10))
-        var first = true
-        val vm = owner(apple = { if (first) appleAhead.also { first = false } else 0 }, coins = coins)
+        val vm = owner(coins = coins, coin = { bound -> if (bound == 100) 0 else coinAhead })
         runCurrent()
         assertEquals(10, vm.uiState.value.coinTotal)
         vm.start()
-        advanceTimeBy(240); runCurrent()
-        assertEquals(1, vm.uiState.value.classic.coins)
-        assertEquals(listOf(1), coins.added)
-        assertEquals(11, vm.uiState.value.coinTotal)
+        advanceTimeBy(20_160); runCurrent()
+        assertEquals(GridPoint(9, 8), vm.uiState.value.classic.goldCoin?.cell)
+        assertEquals(emptyList<Int>(), coins.added)
+        advanceTimeBy(480); runCurrent()
+        assertEquals(5, vm.uiState.value.classic.coins)
+        assertEquals(listOf(5), coins.added)
+        assertEquals(15, vm.uiState.value.coinTotal)
         val id = vm.uiState.value.sessionId
         advanceTimeBy(480); runCurrent()
         vm.pause(id); vm.resume(id); vm.restart(id)
         vm.leave(vm.uiState.value.sessionId)
         advanceTimeBy(2_000); runCurrent()
-        assertEquals(listOf(1), coins.added)
+        assertEquals(listOf(5), coins.added)
     }
 
     @Test fun theTotalLoadingChangesNothingInTheRound() = gameTest {

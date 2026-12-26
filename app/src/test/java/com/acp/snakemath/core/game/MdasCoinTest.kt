@@ -31,11 +31,10 @@ class MdasCoinTest {
         return MdasEngine.tick(state, millis, random::nextInt, random::nextInt, coin)
     }
 
-    @Test fun aRightAnswerGivesCoinsByLevel() {
-        for ((difficulty, coins) in listOf(MdasDifficulty.EASY to 1, MdasDifficulty.MEDIUM to 2,
-            MdasDifficulty.HARD to 3)) {
+    @Test fun aRightAnswerGivesPointsButNoCoins() {
+        for (difficulty in MdasDifficulty.entries) {
             val after = tick(MdasEngine.turn(round(difficulty = difficulty), RIGHT))
-            assertEquals("$difficulty", coins, after.coins)
+            assertEquals("$difficulty", 0, after.coins)
             assertEquals(10, after.score)
         }
     }
@@ -103,7 +102,7 @@ class MdasCoinTest {
         val random = Random(25)
         val after = MdasEngine.tick(MdasEngine.turn(round().withCoin(GridPoint(4, 4)), RIGHT),
             random::nextInt, random::nextInt)
-        assertEquals(3, after.coins)
+        assertEquals(0, after.coins)
         assertEquals(GridPoint(4, 4), after.goldCoin!!.cell)
     }
 }

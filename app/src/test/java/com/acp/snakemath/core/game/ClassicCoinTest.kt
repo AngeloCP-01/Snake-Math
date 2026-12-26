@@ -44,9 +44,9 @@ class ClassicCoinTest {
         assertNull(tick(run(ready(coins = false)), millis = 20_000).goldCoin)
     }
 
-    @Test fun anAppleGivesOneCoin() {
+    @Test fun anAppleGivesNoCoin() {
         val after = tick(run(ready().copy(apple = ahead)))
-        assertEquals(1, after.coins)
+        assertEquals(0, after.coins)
         assertEquals(10, after.score)
     }
 
@@ -73,9 +73,9 @@ class ClassicCoinTest {
     }
 
     @Test fun coinsAddUpOverARound() {
-        var state = tick(run(ready().copy(apple = ahead).withCoin(GridPoint(9, 8))), apple = { 0 })
-        state = tick(state, millis = 480)
-        assertEquals(6, state.coins)
+        var state = tick(run(ready().withCoin(ahead)))
+        state = tick(state.withCoin(GridPoint(9, 8)), millis = 480)
+        assertEquals(10, state.coins)
     }
 
     @Test fun aCoinCaughtAtItsLastMomentCounts() {
@@ -145,7 +145,7 @@ class ClassicCoinTest {
         val after = tick(run(state, Direction.DOWN))
         assertEquals(GridPoint(0, 1), after.apple)
         assertNull(after.goldCoin)
-        assertEquals(1, after.coins)
+        assertEquals(0, after.coins)
     }
 
     @Test fun aFullBoardStillCompletes() {
@@ -157,7 +157,7 @@ class ClassicCoinTest {
         val after = tick(run(state, Direction.DOWN))
         assertEquals(ClassicStatus.COMPLETED, after.status)
         assertNull(after.goldCoin)
-        assertEquals(1, after.coins)
+        assertEquals(0, after.coins)
     }
 
     @Test fun aLostRoundKeepsItsCoins() {

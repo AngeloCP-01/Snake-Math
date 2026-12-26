@@ -186,7 +186,7 @@ The three answer apples should be placed in positions that the snake can reasona
 
 ### Coins in both modes
 
-Coins come only from playing ([DD-062](decisions/DD-062-coins-snakes-boards.md)). A Classic apple gives 1. A right answer in Math Fruits gives 1 on Easy, 2 on Medium and 3 on Hard. Crickets and wrong answers give none. A gold coin may appear on a free cell: one check every 20 seconds of play, a chance of one in two, and it stays 8 seconds. It gives 5 coins, no points and no growth, and it is not an answer. Coins are saved as they are earned and are kept when a round is left or lost.
+Coins come only from playing ([DD-062](decisions/DD-062-coins-snakes-boards.md)). Only the gold coin gives them ([DD-070](decisions/DD-070-only-gold-coins-pay.md)): food, critters and answers give none. A gold coin may appear on a free cell: one check every 20 seconds of play, a chance of one in two, and it stays 8 seconds. It gives 5 coins, no points and no growth, and it is not an answer. Coins are saved as they are earned and are kept when a round is left or lost.
 
 ### Shop
 
