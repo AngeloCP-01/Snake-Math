@@ -14,7 +14,8 @@
 - **T-047 Done (2026-12-26).** Critters jump, fly and crawl. Same speed. [Worklog](worklog/T-047-2026-12-26.md) · [T-047](requirements/T-047-critter-motion.md)
 - **Dev tested T-047 on both phones (2026-12-26):** no lag.
 - **T-048 Done (2026-12-26).** The final checks. Seven review findings and a few small bugs fixed, new app icon, new README. A little faster than before. [Worklog](worklog/T-048-2026-12-26.md) · [T-048](requirements/T-048-final-checks.md) · [DD-068](decisions/DD-068-app-icon.md)
-- **Waiting for Dev:** try the APK of the final checks. Then the signing key and the release.
+- **Dev tested T-048 (2026-12-26):** done, the icon is okay.
+- **Next, with Dev:** the signing key, then the release.
 - **Pushed:** `main` is on GitHub since 2026-12-26, and again after each finished task. The app name is final ([DD-067](decisions/DD-067-final-app-name.md)).
 
 - Before a release: a signing key. The full phone suite ran in T-048.
