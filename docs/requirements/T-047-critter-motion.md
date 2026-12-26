@@ -1,7 +1,7 @@
 # T-047 Moving critters
 
 **Owner:** Dev with Claude · **Created:** 2026-12-26 · **Source:** Dev, 2026-12-26: "since the crickets and other bonus are still image just jumping, lets add also an animation to that. cricket, frog, and firefly jumping / flying animation. for the iguana,ant and snail lets make it crawling animation too."
-**Status:** Draft. The moving preview waits for Dev's approval.
+**Status:** Draft. The moving preview is ready and waits for Dev: `docs/design-system/critter-motion/critter-motion.html` ([poses](../design-system/critter-motion/poses.png)).
 **Implementation:** Codex, then a Codex review; Claude builds and does the final check.
 
 ## Requirement
