@@ -1,7 +1,7 @@
 # Snake & Math — Android Game Project Handoff
 
 **Document type:** Project Handoff  
-**Project:** Snake & Math -- tentative title  
+**Project:** Snake & Math ([final name](decisions/DD-067-final-app-name.md))  
 **Platform:** Native Android  
 **Language:** Kotlin  
 **UI Framework:** Jetpack Compose

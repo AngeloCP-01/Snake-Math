@@ -1,7 +1,7 @@
 # Snake & Math — Agent Guide
 
 ## Project Identity
-- **App:** Snake & Math — native Android Snake game with Classic Apple and Math Fruits modes; title remains tentative. Math Fruits was called MDAS Learning until 2026-12-24 ([DD-058](docs/decisions/DD-058-math-fruits-name.md)); code, storage and older records still say MDAS.
+- **App:** Snake & Math — native Android Snake game with Classic Apple and Math Fruits modes. The name is final ([DD-067](docs/decisions/DD-067-final-app-name.md)). Math Fruits was called MDAS Learning until 2026-12-24 ([DD-058](docs/decisions/DD-058-math-fruits-name.md)); code, storage and older records still say MDAS.
 - **Stack:** Kotlin, Jetpack Compose, Compose Canvas, MVVM, StateFlow, Coroutines, Preferences DataStore, JUnit and Compose UI Testing.
 - **Structure:** One Android application module initially; keep the game and math engines independent of Android and Compose.
 - **Scope:** Local best scores and minimal settings. Backend, accounts, cloud sync, ads, real-money purchases and multiplayer are outside the initial release. Coins, snakes and boards were approved on 2026-12-24 ([DD-062](docs/decisions/DD-062-coins-snakes-boards.md)), starting with the grass board trial.
